@@ -1,0 +1,28 @@
+{
+  "title": "Discipline - Day One",
+  "lang": "en",
+  "music_prompt": "dark cinematic motivational, slow piano, building drums",
+  "scenes": [
+    {"bg": "dark bedroom, moonlight through window, quiet night",
+     "poses": ["pose_hands_pockets"], "motion": "breathe",
+     "text": "Alarm: 5:00 AM", "voice": "Alarm rings at five in the morning.", "sec": 5},
+    {"bg": "dark bedroom, moonlight through window, quiet night",
+     "poses": ["pose_sit_knees_hidden"], "motion": "breathe",
+     "text": "Just five more minutes.", "voice": "Just five more minutes, you tell yourself.", "sec": 5},
+    {"bg": "dark room with a single lamp, cold blue light",
+     "poses": ["pose_point"], "motion": "slide_in",
+     "text": "Get up.", "voice": "Get up.", "sec": 4},
+    {"bg": "empty road at dawn, grey sky, long perspective",
+     "poses": ["pose_side_view", "pose_side_hands_pockets"], "frame_sec": 0.5, "motion": "walk",
+     "text": "Day 1", "voice": "Day one. Walk.", "sec": 6},
+    {"bg": "stone stairs going up at night, red light",
+     "poses": ["pose_run_punch"], "motion": "shake",
+     "text": "Push harder.", "voice": "Push harder.", "sec": 4},
+    {"bg": "ruins under a full moon, deep blue sky",
+     "poses": ["pose_aura_angry"], "motion": "zoom",
+     "text": "Discipline is a choice.", "voice": "Discipline is a choice you make every single day.", "sec": 6},
+    {"bg": "cozy dim room, warm lamp, bookshelf",
+     "poses": ["pose_armchair_mug"], "motion": "pan",
+     "text": "Day 30. Same person. New habits.", "voice": "Day thirty. Same person. New habits.", "sec": 7}
+  ]
+}

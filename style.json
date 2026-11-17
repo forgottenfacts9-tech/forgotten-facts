@@ -1,0 +1,46 @@
+{
+  "name": "Discipline house style",
+  "description": "Shared visual and audio rules for every video in this project. Each JSON script should follow these rules.",
+  "animation": "minimal 2D, bold clean outlines, flat colors",
+  "character": {
+    "design": "white round head, black hoodie, black pants, black and white sneakers",
+    "rule": "Never regenerate the character with AI. Use only assets/poses and assets/faces.",
+    "proportions": "Normalize poses to a shared head size; char_h (default 480) sets the reference scale"
+  },
+  "palette": {
+    "background": "from dark blue or black to a warm yellow glow",
+    "character": "white and black",
+    "accent": "red only in intense or negative moments (for example a fight or temptation)",
+    "warm_end": "warm orange or yellow light can be used in the final scene"
+  },
+  "motion_vocabulary": {
+    "breathe": "calm, stillness, rest",
+    "slide_in": "the start of a new thought or decision",
+    "walk": "consistency, walking, steady progress",
+    "shake": "intense effort or pressure, in only one or two places",
+    "zoom": "an important message or a closing line",
+    "pan": "time passing or a wide view"
+  },
+  "text_rules": {
+    "length": "under 8 words per line",
+    "position": "top or bottom. Bengali and Latin text use the bundled Hind Siliguri font",
+    "tone": "short, encouraging, never insulting"
+  },
+  "pacing": {
+    "target_length": "30-60 seconds",
+    "scene_length": "4-7 seconds",
+    "structure": "start (problem) -> middle (small steps) -> end (consistency and calm confidence)"
+  },
+  "audio": {
+    "music": "starts quiet, picks up a little in the middle, ends calm and hopeful",
+    "voice": "short, clear sentences that match the on-screen text",
+    "sfx": "only when needed; keep it sparse"
+  },
+  "avoid": [
+    "photorealism or 3D",
+    "busy or cluttered backgrounds",
+    "bright, multicolored palettes",
+    "unmotivated camera shake",
+    "other people's trademarked or copyrighted characters or scripts"
+  ]
+}

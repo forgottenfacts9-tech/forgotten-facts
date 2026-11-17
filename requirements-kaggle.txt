@@ -1,0 +1,6 @@
+diffusers==0.30.3
+transformers==4.44.2
+accelerate==0.34.2
+safetensors==0.4.5
+gTTS==2.5.3
+scipy==1.13.1
