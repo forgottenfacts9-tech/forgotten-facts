@@ -135,3 +135,21 @@ jobs:
             git rebase "origin/$BRANCH"
           done
           echo "Could not push queue update after retries"; exit 1
+
+      - name: Show Kaggle log on failure
+        if: failure()
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p klog
+          kaggle kernels output "$KAGGLE_USERNAME/discipline-factory" -p klog/ || true
+          python3 - << 'PY'
+          import glob, json
+          for f in glob.glob("klog/*.log"):
+              try:
+                  text = "".join(e.get("data", "") for e in json.load(open(f)))
+              except Exception:
+                  text = open(f).read()
+              print(text[-8000:])
+          PY
