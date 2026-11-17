@@ -23,20 +23,15 @@ def sh(cmd, **kw):
     print("$", " ".join(map(str, cmd)), flush=True)
     subprocess.run(cmd, check=True, **kw)
 
-if UNCONFIGURED in REPO_URL:
-    sys.exit("Configure REPO_URL in kaggle/run.py with the actual repository URL.")
 if WORK.exists(): shutil.rmtree(WORK)
-clone_env = os.environ.copy()
-if REPO_URL.startswith("https://"):
-    token = github_token()
-    if token:
-        basic = base64.b64encode(f"x-access-token:{token}".encode()).decode()
-        clone_env["GIT_CONFIG_COUNT"] = "1"
-        clone_env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
-        clone_env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: basic {basic}"
-    else:
-        print("No GitHub token supplied; public repositories only.")
-sh(["git", "clone", "--depth", "1", REPO_URL, str(WORK)], env=clone_env)
+zips = list(Path("/kaggle/input").rglob("project.zip"))
+if zips:
+    WORK.mkdir(parents=True)
+    sh(["unzip", "-q", str(zips[0]), "-d", str(WORK)])
+else:
+    makes = list(Path("/kaggle/input").rglob("make.py"))
+    if not makes: sys.exit("Project dataset not found under /kaggle/input")
+    shutil.copytree(makes[0].parent, WORK)
 sh(["pip", "install", "-q", "-r", str(WORK / "requirements.txt")])
 sh(["pip", "install", "-q", "-r", str(WORK / "requirements-kaggle.txt")])
 queue = sorted((WORK / "queue").glob("*.json"))

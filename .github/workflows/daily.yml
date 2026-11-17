@@ -38,6 +38,26 @@ jobs:
           echo "{\"username\":\"$KAGGLE_USERNAME\",\"key\":\"$KAGGLE_KEY\"}" > ~/.kaggle/kaggle.json
           chmod 600 ~/.kaggle/kaggle.json
 
+      - name: Upload project as private Kaggle dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p /tmp/ds
+          zip -qr /tmp/ds/project.zip . -x ".git/*" ".github/*" "kaggle/*" "output/*"
+          printf '{"title":"discipline-factory-src","id":"%s/discipline-factory-src","licenses":[{"name":"CC0-1.0"}]}' "$KAGGLE_USERNAME" > /tmp/ds/dataset-metadata.json
+          if kaggle datasets list --mine -s discipline-factory-src | grep -q discipline-factory-src; then
+            kaggle datasets version -p /tmp/ds -m "run ${{ github.run_number }}"
+          else
+            kaggle datasets create -p /tmp/ds
+          fi
+          for i in $(seq 1 30); do
+            S=$(kaggle datasets status "$KAGGLE_USERNAME/discipline-factory-src" 2>&1 || true)
+            echo "Dataset status: $S"
+            echo "$S" | grep -qi ready && break
+            sleep 10
+          done
+
       - name: Start Kaggle kernel
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
