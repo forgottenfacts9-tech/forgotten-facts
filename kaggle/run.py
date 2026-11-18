@@ -32,7 +32,12 @@ else:
     makes = list(Path("/kaggle/input").rglob("make.py"))
     if not makes: sys.exit("Project dataset not found under /kaggle/input")
     shutil.copytree(makes[0].parent, WORK)
-sh(["pip", "install", "-q", "-r", str(WORK / "requirements-kaggle.txt")])
+import importlib.util
+need = [pkg for mod, pkg in [("diffusers", "diffusers"), ("transformers", "transformers"),
+        ("accelerate", "accelerate"), ("gtts", "gTTS")] if importlib.util.find_spec(mod) is None]
+print("Missing packages:", need, flush=True)
+if need:
+    sh(["pip", "install", "-q", "--only-binary=:all:"] + need)
 queue = sorted((WORK / "queue").glob("*.json"))
 if not queue: sys.exit("queue/ is empty. Add a script first; refusing to start GPU generation.")
 job = queue[0]
