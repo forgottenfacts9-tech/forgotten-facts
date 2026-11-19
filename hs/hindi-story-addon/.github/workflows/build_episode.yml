@@ -1,0 +1,52 @@
+name: Build Story Episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode id (story/episodes/<id>.json)"
+        default: "ep01"
+      dry_run:
+        description: "true = only make the video (download it from Artifacts); false = also upload to YouTube"
+        default: "true"
+      privacy:
+        description: "private / unlisted / public"
+        default: "private"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Install Python packages
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers opencv-python-headless numpy pillow edge-tts gTTS \
+            google-api-python-client google-auth google-auth-httplib2
+
+      - name: Build the episode
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'true' }}
+          PRIVACY: ${{ github.event.inputs.privacy || 'private' }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: python story/episode_builder.py --episode "story/episodes/${{ github.event.inputs.episode || 'ep01' }}.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode
+          path: |
+            work/final.mp4
+            work/thumbnail.jpg

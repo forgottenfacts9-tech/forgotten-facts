@@ -1,0 +1,441 @@
+{
+  "title": "DISCIPLINE - An Animated Short Film",
+  "lang": "en",
+  "music_prompt": "somber ambient synth building to upbeat driving electronic, ending in warm uplifting chords",
+  "scenes": [
+    {
+      "bg": "pure black void, a few faint dust specks, no characters, no people",
+      "poses": [],
+      "motion": "zoom",
+      "text": "Every day started the same.",
+      "sec": 3,
+      "voice": "Every day started the same."
+    },
+    {
+      "bg": "dark bedroom, moonlit window, red glowing alarm clock on nightstand, no characters, no people",
+      "poses": [
+        "pose_lying_chin"
+      ],
+      "motion": "breathe",
+      "text": "Just five more minutes...",
+      "sec": 5,
+      "voice": "Just five more minutes."
+    },
+    {
+      "bg": "dark bedroom, moonlit window, red glowing alarm clock on nightstand, no characters, no people",
+      "poses": [
+        "pose_hands_pockets"
+      ],
+      "motion": "shake",
+      "text": "8:47. Again.",
+      "sec": 6,
+      "voice": "Again.",
+      "face": "face_shocked"
+    },
+    {
+      "bg": "dark living room, dark couch, cold blue glow from a phone screen, no characters, no people",
+      "poses": [
+        "pose_phone"
+      ],
+      "motion": "breathe",
+      "text": "Day 1. Skip the gym.",
+      "sec": 4,
+      "voice": "Day one. Skip the gym."
+    },
+    {
+      "bg": "dark living room, dark couch, cold blue glow from a phone screen, no characters, no people",
+      "poses": [
+        "pose_phone"
+      ],
+      "motion": "breathe",
+      "text": "Tomorrow.",
+      "sec": 4,
+      "voice": "Tomorrow."
+    },
+    {
+      "bg": "desk under a warm lamp, stacked books, wall clock, dark room, no characters, no people",
+      "poses": [
+        "pose_sit_chin"
+      ],
+      "motion": "breathe",
+      "text": "Day 47. You're tired.",
+      "sec": 4,
+      "voice": "Day forty seven. You're tired."
+    },
+    {
+      "bg": "desk under a warm lamp, stacked books, wall clock, dark room, no characters, no people",
+      "poses": [
+        "pose_sit_chin"
+      ],
+      "motion": "breathe",
+      "text": "Why even try?",
+      "sec": 4,
+      "voice": "Why even try?"
+    },
+    {
+      "bg": "dark bedroom, early morning grey light, no characters, no people",
+      "poses": [
+        "pose_hands_pockets"
+      ],
+      "motion": "breathe",
+      "text": "Day 88. 5:00 AM.",
+      "sec": 2,
+      "face": "face_bored"
+    },
+    {
+      "bg": "dark living room, dark couch, cold blue glow from a phone screen, no characters, no people",
+      "poses": [
+        "pose_phone"
+      ],
+      "motion": "breathe",
+      "text": "Day 120. Scrolling.",
+      "sec": 2
+    },
+    {
+      "bg": "dark bedroom, bright daylight through curtains, no characters, no people",
+      "poses": [
+        "pose_sit_knees_hidden"
+      ],
+      "motion": "breathe",
+      "text": "Day 200. Overslept.",
+      "sec": 2
+    },
+    {
+      "bg": "dark kitchen, open empty fridge glowing cold light, no characters, no people",
+      "poses": [
+        "pose_stand_front_full"
+      ],
+      "motion": "breathe",
+      "text": "Day 300. Empty fridge.",
+      "sec": 2,
+      "face": "face_bored"
+    },
+    {
+      "bg": "dark bedroom at night, faint ceiling glow, no characters, no people",
+      "poses": [
+        "pose_lying_chin"
+      ],
+      "motion": "breathe",
+      "text": "Day 365. Awake at 2:14.",
+      "sec": 2
+    },
+    {
+      "bg": "dark room, oval mirror on the wall, red glow behind the glass, no characters, no people",
+      "poses": [
+        "pose_back_view"
+      ],
+      "motion": "shake",
+      "text": "You're lazy.",
+      "sec": 5
+    },
+    {
+      "bg": "dark room, oval mirror on the wall, red glow behind the glass, cracked glass, no characters, no people",
+      "poses": [
+        "pose_back_view"
+      ],
+      "motion": "zoom",
+      "text": "You'll never change.",
+      "sec": 5
+    },
+    {
+      "bg": "single soft spotlight in a dark room, floating dust, no characters, no people",
+      "poses": [
+        "pose_sit_knees_hidden"
+      ],
+      "motion": "breathe",
+      "text": "He believed it.",
+      "sec": 2,
+      "voice": "He believed it."
+    },
+    {
+      "bg": "single soft spotlight in a dark room, floating dust, no characters, no people",
+      "poses": [
+        "pose_sit_knees_hidden"
+      ],
+      "motion": "breathe",
+      "text": "Day after day.",
+      "sec": 2,
+      "voice": "Day after day."
+    },
+    {
+      "bg": "single soft spotlight in a dark room, floating dust, no characters, no people",
+      "poses": [
+        "pose_sit_knees_hidden"
+      ],
+      "motion": "breathe",
+      "text": "But lazy isn't who you are.",
+      "sec": 3,
+      "voice": "But lazy isn't who you are."
+    },
+    {
+      "bg": "single soft spotlight in a dark room, floating dust, no characters, no people",
+      "poses": [
+        "pose_sit_chin"
+      ],
+      "motion": "zoom",
+      "text": "It's what you repeat.",
+      "sec": 3,
+      "voice": "It's what you repeat."
+    },
+    {
+      "bg": "close-up of a red glowing digital alarm clock, dark room, no characters, no people",
+      "poses": [],
+      "motion": "zoom",
+      "text": "4:59... 5:00.",
+      "sec": 3,
+      "voice": "Five a.m."
+    },
+    {
+      "bg": "close-up of a red glowing digital alarm clock, dark room, no characters, no people",
+      "poses": [
+        "pose_stop_hand"
+      ],
+      "motion": "breathe",
+      "text": "Don't press snooze.",
+      "sec": 3,
+      "voice": "Not this time."
+    },
+    {
+      "bg": "bedroom at dawn, first warm light through window, no characters, no people",
+      "poses": [
+        "pose_stand_front_full"
+      ],
+      "motion": "slide_in",
+      "text": "DAY 1.",
+      "sec": 6,
+      "voice": "Day one.",
+      "face": "face_grit"
+    },
+    {
+      "bg": "dark city silhouettes, streetlights, empty road at night, no characters, no people",
+      "poses": [
+        "pose_side_view",
+        "pose_side_hands_pockets"
+      ],
+      "motion": "walk",
+      "text": "Day 3.",
+      "sec": 4,
+      "voice": "Day three. He runs.",
+      "frame_sec": 0.5
+    },
+    {
+      "bg": "dark city silhouettes, streetlights, empty road at night, no characters, no people",
+      "poses": [
+        "pose_crouch",
+        "pose_side_view"
+      ],
+      "motion": "walk",
+      "text": "Breathe. Keep going.",
+      "sec": 4,
+      "voice": "Keep going.",
+      "frame_sec": 1.5
+    },
+    {
+      "bg": "dark gym floor, single overhead light, no characters, no people",
+      "poses": [
+        "pose_crouch"
+      ],
+      "motion": "shake",
+      "text": "Day 12. Push-ups.",
+      "sec": 4,
+      "voice": "Day twelve."
+    },
+    {
+      "bg": "dark gym floor, single overhead light, no characters, no people",
+      "poses": [
+        "pose_crouch"
+      ],
+      "motion": "shake",
+      "text": "Five more.",
+      "sec": 3
+    },
+    {
+      "bg": "dark boxing gym, red heavy bag hanging, sparks, no characters, no people",
+      "poses": [
+        "pose_run_punch"
+      ],
+      "motion": "shake",
+      "text": "Day 64.",
+      "sec": 3,
+      "voice": "Day sixty four.",
+      "face": "face_grit"
+    },
+    {
+      "bg": "dark boxing gym, red heavy bag hanging, sparks, no characters, no people",
+      "poses": [
+        "pose_run_punch"
+      ],
+      "motion": "shake",
+      "text": "Quit. Nobody cares.",
+      "sec": 4,
+      "face": "face_grit"
+    },
+    {
+      "bg": "dark boxing gym, red heavy bag hanging, sparks, no characters, no people",
+      "poses": [
+        "pose_run_punch"
+      ],
+      "motion": "shake",
+      "text": "It's not working?",
+      "sec": 3,
+      "face": "face_grit"
+    },
+    {
+      "bg": "dark boxing gym, red heavy bag hanging, sparks, no characters, no people",
+      "poses": [
+        "pose_run_punch"
+      ],
+      "motion": "shake",
+      "text": "Keep punching.",
+      "sec": 3,
+      "voice": "Keep punching.",
+      "face": "face_grit"
+    },
+    {
+      "bg": "dark bedroom, early morning grey light, no characters, no people",
+      "poses": [
+        "pose_hands_pockets"
+      ],
+      "motion": "breathe",
+      "text": "Day 90. Up at 5:00.",
+      "sec": 2,
+      "face": "face_happy"
+    },
+    {
+      "bg": "rainy road at dawn, wet asphalt, grey sky, no characters, no people",
+      "poses": [
+        "pose_side_view"
+      ],
+      "motion": "breathe",
+      "text": "Day 110. Rain run.",
+      "sec": 2
+    },
+    {
+      "bg": "desk under a warm lamp, stacked books, wall clock, dark room, no characters, no people",
+      "poses": [
+        "pose_sit_chin"
+      ],
+      "motion": "breathe",
+      "text": "Day 130. Studying.",
+      "sec": 2
+    },
+    {
+      "bg": "dark gym floor, single overhead light, no characters, no people",
+      "poses": [
+        "pose_crouch"
+      ],
+      "motion": "breathe",
+      "text": "Day 160. Stronger.",
+      "sec": 2
+    },
+    {
+      "bg": "warm dim room, mirror on the wall, soft lamp, no characters, no people",
+      "poses": [
+        "pose_arms_crossed"
+      ],
+      "motion": "breathe",
+      "text": "Day 190. Confident.",
+      "sec": 2,
+      "face": "face_happy"
+    },
+    {
+      "bg": "dark stone staircase going up, red glow at the top, no characters, no people",
+      "poses": [
+        "pose_side_view",
+        "pose_side_hands_pockets"
+      ],
+      "motion": "walk",
+      "text": "Motivation gets you started.",
+      "sec": 4,
+      "voice": "Motivation gets you started.",
+      "frame_sec": 0.6
+    },
+    {
+      "bg": "dark stone staircase going up, red glow at the top, no characters, no people",
+      "poses": [
+        "pose_run_punch"
+      ],
+      "motion": "slide_in",
+      "text": "Discipline keeps you going.",
+      "sec": 4,
+      "voice": "Discipline keeps you going.",
+      "face": "face_grit"
+    },
+    {
+      "bg": "dark stone staircase going up, red glow at the top, huge dark shadow shape blocking the path, no characters, no people",
+      "poses": [
+        "pose_aura_angry"
+      ],
+      "motion": "shake",
+      "text": "You can't.",
+      "sec": 3
+    },
+    {
+      "bg": "dark stone staircase going up, red glow at the top, bright shattered light fragments, no characters, no people",
+      "poses": [
+        "pose_aura_angry"
+      ],
+      "motion": "zoom",
+      "text": "Shattered.",
+      "sec": 3,
+      "voice": "Day two seventy. Shattered."
+    },
+    {
+      "bg": "warm sunrise over mountain ridges and a calm lake, golden light, no characters, no people",
+      "poses": [
+        "pose_stand_front_full"
+      ],
+      "motion": "pan",
+      "text": "Nobody is coming to save you.",
+      "sec": 7,
+      "voice": "Nobody is coming to save you.",
+      "face": "face_happy"
+    },
+    {
+      "bg": "warm sunrise over mountain ridges and a calm lake, golden light, no characters, no people",
+      "poses": [
+        "pose_point"
+      ],
+      "motion": "zoom",
+      "text": "So save yourself.",
+      "sec": 6,
+      "voice": "So save yourself."
+    },
+    {
+      "bg": "bedroom at dawn, warm golden light, tidy bed, no characters, no people",
+      "poses": [
+        "pose_side_view",
+        "pose_side_hands_pockets"
+      ],
+      "motion": "walk",
+      "text": "5:00 AM. He's already up.",
+      "sec": 8,
+      "voice": "Five a.m. And he's already up.",
+      "frame_sec": 0.6
+    },
+    {
+      "bg": "dark charcoal backdrop with faint speckles and a warm red glow, no characters, no people",
+      "poses": [],
+      "motion": "zoom",
+      "text": "DISCIPLINE",
+      "sec": 4,
+      "voice": "Discipline."
+    },
+    {
+      "bg": "dark charcoal backdrop with faint speckles and a warm red glow, no characters, no people",
+      "poses": [],
+      "motion": "breathe",
+      "text": "Day one, or one day.",
+      "sec": 5,
+      "voice": "Day one, or one day."
+    },
+    {
+      "bg": "dark charcoal backdrop with faint speckles and a warm red glow, no characters, no people",
+      "poses": [],
+      "motion": "zoom",
+      "text": "You decide.",
+      "sec": 4,
+      "voice": "You decide."
+    }
+  ]
+}

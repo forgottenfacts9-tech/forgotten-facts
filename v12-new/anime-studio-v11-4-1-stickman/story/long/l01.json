@@ -1,0 +1,331 @@
+{
+  "id": "l01",
+  "format": "long",
+  "part": 1,
+  "genre": "emotional_adventure",
+  "title": "बारिश के बाद का आसमान — एक मौलिक Anime कहानी",
+  "title_en": "The Sky After the Rain — Original Anime Story",
+  "description": "एक मौलिक सिनेमैटिक हिंदी Anime कहानी: यादों, दोस्ती और नई शुरुआत की यात्रा।",
+  "tags": [
+    "hindi anime",
+    "cinematic anime",
+    "anime movie",
+    "original anime story",
+    "emotional anime",
+    "anime adventure"
+  ],
+  "seed": 9301,
+  "scenes": [
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, aerial establishing view of a small Japanese coastal town at dawn after rain, ocean, railway line, green hills, soft peach clouds",
+      "narration": "समुद्र के किनारे बसे छोटे से शहर अमानो में बारिश अक्सर अचानक आती थी। और जब बारिश रुकती, तो पूरा शहर ऐसा चमकने लगता जैसे किसी ने दुनिया को फिर से रंग दिया हो।",
+      "shot": "wide",
+      "mood": "calm",
+      "animate": true,
+      "motion": "clouds drift above the town, ocean glimmers, camera slowly descends toward the railway station"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina Aizawa walking beside a quiet canal with a sketchbook, same blue hairclip and cream cardigan",
+      "narration": "अठारह साल की हिना ऐज़ावा को आसमान के रंग बनाना बहुत पसंद था। वह हर शाम अपनी छोटी स्केचबुक लेकर नहर के पास जाती और बादलों में छिपी आकृतियाँ खोजती।",
+      "shot": "wide",
+      "mood": "warm"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, close-up Hina drawing layered clouds in her sketchbook, thoughtful brown eyes",
+      "narration": "आज बादल कुछ अलग हैं। जैसे कोई रास्ता दिखाना चाहते हों।",
+      "shot": "close",
+      "mood": "wonder"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "mei"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina at home by a sunlit window, aunt Mei setting tea on a wooden table, cozy Japanese home",
+      "narration": "हिना अपनी मौसी मेई के साथ रहती थी। मेई हमेशा कहती थीं कि हर मौसम अपने साथ एक कहानी लाता है, बस उसे सुनने के लिए थोड़ा धैर्य चाहिए।",
+      "shot": "medium",
+      "mood": "warm"
+    },
+    {
+      "speaker": "mei",
+      "characters": [
+        "mei",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Mei smiling gently and handing Hina a small old envelope, intimate two-shot",
+      "narration": "तुम्हारी माँ भी बादलों की तस्वीरें बनाया करती थीं। यह पुराना लिफाफा उनके स्केचों के साथ मिला था। शायद तुम्हें इसमें कुछ पसंद आए।",
+      "shot": "close",
+      "mood": "warm"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina opening a cream paper envelope, old watercolor sketch of a seaside railway platform and a tiny blue paper crane",
+      "narration": "लिफाफे में एक पुराना चित्र था। उसमें वही रेलवे स्टेशन बना था, जहाँ हिना रोज़ जाती थी। चित्र के पीछे एक तारीख और कुछ अधूरे शब्द लिखे थे।",
+      "shot": "detail",
+      "mood": "wonder"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina holding the old sketch near the window, surprised and emotional",
+      "narration": "यह स्टेशन तो आज भी वैसा ही है। माँ यहाँ क्यों आई थीं? और यह तारीख उस दिन की है जब मैं बहुत छोटी थी।",
+      "shot": "close",
+      "mood": "wonder"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina walking toward the seaside railway station under a clearing sky, wet pavement and flower petals",
+      "narration": "अगली शाम हिना चित्र लेकर स्टेशन पहुँची। बारिश अभी-अभी थमी थी। हवा में समुद्र की नमकीन खुशबू थी और दूर पहाड़ियों के पीछे सूरज धीरे-धीरे उतर रहा था।",
+      "shot": "wide",
+      "mood": "wonder",
+      "animate": true,
+      "motion": "gentle tracking shot following Hina, skirt and hair move in sea breeze"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Ren standing beneath station clock with a transparent umbrella, Hina approaches, consistent character designs",
+      "narration": "वहाँ उसकी मुलाकात रेन ताकाहाशी से हुई। रेन स्टेशन के पुराने घड़ीघर की मरम्मत में मदद करता था और शहर की हर पुरानी कहानी उसे याद थी।",
+      "shot": "medium",
+      "mood": "warm"
+    },
+    {
+      "speaker": "ren",
+      "characters": [
+        "ren",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Ren looking carefully at the old sketch while Hina holds it, two-shot under station roof",
+      "narration": "यह चित्र तुम्हारी माँ ने बनाया था? मुझे लगता है, इस जगह को मैं पहचानता हूँ। स्टेशन के पीछे एक पुराना रास्ता है जो अब बंद कर दिया गया है।",
+      "shot": "close",
+      "mood": "wonder"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina and Ren looking toward a narrow path behind the station, evening sunlight and wet greenery",
+      "narration": "क्या तुम मुझे वहाँ ले जा सकते हो? मैं बस जानना चाहती हूँ कि इस चित्र में क्या खास था।",
+      "shot": "medium",
+      "mood": "hopeful"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, two teenagers walking along a quiet coastal path with hydrangeas and puddles, distant sea",
+      "narration": "दोनों स्टेशन के पीछे बने पत्थर के रास्ते पर चल पड़े। रास्ते के दोनों ओर नीले और बैंगनी फूल खिले थे। हर कुछ कदम पर पानी की छोटी बूँदें पत्तों से गिरतीं।",
+      "shot": "wide",
+      "mood": "calm",
+      "animate": true,
+      "motion": "slow side tracking shot, leaves sway and droplets fall"
+    },
+    {
+      "speaker": "ren",
+      "characters": [
+        "ren",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Ren pointing toward an old wooden observation deck above the sea, Hina listening",
+      "narration": "मेरे दादाजी कहते थे कि यहाँ से बारिश के बाद सबसे साफ़ आसमान दिखाई देता है। पहले लोग यहाँ बैठकर मौसम बदलते देखते थे।",
+      "shot": "medium",
+      "mood": "warm"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, old wooden seaside observation deck, Hina finds a small weathered box beneath a bench, ocean horizon behind",
+      "narration": "बेंच के नीचे हिना को लकड़ी का एक छोटा डिब्बा मिला। उसके ऊपर वही नीला कागज़ी सारस बना था जो पुराने चित्र में दिखाई दे रहा था।",
+      "shot": "detail",
+      "mood": "wonder"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina opening the small wooden box, inside several folded paper cranes and a faded photograph",
+      "narration": "इसमें इतने सारे कागज़ के सारस हैं। और यह तस्वीर... इसमें माँ हैं। वह इसी जगह खड़ी मुस्कुरा रही हैं।",
+      "shot": "close",
+      "mood": "sad"
+    },
+    {
+      "speaker": "ren",
+      "characters": [
+        "ren",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Ren gently studying the faded photograph, warm light on his face, ocean bokeh",
+      "narration": "शायद तुम्हारी माँ यहाँ किसी का इंतज़ार करती थीं। देखो, तस्वीर के पीछे कुछ लिखा है।",
+      "shot": "close",
+      "mood": "warm"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, close-up of Hina reading a handwritten note while wind lifts a loose strand of hair, golden sky",
+      "narration": "कागज़ पर लिखा था—जब भी रास्ता भूल जाओ, आसमान की ओर देखना। बादल हमेशा आगे बढ़ते रहते हैं, और हमें भी बढ़ना चाहिए।",
+      "shot": "close",
+      "mood": "sad"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina looking out at the ocean, tears in her eyes but a small smile, sunset light",
+      "narration": "मैंने माँ की आवाज़ तो लगभग भूल गई हूँ। लेकिन शायद उनकी बनाई तस्वीरों में उनका थोड़ा-सा हिस्सा अब भी बचा है।",
+      "shot": "close",
+      "mood": "sad"
+    },
+    {
+      "speaker": "ren",
+      "characters": [
+        "ren",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Ren standing beside Hina on the deck, quiet supportive expression, sunset sea behind",
+      "narration": "किसी को याद करना उसे पीछे छोड़ना नहीं होता। कभी-कभी यादें हमें आगे चलने की हिम्मत देती हैं।",
+      "shot": "medium",
+      "mood": "warm"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted anime background, Hina and Ren sitting on the old seaside observation deck, sketchbooks open, deep blue ocean and evening clouds, consistent character designs",
+      "narration": "उस दिन के बाद दोनों ने एक छोटी-सी आदत बना ली। हर मुलाकात में वे एक-दूसरे को आसमान का नया रंग दिखाते और उसके पीछे छिपी अपनी कहानी सुनाते।",
+      "shot": "wide",
+      "mood": "warm",
+      "animate": true,
+      "motion": "ocean waves roll gently, pages of sketchbooks flutter, slow cinematic dolly sideways"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese anime film, Hina showing Ren a watercolor painting of a blue paper crane flying through peach clouds, both smiling softly, detailed sunset background",
+      "narration": "रेन, मैंने आज एक नया रंग बनाया है। इसका नाम रखा है—वापस लौटती रोशनी। मुझे लगता है, कुछ यादें हमें उदास नहीं, बल्कि मजबूत बनाती हैं।",
+      "shot": "medium",
+      "mood": "hopeful"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, wide view of Hina and Ren releasing folded paper cranes into a gentle sea breeze from the deck, luminous clouds",
+      "narration": "हिना ने डिब्बे में रखे कागज़ के सारसों में से एक उठाया। दोनों ने उसे हवा में छोड़ दिया। वह उड़ता हुआ समुद्र की ओर नहीं, बल्कि सुनहरे आसमान की तरफ़ चला गया।",
+      "shot": "wide",
+      "mood": "wonder",
+      "animate": true,
+      "motion": "paper crane glides on breeze, camera tilts up into glowing clouds"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina returning home at twilight carrying the old sketch and box, warm windows glowing",
+      "narration": "घर लौटते समय हिना ने पहली बार महसूस किया कि उसका मन हल्का हो गया है। सवालों के सारे जवाब नहीं मिले थे, लेकिन अब उसे हर जवाब तुरंत चाहिए भी नहीं था।",
+      "shot": "wide",
+      "mood": "hopeful"
+    },
+    {
+      "speaker": "mei",
+      "characters": [
+        "mei",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina showing the old photograph and paper crane to Mei in their warm home, emotional reunion",
+      "narration": "मौसी, मुझे माँ की एक जगह मिल गई। मैं वहाँ फिर जाऊँगी। शायद हर मौसम में एक नया चित्र बनाऊँगी, जैसे वह बनाया करती थीं।",
+      "shot": "medium",
+      "mood": "sad"
+    },
+    {
+      "speaker": "mei",
+      "characters": [
+        "mei",
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Mei embracing Hina gently near the window, warm lamp and rainy evening outside",
+      "narration": "मेई ने उसे गले लगा लिया। तुम्हारी माँ को यह सुनकर बहुत खुशी होती। और मुझे भी। तुम्हारी कहानी अब तुम्हारे अपने रंगों से आगे बढ़ेगी।",
+      "shot": "close",
+      "mood": "warm"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina painting the seaside sky in her sketchbook at the window, morning sunlight, detailed watercolor palette",
+      "narration": "उसके बाद हिना ने हर शाम आसमान बनाया। कभी गुलाबी, कभी नीला, कभी बादलों से भरा हुआ। हर चित्र के नीचे वह एक छोटी-सी तारीख लिखती।",
+      "shot": "medium",
+      "mood": "calm",
+      "animate": true,
+      "motion": "brush moves across paper, morning light shifts softly"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, Hina and Ren walking together along the seaside railway platform under a vast clear sky, cinematic wide finale",
+      "narration": "कुछ हफ्तों बाद रेन भी उसके साथ चित्र बनाने लगा। दोनों बहुत कम बातें करते, लेकिन अब उनकी चुप्पी में भी दोस्ती की गर्माहट थी।",
+      "shot": "wide",
+      "mood": "warm",
+      "animate": true,
+      "motion": "slow dolly backward, sea breeze moves hair and clothes"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "cinematic Japanese animated feature film, hand-painted background, consistent original character designs, delicate line art, expressive eyes, natural lighting, widescreen composition, final close-up Hina smiling toward the bright open sky, delicate clouds and sun rays reflected in her eyes",
+      "narration": "शायद आसमान कभी एक जैसा नहीं रहता। और शायद यही उसकी सबसे खूबसूरत बात है।",
+      "shot": "close",
+      "mood": "hopeful",
+      "animate": true,
+      "motion": "slow cinematic push-in, soft clouds drift"
+    }
+  ]
+}

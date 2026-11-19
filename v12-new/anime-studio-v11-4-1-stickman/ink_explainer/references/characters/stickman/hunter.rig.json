@@ -1,0 +1,253 @@
+{
+  "character_id": "hunter",
+  "style": "stickman",
+  "sprite": "hunter.png",
+  "identity_lock": {
+    "master_sheet_is_source_of_truth": true,
+    "diffusion_regeneration_for_character": false,
+    "preserve_source_pixels": true
+  },
+  "parts": {
+    "torso": {
+      "polygon": [
+        [
+          0.28,
+          0.28
+        ],
+        [
+          0.72,
+          0.28
+        ],
+        [
+          0.78,
+          0.6
+        ],
+        [
+          0.22,
+          0.6
+        ]
+      ],
+      "pivot": [
+        0.5,
+        0.36
+      ]
+    },
+    "head": {
+      "polygon": [
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.76,
+          0.0
+        ],
+        [
+          0.8,
+          0.32
+        ],
+        [
+          0.2,
+          0.32
+        ]
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ]
+    },
+    "left_upper_arm": {
+      "polygon": [
+        [
+          0.18,
+          0.29
+        ],
+        [
+          0.36,
+          0.31
+        ],
+        [
+          0.31,
+          0.49
+        ],
+        [
+          0.12,
+          0.48
+        ]
+      ],
+      "pivot": [
+        0.28,
+        0.33
+      ]
+    },
+    "right_upper_arm": {
+      "polygon": [
+        [
+          0.64,
+          0.3
+        ],
+        [
+          0.82,
+          0.29
+        ],
+        [
+          0.9,
+          0.49
+        ],
+        [
+          0.7,
+          0.49
+        ]
+      ],
+      "pivot": [
+        0.72,
+        0.33
+      ]
+    },
+    "left_forearm": {
+      "polygon": [
+        [
+          0.1,
+          0.45
+        ],
+        [
+          0.28,
+          0.46
+        ],
+        [
+          0.25,
+          0.65
+        ],
+        [
+          0.08,
+          0.65
+        ]
+      ],
+      "pivot": [
+        0.18,
+        0.47
+      ]
+    },
+    "right_forearm": {
+      "polygon": [
+        [
+          0.72,
+          0.45
+        ],
+        [
+          0.91,
+          0.45
+        ],
+        [
+          0.94,
+          0.65
+        ],
+        [
+          0.76,
+          0.65
+        ]
+      ],
+      "pivot": [
+        0.82,
+        0.47
+      ]
+    },
+    "left_thigh": {
+      "polygon": [
+        [
+          0.27,
+          0.56
+        ],
+        [
+          0.49,
+          0.56
+        ],
+        [
+          0.47,
+          0.79
+        ],
+        [
+          0.25,
+          0.79
+        ]
+      ],
+      "pivot": [
+        0.37,
+        0.59
+      ]
+    },
+    "right_thigh": {
+      "polygon": [
+        [
+          0.51,
+          0.56
+        ],
+        [
+          0.73,
+          0.56
+        ],
+        [
+          0.76,
+          0.79
+        ],
+        [
+          0.53,
+          0.79
+        ]
+      ],
+      "pivot": [
+        0.63,
+        0.59
+      ]
+    },
+    "left_shin": {
+      "polygon": [
+        [
+          0.25,
+          0.76
+        ],
+        [
+          0.46,
+          0.76
+        ],
+        [
+          0.45,
+          1
+        ],
+        [
+          0.22,
+          1
+        ]
+      ],
+      "pivot": [
+        0.35,
+        0.78
+      ]
+    },
+    "right_shin": {
+      "polygon": [
+        [
+          0.54,
+          0.76
+        ],
+        [
+          0.76,
+          0.76
+        ],
+        [
+          0.78,
+          1
+        ],
+        [
+          0.55,
+          1
+        ]
+      ],
+      "pivot": [
+        0.65,
+        0.78
+      ]
+    }
+  },
+  "note": "Polygons are starter segmentation guides. Inspect/tune per-character polygons for production-quality joint seams."
+}

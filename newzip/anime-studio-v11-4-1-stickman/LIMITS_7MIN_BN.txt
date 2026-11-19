@@ -1,0 +1,10 @@
+7 মিনিট সীমা: লং ১৮০–৪২০ সেকেন্ড, শর্ট ৩০–৬০ সেকেন্ড (episode_builder, check_storyboard, production_profile, quality_gate)।
+
+## সাপ্তাহিক স্বয়ংক্রিয় রান (নতুন)
+- ফাইল: `.github/workflows/weekly_auto.yml`, `story/queue.json`, `tools/next_episode.py`
+- সোম ও বৃহস্পতি সকাল ৯টা (IST) → Short, শনিবার সকাল ৯টা → Long, কিউ থেকে পরের পর্ব নিয়ে
+- ডিফল্টে বন্ধ: `story/queue.json` এ `"enabled": true` করলে চালু। `"upload": false` মানে শুধু ভিডিও ফাইল (Artifacts); `true` মানে প্রাইভেট YouTube আপলোড
+- নতুন পর্ব `story/short/s02.json` লিখে কিউয়ের `episodes` তালিকায় আইডি যোগ করুন
+- পর্ব আগে preflight যাচাই পাস না করলে শুরু হয় না
+- পর্ব "dispatched" চিহ্নিত হয় শুরুর সময়েই; রান ব্যর্থ হলে ওই আইডি `dispatched` থেকে মুছে আবার চালান
+- জেনে রাখুন: GitHub Actions-এর cron কয়েক মিনিট দেরিতে চলতে পারে; ৬০ দিন রিপোতে কোনো কাজ না থাকলে GitHub নির্ধারিত রান বন্ধ করে দিতে পারে

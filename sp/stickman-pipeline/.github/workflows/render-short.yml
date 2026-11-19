@@ -1,0 +1,23 @@
+name: Render SHORT video (30-60 sec)
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Where to render: kaggle (default, generates AI backgrounds) or github (vector backgrounds)"
+        required: true
+        default: kaggle
+        type: choice
+        options: [github, kaggle]
+  push:
+    paths: ['scripts/short.json']
+concurrency:
+  group: render-short
+  cancel-in-progress: false
+jobs:
+  short:
+    uses: ./.github/workflows/render-core.yml
+    with:
+      profile: short
+      max-minutes: 60
+      runner: ${{ inputs.runner || 'kaggle' }}
+    secrets: inherit

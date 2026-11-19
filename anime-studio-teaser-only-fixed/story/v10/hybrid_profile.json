@@ -1,0 +1,86 @@
+{
+  "version": "10.0",
+  "visual_target": "original_cinematic_japanese_anime_hybrid",
+  "reference_direction": "cinematic Japanese anime feature-film atmosphere; original characters, locations, scenes and story only",
+  "render_approach": "Each shot first gets a real procedural 3D environment plate rendered by Blender (geometry, camera, lighting, sky, buildings/railway/coast/trees/interior); SDXL img2img then paints that rendered composition into the anime look and adds/retains prompted characters; LTX image-to-video animates the resulting keyframe.",
+  "character_look": [
+    "2D hand-drawn anime character design",
+    "clean expressive line art",
+    "subtle cel shading",
+    "consistent face, hairstyle, eye colour and costume",
+    "natural anime proportions and expressive acting"
+  ],
+  "environment_look": [
+    "cinematic CGI-inspired anime environment",
+    "highly detailed Japanese town, streets, railway stations, coastlines and interiors",
+    "painterly anime finish",
+    "volumetric sunlight and atmospheric perspective",
+    "reflective wet surfaces, clouds, sky and weather detail",
+    "cinematic depth and layered composition"
+  ],
+  "cinematography": [
+    "establishing wide shot",
+    "medium character shot",
+    "emotional close-up",
+    "over-the-shoulder dialogue shot",
+    "tracking shot",
+    "motivated camera movement",
+    "shot continuity and screen direction"
+  ],
+  "animation_direction": [
+    "natural body acting",
+    "subtle breathing and blinking",
+    "hair and clothing responding to wind",
+    "natural walking and running",
+    "stable character identity",
+    "no frozen-pose camera-only motion"
+  ],
+  "negative_additions": [
+    "photorealistic live action",
+    "plastic toy character",
+    "flat generic poster",
+    "static slideshow",
+    "flicker",
+    "temporal identity drift",
+    "rubber face",
+    "warped hands",
+    "unmotivated camera shake",
+    "text",
+    "logo",
+    "watermark"
+  ],
+  "outputs": {
+    "short": {
+      "aspect_ratio": "9:16",
+      "final_resolution": "1080x1920",
+      "fps": 24
+    },
+    "long": {
+      "aspect_ratio": "16:9",
+      "final_resolution": "1920x1080",
+      "fps": 24
+    }
+  },
+  "honest_limitations": [
+    "The Blender environment is a procedural 3D set assembled from reusable geometry, not a hand-authored production asset library or a full photoreal/film-quality city model.",
+    "SDXL img2img stylizes the 3D render and can alter geometry/details; it is not a strict depth/normal ControlNet lock.",
+    "The characters remain AI-generated 2D anime-style artwork; this is not a full 3D character rig or hand-drawn frame-by-frame animation system.",
+    "LTX image-to-video does not guarantee studio-grade feature-film animation or perfect temporal consistency.",
+    "Character consistency improves with a trained character LoRA, but is not guaranteed.",
+    "Final 1080p export may be upscaled from smaller generated clips; output resolution is not the same as native detail.",
+    "Kaggle GPU/CPU runtime, package installation, quota and storage must be validated in a real run."
+  ],
+  "environment_3d_renderer": {
+    "engine": "Blender Eevee headless on Kaggle",
+    "scene_types": [
+      "Japanese town street",
+      "railway platform",
+      "seaside/coast",
+      "forest/trees",
+      "interior"
+    ],
+    "per_scene_render": true,
+    "stylization": "Blender 3D geometry and camera/light render used as composition plate, then SDXL img2img anime stylization",
+    "strict_mode": "workflow fails if Blender or any per-scene 3D environment render is missing"
+  }
+}

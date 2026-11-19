@@ -1,0 +1,96 @@
+name: Make AI Clips (Kaggle)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: pip install kaggle six
+
+      - name: Prepare Kaggle credentials
+        env:
+          RAW_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+        run: |
+          USERNAME=$(printf '%s' "$KAGGLE_USERNAME" | tr -d ' \r\n"')
+          TOKEN=$(printf '%s' "$RAW_TOKEN" | tr -d ' \r\n"')
+          echo "username length: ${#USERNAME}"
+          echo "token length: ${#TOKEN}"
+          if [ -z "$USERNAME" ] || [ -z "$TOKEN" ]; then
+            echo "ERROR: secret KAGGLE_USERNAME or the token (KAGGLE_API_TOKEN / KAGGLE_KEY) is empty."
+            exit 1
+          fi
+          mkdir -p ~/.kaggle
+          echo "KAGGLE_USERNAME=$USERNAME" >> "$GITHUB_ENV"
+          case "$TOKEN" in
+            KGAT_*)
+              echo "token style: NEW (starts with KGAT_)"
+              printf '%s' "$TOKEN" > ~/.kaggle/access_token
+              chmod 600 ~/.kaggle/access_token
+              echo "KAGGLE_API_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+              export KAGGLE_API_TOKEN="$TOKEN"
+              ;;
+            *)
+              echo "token style: LEGACY key (from kaggle.json)"
+              printf '{"username":"%s","key":"%s"}' "$USERNAME" "$TOKEN" > ~/.kaggle/kaggle.json
+              chmod 600 ~/.kaggle/kaggle.json
+              echo "KAGGLE_KEY=$TOKEN" >> "$GITHUB_ENV"
+              export KAGGLE_USERNAME="$USERNAME" KAGGLE_KEY="$TOKEN"
+              ;;
+          esac
+          echo "--- auth test (should list your datasets, e.g. my-image) ---"
+          kaggle datasets list --mine 2>&1 | head -8 || true
+
+      - name: Push notebook to Kaggle
+        run: |
+          sed -i "s/KAGGLE_USER/${KAGGLE_USERNAME}/g" kaggle_clips/kernel-metadata.json
+          cat kaggle_clips/kernel-metadata.json
+          kaggle kernels push -p kaggle_clips
+
+      - name: Wait for Kaggle to finish
+        run: |
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-clip-maker"
+          for i in $(seq 1 350); do
+            out=$(kaggle kernels status "$SLUG" 2>&1 || true)
+            echo "[$i] $out"
+            st=$(echo "$out" | grep -oi 'status "[^"]*"' | tr 'A-Z' 'a-z' || true)
+            case "$st" in
+              *complete*) echo "Kaggle finished"; exit 0 ;;
+              *error*|*cancel*) echo "Kaggle run failed"; exit 1 ;;
+            esac
+            sleep 60
+          done
+          echo "Timed out waiting for Kaggle"; exit 1
+
+      - name: Download output and log
+        if: always()
+        run: |
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-clip-maker"
+          kaggle kernels output "$SLUG" -p kaggle_out || true
+          ls -R kaggle_out || true
+          echo "===== LAST LINES OF KAGGLE LOG ====="
+          tail -n 60 kaggle_out/*.log 2>/dev/null || true
+
+      - name: Save clips to repo
+        run: |
+          mkdir -p clips
+          find kaggle_out -name "*.mp4" -exec cp {} clips/ \; 2>/dev/null || true
+          ls -la clips
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clips
+          git diff --staged --quiet || (git commit -m "Add AI clips" && git push)

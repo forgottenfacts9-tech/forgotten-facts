@@ -1,0 +1,31 @@
+{
+  "version": "11.2.2-complete",
+  "source_archives": [
+    "anime-studio-v11-2-1-action-fixed.zip",
+    "anime-studio-v11-2-1-teaser.zip"
+  ],
+  "merge_policy": "action-fixed wins conflicting paths; teaser originals preserved",
+  "conflicts": [
+    "VERSION",
+    "story/motion.py",
+    "story/audio_bits.py",
+    "story/series_bible.json",
+    "story/v11/cinematic_director.py",
+    "story/teaser/t01.json",
+    "blender/render_anime_environment.py"
+  ],
+  "file_count": 97,
+  "file_count_including_manifest_and_report": 118,
+  "validation": {
+    "python_syntax": "47 Python files parsed successfully",
+    "json": "14 JSON files parsed successfully",
+    "pytest_tests": "19 passed",
+    "preflight": {
+      "short": "PASS",
+      "long": "PASS",
+      "teaser": "PASS"
+    },
+    "zip_integrity": "PASS",
+    "full_render_and_youtube_upload": "NOT_RUN (requires external credentials/services and runtime dependencies)"
+  }
+}

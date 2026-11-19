@@ -1,0 +1,28 @@
+{
+  "name": "ink-explainer-studio",
+  "version": "14.0.0",
+  "private": true,
+  "description": "Illustrated 2D explainer pipeline with V14 articulated vector character rig integrated with the animation director and mocap, finger and facial controls, 2D contact reactions, AI backgrounds and FFmpeg rendering",
+  "scripts": {
+    "validate": "python tools/generate_story.py",
+    "storyboard": "python tools/build_storyboard.py",
+    "quality": "python tools/quality_check.py --preflight",
+    "audio": "python tools/render_audio.py",
+    "build": "node tools/build-composition.js",
+    "thumbnail": "python tools/make_thumbnail.py",
+    "test": "python -m unittest discover -s tests -v",
+    "check": "python tools/check_scripts.py && python tools/check_video_prompt_catalog.py",
+    "render:short": "python tools/render_pipeline.py --profile short",
+    "render:long": "python tools/render_pipeline.py --profile long"
+  },
+  "dependencies": {
+    "gsap": "^3.12.0",
+    "hyperframes": "latest"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

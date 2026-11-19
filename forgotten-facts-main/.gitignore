@@ -1,0 +1,8 @@
+output/
+*.mp4
+__pycache__/
+.ipynb_checkpoints/
+kaggle/kaggle.json
+.env
+rigforge/node_modules/
+rigforge/dist/

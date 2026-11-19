@@ -1,0 +1,103 @@
+{
+  "version": "11.1.0",
+  "visual_target": "original Japanese cinematic anime; 2D anime characters + Blender-rendered 3D CGI environments",
+  "formats": {
+    "long": {
+      "aspect_ratio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "duration_seconds": [
+        180,
+        420
+      ]
+    },
+    "short": {
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "duration_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "production_stages": [
+    "story_preflight",
+    "character_bible_lock",
+    "cinematic_shot_plan",
+    "blender_3d_environment",
+    "anime_image_render",
+    "image_to_video_animation",
+    "dialogue_voice",
+    "lip_sync_optional",
+    "cinematic_edit",
+    "audio_master",
+    "final_quality_gate",
+    "private_youtube_upload"
+  ],
+  "character_consistency": {
+    "character_bible_required": true,
+    "reference_sheet_recommended": true,
+    "lora_optional": true,
+    "identity_lock_prompt": true,
+    "max_visible_characters_recommended": 3
+  },
+  "animation": {
+    "primary_backend": "LTX image-to-video via existing Kaggle workflow",
+    "motion_prompt_enhancement": true,
+    "chain_scenes_supported": true,
+    "all_scene_clips_required": true
+  },
+  "cinematography": {
+    "shot_types": [
+      "wide",
+      "establishing",
+      "medium",
+      "close",
+      "extreme_close",
+      "over_shoulder",
+      "low",
+      "high"
+    ],
+    "camera_moves": [
+      "slow dolly forward",
+      "gentle lateral tracking",
+      "subtle slow push-in",
+      "controlled arc",
+      "slow rising crane",
+      "slow suspenseful push-in"
+    ],
+    "fps": 24
+  },
+  "audio": {
+    "language": "Hindi",
+    "voice_provider": "Edge TTS with gTTS fallback",
+    "music_and_sfx": true,
+    "lip_sync": "optional external provider; never silently claim if not configured"
+  },
+  "honesty": {
+    "native_1080p_not_guaranteed": true,
+    "studio_quality_not_guaranteed": true,
+    "paid_api_not_required_by_default": true,
+    "gpu_quota_and_model_runtime_may_limit_generation": true
+  },
+  "edition": "Ultimate Final",
+  "production_standards": {
+    "character_reference_manifest": "generated for every on-screen character",
+    "preflight": "episode, cast, narration, speaker, duplicate-prompt and format validation",
+    "continuity": "identity, costume, hairstyle, cast and scene-order prompt locks",
+    "animation_policy": "require generated AI video clips for all scenes; no silent still-image substitution",
+    "render_policy": "24 fps final timeline with format-specific 1080p export target",
+    "quality_gate": "ffprobe checks video/audio streams, dimensions, frame rate and duration",
+    "upload_policy": "dry-run by default; YouTube upload requires OAuth secrets and explicit dry_run=false"
+  },
+  "external_dependencies": {
+    "kaggle": "Kaggle account/API token and available GPU quota required for cloud image/video generation",
+    "github": "GitHub Actions enabled; repository secrets required",
+    "youtube": "OAuth client and refresh token required only for upload",
+    "lip_sync": "external LIP_SYNC_API_URL required for true AI lip-sync; otherwise original clip is retained",
+    "ai_video_api": "optional AI_VIDEO_API_URL for external full-body video generation; Kaggle LTX path remains primary"
+  }
+}

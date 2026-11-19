@@ -1,0 +1,23 @@
+name: Render SHORT video (30-60 sec)
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Where to render: github (default, no Kaggle needed) or kaggle"
+        required: true
+        default: github
+        type: choice
+        options: [github, kaggle]
+  push:
+    paths: ['scripts/short.json']
+concurrency:
+  group: render-short
+  cancel-in-progress: false
+jobs:
+  short:
+    uses: ./.github/workflows/render-core.yml
+    with:
+      profile: short
+      max-minutes: 60
+      runner: ${{ inputs.runner || 'github' }}
+    secrets: inherit

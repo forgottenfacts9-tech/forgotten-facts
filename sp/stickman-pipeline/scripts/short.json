@@ -1,0 +1,574 @@
+{
+  "title": "पहिया कैसे बना?",
+  "description": "पहिये के आविष्कार की 45 सेकंड की सरल कहानी।",
+  "tags": [
+    "इतिहास",
+    "आविष्कार",
+    "पहिया",
+    "शॉर्ट्स"
+  ],
+  "language": "hi-IN",
+  "style": "History Parchment",
+  "target_duration_minutes": 1,
+  "actors": [
+    {
+      "id": "hero",
+      "x": 690,
+      "color": "#252525",
+      "characterType": "ancient_human"
+    },
+    {
+      "id": "guide",
+      "x": 1280,
+      "color": "#315b8a",
+      "characterType": "modern_narrator"
+    }
+  ],
+  "scenes": [
+    {
+      "narration": "आज के सफ़र की शुरुआत एक सवाल से: पहिया आख़िर कब और कैसे बना?",
+      "caption": "पहिया कब बना?",
+      "environment": "plain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 3.5
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 2.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 3.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "visual_prompt": "A quiet prehistoric open landscape at dawn with a winding dirt track, distant low hills and a few early shelters; visual mood of asking how the wheel began; open foreground, no people.",
+      "habitation": "open_trail",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 560,
+            "y": 640,
+            "scale": 0.88
+          },
+          "guide": {
+            "x": 1400,
+            "y": 640,
+            "scale": 0.8096
+          }
+        }
+      }
+    },
+    {
+      "narration": "शुरू में लोग भारी सामान कंधों पर उठाते या घसीटते थे, जिसमें बहुत मेहनत लगती थी।",
+      "caption": "भारी बोझ, भारी मेहनत",
+      "environment": "plain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "sad",
+          "dur": 3.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 5.0,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "sad",
+            "dur": 3.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A rough prehistoric trail with a heavy timber bundle and deep drag marks across dusty earth, sparse grassland and low hills; show the difficulty of moving heavy loads; open foreground, no people.",
+      "habitation": "open_trail",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      },
+      "props": [
+        {
+          "type": "load",
+          "x": 1450,
+          "y": 805,
+          "label": "भारी बोझ"
+        }
+      ]
+    },
+    {
+      "narration": "फिर किसी ने देखा कि गोल लट्ठों पर भारी चीज़ें आसानी से लुढ़कती हैं।",
+      "caption": "गोल लट्ठे",
+      "environment": "prehistoric_forest",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 3.0
+        },
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 4.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 3.0
+          },
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 4.0,
+            "distance": 82,
+            "direction": "left"
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 3.0
+          }
+        ]
+      },
+      "music": "mystery",
+      "visual_prompt": "A heavy wooden load rolls over round tree trunks beside an early settlement; stone age tools and rough timber; no people in the background.",
+      "ai_video": true,
+      "video_prompt": "A heavy wooden load rolls over round tree trunks beside an early settlement; stone age tools and rough timber; no people in the background.",
+      "characters": [
+        "hero"
+      ],
+      "habitation": "open_trail",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      },
+      "props": [
+        {
+          "type": "log",
+          "x": 1120,
+          "y": 795
+        },
+        {
+          "type": "log",
+          "x": 1340,
+          "y": 795
+        },
+        {
+          "type": "load",
+          "x": 1600,
+          "y": 700,
+          "motion": "roll",
+          "distance": 100,
+          "motion_duration": 4
+        }
+      ]
+    },
+    {
+      "narration": "माना जाता है कि लगभग पाँच हज़ार साल पहले मेसोपोटामिया में पहिये गाड़ियों में लगने लगे।",
+      "caption": "लगभग 5000 साल पहले",
+      "environment": "desert",
+      "camera": "pan-right",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 3.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 4.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 3.0
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "Ancient Mesopotamian desert plain about five thousand years ago, warm sandstone-colored horizon, a small mud-brick settlement and an early wooden cart with solid wheels on a dry track; open foreground, no people.",
+      "habitation": "mesopotamian_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      },
+      "props": [
+        {
+          "type": "cart",
+          "x": 1600,
+          "y": 785,
+          "wheel_style": "solid",
+          "label": "ठोस लकड़ी"
+        }
+      ]
+    },
+    {
+      "narration": "पहले पहिये लकड़ी के ठोस तख़्तों से बनते थे और बैल इन्हें खींचते थे।",
+      "caption": "ठोस लकड़ी के पहिये",
+      "environment": "ancient_village",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 4.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 2.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 4.0,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A small prehistoric village with mud-brick huts, an early wooden cart with thick solid plank wheels on an earthy path, a few trees and storage baskets; open foreground, no people or animals.",
+      "habitation": "early_village",
+      "composition": {
+        "shot": "medium_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 840,
+            "y": 640,
+            "scale": 0.98
+          }
+        }
+      },
+      "props": [
+        {
+          "type": "ox_cart",
+          "x": 1320,
+          "y": 795,
+          "motion": "roll",
+          "distance": 60,
+          "motion_duration": 4,
+          "rotation_degrees": 120
+        }
+      ]
+    },
+    {
+      "narration": "बाद में तीलियों वाले हल्के पहिये आए, और रथ तेज़ दौड़ने लगे।",
+      "caption": "तीलियों वाले हल्के पहिये",
+      "environment": "plain",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "run",
+          "dur": 3.0
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 2.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "run",
+            "dur": 3.0,
+            "distance": 180,
+            "direction": "left"
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 2.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 2.5
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "whoosh",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A prehistoric road through open grassland with a light wooden spoked wheel and a fast early chariot-like cart on the track, distant hills and clear sky; open foreground, no people or animals.",
+      "habitation": "open_trail",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      },
+      "props": [
+        {
+          "type": "cart",
+          "x": 1280,
+          "y": 785,
+          "wheel_style": "spoked",
+          "motion": "roll",
+          "distance": 190,
+          "motion_duration": 3,
+          "rotation_degrees": 720,
+          "label": "तीलीदार पहिया"
+        }
+      ]
+    },
+    {
+      "narration": "लट्ठों से तीलियों तक पहुँचा पहिए का सफ़र। आज साइकिल से हवाई जहाज़ तक, वही विचार सफ़र आसान करता है।",
+      "caption": "लट्ठों से पहियों तक, आज तक",
+      "environment": "city",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 3.0
+        },
+        {
+          "action": "mocap",
+          "clip": "wave",
+          "dur": 3.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 3.0
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 3.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 3.0
+          },
+          {
+            "action": "hold",
+            "pose": "laugh",
+            "dur": 3.0
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "visual_prompt": "A present-day city street with a bicycle beside the paved road and a small airplane crossing the distant sky, simple modern buildings and a broad horizon; clean educational illustration, no people or lettering.",
+      "habitation": "modern_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 620,
+            "y": 640,
+            "scale": 0.72
+          },
+          "guide": {
+            "x": 1480,
+            "y": 640,
+            "scale": 0.6624
+          }
+        }
+      },
+      "props": [
+        {
+          "type": "bicycle",
+          "x": 920,
+          "y": 830
+        },
+        {
+          "type": "airplane",
+          "x": 1430,
+          "y": 300
+        }
+      ]
+    }
+  ]
+}

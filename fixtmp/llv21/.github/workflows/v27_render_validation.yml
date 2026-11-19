@@ -1,0 +1,74 @@
+name: V27 Professional Render Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Quick check (24) or motion check (48)"
+        required: true
+        default: "24"
+      width:
+        description: "Low-resolution validation width"
+        required: true
+        default: "360"
+      height:
+        description: "Low-resolution validation height"
+        required: true
+        default: "640"
+      samples:
+        description: "Cycles samples"
+        required: true
+        default: "8"
+permissions:
+  contents: read
+jobs:
+  render-and-qc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Blender and image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils ffmpeg
+          BASE=https://download.blender.org/release/Blender4.2
+          FILE=$(curl -fsSL "$BASE/" | grep -o 'blender-4\.2\.[0-9]*-linux-x64\.tar\.xz' | sort -uV | tail -1)
+          test -n "$FILE"
+          curl -fsSL -o blender.tar.xz "$BASE/$FILE"
+          sudo mkdir -p /opt/blender
+          sudo tar -xf blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+          python -m pip install --upgrade pip pillow
+      - name: Syntax and preflight
+        run: |
+          python -m compileall -q .
+          BLENDER_BIN=/opt/blender/blender python v27/preflight.py || true
+      - name: Render actual Blender frames
+        run: |
+          set -euo pipefail
+          mkdir -p work/v27_frames
+          /opt/blender/blender -b -noaudio -P surreal_scene.py -- \
+            --seed 2707 --frames '${{ inputs.frames }}' --out work/v27_frames \
+            --width '${{ inputs.width }}' --height '${{ inputs.height }}' \
+            --samples '${{ inputs.samples }}' --advanced-rig 1 --finger-rig 1 \
+            --facial-expressions 1 --mesh-morph 1 --organic-motion 1 \
+            --transformation 1 --interaction 1 --morphing 1
+      - name: Frame QC and contact sheet
+        run: |
+          python v27/frame_qc.py --frames-dir work/v27_frames \
+            --expected '${{ inputs.frames }}' --width '${{ inputs.width }}' \
+            --height '${{ inputs.height }}' --report work/v27_frame_qc.json \
+            --contact-sheet work/v27_contact_sheet.jpg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lovely-loops-v27-render-validation
+          path: |
+            work/v27_frames/*.png
+            work/v27_frame_qc.json
+            work/v27_contact_sheet.jpg
+          if-no-files-found: warn
+          retention-days: 7

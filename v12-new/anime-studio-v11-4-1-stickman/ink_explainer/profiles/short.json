@@ -1,0 +1,15 @@
+{
+  "format_id": "short",
+  "display_name": "Short-form Explainer",
+  "target_duration_sec": [30, 60],
+  "default_duration_sec": 45,
+  "default_scene_count": 8,
+  "scene_duration_sec": [3, 7],
+  "resolution": [1080, 1920],
+  "aspect_ratio": "9:16",
+  "fps": 30,
+  "script_word_target": [80, 150],
+  "structure": ["instant_hook", "context", "three_beats", "payoff", "cta"],
+  "pacing": "fast",
+  "captions": "large_burned_in"
+}

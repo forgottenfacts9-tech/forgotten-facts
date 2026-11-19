@@ -1,0 +1,172 @@
+name: V28 - Kaggle GPU Manual Render and Return to GitHub
+
+on:
+  workflow_dispatch:
+    inputs:
+      clips_per_image:
+        description: "Number of native ~7-second AI clips per source image"
+        required: true
+        default: "3"
+      steps:
+        description: "LTX inference steps (lower is faster; higher may improve detail)"
+        required: true
+        default: "24"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lovely-loops-v28-kaggle-daily
+  cancel-in-progress: false
+
+jobs:
+  kaggle-gpu:
+    # Schedule is opt-in. Manual dispatch is allowed after secrets/variable are set.
+    if: ${{ github.event_name != 'schedule' || vars.KAGGLE_DAILY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+      KAGGLE_DATASET_SLUG: ${{ vars.KAGGLE_IMAGE_DATASET }}
+      CLIPS_PER_IMAGE: ${{ github.event.inputs.clips_per_image || '3' }}
+      STEPS: ${{ github.event.inputs.steps || '24' }}
+      MAX_MINUTES: "300"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate configuration (never print credentials)
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "$KAGGLE_USERNAME" ]] || { echo "Missing secret KAGGLE_USERNAME"; exit 1; }
+          [[ -n "$KAGGLE_TOKEN" ]] || { echo "Missing KAGGLE_API_TOKEN or KAGGLE_KEY secret"; exit 1; }
+          [[ "$KAGGLE_DATASET_SLUG" =~ ^[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$ ]] || {
+            echo "Set Actions variable KAGGLE_IMAGE_DATASET to username/dataset-slug"; exit 1;
+          }
+          [[ "$CLIPS_PER_IMAGE" =~ ^[1-3]$ ]] || { echo "clips_per_image must be 1, 2 or 3"; exit 1; }
+          [[ "$STEPS" =~ ^([8-9]|[1-3][0-9]|40)$ ]] || { echo "steps must be between 8 and 40"; exit 1; }
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle
+
+      - name: Configure Kaggle API safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_TOKEN" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_TOKEN" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN is configured" >> "$GITHUB_ENV"
+          else
+            python - <<'PY'
+          import json, os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          with open(p,'w') as f:
+              json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_TOKEN']},f)
+          os.chmod(p,0o600)
+          PY
+          fi
+          kaggle --version
+
+      - name: Prepare kernel metadata and launch Kaggle GPU kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          p='kaggle_clips/kernel-metadata.json'
+          d=json.load(open(p))
+          d['id']=os.environ['KAGGLE_USERNAME'] + '/lovely-loops-clip-maker'
+          d['dataset_sources']=[os.environ['KAGGLE_DATASET_SLUG']]
+          with open(p,'w') as f: json.dump(d,f,indent=2)
+          PY
+          kaggle kernels push -p kaggle_clips
+
+      - name: Wait for Kaggle GPU execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-clip-maker"
+          # Kaggle API kernels run asynchronously after `kernels push`.
+          # Poll up to 5h 45m; fail explicitly on error/cancel/timeout.
+          for i in $(seq 1 345); do
+            out="$(kaggle kernels status "$SLUG" 2>&1 || true)"
+            echo "Poll $i: $out"
+            lower="$(printf '%s' "$out" | tr '[:upper:]' '[:lower:]')"
+            if echo "$lower" | grep -Eq 'complete|kernelworkerstatus\.complete'; then
+              echo "Kaggle kernel completed successfully."
+              exit 0
+            fi
+            if echo "$lower" | grep -Eq 'error|cancel|fail'; then
+              echo "Kaggle kernel reported failure."
+              exit 1
+            fi
+            sleep 60
+          done
+          echo "Timed out waiting for Kaggle (345 minutes)."
+          exit 1
+
+      - name: Download Kaggle output
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p kaggle_out
+          kaggle kernels output "${KAGGLE_USERNAME}/lovely-loops-clip-maker" -p kaggle_out
+          find kaggle_out -maxdepth 3 -type f -printf '%p (%s bytes)\n' || true
+
+      - name: Stage generated MP4s under dated folder
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATE_UTC="$(date -u +%Y-%m-%d)"
+          DEST="clips/kaggle-daily/${DATE_UTC}"
+          mkdir -p "$DEST"
+          find kaggle_out -type f -iname '*.mp4' -print0 | while IFS= read -r -d '' f; do
+            cp "$f" "$DEST/$(basename "$f")"
+          done
+          COUNT=$(find "$DEST" -maxdepth 1 -type f -iname '*.mp4' | wc -l)
+          if [[ "$COUNT" -eq 0 ]]; then
+            echo "No MP4 files returned by Kaggle."; exit 1
+          fi
+          echo "Returned $COUNT MP4 file(s)."
+          # GitHub rejects individual files >=100 MB; keep large files as workflow artifacts only.
+          find "$DEST" -type f -size +90M -print -delete
+          REMAIN=$(find "$DEST" -maxdepth 1 -type f -iname '*.mp4' | wc -l)
+          echo "Files small enough for Git commit: $REMAIN"
+          if [[ "$REMAIN" -eq 0 ]]; then
+            echo "All outputs exceed the safe GitHub file-size threshold; see workflow artifact."
+            exit 1
+          fi
+
+      - name: Commit and push returned videos to GitHub
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clips/kaggle-daily
+          if git diff --cached --quiet; then
+            echo "No new files to commit."
+          else
+            git commit -m "V28: return Kaggle GPU clips $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Upload Kaggle output and logs as backup artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v28-kaggle-output-${{ github.run_id }}
+          path: |
+            kaggle_out/**
+            clips/kaggle-daily/**
+          if-no-files-found: ignore
+          retention-days: 7

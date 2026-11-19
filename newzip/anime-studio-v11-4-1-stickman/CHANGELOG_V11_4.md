@@ -1,0 +1,5 @@
+# V11.4.0 — Stickman: AI backgrounds + livelier movement
+- NEW AI backgrounds: `stickman/bg_prompts.py`, `tools/prepare_stickman_bgs.py`, `story/kaggle_bg/` (character-free SDXL kernel, reuses the Anime-mode model). Workflow inputs `ai_bg` / `regen_bg`. Images are saved to `story/stickman/<id>/bg/scene_NN.png` and picked up automatically (no `bg_image` needed). Identical scenes share one image; existing images are never regenerated; Kaggle failure falls back to the drawn backgrounds.
+- NEW `stickman/motion_fx.py`: character `enter` / `exit` (left, right, drop, pop, up) with squash-stretch, automatic squash on jump/shock/dance/laugh/talk, punchline zoom (`punch_zoom`, auto on popup scenes), 3-layer parallax (background / objects / foreground silhouettes), 16 built-in cartoon stickers + any emoji (`stickers`), pop + thud SFX added automatically.
+- NEW `story/stickman/demo_motion.json` showing every new field. Workflow installs `fonts-noto-color-emoji`.
+- Tests: 12 stickman tests (7 new). Anime-mode pipelines untouched.

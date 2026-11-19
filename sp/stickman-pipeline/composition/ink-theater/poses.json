@@ -1,0 +1,92 @@
+{
+  "idle": {
+    "rootY": 0, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -88], "neck": [0, -150], "head": [0, -182],
+    "shR": [52, -140], "elR": [64, -58], "haR": [72, 26],
+    "shL": [-52, -140], "elL": [-64, -58], "haL": [-72, 26],
+    "hipR": [26, -6], "knR": [32, 120], "ftR": [40, 262],
+    "hipL": [-26, -6], "knL": [-32, 120], "ftL": [-40, 262],
+    "face": { "eyes": "normal", "mouth": "flat", "brows": "normal" }
+  },
+  "shocked": {
+    "rootY": 0, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -92], "neck": [0, -158], "head": [0, -196],
+    "shR": [52, -140], "elR": [85, -180], "haR": [95, -235],
+    "shL": [-52, -140], "elL": [-85, -180], "haL": [-95, -235],
+    "hipR": [26, -6], "knR": [45, 120], "ftR": [55, 262],
+    "hipL": [-26, -6], "knL": [-45, 120], "ftL": [-55, 262],
+    "face": { "eyes": "wide", "mouth": "small_o", "brows": "raised" }
+  },
+  "happy": {
+    "rootY": 0, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -88], "neck": [0, -155], "head": [0, -188],
+    "shR": [52, -140], "elR": [100, -170], "haR": [140, -190],
+    "shL": [-52, -140], "elL": [-100, -170], "haL": [-140, -190],
+    "hipR": [26, -6], "knR": [32, 120], "ftR": [40, 262],
+    "hipL": [-26, -6], "knL": [-32, 120], "ftL": [-40, 262],
+    "face": { "eyes": "narrow", "mouth": "smile", "brows": "raised" }
+  },
+  "thinking": {
+    "rootY": 0, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -88], "neck": [0, -150], "head": [10, -185],
+    "shR": [52, -140], "elR": [40, -100], "haR": [15, -170],
+    "shL": [-52, -140], "elL": [-64, -58], "haL": [-72, 26],
+    "hipR": [26, -6], "knR": [32, 120], "ftR": [40, 262],
+    "hipL": [-26, -6], "knL": [-32, 120], "ftL": [-40, 262],
+    "face": { "eyes": "narrow", "mouth": "flat", "brows": "raised" }
+  },
+  "sad": {
+    "rootY": 15, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -75], "neck": [0, -130], "head": [0, -160],
+    "shR": [52, -120], "elR": [64, -40], "haR": [72, 30],
+    "shL": [-52, -120], "elL": [-64, -40], "haL": [-72, 30],
+    "hipR": [26, -6], "knR": [32, 100], "ftR": [40, 247],
+    "hipL": [-26, -6], "knL": [-32, 100], "ftL": [-40, 247],
+    "face": { "eyes": "narrow", "mouth": "frown", "brows": "furrowed" }
+  },
+  "pointing": {
+    "rootY": 0, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -88], "neck": [0, -150], "head": [5, -182],
+    "shR": [52, -140], "elR": [120, -140], "haR": [180, -120],
+    "shL": [-52, -140], "elL": [-64, -58], "haL": [-72, 26],
+    "hipR": [26, -6], "knR": [32, 120], "ftR": [40, 262],
+    "hipL": [-26, -6], "knL": [-32, 120], "ftL": [-40, 262],
+    "face": { "eyes": "normal", "mouth": "flat", "brows": "raised" }
+  },
+  "crouch": {
+    "rootY": 55, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -70], "neck": [0, -120], "head": [0, -148],
+    "shR": [52, -110], "elR": [40, -40], "haR": [30, 10],
+    "shL": [-52, -110], "elL": [-40, -40], "haL": [-30, 10],
+    "hipR": [26, -6], "knR": [55, 100], "ftR": [40, 207],
+    "hipL": [-26, -6], "knL": [-55, 100], "ftL": [-40, 207],
+    "face": { "eyes": "narrow", "mouth": "flat", "brows": "normal" }
+  },
+  "jump_prep": {
+    "rootY": 45, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -75], "neck": [0, -130], "head": [0, -158],
+    "shR": [52, -115], "elR": [30, -50], "haR": [-10, 20],
+    "shL": [-52, -115], "elL": [-30, -50], "haL": [10, 20],
+    "hipR": [26, -6], "knR": [55, 105], "ftR": [40, 217],
+    "hipL": [-26, -6], "knL": [-55, 105], "ftL": [-40, 217],
+    "face": { "eyes": "normal", "mouth": "flat", "brows": "furrowed" }
+  },
+  "reach": {
+    "rootY": 0, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -88], "neck": [0, -150], "head": [5, -182],
+    "shR": [52, -140], "elR": [110, -170], "haR": [170, -190],
+    "shL": [-52, -140], "elL": [-110, -170], "haL": [-170, -190],
+    "hipR": [26, -6], "knR": [32, 120], "ftR": [40, 262],
+    "hipL": [-26, -6], "knL": [-32, 120], "ftL": [-40, 262],
+    "face": { "eyes": "wide", "mouth": "open", "brows": "raised" }
+  },
+  "laugh": {
+    "rootY": 10, "groundY": 262,
+    "hips": [0, 0], "chest": [0, -82], "neck": [0, -142], "head": [0, -178],
+    "shR": [52, -130], "elR": [70, -60], "haR": [60, 20],
+    "shL": [-52, -130], "elL": [-70, -60], "haL": [-60, 20],
+    "hipR": [26, -6], "knR": [40, 100], "ftR": [45, 252],
+    "hipL": [-26, -6], "knL": [-40, 100], "ftL": [-45, 252],
+    "face": { "eyes": "closed", "mouth": "open", "brows": "raised" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "KAGGLE_USER/lovely-loops-character-lora",
+  "title": "Lovely Loops Character LoRA",
+  "code_file": "train_character_lora.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

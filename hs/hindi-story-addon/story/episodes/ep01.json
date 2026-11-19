@@ -1,0 +1,120 @@
+{
+ "id": "ep01",
+ "part": 1,
+ "title": "दीपगाँव की रखवाली – भाग 1: पहली लौ",
+ "title_en": "Guardians of Deepgaon – Part 1: The First Flame",
+ "description": "मीरा को पहली बार अकेले गाँव की लालटेनें जलानी हैं। लेकिन अँधेरे में कोई और भी जाग रहा है…\n\nA new original Hindi anime-style story. Part 2 is coming soon, subscribe!",
+ "tags": [
+  "hindi story",
+  "hindi anime",
+  "hindi kahani",
+  "original anime",
+  "fantasy story",
+  "dark fantasy"
+ ],
+ "seed": 1001,
+ "scenes": [
+  {
+   "speaker": "narrator",
+   "characters": [],
+   "image_prompt": "wide shot of a small mountain village at dusk, hundreds of paper lanterns glowing along the stone streets, snow peaks in the background, purple sky",
+   "narration": "पहाड़ों के बीच एक छोटा सा गाँव था, दीपगाँव। यहाँ हर शाम लालटेनें जलाई जाती थीं, क्योंकि अँधेरा यहाँ सिर्फ़ रात नहीं लाता था।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira",
+    "baba"
+   ],
+   "image_prompt": "Mira and Baba Raghu standing together on a lantern-lit stone bridge, warm golden light on their faces",
+   "narration": "मीरा चौदह साल की थी। वो अपने दादा, बाबा रघु के साथ गाँव की लालटेनों की रखवाली करती थी।"
+  },
+  {
+   "speaker": "baba",
+   "characters": [
+    "baba",
+    "mira"
+   ],
+   "image_prompt": "close up of Baba Raghu holding Mira's hands over a glowing brass lantern, serious loving expression",
+   "narration": "बेटी, याद रखना। लौ कभी बुझनी नहीं चाहिए। जिस रात बुझी, उस रात अँधेरा जाग जाएगा।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "baba",
+    "mira"
+   ],
+   "image_prompt": "Baba Raghu lying weak in a small wooden house on a bed, Mira sitting beside him worried, a single oil lamp",
+   "narration": "उस रात बाबा की तबीयत बिगड़ गई। और पहली बार, सारी लालटेनें मीरा को अकेले जलानी थीं।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira"
+   ],
+   "image_prompt": "Mira running through a narrow village lane at night with a torch of fire, lighting lanterns one by one, motion energy",
+   "narration": "वो दौड़ती गई, एक के बाद एक लालटेन जलाती गई। पूरा गाँव धीरे-धीरे रोशन होने लगा।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira"
+   ],
+   "image_prompt": "huge ancient banyan tree at the edge of the village, a lone dark lantern hanging, wind blowing, Mira looking up nervously",
+   "narration": "सबसे आख़िरी लालटेन पुराने बरगद के नीचे थी। और वो किसी भी तरह जल ही नहीं रही थी।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira",
+    "jugnu"
+   ],
+   "image_prompt": "a tiny glowing golden firefly appearing in the dark in front of Mira, magical sparkles, her surprised face lit by golden light",
+   "narration": "तभी अँधेरे में एक नन्ही सुनहरी रोशनी चमकी। वो एक जुगनू था, लेकिन उसकी आँखें इंसानों जैसी थीं।"
+  },
+  {
+   "speaker": "jugnu",
+   "characters": [
+    "jugnu",
+    "mira"
+   ],
+   "image_prompt": "close up of the cute glowing firefly spirit speaking to Mira, pleading eyes, golden light, dark background",
+   "narration": "मैं जुगनू हूँ। मेरी आख़िरी रोशनी तुम्हारी लौ में है। मीरा, मुझे बचा लो।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira"
+   ],
+   "image_prompt": "black smoke rising from the roots of the banyan tree, two glowing violet eyes opening in the smoke, Mira stepping back in fear",
+   "narration": "तभी बरगद की जड़ों से काला धुआँ ऊपर उठने लगा। और उसमें दो बैंगनी आँखें खुल गईं।"
+  },
+  {
+   "speaker": "chhaya",
+   "characters": [
+    "chhaya",
+    "mira"
+   ],
+   "image_prompt": "tall shadow woman Chhaya made of smoke towering over small Mira, violet eyes, ominous dramatic low angle",
+   "narration": "एक छोटी सी लड़की, और एक कमज़ोर सी लौ। आज तुम्हारी रोशनी मेरी होगी।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira",
+    "jugnu"
+   ],
+   "image_prompt": "Mira raising her glowing lantern high, the firefly flying into the flame, explosion of golden light pushing back the dark smoke, epic",
+   "narration": "मीरा ने काँपते हाथों से लालटेन ऊपर उठाई। जुगनू लौ में समा गया, और पूरा बरगद सुनहरी रोशनी से भर गया।"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "mira",
+    "chhaya"
+   ],
+   "image_prompt": "the shadow woman fading into dark mist among tree roots, Mira standing in golden light holding the lantern, starry night sky, hopeful but mysterious",
+   "narration": "छाया पीछे हट गई। लेकिन जाते-जाते वो फुसफुसाई, ये तो बस पहली रात थी। अगले भाग में जानिए, मीरा की लौ का असली राज़।"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "style": "stickman",
+    "character_id": "main_human",
+    "sprite": "ink_explainer/references/characters/stickman/main_human.png",
+    "rig": "ink_explainer/references/characters/stickman/main_human.rig.json",
+    "size": [
+      140,
+      268
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "ancient_human",
+    "sprite": "ink_explainer/references/characters/stickman/ancient_human.png",
+    "rig": "ink_explainer/references/characters/stickman/ancient_human.rig.json",
+    "size": [
+      153,
+      253
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "cave_man",
+    "sprite": "ink_explainer/references/characters/stickman/cave_man.png",
+    "rig": "ink_explainer/references/characters/stickman/cave_man.rig.json",
+    "size": [
+      167,
+      250
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "hunter",
+    "sprite": "ink_explainer/references/characters/stickman/hunter.png",
+    "rig": "ink_explainer/references/characters/stickman/hunter.rig.json",
+    "size": [
+      198,
+      278
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "dangerous_animal",
+    "sprite": "ink_explainer/references/characters/stickman/dangerous_animal.png",
+    "rig": "ink_explainer/references/characters/stickman/dangerous_animal.rig.json",
+    "size": [
+      217,
+      282
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "old_man",
+    "sprite": "ink_explainer/references/characters/stickman/old_man.png",
+    "rig": "ink_explainer/references/characters/stickman/old_man.rig.json",
+    "size": [
+      140,
+      307
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "boy",
+    "sprite": "ink_explainer/references/characters/stickman/boy.png",
+    "rig": "ink_explainer/references/characters/stickman/boy.rig.json",
+    "size": [
+      109,
+      274
+    ]
+  },
+  {
+    "style": "stickman",
+    "character_id": "girl",
+    "sprite": "ink_explainer/references/characters/stickman/girl.png",
+    "rig": "ink_explainer/references/characters/stickman/girl.rig.json",
+    "size": [
+      124,
+      308
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "main_human",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/main_human.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/main_human.rig.json",
+    "size": [
+      143,
+      333
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "ancient_human",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/ancient_human.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/ancient_human.rig.json",
+    "size": [
+      163,
+      333
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "cave_woman",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/cave_woman.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/cave_woman.rig.json",
+    "size": [
+      178,
+      333
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "hunter",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/hunter.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/hunter.rig.json",
+    "size": [
+      213,
+      333
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "dangerous_animal",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/dangerous_animal.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/dangerous_animal.rig.json",
+    "size": [
+      337,
+      343
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "old_man",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/old_man.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/old_man.rig.json",
+    "size": [
+      165,
+      440
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "boy",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/boy.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/boy.rig.json",
+    "size": [
+      151,
+      418
+    ]
+  },
+  {
+    "style": "detailed_cartoon",
+    "character_id": "girl",
+    "sprite": "ink_explainer/references/characters/detailed_cartoon/girl.png",
+    "rig": "ink_explainer/references/characters/detailed_cartoon/girl.rig.json",
+    "size": [
+      175,
+      440
+    ]
+  }
+]

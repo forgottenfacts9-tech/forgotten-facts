@@ -1,0 +1,73 @@
+{
+  "series_title_hi": "बारिश के बाद का आसमान / The Sky After Rain",
+  "series_title_en": "Before Again & The Sky After Rain — Cinematic Anime",
+  "language": "hi",
+  "world": "A contemporary Indian metropolis blending Indian architecture with Makoto Shinkai aesthetic: elevated metro viaducts, flyovers, street chai stalls, Lotus Temple, Qutub Minar, and modern bedrooms with vintage lanterns.",
+  "style": "masterpiece, best quality, Makoto Shinkai aesthetic, cinematic Japanese anime feature film style set in modern India, vivid anime art, beautiful twilight clouds, volumetric warm sunset lens flare, delicate line art, realistic reflections on wet asphalt, intricate urban details, emotional anime acting, consistent original character design",
+  "negative": "photorealistic, live action, western cartoon, flat 3D render, bad anatomy, malformed hands, extra fingers, deformed face, inconsistent character, lowres, blurry, noisy, text, watermark, logo, dull colors",
+  "characters": {
+    "kabir": "Kabir, 19-year-old Indian anime boy, short black hair, expressive warm brown anime eyes, wearing a teal-green shirt over a white undershirt, dark jeans, carrying a black backpack; emotional, bewildered and sincere expressions",
+    "hina": "Hina Aizawa, 18-year-old Japanese anime girl, shoulder-length dark chestnut hair with pale blue hairclip, warm brown eyes, cream cardigan over sky-blue blouse, navy pleated skirt",
+    "ren": "Ren Takahashi, 19-year-old Japanese anime boy, slightly tousled black hair, deep blue eyes, white shirt under muted navy jacket",
+    "mei": "Mei Aizawa, 42-year-old Japanese anime woman, dark hair in low bun, soft hazel eyes, light beige coat and muted rose scarf",
+    "narrator": "off-screen Hindi narrator"
+  },
+  "voices": {
+    "narrator": {
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "voice_gender": "male"
+    },
+    "kabir": {
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+0%",
+      "pitch": "+1Hz",
+      "voice_gender": "male"
+    },
+    "hina": {
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-2%",
+      "pitch": "+2Hz",
+      "voice_gender": "female"
+    },
+    "ren": {
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-1%",
+      "pitch": "+1Hz",
+      "voice_gender": "male"
+    },
+    "mei": {
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-8%",
+      "pitch": "-2Hz",
+      "voice_gender": "female"
+    }
+  },
+  "lora": {
+    "kabir": {
+      "trigger": "kabirCharacter",
+      "file": "kabir.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    },
+    "hina": {
+      "trigger": "hinaAizawaCharacter",
+      "file": "hina.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    },
+    "ren": {
+      "trigger": "renTakahashiCharacter",
+      "file": "ren.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    },
+    "mei": {
+      "trigger": "meiAizawaCharacter",
+      "file": "mei.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    }
+  }
+}

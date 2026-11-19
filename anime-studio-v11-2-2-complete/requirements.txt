@@ -1,0 +1,11 @@
+numpy>=1.26,<2.2
+Pillow>=10.0
+opencv-python-headless
+edge-tts
+gTTS
+google-api-python-client>=2.100.0
+google-auth>=2.23.0
+google-auth-httplib2>=0.2.0
+requests>=2.31.0
+# Optional: enables AI depth estimation in story/motion.py
+transformers>=4.40.0

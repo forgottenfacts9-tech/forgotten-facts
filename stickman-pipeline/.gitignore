@@ -1,0 +1,14 @@
+node_modules/
+kaggle_output/
+*.zip
+*.mp4
+*.m4a
+work/*
+!work/.gitkeep
+output/*
+!output/.gitkeep
+kaggle_build/
+composition/index.html
+__pycache__/
+.pytest_cache/
+*.pyc

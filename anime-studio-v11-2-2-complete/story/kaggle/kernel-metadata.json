@@ -1,0 +1,13 @@
+{
+  "id": "KAGGLE_USER/lovely-loops-story-images",
+  "title": "Lovely Loops Story Images",
+  "code_file": "make_story_images.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

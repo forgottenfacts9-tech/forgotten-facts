@@ -1,0 +1,81 @@
+name: V26 Blender Render Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: 'Quick test: 24 frames; longer check: 48'
+        required: true
+        default: '24'
+      width:
+        description: 'Portrait render width (test: 360)'
+        required: true
+        default: '360'
+      height:
+        description: 'Portrait render height (test: 640)'
+        required: true
+        default: '640'
+      samples:
+        description: 'Cycles samples (test: 8)'
+        required: true
+        default: '8'
+
+permissions:
+  contents: read
+
+jobs:
+  render-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils
+          BASE=https://download.blender.org/release/Blender4.2
+          FILE=$(curl -fsSL "$BASE/" | grep -o 'blender-4\.2\.[0-9]*-linux-x64\.tar\.xz' | sort -uV | tail -1)
+          test -n "$FILE"
+          curl -fsSL -o blender.tar.xz "$BASE/$FILE"
+          sudo mkdir -p /opt/blender
+          sudo tar -xf blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+
+      - name: Validate Python syntax
+        run: python3 -m compileall -q .
+
+      - name: Render V26 low-resolution test (no YouTube upload)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/v26_render_test
+          /opt/blender/blender -b -noaudio -P surreal_scene.py -- \
+            --seed 17 \
+            --frames '${{ inputs.frames }}' \
+            --out work/v26_render_test \
+            --width '${{ inputs.width }}' \
+            --height '${{ inputs.height }}' \
+            --samples '${{ inputs.samples }}' \
+            --advanced-rig 1 \
+            --finger-rig 1 \
+            --facial-expressions 1 \
+            --mesh-morph 1
+          COUNT=$(find work/v26_render_test -maxdepth 1 -name 'f_*.png' | wc -l)
+          EXPECTED='${{ inputs.frames }}'
+          echo "Rendered $COUNT / $EXPECTED frames"
+          test "$COUNT" -eq "$EXPECTED"
+          test -s work/v26_render_test/f_0000.png
+          LAST=$(printf 'f_%04d.png' "$((EXPECTED - 1))")
+          test -s "work/v26_render_test/$LAST"
+
+      - name: Upload render frames for visual inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: lovely-loops-v26-render-test
+          path: work/v26_render_test/*.png
+          if-no-files-found: error
+          retention-days: 7

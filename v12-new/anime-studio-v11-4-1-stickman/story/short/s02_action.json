@@ -1,0 +1,108 @@
+{
+  "id": "s02_action",
+  "format": "short",
+  "part": 1,
+  "genre": "action_adventure",
+  "title": "The Awakening Strike — Sakuga Fight",
+  "title_en": "The Awakening Strike — Sakuga Action",
+  "description": "High-octane Indo-Anime combat featuring Kabir under stormy flyover.",
+  "tags": [
+    "anime fight",
+    "jujutsu kaisen",
+    "dragon ball",
+    "hindi anime",
+    "action anime"
+  ],
+  "seed": 7701,
+  "scenes": [
+    {
+      "speaker": "kabir",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "Kabir getting into fierce martial arts combat stance under stormy concrete flyover, blue cursed energy aura crackling around fists, intense determined eyes",
+      "narration": "अब पीछे हटने का कोई रास्ता नहीं है।",
+      "shot": "hero",
+      "mood": "action",
+      "motion": "intense blue energy aura flares, electric sparks crackle, camera slow rise",
+      "fx": [
+        "speedlines",
+        "shake",
+        "rays"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "extreme close-up macro anime shot of Kabir glowing fist punching forward at blinding supersonic speed, shockwave rings expanding in air, radial focus lines",
+      "narration": "एक पल में हवा गूँज उठी!",
+      "shot": "detail",
+      "mood": "action",
+      "motion": "fist dashes forward, sonic boom shockwave expands, radial blur",
+      "fx": [
+        "speedlines",
+        "impact",
+        "shake"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "dynamic anime impact frame, Kabir landing devastating flaming punch into shadow barrier, ground shattering beneath feet, golden energy explosion",
+      "narration": "और उसकी शक्ति ने अंधेरे को चीर दिया!",
+      "shot": "wide",
+      "mood": "combat",
+      "motion": "ground shatters into floating debris, blinding flash explosion, screen violently shakes",
+      "fx": [
+        "speedlines",
+        "impact",
+        "shake"
+      ]
+    },
+    {
+      "speaker": "kabir",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "rapid combo strike, Kabir spinning in mid-air with energy kick, shockwave bursting across wet road, rain parting around kick",
+      "narration": "हर एक चोट में आग थी!",
+      "shot": "medium",
+      "mood": "combat",
+      "motion": "body spins dynamically, energy arc trails foot, speed blur",
+      "fx": [
+        "speedlines",
+        "shake"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "massive energy explosion shockwave expanding under flyover, dust and golden sparks blasting outward, shadow phantom dissolving into vapor",
+      "narration": "धमाके से पूरा शहर काँप उठा।",
+      "shot": "wide",
+      "mood": "action",
+      "motion": "shockwave clears rain, intense light washes over concrete pillars",
+      "fx": [
+        "rays",
+        "shake"
+      ]
+    },
+    {
+      "speaker": "kabir",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "Kabir standing victorious amidst swirling glowing embers and rain under flyover, panting heavily, glowing vintage lantern in hand, confident smile",
+      "narration": "मैंने कहा था ना... हम हार नहीं मानेंगे।",
+      "shot": "close",
+      "mood": "hopeful",
+      "motion": "glowing embers swirl, soft wind lifts hair, slow push in"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "KAGGLE_USER/lovely-loops-clip-maker",
+  "title": "Lovely Loops Clip Maker",
+  "code_file": "make_clips.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "KAGGLE_DATASET_SLUG"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

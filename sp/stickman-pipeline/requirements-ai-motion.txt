@@ -1,0 +1,9 @@
+# Kaggle already supplies CUDA-enabled torch; do not replace it with a CPU wheel.
+diffusers>=0.33.0
+transformers>=4.41.0
+accelerate>=0.31.0
+safetensors>=0.4.3
+sentencepiece
+ftfy
+Pillow>=10.0.0
+imageio[ffmpeg]>=2.34.0

@@ -1,0 +1,13 @@
+{
+  "id": "KAGGLE_USER/lovely-loops-model-maker",
+  "title": "Lovely Loops Model Maker",
+  "code_file": "make_models.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": ["KAGGLE_USER/my-image"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,61 @@
+{
+  "series_title_hi": "बारिश के बाद का आसमान",
+  "series_title_en": "The Sky After the Rain",
+  "language": "hi",
+  "world": "An original contemporary Japanese coastal town with a quiet railway station, seaside streets, hills, gardens and changing weather. Grounded emotional anime adventure with gentle magical realism; no horror or monster genre.",
+  "style": "masterpiece, best quality, cinematic original Japanese anime feature film, 2D hand-drawn anime characters with clean expressive line art and subtle cel shading, CGI-inspired richly detailed anime environments with painterly anime finish, beautiful atmospheric skies, volumetric natural sunlight, realistic anime perspective, cinematic depth, expressive faces, detailed backgrounds, natural color grading, consistent original character design",
+  "negative": "photorealistic, live action, horror, gore, blood, monster, grotesque creature, zombie, demon, tentacle, extra limbs, bad anatomy, malformed hands, extra fingers, missing fingers, deformed face, inconsistent character, different clothes, different hairstyle, lowres, blurry, noisy, text, subtitles, logo, watermark, signature, cropped head, duplicate person, plastic CGI character, flat generic poster, slideshow, flicker, temporal identity drift, warped face, unmotivated camera shake",
+  "characters": {
+    "hina": "Hina Aizawa, 18-year-old Japanese anime girl, shoulder-length dark chestnut hair with a small pale blue hairclip on the left, warm brown eyes, cream cardigan over a sky-blue blouse, navy pleated skirt, simple brown shoulder bag, gentle thoughtful expression; keep exact face, hair, hairclip and outfit consistent",
+    "ren": "Ren Takahashi, 19-year-old Japanese anime boy, slightly tousled black hair, deep blue eyes, white shirt under a muted navy jacket, charcoal trousers, simple wristwatch, calm sincere expression; keep exact face, hairstyle and outfit consistent",
+    "mei": "Mei Aizawa, 42-year-old Japanese anime woman, Hina’s aunt, dark hair tied in a low bun, soft hazel eyes, light beige coat and muted rose scarf, warm reassuring expression; keep exact face and outfit consistent",
+    "narrator": "off-screen Hindi narrator"
+  },
+  "voices": {
+    "narrator": {
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-3%",
+      "pitch": "-1Hz",
+      "voice_gender": "male"
+    },
+    "hina": {
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-2%",
+      "pitch": "+2Hz",
+      "voice_gender": "female"
+    },
+    "ren": {
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "-1%",
+      "pitch": "+1Hz",
+      "voice_gender": "male"
+    },
+    "mei": {
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-8%",
+      "pitch": "-2Hz",
+      "voice_gender": "female"
+    }
+  },
+  "lora": {
+    "_note": "Train each character LoRA using 8-20 approved reference images in story/lora_refs/<character>/; synthetic self-generated images are intentionally not accepted.",
+    "hina": {
+      "trigger": "hinaAizawaCharacter",
+      "file": "hina.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    },
+    "ren": {
+      "trigger": "renTakahashiCharacter",
+      "file": "ren.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    },
+    "mei": {
+      "trigger": "meiAizawaCharacter",
+      "file": "mei.safetensors",
+      "weight": 0.78,
+      "min_reference_images": 8
+    }
+  }
+}

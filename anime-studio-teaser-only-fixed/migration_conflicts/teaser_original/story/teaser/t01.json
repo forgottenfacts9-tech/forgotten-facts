@@ -1,0 +1,135 @@
+{
+ "id": "t01",
+ "format": "teaser",
+ "title": "अधूरी बात – आधिकारिक टीज़र",
+ "description": "एक समुद्र किनारे का शहर, एक अधूरी बात, और एक वादा। जल्द आ रहा है।",
+ "seed": 7,
+ "scenes": [
+  {
+   "card": true,
+   "text": [
+    "कुछ यादें",
+    "कभी पुरानी नहीं होतीं"
+   ],
+   "duration": 4.5,
+   "mood": "calm"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [],
+   "image_prompt": "ultra wide cinematic view of a Japanese seaside town at dusk after summer rain, glowing lanterns along the shore, layered purple clouds, light rays over the ocean, painted anime background, no people",
+   "duration": 4.5,
+   "shot": "establishing",
+   "mood": "calm",
+   "motion": "slow clouds drift, light shafts shimmer, gentle push in",
+   "sfx": "wind"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [],
+   "image_prompt": "wide shot of an empty seaside railway platform at twilight, wet ground reflecting lamp light, fireflies floating, painted anime background",
+   "duration": 4.0,
+   "shot": "wide",
+   "mood": "sad",
+   "motion": "fireflies drift, puddle reflections ripple, slow pan",
+   "animate": true,
+   "sfx": "crickets"
+  },
+  {
+   "card": true,
+   "text": [
+    "वो शहर",
+    "आज भी उसका इंतज़ार करता है"
+   ],
+   "duration": 4.0,
+   "mood": "calm"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "hina"
+   ],
+   "image_prompt": "hina standing small at the end of a long wooden pier, back to the camera, looking at a huge sunset sky, wind in her hair, painted anime background",
+   "duration": 5.0,
+   "shot": "silhouette",
+   "mood": "sad",
+   "motion": "hair and cardigan sway in the wind, clouds drift, slow push in",
+   "animate": true,
+   "sfx": "wind"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "hina"
+   ],
+   "image_prompt": "close up of hina's face lit by warm lantern light, eyes wet, faint smile, shallow depth of field, anime film still",
+   "duration": 3.5,
+   "shot": "close",
+   "mood": "sad",
+   "motion": "slow blink, subtle breathing, light flicker"
+  },
+  {
+   "card": true,
+   "text": [
+    "कुछ वादे",
+    "समय से बड़े होते हैं"
+   ],
+   "duration": 4.0,
+   "mood": "calm"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [],
+   "image_prompt": "detail shot of an old paper lantern floating on the sea at night, soft glow on dark water, particles of light, painted anime",
+   "duration": 4.0,
+   "shot": "detail",
+   "mood": "wonder",
+   "motion": "lantern bobs on the water, glow pulses, sparkles drift",
+   "sfx": "chime"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "ren",
+    "mei"
+   ],
+   "image_prompt": "wide shot of ren and mei running along a glowing beach at night under a sky full of stars, silhouettes against a luminous sea, painted anime background",
+   "duration": 4.5,
+   "shot": "wide",
+   "mood": "hopeful",
+   "motion": "stars twinkle, waves roll, slow tracking move",
+   "animate": true,
+   "sfx": "footsteps"
+  },
+  {
+   "speaker": "narrator",
+   "characters": [
+    "hina"
+   ],
+   "image_prompt": "epic wide view, giant glowing moon above the seaside town, rays of light through clouds, tiny figure of hina on a hill, painted anime background",
+   "duration": 5.0,
+   "shot": "reveal",
+   "mood": "wonder",
+   "motion": "clouds move across the moon, light shafts shimmer, slow pull back",
+   "sfx": "rumble"
+  },
+  {
+   "card": true,
+   "text": [
+    "जब आसमान",
+    "फिर से बोल उठेगा"
+   ],
+   "duration": 4.5,
+   "mood": "calm"
+  },
+  {
+   "card": true,
+   "text": [
+    "आ रही है",
+    "एक कहानी जो अधूरी थी"
+   ],
+   "duration": 4.5,
+   "mood": "calm"
+  }
+ ]
+}

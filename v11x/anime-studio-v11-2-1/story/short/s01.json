@@ -1,0 +1,79 @@
+{
+  "id": "s01",
+  "format": "short",
+  "part": 1,
+  "genre": "emotional_adventure",
+  "title": "बारिश के बाद का आसमान",
+  "title_en": "The Sky After the Rain — Anime Short",
+  "description": "एक मौलिक सिनेमैटिक हिंदी Anime Short। बारिश, दोस्ती और एक अधूरी याद की कहानी।",
+  "tags": [
+    "hindi anime",
+    "cinematic anime",
+    "anime short",
+    "original anime",
+    "emotional anime",
+    "anime story"
+  ],
+  "seed": 9201,
+  "scenes": [
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "wide establishing view of a beautiful Japanese seaside town just after a summer rain, wet rooftops reflecting the peach sunset, distant ocean and layered clouds",
+      "narration": "बारिश थम चुकी थी, लेकिन हिना को लगता था कि आसमान में कोई अधूरी बात अब भी बाकी है।",
+      "animate": true,
+      "motion": "slow clouds drift, puddles ripple gently, sunlight breaks through clouds, cinematic slow push in",
+      "shot": "wide",
+      "mood": "calm",
+      "beat": "hook"
+    },
+    {
+      "speaker": "hina",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "Hina standing at a quiet railway platform, looking up at the glowing evening sky, same outfit and hairstyle, cinematic anime close medium shot",
+      "narration": "काश, कुछ पल ऐसे होते जिन्हें हम फिर से जी पाते।",
+      "shot": "close",
+      "mood": "sad",
+      "beat": "setup"
+    },
+    {
+      "speaker": "ren",
+      "characters": [
+        "ren",
+        "hina"
+      ],
+      "image_prompt": "Ren arrives at the platform holding a transparent umbrella, Hina turns toward him, warm sunset rim light, both original anime characters consistent",
+      "narration": "शायद पल वापस नहीं आते, हिना। लेकिन उनसे जुड़ी यादें हमेशा हमारे साथ रहती हैं।",
+      "shot": "medium",
+      "mood": "warm",
+      "beat": "conflict"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina",
+        "ren"
+      ],
+      "image_prompt": "Hina and Ren standing side by side at the platform as a distant train passes, orange sky reflected on wet rails, cinematic wide anime composition",
+      "narration": "और उस शाम, दोनों ने पहली बार चुप्पी को भी एक खूबसूरत जवाब बनने दिया।",
+      "animate": true,
+      "motion": "train glides in distant background, hair and clothes move in soft breeze, slow lateral camera track",
+      "shot": "wide",
+      "mood": "warm",
+      "beat": "climax"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "hina"
+      ],
+      "image_prompt": "close-up of Hina smiling softly while raindrops sparkle on the platform railing, glowing peach and blue sky behind",
+      "narration": "कभी-कभी नई शुरुआत के लिए बस बारिश रुकने का इंतज़ार करना पड़ता है।",
+      "shot": "close",
+      "mood": "warm",
+      "beat": "resolution"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "version": "9.1",
+  "mode": "anime_only",
+  "visual_style": "cinematic_japanese_anime_feature_film",
+  "language": "hi",
+  "allowed_story_genres": [
+    "romance",
+    "emotional_adventure",
+    "fantasy_adventure",
+    "mystery",
+    "slice_of_life",
+    "coming_of_age",
+    "action_adventure"
+  ],
+  "disallowed_visual_genres": [
+    "horror",
+    "gore",
+    "monster_horror",
+    "creature_horror",
+    "photorealistic_live_action"
+  ],
+  "image_model_default": "cagliostrolab/animagine-xl-3.1",
+  "video_model": "Lightricks/LTX-Video",
+  "outputs": {
+    "short": {
+      "duration_seconds": [
+        30,
+        60
+      ],
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920"
+    },
+    "long": {
+      "duration_seconds": [
+        300,
+        600
+      ],
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080"
+    },
+    "teaser": {
+      "duration_seconds": [
+        45,
+        150
+      ],
+      "aspect_ratio": "2.37:1",
+      "resolution": "1920x810"
+    }
+  },
+  "continuity_rules": [
+    "Keep each named character face, hairstyle, hair accessories, eye color and clothing identical in every scene.",
+    "Use character descriptions from story/series_bible.json in every image prompt.",
+    "Use the same seed family for all scenes of one episode.",
+    "Prefer shot/reverse-shot for dialogue and wide establishing shots for locations.",
+    "Keep lighting, weather and time-of-day continuity between adjacent scenes."
+  ],
+  "pipeline": [
+    "anime storyboard and prompt validation",
+    "Animagine XL anime scene images on Kaggle GPU",
+    "LTX-Video image-to-video AI animation REQUIRED for every scene",
+    "Hindi male/female dialogue via Edge TTS",
+    "cinematic camera, environmental effects, music and sound design",
+    "subtitle and FFmpeg cinematic editing",
+    "MP4 export; optional private YouTube upload"
+  ],
+  "animation_policy": {
+    "all_scenes_require_ltx_video": true,
+    "still_image_2_5d_fallback": false,
+    "missing_clip_behavior": "fail_build_instead_of_silently_using_still_image"
+  }
+}

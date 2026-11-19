@@ -1,0 +1,137 @@
+name: Train Character LoRA
+
+on:
+  workflow_dispatch:
+    inputs:
+      character:
+        description: "character key in story/series_bible.json (mira / baba / jugnu / chhaya)"
+        default: "mira"
+      steps:
+        description: "training steps (400 = about 1 hour on Kaggle's free GPU)"
+        default: "400"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-story
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      CHARACTER: ${{ github.event.inputs.character || 'mira' }}
+      STEPS: ${{ github.event.inputs.steps || '400' }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle six
+
+      - name: Configure Kaggle API
+        shell: bash
+        run: |
+          set -euo pipefail
+          USERNAME=$(printf '%s' "$KAGGLE_USERNAME" | tr -d ' \r\n"')
+          TOKEN=$(printf '%s' "$KAGGLE_TOKEN" | tr -d ' \r\n"')
+          [[ -n "$USERNAME" && -n "$TOKEN" ]] || { echo 'Kaggle username/token empty'; exit 1; }
+          mkdir -p "$HOME/.kaggle"
+          echo "KAGGLE_USERNAME=$USERNAME" >> "$GITHUB_ENV"
+          if [[ "$TOKEN" == KGAT_* ]]; then
+            printf '%s' "$TOKEN" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+          else
+            printf '{"username":"%s","key":"%s"}' "$USERNAME" "$TOKEN" > "$HOME/.kaggle/kaggle.json"; chmod 600 "$HOME/.kaggle/kaggle.json"
+            echo "KAGGLE_KEY=$TOKEN" >> "$GITHUB_ENV"
+          fi
+
+      - name: Upload the reference pictures as a private Kaggle dataset
+        shell: bash
+        run: |
+          REFS="story/lora_refs/$CHARACTER"
+          mkdir -p ds_refs
+          n=0
+          for f in "$REFS"/*.png "$REFS"/*.jpg "$REFS"/*.jpeg; do
+            if [ -f "$f" ]; then cp "$f" ds_refs/; n=$((n+1)); fi
+          done
+          echo "$n reference pictures for $CHARACTER"
+          if [ "$n" -gt 0 ]; then
+            bash tools/kaggle_push_dataset.sh ds_refs "lora-refs-$CHARACTER" "LoRA refs $CHARACTER"
+            echo "HAVE_REFS=true" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No pictures in $REFS - the LoRA will be trained on pictures the model draws itself (weaker consistency). Copy 8-20 of your best scene images into $REFS and run again."
+          fi
+
+      - name: Put the character into the training script
+        run: |
+          python - <<'PY'
+          import json, os
+          bible = json.load(open("story/series_bible.json", encoding="utf-8"))
+          ch = os.environ["CHARACTER"]
+          cfg = bible.get("lora", {}).get(ch)
+          assert ch in bible["characters"] and cfg, f"{ch} is not in series_bible.json (characters + lora)"
+          p = "story/kaggle_lora/train_character_lora.py"
+          code = open(p, encoding="utf-8").read()
+          for key, val in (("__CHAR_KEY__", ch), ("__CHAR_DESC__", bible["characters"][ch]), ("__STYLE__", bible["style"]),
+                           ("__NEGATIVE__", bible["negative"]), ("__TRIGGER__", cfg["trigger"]),
+                           ("__STEPS__", os.environ["STEPS"]), ("__HAVE_REFS__", "1" if os.environ.get("HAVE_REFS") == "true" else "0")):
+              code = code.replace(key, val)
+          open(p, "w", encoding="utf-8").write(code)
+          meta = json.load(open("story/kaggle_lora/kernel-metadata.json", encoding="utf-8"))
+          if os.environ.get("HAVE_REFS") == "true":
+              meta["dataset_sources"] = ["KAGGLE_USER/lora-refs-" + ch]
+          json.dump(meta, open("story/kaggle_lora/kernel-metadata.json", "w", encoding="utf-8"), indent=2)
+          PY
+          sed -i "s/KAGGLE_USER/${KAGGLE_USERNAME}/g" story/kaggle_lora/kernel-metadata.json
+
+      - name: Push training notebook to Kaggle
+        run: kaggle kernels push -p story/kaggle_lora
+
+      - name: Wait for Kaggle to finish
+        run: |
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-character-lora"
+          for i in $(seq 1 340); do
+            out=$(kaggle kernels status "$SLUG" 2>&1 || true)
+            echo "[$i] $out"
+            st=$(echo "$out" | grep -oi 'status "[^"]*"' | tr 'A-Z' 'a-z' || true)
+            case "$st" in
+              *complete*) echo "Kaggle finished"; exit 0 ;;
+              *error*|*cancel*) echo "Kaggle run failed"; exit 1 ;;
+            esac
+            sleep 60
+          done
+          echo "Timed out waiting for Kaggle"; exit 1
+
+      - name: Download Kaggle output and log
+        if: always()
+        run: |
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-character-lora"
+          kaggle kernels output "$SLUG" -p lora_out || true
+          ls -la lora_out | head -30 || true
+          echo "===== LAST LINES OF KAGGLE LOG ====="
+          tail -n 60 lora_out/*.log 2>/dev/null || true
+
+      - name: Add the LoRA to the characters dataset
+        run: |
+          test -f "lora_out/$CHARACTER.safetensors" || { echo "No $CHARACTER.safetensors in the Kaggle output"; exit 1; }
+          mkdir -p lora_ds
+          kaggle datasets download -d "${KAGGLE_USERNAME}/story-characters-lora" -p lora_ds --unzip || echo "no earlier dataset (first LoRA)"
+          cp "lora_out/$CHARACTER.safetensors" lora_ds/
+          ls -la lora_ds
+          bash tools/kaggle_push_dataset.sh lora_ds story-characters-lora "Story Characters LoRA"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lora-${{ env.CHARACTER }}
+          path: |
+            lora_out/*.safetensors
+            lora_out/test_*.png

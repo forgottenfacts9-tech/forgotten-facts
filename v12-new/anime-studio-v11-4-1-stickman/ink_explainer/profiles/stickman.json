@@ -1,0 +1,18 @@
+{
+  "workflow_id": "workflow_01_stickman",
+  "display_name": "Workflow 01 — Stickman Style",
+  "reference_image": "../references/workflow_01_stickman_master.png",
+  "style_lock": true,
+  "visual_style": {
+    "head": "large clean white circular head",
+    "face": "tiny black dot eyes, minimal black mouth and eyebrows",
+    "body": "small simple torso, thin black stick-like arms and legs, simple hands and feet",
+    "clothing": "tan and brown primitive tunic, ragged hem, dark belt or strap",
+    "outline": "consistent hand-drawn black outline",
+    "render": "minimalist flat 2D cartoon, warm illustrated prehistoric backgrounds",
+    "palette": ["#F7F1E5", "#D6A36A", "#8B5E3C", "#252525", "#FFFFFF"]
+  },
+  "identity_invariants": ["head_shape", "face_style", "limb_thickness", "body_proportions", "clothing_design", "outline_weight", "palette"],
+  "allowed_variations": ["pose", "expression", "action", "camera_angle", "contextual_props"],
+  "characters": ["main_human", "ancient_human", "cave_man", "hunter", "old_man", "boy", "girl", "dangerous_animal"]
+}

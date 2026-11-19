@@ -1,0 +1,365 @@
+{
+  "title": "पहिया कैसे बना?",
+  "description": "पहिये के आविष्कार की 45 सेकंड की सरल कहानी।",
+  "tags": [
+    "इतिहास",
+    "आविष्कार",
+    "पहिया",
+    "शॉर्ट्स"
+  ],
+  "language": "hi-IN",
+  "style": "History Parchment",
+  "target_duration_minutes": 1,
+  "actors": [
+    {
+      "id": "hero",
+      "x": 690,
+      "color": "#252525",
+      "characterType": "ancient_human"
+    },
+    {
+      "id": "guide",
+      "x": 1280,
+      "color": "#315b8a",
+      "characterType": "modern_narrator"
+    }
+  ],
+  "scenes": [
+    {
+      "narration": "आज के सफ़र की शुरुआत एक सवाल से: पहिया आख़िर कब और कैसे बना?",
+      "caption": "पहिया कब बना?",
+      "environment": "plain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 3.5
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 2.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 3.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.5
+          }
+        ]
+      },
+      "music": "mystery"
+    },
+    {
+      "narration": "शुरू में लोग भारी सामान कंधों पर उठाते या ज़मीन पर घसीटते थे, और इसमें बहुत मेहनत लगती थी।",
+      "caption": "भारी बोझ, भारी मेहनत",
+      "environment": "plain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "sad",
+          "dur": 3.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "sad",
+            "dur": 3.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery"
+    },
+    {
+      "narration": "फिर किसी ने देखा कि गोल लट्ठों पर रखकर भारी चीज़ें आसानी से लुढ़कायी जा सकती हैं।",
+      "caption": "गोल लट्ठे",
+      "environment": "prehistoric_forest",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 3.0
+        },
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 4.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 3.0
+          },
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 4.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 3.0
+          }
+        ]
+      },
+      "music": "mystery"
+    },
+    {
+      "narration": "माना जाता है कि लगभग पाँच हज़ार साल पहले मेसोपोटामिया में पहिये गाड़ियों में लगने लगे।",
+      "caption": "लगभग 5000 साल पहले",
+      "environment": "desert",
+      "camera": "pan-right",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 3.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 4.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 3.0
+          }
+        ]
+      },
+      "music": "mystery"
+    },
+    {
+      "narration": "पहले पहिये लकड़ी के ठोस तख़्तों से बनते थे और बैल इन्हें खींचते थे।",
+      "caption": "ठोस लकड़ी के पहिये",
+      "environment": "ancient_village",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 4.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 2.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery"
+    },
+    {
+      "narration": "बाद में तीलियों वाले हल्के पहिये आए, और रथ तेज़ दौड़ने लगे।",
+      "caption": "तीलियों वाले हल्के पहिये",
+      "environment": "plain",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "run",
+          "dur": 3.0
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 2.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "run",
+            "dur": 3.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 2.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 2.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 2.5
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "whoosh",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery"
+    },
+    {
+      "narration": "आज साइकिल से हवाई जहाज़ तक, वही पुराना विचार हमें आगे बढ़ा रहा है।",
+      "caption": "पहिये ने दुनिया चलायी",
+      "environment": "city",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 3.0
+        },
+        {
+          "action": "mocap",
+          "clip": "wave",
+          "dur": 3.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 3.0
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 3.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 3.0
+          },
+          {
+            "action": "hold",
+            "pose": "laugh",
+            "dur": 3.0
+          }
+        ]
+      },
+      "music": "mystery"
+    }
+  ]
+}

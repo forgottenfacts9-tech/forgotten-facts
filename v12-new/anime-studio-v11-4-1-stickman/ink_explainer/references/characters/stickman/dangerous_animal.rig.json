@@ -1,0 +1,109 @@
+{
+  "character_id": "dangerous_animal",
+  "style": "stickman",
+  "sprite": "dangerous_animal.png",
+  "identity_lock": {
+    "master_sheet_is_source_of_truth": true,
+    "diffusion_regeneration_for_character": false,
+    "preserve_source_pixels": true
+  },
+  "parts": {
+    "torso": {
+      "polygon": [
+        [
+          0.18,
+          0.25
+        ],
+        [
+          0.83,
+          0.22
+        ],
+        [
+          0.96,
+          0.65
+        ],
+        [
+          0.25,
+          0.82
+        ]
+      ],
+      "pivot": [
+        0.52,
+        0.52
+      ]
+    },
+    "head": {
+      "polygon": [
+        [
+          0.65,
+          0.05
+        ],
+        [
+          0.98,
+          0.05
+        ],
+        [
+          1,
+          0.48
+        ],
+        [
+          0.68,
+          0.48
+        ]
+      ],
+      "pivot": [
+        0.78,
+        0.32
+      ]
+    },
+    "left_thigh": {
+      "polygon": [
+        [
+          0.2,
+          0.58
+        ],
+        [
+          0.48,
+          0.6
+        ],
+        [
+          0.48,
+          0.95
+        ],
+        [
+          0.18,
+          0.95
+        ]
+      ],
+      "pivot": [
+        0.32,
+        0.64
+      ]
+    },
+    "right_thigh": {
+      "polygon": [
+        [
+          0.55,
+          0.55
+        ],
+        [
+          0.82,
+          0.58
+        ],
+        [
+          0.9,
+          0.95
+        ],
+        [
+          0.62,
+          0.95
+        ]
+      ],
+      "pivot": [
+        0.68,
+        0.62
+      ]
+    }
+  },
+  "note": "Polygons are starter segmentation guides. Inspect/tune per-character polygons for production-quality joint seams."
+}

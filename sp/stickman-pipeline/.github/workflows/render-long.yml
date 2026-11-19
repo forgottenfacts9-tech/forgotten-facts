@@ -1,0 +1,23 @@
+name: Render LONG video (7-10 min)
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Where to render: kaggle (default, generates AI backgrounds) or github (vector backgrounds)"
+        required: true
+        default: kaggle
+        type: choice
+        options: [github, kaggle]
+  push:
+    paths: ['scripts/long.json']
+concurrency:
+  group: render-long
+  cancel-in-progress: false
+jobs:
+  long:
+    uses: ./.github/workflows/render-core.yml
+    with:
+      profile: long
+      max-minutes: 240
+      runner: ${{ inputs.runner || 'kaggle' }}
+    secrets: inherit

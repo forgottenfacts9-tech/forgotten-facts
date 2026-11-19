@@ -1,0 +1,11 @@
+# V8 — Hindi, Short + Long profiles
+
+- Two render profiles (`config/profiles.json`): `short` 30–60 s and `long` 7–10 min. One script and one duration window per profile.
+- New scripts: `scripts/short.json` (पहिया कैसे बना?, ~43 s est.) and `scripts/long.json` (पहले शहर कैसे बने?, ~8.5 min est.). Historical dates in them are approximate; fact-check before publishing.
+- Two GitHub workflows plus one reusable workflow; each runs the offline tests first, renders on its own Kaggle kernel, and uploads the output (and the log, even on failure).
+- Early gate: the real narration length is checked before the browser render.
+- Fixes: notebook stops on any failed step (previously a failed `!` command was ignored); project is cloned to `/tmp` so Kaggle output contains only deliverables; placeholder audio no longer overwrites your own files; `generate_story.py` no longer defaults to overwriting its input; GSAP CDN pinned to 3.12.5; `lang="hi"`; thumbnail warns if Pillow lacks libraqm (Devanagari shaping).
+- No `git clone` on Kaggle: the workflow bundles the project (~1 MB zip, base64) inside the pushed notebook, so a private repo works. Auth accepts a new `KGAT_` API token (`KAGGLE_API_TOKEN`) or the legacy `KAGGLE_KEY`.
+- Workflow input `runner`: `github` (default; renders on the Actions machine, no Kaggle secrets needed) or `kaggle`. Shared logic lives in `render-core.yml`. The renderer now prints per-stage timings and render frames/s.
+- Hotfix after the first real run: HyperFrames needs Node.js >= 22 (workflow and Kaggle notebook now install 22; the renderer fails fast if Node is older). Real Hindi TTS pace measured at ~2.05 words/s (106 words = 52 s), so the estimator constant moved from 2.45 to 2.05 and the long script was trimmed to 29 scenes / 1,063 words (~8.6 min).
+- Fix from the first Chromium render: `T.setPoseAt is not a function` (animation-director called a helper that was never written; hold/pose beats now use a short seek-safe morph and remember the pose across scenes). Scene background switches and camera moves used the global `gsap.to`, which ignores the start time, so they are now placed on the timeline (`tl.to`). First scene starts visible; #camera has an initial transform. Added browser-free regression tests.

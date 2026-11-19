@@ -1,0 +1,38 @@
+{
+  "id": "demo_motion",
+  "format": "long",
+  "language": "bn",
+  "title": "V11.4 মুভমেন্ট ডেমো",
+  "title_en": "V11.4 Motion Demo (Stickman)",
+  "thumb_text": "WAIT WHAT?!",
+  "description": "এন্ট্রি/এক্সিট, squash-stretch, পাঞ্চ জুম, parallax আর স্টিকার পপ-আপের ডেমো।",
+  "tags": ["stickman", "demo"],
+  "seed": 4,
+  "music": true,
+  "narrator": {"gender": "male", "rate": "-2%"},
+  "characters": {
+    "ugo": {"hair": "messy", "hair_color": "#5a3a22", "outfit": "fur", "outfit_color": "#8b5a2b", "gender": "male"},
+    "lala": {"hair": "bun", "hair_color": "#3b2a1c", "outfit": "dress", "outfit_color": "#d9548a", "gender": "female", "pitch": "+3Hz"}
+  },
+  "scenes": [
+    {"bg": "field", "time": "day", "mood": "wonder", "popup": "HERE WE GO!", "popup_at": 0.9, "sfx": "whoosh",
+     "narration": "একদিন উগো মাঠের মধ্যে হেঁটে ঢুকল, আর পেছন পেছন লালা হঠাৎ করে উদয় হলো।",
+     "stickers": [{"kind": "exclaim", "over": "ugo", "at": 1.6, "dur": 1.4}],
+     "chars": [{"name": "ugo", "x": 0.38, "enter": "left", "enter_dur": 1.0, "emotion": "happy"},
+               {"name": "lala", "x": 0.68, "enter": "pop", "enter_at": 1.2, "emotion": "surprised", "face": "left"}]},
+    {"bg": "forest", "time": "sunset", "mood": "tense", "camera": "static",
+     "lines": [{"speaker": "ugo", "text": "লালা, তুমি আমার খাবার খেয়ে ফেলেছ?"}, {"speaker": "lala", "text": "না তো, আমি শুধু একটু চেখে দেখেছি!"}],
+     "punch_zoom": {"at": "last_line", "zoom": 1.3, "focus": "lala"},
+     "stickers": [{"kind": "anger", "over": "ugo", "at": 0.5, "dur": 2.0, "anim": "shake"}, {"emoji": "😅", "over": "lala", "at": 3.0, "dur": 1.6, "anim": "bounce"}],
+     "chars": [{"name": "ugo", "x": 0.35, "emotion": "angry"}, {"name": "lala", "x": 0.7, "face": "left", "emotion": "smug"}]},
+    {"bg": "prehistoric", "time": "night", "mood": "calm", "camera": "pan_right", "fx": "sparkle",
+     "narration": "রাতে আগুনের পাশে বসে দুজনেই হাসতে হাসতে শেষ।",
+     "objects": [{"type": "campfire", "x": 0.5}, {"type": "rock", "x": 0.14}],
+     "stickers": [{"kind": "laugh", "over": "lala", "at": 0.8, "dur": 1.8}, {"kind": "heart", "x": 0.5, "y": 0.2, "at": 2.2, "dur": 1.6, "anim": "float"}],
+     "chars": [{"name": "ugo", "x": 0.3, "action": "laugh", "emotion": "happy"}, {"name": "lala", "x": 0.72, "enter": "drop", "enter_at": 0.2, "action": "dance", "face": "left"}]},
+    {"bg": "castle", "time": "dawn", "mood": "warm", "transition": "fade",
+     "narration": "ভোরে উগো খুশিতে লাফাতে লাফাতে চলে গেল। এই ভিডিও ভালো লাগলে সাবস্ক্রাইব করো!",
+     "stickers": [{"kind": "star", "x": 0.5, "y": 0.2, "at": 1.0, "dur": 1.6}],
+     "chars": [{"name": "ugo", "x": 0.45, "action": "jump", "emotion": "happy", "exit": "right", "exit_dur": 0.9}, {"name": "lala", "x": 0.7, "action": "wave", "face": "left"}]}
+  ]
+}

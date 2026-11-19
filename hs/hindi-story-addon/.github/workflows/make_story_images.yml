@@ -1,0 +1,115 @@
+name: Make Story Images (Kaggle)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode id (file story/episodes/<id>.json)"
+        default: "ep01"
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+      EPISODE: ${{ github.event.inputs.episode || 'ep01' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle six
+
+      - name: Configure Kaggle API
+        shell: bash
+        run: |
+          set -euo pipefail
+          USERNAME=$(printf '%s' "$KAGGLE_USERNAME" | tr -d ' \r\n"')
+          TOKEN=$(printf '%s' "$KAGGLE_TOKEN" | tr -d ' \r\n"')
+          [[ -n "$USERNAME" && -n "$TOKEN" ]] || { echo 'Kaggle username/token empty'; exit 1; }
+          mkdir -p "$HOME/.kaggle"
+          echo "KAGGLE_USERNAME=$USERNAME" >> "$GITHUB_ENV"
+          if [[ "$TOKEN" == KGAT_* ]]; then
+            echo "token style: NEW (KGAT_)"
+            printf '%s' "$TOKEN" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+            export KAGGLE_API_TOKEN="$TOKEN"
+          else
+            echo "token style: LEGACY key"
+            printf '{"username":"%s","key":"%s"}' "$USERNAME" "$TOKEN" > "$HOME/.kaggle/kaggle.json"
+            chmod 600 "$HOME/.kaggle/kaggle.json"
+            echo "KAGGLE_KEY=$TOKEN" >> "$GITHUB_ENV"
+            export KAGGLE_USERNAME="$USERNAME" KAGGLE_KEY="$TOKEN"
+          fi
+          kaggle --version
+          echo "--- auth test ---"
+          kaggle datasets list --mine 2>&1 | head -3 || true
+
+      - name: Put this episode's prompts into the Kaggle script
+        run: |
+          python - <<'PY'
+          import json, os
+          bible = json.load(open("story/series_bible.json", encoding="utf-8"))
+          ep = json.load(open(f"story/episodes/{os.environ['EPISODE']}.json", encoding="utf-8"))
+          scenes = []
+          for i, sc in enumerate(ep["scenes"], 1):
+              chars = [bible["characters"][c] for c in sc.get("characters", []) if c in bible["characters"]]
+              prompt = ", ".join([bible["style"]] + chars + [sc["image_prompt"], "vertical composition, full scene"])
+              scenes.append({"idx": i, "prompt": prompt})
+          p = "story/kaggle/make_story_images.py"
+          code = open(p, encoding="utf-8").read()
+          code = code.replace("__SCENES_JSON__", json.dumps(scenes, ensure_ascii=True))
+          code = code.replace("__NEGATIVE__", bible["negative"])
+          code = code.replace("__SEED__", str(ep.get("seed", 1)))
+          open(p, "w", encoding="utf-8").write(code)
+          print(len(scenes), "scene prompts written")
+          PY
+          sed -i "s/KAGGLE_USER/${KAGGLE_USERNAME}/g" story/kaggle/kernel-metadata.json
+
+      - name: Push notebook to Kaggle
+        run: kaggle kernels push -p story/kaggle
+
+      - name: Wait for Kaggle to finish
+        run: |
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-story-images"
+          for i in $(seq 1 110); do
+            out=$(kaggle kernels status "$SLUG" 2>&1 || true)
+            echo "[$i] $out"
+            st=$(echo "$out" | grep -oi 'status "[^"]*"' | tr 'A-Z' 'a-z' || true)
+            case "$st" in
+              *complete*) echo "Kaggle finished"; exit 0 ;;
+              *error*|*cancel*) echo "Kaggle run failed"; exit 1 ;;
+            esac
+            sleep 60
+          done
+          echo "Timed out waiting for Kaggle"; exit 1
+
+      - name: Download output and log
+        if: always()
+        run: |
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-story-images"
+          kaggle kernels output "$SLUG" -p kaggle_out_story || true
+          ls -R kaggle_out_story | head -40 || true
+          echo "===== LAST LINES OF KAGGLE LOG ====="
+          tail -n 60 kaggle_out_story/*.log 2>/dev/null || true
+
+      - name: Save images to repo
+        run: |
+          DEST="story/episodes/${EPISODE}/images"
+          mkdir -p "$DEST"
+          find kaggle_out_story -name "scene_*.png" -exec cp {} "$DEST/" \; 2>/dev/null || true
+          ls -la "$DEST"
+          git checkout -- story/kaggle 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git diff --staged --quiet || (git commit -m "Add images for ${EPISODE}" && git push)

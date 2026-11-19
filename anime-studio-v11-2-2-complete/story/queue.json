@@ -1,0 +1,12 @@
+{
+  "_help": "Weekly auto-runner. enabled=false -> nothing runs by itself. upload=false -> only a video file (Artifacts); upload=true -> private YouTube upload. Add episode ids in the order they should be made; story/<kind>/<id>.json must exist.",
+  "enabled": false,
+  "upload": false,
+  "privacy": "private",
+  "teaser": {
+    "episodes": [
+      "t01"
+    ],
+    "dispatched": []
+  }
+}

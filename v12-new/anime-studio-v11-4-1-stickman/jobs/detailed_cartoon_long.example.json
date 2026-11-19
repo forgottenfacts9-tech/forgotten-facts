@@ -1,0 +1,8 @@
+{
+  "style": "detailed_cartoon",
+  "format": "long",
+  "scenes": [
+    {"id": "s01", "character": "modern_narrator", "prompt": "The narrator introduces the mystery of how early humans learned to control fire"},
+    {"id": "s02", "character": "hunter", "prompt": "A prehistoric hunter studies a small flame beside a cave entrance"}
+  ]
+}

@@ -1,0 +1,176 @@
+name: V32 - Seamless Loop Kaggle GPU to YouTube Private
+
+on:
+  schedule:
+    # 00:00 Asia/Kolkata = 18:30 UTC. Leave time for the GPU render before 05:00.
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      clips_per_image:
+        description: "Kaggle clips per source image (1 recommended for first test)"
+        required: true
+        default: "1"
+      steps:
+        description: "LTX inference steps (8 for smoke test; 24+ for better quality)"
+        required: true
+        default: "8"
+      dry_run:
+        description: "true = render/QC only, no YouTube upload"
+        required: true
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lovely-loops-v32-end-to-end
+  cancel-in-progress: false
+
+jobs:
+  render-qc-upload:
+    if: ${{ github.event_name != 'schedule' || vars.KAGGLE_DAILY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+      KAGGLE_DATASET_SLUG: ${{ vars.KAGGLE_IMAGE_DATASET }}
+      CLIPS_PER_IMAGE: ${{ github.event.inputs.clips_per_image || '1' }}
+      STEPS: ${{ github.event.inputs.steps || '24' }}
+      DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || github.event.inputs.dry_run || 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "$KAGGLE_USERNAME" ]] || { echo 'Missing KAGGLE_USERNAME secret'; exit 1; }
+          [[ -n "$KAGGLE_TOKEN" ]] || { echo 'Missing KAGGLE_API_TOKEN or KAGGLE_KEY secret'; exit 1; }
+          [[ "$KAGGLE_DATASET_SLUG" =~ ^[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$ ]] || { echo 'Set KAGGLE_IMAGE_DATASET variable'; exit 1; }
+          [[ "$CLIPS_PER_IMAGE" =~ ^[1-3]$ ]] || { echo 'clips_per_image must be 1-3'; exit 1; }
+          [[ "$STEPS" =~ ^([8-9]|[1-3][0-9]|40)$ ]] || { echo 'steps must be 8-40'; exit 1; }
+      - name: Install tools and dependencies
+        run: |
+          python -m pip install --upgrade kaggle google-api-python-client google-auth google-auth-httplib2 pillow
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Configure Kaggle API
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_TOKEN" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_TOKEN" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_TOKEN']},open(p,'w'))
+          os.chmod(p,0o600)
+          PY
+          fi
+          kaggle --version
+      - name: Launch Kaggle GPU kernel
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os
+          p='kaggle_clips/kernel-metadata.json'
+          d=json.load(open(p)); d['id']=os.environ['KAGGLE_USERNAME']+'/lovely-loops-clip-maker'
+          d['dataset_sources']=[os.environ['KAGGLE_DATASET_SLUG']]
+          json.dump(d,open(p,'w'),indent=2)
+          # Kaggle kernel does not inherit GitHub Actions environment variables.
+          script='kaggle_clips/make_clips.py'
+          code=open(script,encoding='utf-8').read()
+          import re
+          code=re.sub(r'^CLIPS_PER_IMAGE = .*$', f'CLIPS_PER_IMAGE = {int(os.environ["CLIPS_PER_IMAGE"])}', code, flags=re.M)
+          code=re.sub(r'^STEPS = .*$', f'STEPS = {int(os.environ["STEPS"])}', code, flags=re.M)
+          code=re.sub(r'^MAX_IMAGES = .*$', 'MAX_IMAGES = 1', code, flags=re.M)
+          open(script,'w',encoding='utf-8').write(code)
+          PY
+          kaggle kernels push -p kaggle_clips
+      - name: Wait for Kaggle GPU job
+        shell: bash
+        run: |
+          set -euo pipefail
+          SLUG="${KAGGLE_USERNAME}/lovely-loops-clip-maker"
+          for i in $(seq 1 150); do
+            out="$(kaggle kernels status "$SLUG" 2>&1 || true)"
+            echo "Poll $i: $out"
+            lower="$(printf '%s' "$out" | tr '[:upper:]' '[:lower:]')"
+            if echo "$lower" | grep -Eq 'complete|kernelworkerstatus\.complete'; then exit 0; fi
+            if echo "$lower" | grep -Eq 'error|cancel|fail'; then exit 1; fi
+            sleep 60
+          done
+          echo 'Kaggle timeout after 150 minutes'; exit 1
+      - name: Download Kaggle outputs
+        run: |
+          mkdir -p kaggle_out
+          kaggle kernels output "${KAGGLE_USERNAME}/lovely-loops-clip-maker" -p kaggle_out
+          find kaggle_out -type f -maxdepth 4 -printf '%p %s bytes\n'
+          find kaggle_out -type f -iname '*.mp4' | head -1 | grep .
+      - name: Build cyclic 7-second loop, seam QC and vertical MP4
+        run: |
+          set -euo pipefail
+          INPUT="$(find kaggle_out -type f -iname '*.mp4' | sort | head -1)"
+          python v32_loop_master.py --input "$INPUT" --output work/v32_final.mp4 --thumbnail work/v32_thumbnail.jpg --overlap-frames 18 --max-seam-mae 24 --max-seam-ratio 2.5
+      - name: Wait until 05:00 India time (only if variable WAIT_UNTIL_5AM=true)
+        if: ${{ github.event_name == 'schedule' && vars.WAIT_UNTIL_5AM == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOW=$(TZ=Asia/Kolkata date +%s)
+          TARGET=$(TZ=Asia/Kolkata date -d 'today 05:00' +%s)
+          if (( NOW < TARGET )); then
+            WAIT=$((TARGET-NOW))
+            echo "Waiting ${WAIT}s until 05:00 Asia/Kolkata before upload."
+            sleep "$WAIT"
+          else
+            echo "Render completed after 05:00 Asia/Kolkata; uploading immediately."
+          fi
+      - name: Upload to YouTube as Private
+        if: ${{ env.DRY_RUN == 'false' }}
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          UPLOAD_REPORT_PATH: work/v32_upload.json
+        run: python v30/upload_private.py work/v32_final.mp4
+      - name: Return final video and reports to GitHub
+        if: ${{ always() && hashFiles('work/v32_final.mp4') != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DAY="$(date -u +%Y-%m-%d)"
+          mkdir -p "clips/v32-daily/$DAY"
+          cp work/v32_final.mp4 "clips/v32-daily/$DAY/"
+          cp work/v32_thumbnail.jpg work/v32_loop_qc.json "clips/v32-daily/$DAY/"
+          [[ ! -f work/v32_upload.json ]] || cp work/v32_upload.json "clips/v32-daily/$DAY/"
+          # Do not commit large binaries (>90 MB); the artifact remains available.
+          find "clips/v32-daily/$DAY" -type f -size +90M -delete
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "clips/v32-daily/$DAY"
+          if ! git diff --cached --quiet; then
+            git commit -m "V32: daily seamless-loop render $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+      - name: Save video, thumbnail, QC and logs as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lovely-loops-v32-${{ github.run_id }}
+          path: |
+            kaggle_out/**
+            work/v32_final.mp4
+            work/v32_thumbnail.jpg
+            work/v32_loop_qc.json
+            work/v32_upload.json
+          if-no-files-found: ignore
+          retention-days: 7

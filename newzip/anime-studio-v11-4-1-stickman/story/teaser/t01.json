@@ -1,0 +1,251 @@
+{
+  "id": "t01",
+  "format": "teaser",
+  "title": "Yaadein – Official Indo-Anime Teaser",
+  "description": "An emotional Indo-Anime short film teaser set in Delhi. Makoto Shinkai visual style.",
+  "seed": 4209,
+  "scenes": [
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "cinematic anime establishing wide shot of Lotus Temple Delhi at golden hour sunset, soft pink and peach anime clouds, golden sun flare at temple tip, birds flying",
+      "duration": 5.0,
+      "shot": "establishing",
+      "mood": "wonder",
+      "motion": "clouds slowly drift, sun glare shimmers, camera slowly dollies in",
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "low angle dynamic anime shot looking up at Qutub Minar against glowing peach sunset sky, sandstone carvings, birds gliding, warm lens flare",
+      "duration": 5.0,
+      "shot": "low_angle",
+      "mood": "wonder",
+      "motion": "birds glide across sky, subtle sunlight shaft shift, gentle tilt up",
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "card": true,
+      "text": [
+        "The Sky",
+        "Echoes"
+      ],
+      "duration": 5.0,
+      "mood": "calm",
+      "tint": [
+        255,
+        210,
+        110
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "elevated modern Indian metro station platform, silver train arriving with headlights glowing, Indian commuters standing behind yellow tactile line, blue summer sky",
+      "duration": 4.5,
+      "shot": "medium",
+      "mood": "calm",
+      "motion": "metro train glides smoothly into platform, commuters wait",
+      "sfx": [
+        "hum"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "close-up macro anime shot of sneakers stepping onto bright yellow tactile tiles of metro platform as automatic glass doors slide open",
+      "duration": 3.5,
+      "shot": "detail",
+      "mood": "calm",
+      "motion": "doors slide open, foot adjusts position, floor reflections"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "interior of modern metro coach, black triangular hand grab handles hanging from bar, sunlight streaming through windows, boy hand reaches up and grips handle tightly",
+      "duration": 4.5,
+      "shot": "close",
+      "mood": "calm",
+      "motion": "hand firmly grips hanging strap, train gentle sway"
+    },
+    {
+      "card": true,
+      "text": [
+        "A Film by",
+        "ANIME STUDIO"
+      ],
+      "duration": 3.5,
+      "mood": "calm"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "rainy dusk scene under concrete flyover in Delhi, Indian street stalls in background, foreground cutting tea glass on wooden bench, Kabir holding umbrella looking into misty street",
+      "duration": 5.5,
+      "shot": "wide",
+      "mood": "sad",
+      "motion": "heavy rain falling, car headlights reflected on wet road, steam rising from tea cup",
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "extreme close-up of Kabir feet wearing chappals stepping into a clean puddle on wet road, circular ripples expanding, car headlights bokeh reflection in water",
+      "duration": 3.5,
+      "shot": "detail",
+      "mood": "sad",
+      "motion": "water ripples expand smoothly, rain drops splash into puddle",
+      "sfx": [
+        "footsteps"
+      ]
+    },
+    {
+      "card": true,
+      "text": [
+        "Sometimes, memories don't fade away."
+      ],
+      "duration": 4.5,
+      "mood": "sad"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "wide shot under concrete flyover, Kabir running desperately through pouring rain into misty road, backpack bouncing, water splashing with each stride, streetlights glowing",
+      "duration": 4.5,
+      "shot": "tracking",
+      "mood": "action",
+      "motion": "boy sprints forward into rain, camera tracks behind, water splashes dynamically",
+      "sfx": [
+        "whoosh"
+      ]
+    },
+    {
+      "card": true,
+      "text": [
+        "Even after the storm... something beautiful remains."
+      ],
+      "duration": 4.5,
+      "mood": "hopeful"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "sunny cobblestone street after rain, cute Indian brown street dog sleeping peacefully on warm stones, suddenly opening eyes and looking up towards bright ethereal sunlight",
+      "duration": 5.0,
+      "shot": "medium",
+      "mood": "warm",
+      "motion": "dog opens eyes, perks ears up, sunlight particles float in air",
+      "sfx": [
+        "rustle"
+      ]
+    },
+    {
+      "card": true,
+      "text": [
+        "When the light returns... what will you remember?"
+      ],
+      "duration": 4.5,
+      "mood": "wonder"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "sunlit anime bedroom interior, soft morning light streaming through window, Kabir standing in room, picking up a modern smartphone from wooden desk",
+      "duration": 4.5,
+      "shot": "medium",
+      "mood": "calm",
+      "motion": "hand picks up phone, gentle sunbeams through curtain"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "point of view close up shot of a smartphone screen showing notification center with Hindi and English notifications, warm sunlight falling across fingers",
+      "duration": 4.5,
+      "shot": "insert",
+      "mood": "calm",
+      "motion": "subtle finger swipe, screen light reflecting on hand"
+    },
+    {
+      "card": true,
+      "text": [
+        "What if one spark could change everything?"
+      ],
+      "duration": 4.5,
+      "mood": "wonder"
+    },
+    {
+      "speaker": "kabir",
+      "characters": [
+        "kabir"
+      ],
+      "narration": "हूँ? ये क्या है?",
+      "image_prompt": "Kabir looking down at desk with wide bewildered eyes, soft golden reflection on face, curious and startled expression",
+      "duration": 3.0,
+      "shot": "close",
+      "mood": "wonder",
+      "motion": "boy leans in slightly, eyes blinking in disbelief"
+    },
+    {
+      "speaker": "narrator",
+      "characters": [],
+      "image_prompt": "old vintage rustic brass kerosene hurricane lantern sitting on wooden desk, glowing with bright supernatural golden flame inside, floating golden embers rising into air",
+      "duration": 4.0,
+      "shot": "close",
+      "mood": "wonder",
+      "motion": "flame pulses with intense magical light, golden sparks swirl around glass",
+      "sfx": [
+        "sparkle"
+      ]
+    },
+    {
+      "speaker": "kabir",
+      "characters": [
+        "kabir"
+      ],
+      "narration": "हैं?! क्या?!",
+      "image_prompt": "extreme dramatic anime reaction shot, lantern violently bursts into blinding radial beams of golden energy shockwave, Kabir falling backward in shock and terror, glowing aura",
+      "duration": 4.0,
+      "shot": "close",
+      "mood": "action",
+      "motion": "blinding radial light beams explode outwards, boy recoils violently, room shakes",
+      "sfx": [
+        "thunder_rumble"
+      ]
+    },
+    {
+      "speaker": "narrator",
+      "characters": [
+        "kabir"
+      ],
+      "image_prompt": "Kabir holding glowing vintage lantern up in air as countless fiery golden orbs and embers swarm around bedroom in vortex, eyes wide in awe and shock, blinding white glow rising",
+      "duration": 5.5,
+      "shot": "medium",
+      "mood": "wonder",
+      "motion": "camera rapidly spirals around Kabir, golden fireflies swirl rapidly, room engulfed in white flash",
+      "sfx": [
+        "sparkle"
+      ]
+    },
+    {
+      "card": true,
+      "text": [
+        "COMING SOON"
+      ],
+      "duration": 4.0,
+      "mood": "calm"
+    }
+  ]
+}

@@ -1,0 +1,2456 @@
+{
+  "title": "पहले शहर कैसे बने? खेती से सिंधु घाटी तक",
+  "description": "घुमंतू जीवन से खेती, गाँव, लेखन और सिंधु घाटी के योजनाबद्ध शहरों तक — पहले शहरों के बनने की सरल व्याख्या। तथ्यों के साल अनुमानित हैं।",
+  "tags": [
+    "इतिहास",
+    "पहले शहर",
+    "सिंधु घाटी",
+    "मेसोपोटामिया",
+    "मानव सभ्यता",
+    "खेती"
+  ],
+  "language": "hi-IN",
+  "style": "History Parchment",
+  "target_duration_minutes": 8,
+  "actors": [
+    {
+      "id": "hero",
+      "x": 690,
+      "color": "#252525",
+      "characterType": "ancient_human"
+    },
+    {
+      "id": "guide",
+      "x": 1280,
+      "color": "#315b8a",
+      "characterType": "modern_narrator"
+    }
+  ],
+  "scenes": [
+    {
+      "narration": "सोचिए, आज आप जिस शहर या गाँव में रहते हैं, वह हमेशा से ऐसा नहीं था। हज़ारों साल पहले न सड़कें थीं, न पक्के घर, न बाज़ार। तो फिर पहला शहर कैसे बना? चलिए, पूरी कहानी शुरू से समझते हैं।",
+      "caption": "पहला शहर कैसे बना?",
+      "environment": "plain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 6.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 6.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 6.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 6.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 7.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "visual_prompt": "A broad fertile river valley at sunrise with a small cluster of ancient mud-brick homes in the distance, fields and a winding stream; visual introduction to the first city; no people.",
+      "habitation": "early_village",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 620,
+            "y": 640,
+            "scale": 0.72
+          },
+          "guide": {
+            "x": 1480,
+            "y": 640,
+            "scale": 0.6624
+          }
+        }
+      }
+    },
+    {
+      "narration": "बहुत पुराने समय में इंसान छोटे-छोटे समूहों में रहता था। वे जंगली फल, जड़ें और बीज इकट्ठा करते और जानवरों का शिकार करते थे। जहाँ खाना ख़त्म हो जाता, वे आगे बढ़ जाते थे।",
+      "caption": "घुमंतू जीवन",
+      "environment": "prehistoric_forest",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 3.5
+        },
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 5.5,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.5
+          },
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 5.5,
+            "distance": 82,
+            "direction": "right"
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "tree",
+          "x": 1560,
+          "y": 700
+        }
+      ],
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "Open prehistoric grassland with a small nomadic camp, temporary hide shelters, a distant tree line and winding trails across the plain; empty foreground, no people or animals.",
+      "habitation": "nomadic_camp",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      }
+    },
+    {
+      "narration": "मौसम भी इंसान की परीक्षा लेता था। कभी सूखा पड़ता, कभी कड़ाके की ठंड। जब भोजन कम पड़ता, तो पूरा समूह भूखा रहता। हर दिन का भोजन ढूँढना ही सबसे बड़ी चुनौती थी।",
+      "caption": "हर दिन भोजन की तलाश",
+      "environment": "ice_age",
+      "weather": "snow",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "sad",
+          "dur": 4.0
+        },
+        {
+          "action": "mocap",
+          "clip": "shuffle",
+          "dur": 6.0
+        },
+        {
+          "action": "hold",
+          "pose": "crouch",
+          "dur": 4.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "sad",
+            "dur": 4.0
+          },
+          {
+            "action": "mocap",
+            "clip": "shuffle",
+            "dur": 6.0,
+            "distance": 34,
+            "direction": "left"
+          },
+          {
+            "action": "hold",
+            "pose": "crouch",
+            "dur": 4.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "sad",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "wind",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "tension",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A cold Ice Age valley with snowy mountains, sparse shrubs, scattered edible plants and footprints crossing the snow toward the horizon; pale winter light, no people or animals.",
+      "habitation": "nomadic_shelter",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      }
+    },
+    {
+      "narration": "फिर लगभग बारह हज़ार से दस हज़ार साल पहले, पश्चिम एशिया के उपजाऊ इलाक़ों में एक बड़ा बदलाव शुरू हुआ। लोगों ने ध्यान दिया कि मिट्टी में गिरा हुआ बीज दोबारा पौधा बन जाता है।",
+      "caption": "बीज से पौधा",
+      "environment": "river",
+      "camera": "close",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "crouch",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "shocked",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "crouch",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "shocked",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.0
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "tree",
+          "x": 1000,
+          "y": 740
+        }
+      ],
+      "infographic": {
+        "text": "12,000 से 10,000 साल पहले",
+        "x": 1500,
+        "y": 300
+      },
+      "music": "mystery",
+      "visual_prompt": "A close view of early farmers selecting grain seeds beside a fertile river, wild wheat heads and simple stone tools; no people in the background.",
+      "ai_video": true,
+      "video_prompt": "A close view of early farmers selecting grain seeds beside a fertile river, wild wheat heads and simple stone tools; no people in the background.",
+      "characters": [
+        "hero"
+      ],
+      "habitation": "open_trail",
+      "composition": {
+        "shot": "close_detail",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1270,
+            "y": 640,
+            "scale": 0.82
+          }
+        }
+      }
+    },
+    {
+      "narration": "धीरे-धीरे लोगों ने जान-बूझकर बीज बोना सीखा। गेहूँ और जौ जैसी फ़सलें उगाई जाने लगीं। इसे खेती की शुरुआत कहते हैं, और इसे मानव इतिहास के सबसे बड़े मोड़ों में से एक माना जाता है।",
+      "caption": "खेती की शुरुआत",
+      "environment": "river",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "crouch",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "crouch",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.0
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A fertile ancient river valley with neat crop rows, simple irrigation furrows and green grain fields beside a river; the first cultivated landscape, no people.",
+      "habitation": "early_village",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      }
+    },
+    {
+      "narration": "फ़सल पकने में महीनों लगते हैं, इसलिए किसान खेत छोड़कर दूर नहीं जा सकता था। लोग खेतों के पास ही रहने लगे। इस तरह घुमंतू समूहों की जगह स्थायी गाँव बसने लगे।",
+      "caption": "स्थायी गाँव",
+      "environment": "ancient_village",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 6.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 4.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 4.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 6.0,
+            "distance": 82,
+            "direction": "left"
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 6.0
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A permanent early farming village of mud-brick huts, fenced plots, footpaths and cultivated fields beside a river valley; warm earth colors, no people or animals.",
+      "habitation": "early_village",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "अब मिट्टी, पत्थर और लकड़ी से टिकाऊ घर बनाए जाने लगे। अनाज रखने के लिए मिट्टी के बड़े बर्तन और भंडार बने। पहली बार इंसान के पास आने वाले कल के लिए कुछ बचाकर रखने का साधन था।",
+      "caption": "घर और भंडार",
+      "environment": "ancient_village",
+      "camera": "focus",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "house",
+          "x": 1000,
+          "y": 740
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "Close view of an early village with sturdy mud-brick homes, clay storage jars and a grain storehouse beside cultivated fields; organized settlement, no people.",
+      "habitation": "grain_village",
+      "composition": {
+        "shot": "interior",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1160,
+            "y": 640,
+            "scale": 0.9
+          }
+        }
+      }
+    },
+    {
+      "narration": "इसी दौर की एक मशहूर पुरानी बस्ती है जेरिको, जो जॉर्डन नदी की घाटी में है। पुरातत्वविदों के अनुसार वहाँ दस हज़ार साल से भी पहले से लोग बसे थे, और पत्थर की दीवार के अवशेष भी मिले हैं।",
+      "caption": "जेरिको: एक पुरानी बस्ती",
+      "environment": "ancient_village",
+      "camera": "pan-left",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 7.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 7.0,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "stone",
+          "x": 1000,
+          "y": 780
+        }
+      ],
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "Ancient Jericho settlement with a massive round stone tower, thick stone wall, clustered mud-brick homes and an arid green oasis nearby; no people.",
+      "habitation": "jericho_settlement",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "लेकिन गाँव और शहर में फ़र्क़ है। शहर तब बनता है, जब बहुत सारे लोग एक जगह रहें और सब लोग खेती न करें। कोई बर्तन बनाए, कोई कपड़ा बुने, कोई औज़ार गढ़े और कोई व्यापार करे।",
+      "caption": "गाँव और शहर का फ़र्क़",
+      "environment": "city",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "visual_prompt": "A clear ancient landscape showing a small scattered village in the foreground and a much denser walled city on the horizon, contrasting settlement scale; no people.",
+      "habitation": "early_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 620,
+            "y": 640,
+            "scale": 0.72
+          },
+          "guide": {
+            "x": 1480,
+            "y": 640,
+            "scale": 0.6624
+          }
+        }
+      }
+    },
+    {
+      "narration": "यह तभी संभव हुआ, जब किसान ज़रूरत से ज़्यादा अनाज उगाने लगे। इसे अतिरिक्त उपज कहते हैं। इसी अतिरिक्त अनाज से उन लोगों का पेट भरता था, जो खेत में काम नहीं करते थे।",
+      "caption": "अतिरिक्त उपज",
+      "environment": "ancient_village",
+      "camera": "focus",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.0
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "chart",
+          "x": 1000,
+          "y": 700
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An early farming village with full grain baskets, stacked harvest bundles and large clay granaries beside fields after harvest; abundance and stored surplus, no people.",
+      "habitation": "grain_village",
+      "composition": {
+        "shot": "medium_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 840,
+            "y": 640,
+            "scale": 0.98
+          }
+        }
+      }
+    },
+    {
+      "narration": "इस तरह लोगों के काम अलग-अलग होते गए। कुम्हार, बुनकर, बढ़ई, राजमिस्त्री और व्यापारी जैसे पेशे उभरे। हर कोई अपने काम में माहिर होता गया, और इससे नई चीज़ें और बेहतर औज़ार बनने लगे।",
+      "caption": "अलग-अलग पेशे",
+      "environment": "city",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 4.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 5.5,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 4.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.5
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 5.5
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An ancient town market street with a potter kiln, simple loom, carpenter workbench, brickmaking area and trade stalls arranged along a mud-brick lane; no people or lettering.",
+      "habitation": "early_city",
+      "composition": {
+        "shot": "medium_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 840,
+            "y": 640,
+            "scale": 0.98
+          }
+        }
+      }
+    },
+    {
+      "narration": "सबसे बड़े शुरुआती शहर बड़ी नदियों के किनारे उभरे। दजला और फ़रात के बीच मेसोपोटामिया, नील के किनारे मिस्र और सिंधु के किनारे भारतीय उपमहाद्वीप के पश्चिमी इलाक़े। नदी से पानी, उपजाऊ मिट्टी और आने-जाने का रास्ता मिलता था।",
+      "caption": "नदियों के किनारे",
+      "environment": "river",
+      "camera": "pan-right",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 7.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 7.0,
+            "distance": 82,
+            "direction": "left"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "map",
+          "x": 1000,
+          "y": 700
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A wide view of fertile settlements along a great ancient river, broad floodplain, green banks, distant mud-brick towns and branching waterways; no people.",
+      "habitation": "mesopotamian_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "लेकिन नदी हमेशा मेहरबान नहीं होती थी। बाढ़ आती तो फ़सलें बह जातीं, और सूखा पड़ता तो खेत सूख जाते। इसलिए लोगों ने नहरें और बाँध बनाकर पानी को सँभालना सीखा।",
+      "caption": "नहरें और बाँध",
+      "environment": "river",
+      "weather": "rain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "shocked",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "crouch",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 4.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "shocked",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "crouch",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 4.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "rain",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "tension",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An ancient river floodplain with an earthen canal, low levees and a simple water barrier, wet fields and flood marks showing water control; no people.",
+      "habitation": "early_village",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      }
+    },
+    {
+      "narration": "नहर खोदना अकेले आदमी का काम नहीं था। इसके लिए सैकड़ों लोगों को साथ मिलकर काम करना पड़ता था। कौन कितना काम करेगा और पानी किसे कितना मिलेगा, यह तय करने के लिए नेताओं और नियमों की ज़रूरत पड़ी।",
+      "caption": "मिलकर काम, नियम और नेता",
+      "environment": "river",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "march",
+          "dur": 7.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "march",
+            "dur": 7.0,
+            "distance": 65,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A shared ancient irrigation canal running between fields toward a village meeting plaza, organized paths and simple civic buildings suggesting cooperation and rules; no people.",
+      "habitation": "early_village",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      }
+    },
+    {
+      "narration": "धीरे-धीरे पुजारी, मुखिया और राजा जैसे लोग ताक़तवर होते गए। मंदिर सिर्फ़ पूजा की जगह नहीं थे, बल्कि अनाज के भंडार और हिसाब-किताब के केंद्र भी थे। समाज की संपत्ति का ब्योरा वहीं रखा जाता था।",
+      "caption": "मंदिर और सत्ता",
+      "environment": "city",
+      "camera": "focus",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "house",
+          "x": 1000,
+          "y": 740
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An ancient city center with a large stepped mud-brick temple platform, a palace compound and smaller homes around a broad plaza; no people or writing.",
+      "habitation": "temple_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "मेसोपोटामिया का शहर उरुक इसका बड़ा उदाहरण है। माना जाता है कि लगभग पाँच हज़ार साल पहले उरुक में हज़ारों लोग रहते थे, और उस समय वह दुनिया के सबसे बड़े शहरों में से एक था।",
+      "caption": "उरुक: शुरुआती महानगर",
+      "environment": "city",
+      "camera": "overhead",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 6.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 4.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 6.5,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 4.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 6.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          }
+        ]
+      },
+      "infographic": {
+        "text": "उरुक: हज़ारों लोग",
+        "x": 1500,
+        "y": 300
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "visual_prompt": "A wide bird's-eye illustration of ancient Uruk, dense mud-brick homes, temple platform, narrow streets and the Euphrates plain; no people in the background.",
+      "ai_video": true,
+      "video_prompt": "A wide bird's-eye illustration of ancient Uruk, dense mud-brick homes, temple platform, narrow streets and the Euphrates plain; no people in the background.",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "habitation": "uruk",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 620,
+            "y": 640,
+            "scale": 0.72
+          },
+          "guide": {
+            "x": 1480,
+            "y": 640,
+            "scale": 0.6624
+          }
+        }
+      }
+    },
+    {
+      "narration": "इतने सारे लोगों का हिसाब रखना आसान नहीं था। कितना अनाज आया, किसने कितना उधार लिया, कौन-सा सामान कहाँ गया, यह सब याद रखना असंभव था। इसी ज़रूरत ने लिखने की कला के जन्म में बड़ी भूमिका निभाई।",
+      "caption": "हिसाब रखने की ज़रूरत",
+      "environment": "city",
+      "camera": "close",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 5.0
+        },
+        {
+          "action": "mocap",
+          "clip": "sit",
+          "dur": 6.5
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.0
+          },
+          {
+            "action": "mocap",
+            "clip": "sit",
+            "dur": 6.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An ancient city granary and record room with stacked clay tablets, grain jars, counting tokens and orderly storage shelves, mud-brick walls; no people or readable writing.",
+      "habitation": "record_house",
+      "composition": {
+        "shot": "interior",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1160,
+            "y": 640,
+            "scale": 0.9
+          }
+        }
+      }
+    },
+    {
+      "narration": "सुमेर के लोग गीली मिट्टी की तख़्तियों पर नुकीले सरकंडे से निशान बनाते थे। इन्हीं निशानों से कीलाक्षर लिपि बनी। शुरुआत में इनमें अनाज और भेड़ों की गिनती लिखी जाती थी, कहानियाँ और कविताएँ बाद में आईं।",
+      "caption": "कीलाक्षर लिपि",
+      "environment": "plain",
+      "camera": "focus",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "sit",
+          "dur": 7.0
+        },
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 4.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "sit",
+            "dur": 7.0
+          },
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 4.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "tablet",
+          "x": 1000,
+          "y": 700,
+          "label": "कीलाक्षर"
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A close educational still life of a damp clay tablet marked with simple wedge impressions and a cut reed stylus on a plain ancient work surface; no hands, no readable text.",
+      "habitation": "scribal_room",
+      "composition": {
+        "shot": "close_detail",
+        "habitation_depth": "interior",
+        "actor_positions": {
+          "hero": {
+            "x": 1270,
+            "y": 640,
+            "scale": 0.82
+          }
+        }
+      }
+    },
+    {
+      "narration": "अब बात करते हैं सिंधु घाटी की। लगभग साढ़े चार हज़ार साल पहले हड़प्पा और मोहनजोदड़ो जैसे शहर अपने चरम पर थे। ये दोनों शहर आज पाकिस्तान में हैं, और इनकी योजना देखकर आज भी इंजीनियर हैरान होते हैं।",
+      "caption": "सिंधु घाटी के शहर",
+      "environment": "city",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 7.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ]
+      },
+      "infographic": {
+        "text": "हड़प्पा और मोहनजोदड़ो",
+        "x": 1500,
+        "y": 300
+      },
+      "music": "mystery",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "visual_prompt": "An Indus Valley cityscape inspired by Harappa and Mohenjo-daro, baked-brick buildings, broad streets, distant flat plain and orderly city blocks; no people.",
+      "habitation": "indus_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 620,
+            "y": 640,
+            "scale": 0.72
+          },
+          "guide": {
+            "x": 1480,
+            "y": 640,
+            "scale": 0.6624
+          }
+        }
+      }
+    },
+    {
+      "narration": "इन शहरों की सड़कें अक्सर एक-दूसरे को सीधी रेखा में काटती थीं, जैसे शतरंज की बिसात। घर पक्की ईंटों से बने थे, और ईंटों का आकार लगभग एक जैसा रखा गया था। इतनी एकरूपता बिना योजना के संभव नहीं थी।",
+      "caption": "योजनाबद्ध सड़कें",
+      "environment": "city",
+      "camera": "pan-left",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 7.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 7.5,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 6.0
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 6.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "visual_prompt": "A high-angle view of an Indus Valley city with straight intersecting baked-brick streets, uniform homes and covered drains; no people in the background.",
+      "ai_video": true,
+      "video_prompt": "A high-angle view of an Indus Valley city with straight intersecting baked-brick streets, uniform homes and covered drains; no people in the background.",
+      "characters": [
+        "hero"
+      ],
+      "habitation": "indus_grid",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "सबसे हैरान करने वाली चीज़ थी पानी की निकासी। घरों से निकली नालियाँ गलियों की ढकी हुई नालियों से जुड़ती थीं। कई घरों में कुएँ और स्नानघर भी थे। उस समय के हिसाब से यह बहुत उन्नत इंतज़ाम था।",
+      "caption": "नालियाँ और स्नानघर",
+      "environment": "city",
+      "camera": "close",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "shocked",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "shocked",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An ancient baked-brick city block with covered street drains, a public bathing pool and channels connecting houses to underground drains; no people.",
+      "habitation": "indus_drainage",
+      "composition": {
+        "shot": "close_detail",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1270,
+            "y": 640,
+            "scale": 0.82
+          }
+        }
+      }
+    },
+    {
+      "narration": "यहाँ के व्यापारी तौलने के लिए एक जैसे वज़न के बाट इस्तेमाल करते थे। उनके पास पत्थर की छोटी मुहरें भी थीं, जिन पर जानवरों की आकृतियाँ और अनजानी लिपि के चिह्न बने हैं। यह लिपि आज तक पूरी तरह पढ़ी नहीं जा सकी है।",
+      "caption": "बाट, मुहरें और अनजानी लिपि",
+      "environment": "plain",
+      "camera": "close",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "reach",
+          "dur": 6.5
+        },
+        {
+          "action": "hold",
+          "pose": "shocked",
+          "dur": 6.5
+        },
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 6.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "reach",
+            "dur": 6.5
+          },
+          {
+            "action": "hold",
+            "pose": "shocked",
+            "dur": 6.5
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 6.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 6.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 6.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 6.5
+          }
+        ]
+      },
+      "props": [
+        {
+          "type": "stone",
+          "x": 1000,
+          "y": 780
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A neutral ancient tabletop still life with standardized stone weights, small carved seals and unmarked clay tokens against a simple Indus Valley city backdrop; no people, no readable writing.",
+      "habitation": "indus_city",
+      "composition": {
+        "shot": "close_detail",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1270,
+            "y": 640,
+            "scale": 0.82
+          }
+        }
+      }
+    },
+    {
+      "narration": "गुजरात के लोथल में एक बड़ा बाड़ा मिला है, जिसे कई विद्वान बंदरगाह या गोदी मानते हैं। इससे लगता है कि सिंधु घाटी के लोग समुद्र के रास्ते भी व्यापार करते थे, और मेसोपोटामिया तक उनका सामान पहुँचता था।",
+      "caption": "लोथल: समुद्री व्यापार",
+      "environment": "ocean",
+      "camera": "pan-right",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "walk",
+          "dur": 6.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 4.5
+        },
+        {
+          "action": "mocap",
+          "clip": "wave",
+          "dur": 6.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "walk",
+            "dur": 6.0,
+            "distance": 82,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.5
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 6.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "wind",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "Ancient Lothal coastal trading basin with a rectangular dock beside a tidal channel, small wooden trading boats, warehouses and a distant sea horizon; no people or animals.",
+      "habitation": "lothal_port",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "लेकिन शहरों के साथ मुश्किलें भी आईं। तंग जगह में बहुत लोग रहते थे, इसलिए बीमारियाँ तेज़ी से फैल सकती थीं। कुछ लोग अमीर होते गए और कुछ ग़रीब, और सीमित संसाधनों को लेकर झगड़े भी होने लगे।",
+      "caption": "भीड़, असमानता और झगड़े",
+      "environment": "city",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "sad",
+          "dur": 5.0
+        },
+        {
+          "action": "mocap",
+          "clip": "shuffle",
+          "dur": 6.5
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "sad",
+            "dur": 5.0
+          },
+          {
+            "action": "mocap",
+            "clip": "shuffle",
+            "dur": 6.5,
+            "distance": 34,
+            "direction": "left"
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          }
+        ]
+      },
+      "music": "tension",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A tightly packed ancient city quarter with narrow lanes, crowded rooftops and unevenly sized homes suggesting urban strain and inequality; muted earth colors, no people.",
+      "habitation": "dense_ancient_city",
+      "composition": {
+        "shot": "wide_action",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 900,
+            "y": 640,
+            "scale": 0.94
+          }
+        }
+      }
+    },
+    {
+      "narration": "इसी वजह से कई शहरों के चारों ओर दीवारें और पहरेदारों के बुर्ज बनाए गए। दीवार सिर्फ़ दुश्मनों से बचाव नहीं करती थी, बल्कि यह भी दिखाती थी कि अंदर रहने वाले लोग एक साझा समाज का हिस्सा हैं।",
+      "caption": "शहर की दीवारें",
+      "environment": "castle",
+      "camera": "tracking",
+      "beats": [
+        {
+          "action": "mocap",
+          "clip": "march",
+          "dur": 7.0
+        },
+        {
+          "action": "hold",
+          "pose": "idle",
+          "dur": 5.0
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 5.0
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "mocap",
+            "clip": "march",
+            "dur": 7.0,
+            "distance": 65,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.0
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.5
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "footstep",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "tension",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An ancient city defended by a tall stone-and-mud-brick wall, sturdy gate and watchtowers overlooking a dry approach road; no people or weapons in use.",
+      "habitation": "fortified_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "शहर हमेशा टिके नहीं रहे। जलवायु बदली, नदियों ने रास्ते बदले, और कुछ इलाक़ों में सिंचाई से खेतों में नमक जमने लगा। विद्वानों के अनुसार इन्हीं कारणों से कई शुरुआती शहर धीरे-धीरे कमज़ोर पड़ गए।",
+      "caption": "शहर क्यों उजड़े?",
+      "environment": "desert",
+      "weather": "dust",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "sad",
+          "dur": 4.5
+        },
+        {
+          "action": "mocap",
+          "clip": "shuffle",
+          "dur": 6.0
+        },
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 4.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "sad",
+            "dur": 4.5
+          },
+          {
+            "action": "mocap",
+            "clip": "shuffle",
+            "dur": 6.0,
+            "distance": 34,
+            "direction": "right"
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 4.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 5.0
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 5.0
+          }
+        ]
+      },
+      "sfx_events": [
+        {
+          "name": "wind",
+          "at": 0.8,
+          "volume": 0.3
+        }
+      ],
+      "music": "tension",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "An abandoned ancient desert settlement with cracked irrigation channels, dried riverbed and sand dunes gradually covering mud-brick ruins; no people.",
+      "habitation": "abandoned_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "फिर भी इन शहरों की विरासत ख़त्म नहीं हुई। लिखाई, गिनती, क़ानून, नाप-तौल, लेन-देन और मिलकर बनाई गई योजनाएँ, ये सब विचार आज भी हमारे शहरों की नींव हैं।",
+      "caption": "आज तक चलती विरासत",
+      "environment": "city",
+      "camera": "pan-left",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 3.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 3.5
+        },
+        {
+          "action": "mocap",
+          "clip": "wave",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 3.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 3.5
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 4.0
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A visual bridge between ancient and modern city life: old brick streets and a clay tablet motif in the foreground, modern urban skyline and roads beyond; no people or lettering.",
+      "habitation": "modern_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "तो पहला शहर किसी एक दिन या किसी एक आदमी के फ़ैसले से नहीं बना। खेती, अतिरिक्त अनाज, अलग-अलग पेशे, सहयोग और नियमों ने मिलकर इंसान को स्थायी शहरों तक पहुँचाया।",
+      "caption": "एक दिन में नहीं बना",
+      "environment": "plain",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "thinking",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "pointing",
+          "dur": 4.5
+        },
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 4.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "thinking",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 4.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "hold",
+            "pose": "pointing",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          },
+          {
+            "action": "hold",
+            "pose": "idle",
+            "dur": 4.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero"
+      ],
+      "visual_prompt": "A broad landscape showing fields, granaries, a village and a distant walled city connected by paths and canals, suggesting gradual growth over generations; no people.",
+      "habitation": "early_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 1260,
+            "y": 640,
+            "scale": 0.74
+          }
+        }
+      }
+    },
+    {
+      "narration": "अगली बार जब आप किसी भीड़ भरी सड़क, पानी के नल या बाज़ार से गुज़रें, तो सोचिएगा कि हज़ारों साल पुरानी इस कहानी का एक हिस्सा आप भी जी रहे हैं। वीडियो पसंद आया हो तो साझा करें और अपनी राय बताएँ।",
+      "caption": "आपकी राय?",
+      "environment": "city",
+      "camera": "wide",
+      "beats": [
+        {
+          "action": "hold",
+          "pose": "happy",
+          "dur": 5.5
+        },
+        {
+          "action": "mocap",
+          "clip": "wave",
+          "dur": 7.0
+        },
+        {
+          "action": "hold",
+          "pose": "laugh",
+          "dur": 5.5
+        }
+      ],
+      "actorBeats": {
+        "hero": [
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.5
+          },
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 7.0
+          },
+          {
+            "action": "hold",
+            "pose": "laugh",
+            "dur": 5.5
+          }
+        ],
+        "guide": [
+          {
+            "action": "mocap",
+            "clip": "wave",
+            "dur": 7.0
+          },
+          {
+            "action": "hold",
+            "pose": "happy",
+            "dur": 5.5
+          },
+          {
+            "action": "hold",
+            "pose": "laugh",
+            "dur": 5.5
+          }
+        ]
+      },
+      "music": "mystery",
+      "characters": [
+        "hero",
+        "guide"
+      ],
+      "speaker": "guide",
+      "visual_prompt": "A present-day busy-city setting with an empty market street, a public water tap, paved roads and simple storefronts, warm daylight; no people or readable lettering.",
+      "habitation": "modern_city",
+      "composition": {
+        "shot": "establishing",
+        "habitation_depth": "midground",
+        "actor_positions": {
+          "hero": {
+            "x": 620,
+            "y": 640,
+            "scale": 0.72
+          },
+          "guide": {
+            "x": 1480,
+            "y": 640,
+            "scale": 0.6624
+          }
+        }
+      }
+    }
+  ]
+}

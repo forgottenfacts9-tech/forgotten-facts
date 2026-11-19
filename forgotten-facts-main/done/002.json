@@ -1,0 +1,78 @@
+{
+  "title": "The Notebook",
+  "music_prompt": "calm minimal piano, gentle pulse, hopeful ending",
+  "scenes": [
+    {
+      "bg": "wooden desk, single lamp, open notebook, dark room at night",
+      "poses": [
+        "pose_sit_chin"
+      ],
+      "motion": "breathe",
+      "text": "Write down one goal.",
+      "voice": "Write down one goal. Just one.",
+      "sec": 5
+    },
+    {
+      "bg": "dark room, phone glowing face-down on a table",
+      "poses": [
+        "pose_phone"
+      ],
+      "motion": "slide_in",
+      "text": "Put the phone down. Start sooner.",
+      "voice": "Put the phone down and start sooner.",
+      "sec": 5
+    },
+    {
+      "bg": "long dark hallway, soft morning light at the far end",
+      "poses": [
+        "pose_stop_hand"
+      ],
+      "motion": "breathe",
+      "text": "No excuses today.",
+      "voice": "No excuses today.",
+      "sec": 4
+    },
+    {
+      "bg": "quiet park path at dawn, soft mist, muted colors",
+      "poses": [
+        "pose_hands_pockets"
+      ],
+      "motion": "walk",
+      "text": "Small steps still count.",
+      "voice": "Small steps still count.",
+      "sec": 6,
+      "walk_legs": true
+    },
+    {
+      "bg": "empty gym floor, dim overhead lights, red accent",
+      "poses": [
+        "pose_run_punch"
+      ],
+      "motion": "shake",
+      "text": "Reps over excuses.",
+      "voice": "Reps over excuses.",
+      "sec": 4
+    },
+    {
+      "bg": "calm night sky over quiet rooftops, deep blue",
+      "poses": [
+        "pose_arms_crossed"
+      ],
+      "motion": "zoom",
+      "text": "Miss a day? Never miss two.",
+      "voice": "Miss a day? Never miss two.",
+      "sec": 6
+    },
+    {
+      "bg": "warm kitchen at night, soft lamp glow, cozy shelves",
+      "poses": [
+        "pose_armchair_mug"
+      ],
+      "motion": "pan",
+      "text": "Day 30. Quiet confidence.",
+      "voice": "Day thirty. Quiet confidence.",
+      "sec": 7
+    }
+  ],
+  "lang": "en"
+}

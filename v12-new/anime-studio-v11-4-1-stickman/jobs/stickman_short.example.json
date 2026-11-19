@@ -1,0 +1,8 @@
+{
+  "style": "stickman",
+  "format": "short",
+  "scenes": [
+    {"id": "s01", "character": "main_human", "prompt": "A prehistoric hunter discovers a glowing ember inside a dark cave"},
+    {"id": "s02", "character": "ancient_human", "prompt": "The ancient human carefully carries the ember toward dry branches"}
+  ]
+}

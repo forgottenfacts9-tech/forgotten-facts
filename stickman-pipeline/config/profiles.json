@@ -1,0 +1,18 @@
+{
+  "short": {
+    "label": "Short",
+    "script": "scripts/short.json",
+    "min_seconds": 30,
+    "max_seconds": 60,
+    "min_scenes": 5,
+    "min_words": 80
+  },
+  "long": {
+    "label": "Long",
+    "script": "scripts/long.json",
+    "min_seconds": 420,
+    "max_seconds": 600,
+    "min_scenes": 24,
+    "min_words": 850
+  }
+}

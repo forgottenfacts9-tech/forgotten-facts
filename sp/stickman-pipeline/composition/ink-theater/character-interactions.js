@@ -1,0 +1,9 @@
+/* Timeline helpers for character-to-prop, character-to-character and environment interaction. */
+(function(root){'use strict';
+function prop(tl,el,kind,o){o=o||{};var t=o.start||0,d=o.dur||1;if(!el)return false;
+var map={pickup:{y:-35,rotation:-12},drop:{y:35,rotation:18},throw:{x:o.distance||260,y:-150,rotation:420},push:{x:o.distance||120},pull:{x:-(o.distance||100)},swing:{rotation:65},burn:{scale:1.12},pulse:{scale:1.12},break:{rotation:80,x:25},float:{y:-25},sway:{rotation:8}};var v=map[kind];if(!v)return false;
+var vars=Object.assign({duration:d,ease:'power2.inOut'},v);if(kind==='burn'||kind==='pulse'||kind==='sway'||kind==='swing'){vars.yoyo=true;vars.repeat=Math.max(1,Math.floor(d/(kind==='sway'?1.5:.7))-1);}tl.to(el,vars,t);return true;}
+function give(tl,a,b,o){o=o||{};var t=o.start||0,d=o.dur||.5;if(!a||!b)return false;var pa=a._lastPose,pb=b._lastPose;if(!pa||!pb)return false;var ax=pa.haR[0],ay=pa.haR[1],bx=pb.haL[0],by=pb.haL[1];var proxy={u:0};tl.to(proxy,{u:1,duration:d,ease:'power1.inOut',onUpdate:function(){var u=proxy.u;var p1=Object.assign({},pa,{haR:[ax+(bx-ax)*u,ay+(by-ay)*u]});var p2=Object.assign({},pb,{haL:[bx+(ax-bx)*u,by+(ay-by)*u]});a.setPose(p1);b.setPose(p2);}},t);return true;}
+function contact(tl,puppet,pose,o){o=o||{};var t=o.start||0,d=o.dur||.35;if(!puppet||!pose)return false;var from=puppet._lastPose;if(!from)return false;var p=Object.assign({},from);Object.keys(pose).forEach(function(k){p[k]=pose[k];});var proxy={u:0};tl.to(proxy,{u:1,duration:d,ease:'power2.inOut',onUpdate:function(){var u=proxy.u,out={};Object.keys(p).forEach(function(k){if(Array.isArray(p[k])&&Array.isArray(from[k]))out[k]=[from[k][0]+(p[k][0]-from[k][0])*u,from[k][1]+(p[k][1]-from[k][1])*u];else out[k]=p[k];});puppet.setPose(out);}},t);return true;}
+root.CharacterInteractions={prop:prop,give:give,contact:contact};
+})(window);

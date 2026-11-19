@@ -1,0 +1,238 @@
+name: "Anime Studio - Cinematic Teaser Production"
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode JSON filename without .json"
+        required: true
+        default: "t01"
+        type: string
+      skip_images:
+        description: "Reuse existing scene images/clips in the repository"
+        required: true
+        default: false
+        type: boolean
+      upload:
+        description: "Upload the finished video to YouTube"
+        required: true
+        default: false
+        type: boolean
+      privacy:
+        description: "YouTube privacy when upload=true"
+        required: true
+        default: private
+        type: choice
+        options: [private, unlisted, public]
+      use_lora:
+        description: "Use the trained Character LoRA dataset"
+        required: true
+        default: false
+        type: boolean
+      clip_minutes:
+        description: "Kaggle AI animation time budget"
+        required: true
+        default: "240"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anime-studio-teaser-${{ github.event.inputs.episode || 't01' }}
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      KIND: "teaser"
+      EPISODE: ${{ github.event.inputs.episode || 't01' }}
+      SKIP_IMAGES: ${{ github.event.inputs.skip_images || 'false' }}
+      UPLOAD_VIDEO: ${{ github.event.inputs.upload || 'false' }}
+      PRIVACY: ${{ github.event.inputs.privacy || 'private' }}
+      USE_LORA: ${{ github.event.inputs.use_lora || 'false' }}
+      CLIP_MINUTES: ${{ github.event.inputs.clip_minutes || '240' }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate episode and continuity
+        run: |
+          set -euo pipefail
+          EP="story/$KIND/$EPISODE.json"
+          test -f "$EP" || { echo "Missing episode: $EP"; exit 1; }
+          python tools/preflight_full.py --kind "$KIND" --episode "$EP"
+
+      - name: Install Kaggle CLI
+        if: env.SKIP_IMAGES != 'true'
+        run: python -m pip install --upgrade kaggle six
+
+      - name: Configure Kaggle credentials
+        if: env.SKIP_IMAGES != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          U=$(printf '%s' "$KAGGLE_USERNAME" | tr -d ' \r\n"')
+          T=$(printf '%s' "$KAGGLE_TOKEN" | tr -d ' \r\n"')
+          [[ -n "$U" && -n "$T" ]] || { echo 'Add KAGGLE_USERNAME and KAGGLE_API_TOKEN (or KAGGLE_KEY) repository secrets.'; exit 1; }
+          mkdir -p "$HOME/.kaggle"
+          echo "KAGGLE_USERNAME=$U" >> "$GITHUB_ENV"
+          if [[ "$T" == KGAT_* ]]; then
+            printf '%s' "$T" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$T" >> "$GITHUB_ENV"
+          else
+            printf '{"username":"%s","key":"%s"}' "$U" "$T" > "$HOME/.kaggle/kaggle.json"; chmod 600 "$HOME/.kaggle/kaggle.json"
+            echo "KAGGLE_KEY=$T" >> "$GITHUB_ENV"
+          fi
+
+      - name: Prepare episode-specific Kaggle generation script
+        if: env.SKIP_IMAGES != 'true'
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'story')
+          from shots import shot_tags
+          from tools.v10_hybrid_prompt import compose_prompt
+          kind=os.environ['KIND']; eid=os.environ['EPISODE']
+          bible=json.loads(Path('story/series_bible.json').read_text(encoding='utf-8'))
+          ep=json.loads(Path(f'story/{kind}/{eid}.json').read_text(encoding='utf-8'))
+          use_lora=os.environ.get('USE_LORA','false').lower()=='true'
+          cfgs=bible.get('lora',{})
+          scenes=[]; anim=[]
+          for i,sc in enumerate(ep['scenes'],1):
+              chars=[]; loras=[]
+              for key in sc.get('characters',[]):
+                  if key not in bible.get('characters',{}): continue
+                  desc=bible['characters'][key]; cfg=cfgs.get(key,{})
+                  if use_lora and cfg.get('file'):
+                      desc=f"{cfg.get('trigger','')}, {desc}"
+                      loras.append({'name':key,'file':cfg['file'],'weight':cfg.get('weight',0.8)})
+                  chars.append(desc)
+              tail=shot_tags(sc.get('shot'), kind in ('long','teaser'))
+              scenes.append({'idx':i,'prompt':compose_prompt(bible['style'],chars,sc,tail),'loras':loras,'has_character':bool(chars)})
+              if sc.get('animate',True) or sc.get('continue_from_prev'):
+                  anim.append({'idx':i,'motion':sc.get('motion') or sc.get('image_prompt',''),'chain':bool(sc.get('continue_from_prev'))})
+          p=Path('story/kaggle/make_story_images.py'); code=p.read_text(encoding='utf-8')
+          replacements={
+            '__SCENES_JSON__':json.dumps(scenes,ensure_ascii=True),
+            '__NEGATIVE__':bible.get('negative',''),
+            '__SEED__':str(ep.get('seed',1)),
+            '__W__':'1216' if kind in ('long','teaser') else '832',
+            '__H__':'832' if kind=='long' else ('352' if kind=='teaser' else '1216'),
+            '__ANIMATE_JSON__':json.dumps(anim,ensure_ascii=True),
+            '__CLIP_MINUTES__':str(int(os.environ.get('CLIP_MINUTES','240'))),
+            '__INTERP__':'1', '__UPSCALE__':'1', '__REQUIRE_LORA__':'1' if use_lora else '0'
+          }
+          for k,v in replacements.items(): code=code.replace(k,v)
+          import re
+          left=[x for x in ('__SCENES_JSON__','__ANIMATE_JSON__','__CLIP_MINUTES__','__NEGATIVE__','__SEED__','__W__','__H__','__INTERP__','__UPSCALE__','__REQUIRE_LORA__') if x in code]
+          if left: raise SystemExit('Unresolved Kaggle placeholders: '+', '.join(left))
+          p.write_text(code,encoding='utf-8')
+          meta=Path('story/kaggle/kernel-metadata.json')
+          m=json.loads(meta.read_text(encoding='utf-8'))
+          m['id']=os.environ['KAGGLE_USERNAME']+'/anime-studio-story-images'
+          m['title']='Anime Studio Story Images'
+          if use_lora: m['dataset_sources']=[os.environ['KAGGLE_USERNAME']+'/story-characters-lora']
+          meta.write_text(json.dumps(m,indent=2),encoding='utf-8')
+          print(f"Prepared {len(scenes)} scene prompts and {len(anim)} animation requests")
+          PY
+          cp blender/render_anime_environment.py story/kaggle/render_anime_environment.py
+
+      - name: Push and run Kaggle GPU kernel
+        if: env.SKIP_IMAGES != 'true'
+        run: kaggle kernels push -p story/kaggle
+
+      - name: Wait for Kaggle kernel
+        if: env.SKIP_IMAGES != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SLUG="${KAGGLE_USERNAME}/anime-studio-story-images"
+          for i in $(seq 1 340); do
+            OUT=$(kaggle kernels status "$SLUG" 2>&1 || true)
+            echo "[$i] $OUT"
+            LOW=$(printf '%s' "$OUT" | tr '[:upper:]' '[:lower:]')
+            if echo "$LOW" | grep -q 'complete'; then exit 0; fi
+            if echo "$LOW" | grep -Eq 'error|cancel'; then
+              echo '--- Kaggle kernel log (last 80 lines) ---'
+              mkdir -p kaggle_err
+              kaggle kernels output "$SLUG" -p kaggle_err >/dev/null 2>&1 || true
+              tail -n 80 kaggle_err/*.log 2>/dev/null || echo 'No log downloaded; open the notebook on kaggle.com and read its Logs tab.'
+              exit 1
+            fi
+            sleep 60
+          done
+          echo 'Kaggle timed out after 340 minutes'; exit 1
+
+      - name: Download generated images and clips
+        if: env.SKIP_IMAGES != 'true'
+        run: |
+          set -euo pipefail
+          kaggle kernels output "${KAGGLE_USERNAME}/anime-studio-story-images" -p kaggle_out
+          DEST="story/$KIND/$EPISODE/images"
+          mkdir -p "$DEST"
+          find kaggle_out -type f \( -name 'scene_*.png' -o -name 'scene_*.mp4' \) -exec cp -f {} "$DEST/" \;
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(f"story/{os.environ['KIND']}/{os.environ['EPISODE']}.json")
+          count=len(json.loads(p.read_text(encoding='utf-8'))['scenes'])
+          dest=p.parent/os.environ['EPISODE']/'images'
+          png=sum(1 for i in range(1,count+1) if (dest/f'scene_{i:02d}.png').exists())
+          mp4=sum(1 for i in range(1,count+1) if (dest/f'scene_{i:02d}.mp4').exists())
+          print(f'Scene assets: {png}/{count} images; {mp4}/{count} animation clips')
+          if png != count: raise SystemExit('Missing scene images; refusing to build an incomplete episode.')
+          if mp4 != count: raise SystemExit('Missing AI animation clips; refusing to silently substitute still-image motion.')
+          PY
+          git checkout -- story/kaggle || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "story/$KIND/$EPISODE/images"
+          git diff --cached --quiet || (git commit -m "Add generated assets for $KIND/$EPISODE" && git push)
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers
+
+      - name: Build final anime video
+        env:
+          DRY_RUN: ${{ github.event.inputs.upload != 'true' }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          REQUIRE_AI_ANIMATION: 'true'
+        run: python story/episode_builder.py --episode "story/$KIND/$EPISODE.json"
+
+      - name: Validate final MP4
+        run: python story/v11/quality_gate.py work/final.mp4 --kind "$KIND" --out work/quality_report.json
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: anime-teaser-${{ github.event.inputs.episode || 't01' }}
+          path: |
+            work/final.mp4
+            work/thumbnail.jpg
+            work/quality_report.json
+          if-no-files-found: error
+          retention-days: 14

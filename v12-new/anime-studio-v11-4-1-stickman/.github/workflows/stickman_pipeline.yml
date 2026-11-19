@@ -1,0 +1,131 @@
+name: "Stickman Story - Video (no GPU, no Kaggle)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode file name without .json (story/stickman/<name>.json)"
+        required: true
+        default: "ep01"
+        type: string
+      fast:
+        description: "Quick low-resolution preview (render in ~1 minute)"
+        required: true
+        default: false
+        type: boolean
+      ai_bg:
+        description: "Make AI backgrounds on Kaggle for scenes that have none (character-free, cheap). Needs KAGGLE_USERNAME + KAGGLE_API_TOKEN secrets"
+        required: true
+        default: false
+        type: boolean
+      regen_bg:
+        description: "With ai_bg: throw away saved backgrounds and generate them again"
+        required: true
+        default: false
+        type: boolean
+      upload:
+        description: "Upload the finished video to YouTube"
+        required: true
+        default: false
+        type: boolean
+      privacy:
+        description: "YouTube privacy when upload=true"
+        required: true
+        default: private
+        type: choice
+        options: [private, unlisted, public]
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      EPISODE: ${{ github.event.inputs.episode || 'ep01' }}
+      FAST: ${{ github.event.inputs.fast == 'true' && '1' || '0' }}
+      AI_BG: ${{ github.event.inputs.ai_bg || 'false' }}
+      REGEN_BG: ${{ github.event.inputs.regen_bg || 'false' }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || secrets.KAGGLE_KEY }}
+      UPLOAD_VIDEO: ${{ github.event.inputs.upload || 'false' }}
+      PRIVACY: ${{ github.event.inputs.privacy || 'private' }}
+      CLIENT_ID: ${{ secrets.CLIENT_ID }}
+      CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+      REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and fonts (Hindi/Bengali captions)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-liberation fonts-noto-color-emoji
+          fc-cache -f
+      - name: Install Python packages
+        run: pip install "numpy>=1.26,<2.2" Pillow edge-tts google-api-python-client google-auth google-auth-httplib2
+      - name: Validate episode
+        run: python stickman/build_video.py --episode "story/stickman/$EPISODE.json" --validate-only
+      - name: Prepare AI background prompts
+        id: bgprep
+        if: env.AI_BG == 'true'
+        run: |
+          set -euo pipefail
+          ARGS=""; [ "$REGEN_BG" = "true" ] && ARGS="--regen"
+          python tools/prepare_stickman_bgs.py "story/stickman/$EPISODE.json" --prepare --github-output $ARGS
+      - name: Generate AI backgrounds on Kaggle (falls back to drawn backgrounds if anything fails)
+        if: env.AI_BG == 'true' && steps.bgprep.outputs.need_kaggle == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          U=$(printf '%s' "$KAGGLE_USERNAME" | tr -d ' \r\n"'); T=$(printf '%s' "$KAGGLE_TOKEN" | tr -d ' \r\n"')
+          [[ -n "$U" && -n "$T" ]] || { echo "::warning::Add KAGGLE_USERNAME and KAGGLE_API_TOKEN secrets for AI backgrounds - using drawn backgrounds"; exit 1; }
+          python -m pip install --upgrade kaggle six
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$T" == KGAT_* ]]; then
+            printf '%s' "$T" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"; export KAGGLE_API_TOKEN="$T"
+          else
+            printf '{"username":"%s","key":"%s"}' "$U" "$T" > "$HOME/.kaggle/kaggle.json"; chmod 600 "$HOME/.kaggle/kaggle.json"
+          fi
+          export KAGGLE_USERNAME="$U"
+          REGEN=""; if [ "$REGEN_BG" = "true" ]; then REGEN="--regen"; fi
+          python tools/prepare_stickman_bgs.py "story/stickman/$EPISODE.json" --prepare $REGEN --kaggle-user "$U"
+          kaggle kernels push -p build/kaggle_bg
+          SLUG="$U/stickman-backgrounds"
+          for i in $(seq 1 120); do
+            OUT=$(kaggle kernels status "$SLUG" 2>&1 || true); echo "[$i] $OUT"; LOW=$(printf '%s' "$OUT" | tr '[:upper:]' '[:lower:]')
+            if echo "$LOW" | grep -q 'complete'; then break; fi
+            if echo "$LOW" | grep -Eq 'error|cancel'; then echo "::warning::Kaggle background kernel failed - using drawn backgrounds"; exit 1; fi
+            sleep 30
+          done
+          kaggle kernels output "$SLUG" -p kaggle_bg_out
+          DEST="story/stickman/$EPISODE/bg"; mkdir -p "$DEST"
+          find kaggle_bg_out -type f -name 'scene_*.png' -exec cp -f {} "$DEST/" \;
+          echo "Backgrounds now in $DEST: $(ls "$DEST" | wc -l) file(s)"
+      - name: Save generated backgrounds to the repo (so the next render reuses them)
+        if: env.AI_BG == 'true'
+        continue-on-error: true
+        run: |
+          DEST="story/stickman/$EPISODE/bg"
+          [ -d "$DEST" ] || exit 0
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$DEST"
+          git diff --cached --quiet || (git commit -m "Add AI backgrounds for stickman/$EPISODE" && git push)
+      - name: Build video
+        run: python stickman/build_video.py --episode "story/stickman/$EPISODE.json"
+      - name: Check final MP4
+        run: python stickman/quality.py work/final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stickman-${{ github.event.inputs.episode || 'ep01' }}
+          path: |
+            work/final.mp4
+            work/thumbnail.jpg
+            story/stickman/${{ github.event.inputs.episode || 'ep01' }}/bg/*.png
+          if-no-files-found: error
+          retention-days: 14

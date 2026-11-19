@@ -1,0 +1,43 @@
+{
+  "id": "ep01",
+  "format": "long",
+  "language": "hi",
+  "title": "प्राचीन इंसान पूरा दिन क्या करते थे? ⏳",
+  "title_en": "What Did Ancient Humans Do All Day? (Stickman Story)",
+  "thumb_text": "NO JOBS?!",
+  "description": "प्राचीन इंसान का एक दिन — स्टिकमैन स्टोरी एनिमेशन।",
+  "tags": ["stickman", "ancient humans", "hindi story", "2d animation"],
+  "seed": 11,
+  "music": true,
+  "narrator": {"gender": "male", "rate": "-2%"},
+  "characters": {
+    "ugo":  {"hair": "messy", "hair_color": "#5a3a22", "outfit": "fur", "outfit_color": "#8b5a2b", "gender": "male", "rate": "+0%", "pitch": "-2Hz"},
+    "lala": {"hair": "bun", "hair_color": "#3b2a1c", "outfit": "fur", "outfit_color": "#a0522d", "gender": "female", "pitch": "+3Hz"},
+    "boss": {"hair": "bald", "outfit": "robe", "outfit_color": "#6a4fb3", "beard": "#e8e8e8", "gender": "male", "rate": "-8%"}
+  },
+  "scenes": [
+    {"bg": "prehistoric", "time": "dawn", "camera": "zoom_in", "popup": "NO JOBS?!", "mood": "wonder", "sfx": "whoosh",
+     "narration": "आज से हज़ारों साल पहले, न कोई ऑफ़िस था, न बॉस, न मीटिंग। तो फिर इंसान पूरा दिन करता क्या था?",
+     "chars": [{"name": "ugo", "x": 0.5, "emotion": "smug", "action": "think"}]},
+    {"bg": "prehistoric", "time": "dawn", "camera": "pan_right", "mood": "calm", "objects": [{"type": "campfire", "x": 0.55}],
+     "lines": [{"speaker": "narrator", "text": "सुबह की पहली किरण के साथ उगो की नींद खुलती थी।"}],
+     "chars": [{"name": "ugo", "x": 0.3, "action": "sleep"}]},
+    {"bg": "prehistoric", "time": "day", "camera": "static", "mood": "action", "sfx": "boing",
+     "lines": [{"speaker": "lala", "text": "उगो! उठो! आज खाना ढूँढना है!"}, {"speaker": "ugo", "text": "अरे यार... पाँच मिनट और!"}],
+     "chars": [{"name": "lala", "x": 0.28, "emotion": "angry", "action": "point", "face": "right"},
+               {"name": "ugo", "x": 0.7, "emotion": "sad", "action": "shrug", "face": "left"}]},
+    {"bg": "forest", "time": "day", "camera": "pan_left", "mood": "tense", "sfx": "footsteps",
+     "narration": "फिर पूरा कबीला खाना ढूँढने निकल पड़ता। फल तोड़ना, जड़ें खोदना और कभी-कभी शिकार भी।",
+     "chars": [{"name": "ugo", "x": 0.15, "to_x": 0.55, "prop": "spear"}, {"name": "lala", "x": 0.0, "to_x": 0.4, "depth": 0.3, "prop": "bag"}]},
+    {"bg": "forest", "time": "day", "camera": "shake", "mood": "action", "fx": "sparkle", "sfx": ["thud", "pop"],
+     "lines": [{"speaker": "ugo", "text": "वो देखो! मोटा सा मैमथ! आज तो दावत होगी!"}],
+     "chars": [{"name": "ugo", "x": 0.4, "action": "shock", "emotion": "surprised", "prop": "club"}]},
+    {"bg": "prehistoric", "time": "sunset", "camera": "zoom_out", "mood": "warm", "objects": [{"type": "campfire", "x": 0.5}],
+     "lines": [{"speaker": "boss", "text": "शाबाश बच्चो! आज रात पेट भरकर खाना खाओगे।"}, {"speaker": "lala", "text": "और फिर कहानियाँ भी तो सुननी हैं!"}],
+     "chars": [{"name": "boss", "x": 0.22, "action": "sit", "emotion": "happy"}, {"name": "ugo", "x": 0.66, "action": "eat", "prop": "apple", "emotion": "happy"},
+               {"name": "lala", "x": 0.86, "action": "clap", "emotion": "happy", "face": "left", "depth": 0.2}]},
+    {"bg": "prehistoric", "time": "night", "camera": "zoom_in", "fx": "sparkle", "mood": "calm", "objects": [{"type": "campfire", "x": 0.5}],
+     "narration": "रात होते ही सब आग के पास बैठ जाते, कहानियाँ सुनते और तारों को निहारते। यही था उनका पूरा दिन।",
+     "chars": [{"name": "ugo", "x": 0.3, "action": "sit"}, {"name": "lala", "x": 0.7, "action": "sit", "face": "left"}]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "series_title_hi": "दीपगाँव की रखवाली",
+  "series_title_en": "Guardians of Deepgaon",
+  "language": "hi",
+  "world": "A mountain village where lanterns must stay lit every night. When a flame dies, creatures of shadow wake up.",
+  "style": "anime style, cinematic lighting, detailed painterly background, soft glow, warm lantern light, rich colors, masterpiece, best quality, very aesthetic",
+  "negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, jpeg artifacts, signature, watermark, username, blurry, realistic photo",
+  "characters": {
+    "mira": "Mira, 14 year old Indian girl, long black braid with red ribbon, large dark brown eyes, mustard yellow kurta, teal shawl, holding a small brass lantern",
+    "baba": "Baba Raghu, elderly Indian man, white beard, round glasses, saffron turban, brown woolen shawl, kind wrinkled face",
+    "jugnu": "Jugnu, tiny glowing golden firefly spirit with a small cute face, soft yellow light trail",
+    "chhaya": "Chhaya, tall shadow woman made of black smoke, glowing violet eyes, long flowing dark cloak, sharp elegant silhouette"
+  },
+  "voices": {
+    "narrator": {"voice": "hi-IN-MadhurNeural", "rate": "-6%", "pitch": "-2Hz"},
+    "mira":     {"voice": "hi-IN-SwaraNeural",  "rate": "-2%", "pitch": "+2Hz"},
+    "baba":     {"voice": "hi-IN-MadhurNeural", "rate": "-14%", "pitch": "-12Hz"},
+    "jugnu":    {"voice": "hi-IN-SwaraNeural",  "rate": "+6%", "pitch": "+25Hz"},
+    "chhaya":   {"voice": "hi-IN-SwaraNeural",  "rate": "-12%", "pitch": "-18Hz"}
+  }
+}

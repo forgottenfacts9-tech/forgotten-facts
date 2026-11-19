@@ -1,0 +1,48 @@
+{
+  "workflow_id": "workflow_02_detailed_cartoon",
+  "display_name": "Workflow 02 — Detailed Cartoon Style",
+  "reference_image": "../references/workflow_02_detailed_cartoon_master.png",
+  "style_lock": true,
+  "visual_style": {
+    "face": "expressive human-like cartoon face with consistent eyes, nose and mouth",
+    "identity": "fixed hairstyle, skin tone, facial hair, body proportions and silhouette per character",
+    "clothing": "earthy prehistoric clothing with repeatable shapes and colors",
+    "outline": "clean hand-drawn dark outline",
+    "render": "detailed 2D illustrated cartoon, warm earthy colors, richly illustrated prehistoric environments",
+    "palette": [
+      "#F4E6D2",
+      "#C98A52",
+      "#805137",
+      "#29231F",
+      "#E9B27D"
+    ]
+  },
+  "identity_invariants": [
+    "face_shape",
+    "eye_nose_mouth_design",
+    "hairstyle",
+    "skin_tone",
+    "facial_hair",
+    "body_proportions",
+    "clothing",
+    "silhouette",
+    "palette"
+  ],
+  "allowed_variations": [
+    "pose",
+    "expression",
+    "action",
+    "camera_angle",
+    "contextual_props"
+  ],
+  "characters": [
+    "main_human",
+    "ancient_human",
+    "cave_woman",
+    "hunter",
+    "old_man",
+    "boy",
+    "girl",
+    "dangerous_animal"
+  ]
+}

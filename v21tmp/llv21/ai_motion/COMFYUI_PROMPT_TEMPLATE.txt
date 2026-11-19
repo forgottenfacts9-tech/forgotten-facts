@@ -1,0 +1,8 @@
+Use the generated wan_prompt.txt as the positive prompt in your Wan Image-to-Video workflow.
+Negative prompt:
+extra limbs, extra eyes, missing limbs, duplicated body parts, changing character identity,
+melting face, warped anatomy, flicker, morphing, sudden camera shake, text, watermark,
+low detail, blurry subject
+
+Suggested first test: 5 seconds, low-to-medium motion strength, fixed seed, 480p/576p.
+If the character changes shape, reduce motion strength and simplify the prompt.

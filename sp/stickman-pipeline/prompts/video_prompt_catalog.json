@@ -1,0 +1,234 @@
+{
+  "catalog_version": "1.0",
+  "description": "২০টি evidence-first, Ink Explainer-inspired ভিডিও স্ক্রিপ্ট তৈরির prompt brief—১০টি Short ও ১০টি Long। এগুলো prompt; সম্পূর্ণ narration/script নয়।",
+  "shared_instructions": [
+    "তুমি evidence-first educational history explainer writer। Ink Explainer-ধাঁচের পরিষ্কার, narration-led 2D explainer-এর জন্য একটি script JSON তৈরি করো; অন্য চ্যানেলের artwork হুবহু নকল কোরো না।",
+    "একটি স্বতন্ত্র, স্বাভাবিক হিন্দি narration (Devanagari, language=hi-IN) লিখো। গল্পে hook, পরিষ্কার প্রশ্ন/থিসিস, প্রমাণভিত্তিক ব্যাখ্যা, কারণ-ফল, এবং শেষে উত্তর/recap থাকবে। Long ভিডিওতে chapter-সদৃশ progression ও scene variation রাখো।",
+    "ইতিহাসের কোনো তারিখ, আবিষ্কার, কারণ বা attribution নিশ্চিতভাবে বলার আগে নির্ভরযোগ্য সূত্রে যাচাই করো। যেখানে বিশেষজ্ঞদের মতভেদ বা অনিশ্চয়তা আছে, তা স্পষ্ট করো; বানানো উদ্ধৃতি, সূত্র, URL, তথ্য বা অতিরিক্ত নির্দিষ্ট সাল দিও না। JSON-এ source_notes-এ যাচাই করা প্রতিষ্ঠান/বই/প্রবন্ধ/URL লিখো; যাচাই করতে না পারলে তা স্পষ্টভাবে 'needs verification' বলো।",
+    "নিচের output_contract অনুযায়ী শুধু একটি valid JSON object ফেরত দাও—Markdown fence বা ভূমিকা নয়। JSON parseable হতে হবে এবং Python tools/generate_story.py validator-এর supported action, role, environment, camera ও prop-এর বাইরে কিছু ব্যবহার করা যাবে না।",
+    "প্রতিটি scene-এ আলাদা, দৃশ্যমান visual evidence দাও—map, artifact close-up, comparison, timeline/diagram, human-scale vignette বা habitat। visual_prompt হবে সংক্ষিপ্ত ইংরেজিতে; background-এ মানুষ/লেখা থাকবে না, চরিত্র/prop-এর জন্য composition অনুযায়ী খোলা জায়গা রাখবে।",
+    "Narration ও caption হিন্দিতে রাখো; caption সংক্ষিপ্ত হবে। প্রতি scene-এ shot size বদলাও, কিন্তু কারণ ছাড়া camera cut করো না। characters ও actor positions স্পষ্ট করো। হাঁটা/দৌড় কেবল scene-এর প্রয়োজন অনুযায়ী ব্যবহার করো; unsupported prop type বা sound filename বানিও না।",
+    "অতিরঞ্জিত, clickbait-ধাঁচের মিথ বা নিশ্চিত নয় এমন historical claim এড়িয়ে চলো। Audio cue দরকার হলে assets/sfx-এ থাকা footstep, whoosh, impact, rain, wind বা fire নামের মধ্যে সীমাবদ্ধ থাকো।"
+  ],
+  "output_contract": {
+    "required_top_level_keys": ["title", "description", "tags", "language", "style", "target_duration_minutes", "actors", "scenes", "source_notes"],
+    "language": "hi-IN",
+    "style": "History Parchment",
+    "actors": "কমপক্ষে hero (ancient_human) এবং guide (modern_narrator); একই actor id সব scene-এ ধারাবাহিক রাখো।",
+    "required_scene_keys": ["narration", "caption", "environment", "camera", "beats", "characters", "speaker", "visual_prompt", "habitation", "composition"],
+    "scene_fields": {
+      "beats": "এক বা একাধিক action; প্রতিটি action-এর dur 0-120 সেকেন্ডের মধ্যে।",
+      "actions": ["hold", "pose", "morph", "anticipate", "mocap", "wave", "jump", "leap", "walk", "run", "sprint", "backward_walk", "crawl", "climb", "swim", "carry", "sneak", "flee", "fall", "fight", "eat", "sleep", "hunt", "point", "throw", "shoot", "build", "sail", "attack", "defend", "land", "blink", "talk", "sit", "stand", "march", "shuffle", "haul", "injured_walk", "rowing"],
+      "composition.shot": ["establishing", "wide_action", "medium_action", "close_detail", "interior"],
+      "composition.actor_positions": "দৃশ্যমান actor id অনুযায়ী x (0-1920), y (0-1080), scale (0.2-3.0)।",
+      "camera": ["wide", "close", "pan-left", "pan-right", "tracking", "follow", "overhead", "shake", "focus"],
+      "characterType": ["modern_narrator", "ancient_human", "cave_man", "hunter", "dangerous_animal", "old_man", "boy", "girl"],
+      "environment": ["cave", "prehistoric_forest", "forest", "pyramids", "desert", "castle", "medieval", "city", "ancient_village", "ancient_egypt", "ice_age", "snow", "mountain", "river", "jungle", "ocean", "battlefield", "space", "lab", "plain"],
+      "prop_types": ["arrow", "spear", "stone", "fire", "animal", "map", "tree", "house", "chart", "circle", "tablet", "log", "load", "wheel", "cart", "ox_cart", "bicycle", "airplane"]
+    }
+  },
+  "short_prompts": [
+    {
+      "id": "short-01-fire",
+      "title": "How Did Humans Learn to Control Fire?",
+      "topic": "মানুষের আগুন নিয়ন্ত্রণ ও তার দৈনন্দিন জীবনে প্রভাব",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["জ্বলন্ত আগুনের hook", "আগুন ব্যবহারের প্রমাণ ও অনিশ্চয়তা", "তাপ, আলো বা রান্নার মতো সম্ভাব্য প্রভাব", "মূল takeaway"],
+      "prompt": "এই Short-এ মানুষ কীভাবে আগুন নিয়ন্ত্রণ করতে শিখল এবং তা জীবনযাত্রায় কী বদল আনতে পারে—প্রমাণ ও অনিশ্চয়তা আলাদা রেখে ব্যাখ্যা করো। রান্না বা সামাজিক জীবনের প্রভাবকে প্রমাণ ছাড়া নিশ্চিত কারণ হিসেবে দেখিও না।"
+    },
+    {
+      "id": "short-02-farming",
+      "title": "Why Did People Start Farming?",
+      "topic": "শিকারি-সংগ্রাহক জীবন থেকে কৃষির দিকে পরিবর্তন",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["একটি বীজের hook", "পরিবেশ ও খাদ্যের প্রেক্ষাপট", "চাষের সুবিধা ও খরচ", "কেন পরিবর্তনটি গুরুত্বপূর্ণ"],
+      "prompt": "কৃষির শুরু একক ঘটনা ছিল না—বিভিন্ন অঞ্চলে ভিন্ন সময়ে ঘটে। এই Short-এ খাদ্য, পরিবেশ, স্থায়ী বসতি ও কৃষির খরচ—যেমন পরিশ্রম বা খাদ্যনির্ভরতা—সংক্ষেপে দেখাও; সরল 'একদিনে আবিষ্কার' কাহিনি বানিও না।"
+    },
+    {
+      "id": "short-03-wheel",
+      "title": "Why Was the Wheel Such a Big Idea?",
+      "topic": "লট্ঠ/রোলার থেকে চাকা ও পরিবহনে চাকার ব্যবহার",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["ভারী বোঝা সরানোর hook", "রোলার ও চাকার ধারণার তুলনা", "প্রাথমিক গাড়ি/চাকার প্রমাণ", "আজকের পরিবহনের সঙ্গে callback"],
+      "prompt": "চাকার ধারণা, চাকা বানানো এবং গাড়িতে চাকার ব্যবহার—এই আলাদা ধাপগুলোকে গুলিয়ে ফেলো না। প্রাচীনতম তারিখ ও অঞ্চলের বিষয়ে সূত্র-নির্ভর, সতর্ক ভাষা ব্যবহার করো; একটি ছোট prop-based cause-and-effect story তৈরি করো।"
+    },
+    {
+      "id": "short-04-writing",
+      "title": "Why Did the First Writing Systems Appear?",
+      "topic": "প্রাথমিক লেখন পদ্ধতি ও হিসাব-রাখার প্রয়োজন",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["চিহ্নভরা tablet-এর hook", "বাণিজ্য/ভাণ্ডার নথির প্রয়োজন", "চিহ্ন থেকে লেখার দিকে পরিবর্তন", "লেখার দীর্ঘমেয়াদি প্রভাব"],
+      "prompt": "প্রাচীন লেখনের প্রাথমিক ব্যবহার ও অঞ্চল নিয়ে ঐতিহাসিক প্রমাণের ভিত্তিতে একটি সংক্ষিপ্ত গল্প লেখো। 'প্রথম লেখা'কে আধুনিক বর্ণমালার সমান করে দেখিও না; tablet/চিহ্নের visual evidence ব্যবহার করো।"
+    },
+    {
+      "id": "short-05-jericho",
+      "title": "What Makes Jericho an Early Settlement Landmark?",
+      "topic": "জেরিকোর দীর্ঘ বসতি-ইতিহাস ও প্রত্নতাত্ত্বিক নিদর্শন",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["প্রাচীন প্রাচীর/টাওয়ারের hook", "অঞ্চল ও বসতির প্রেক্ষাপট", "খনন/নিদর্শন কী দেখায়", "কোন প্রশ্ন এখনও খোলা"],
+      "prompt": "জেরিকোর বসতি-ইতিহাস ব্যাখ্যা করতে নির্ভরযোগ্য প্রত্নতাত্ত্বিক/জাদুঘর সূত্র ব্যবহার করো। নির্দিষ্ট সাল, প্রাচীরের কাজ বা 'প্রথম শহর' দাবিতে সতর্ক হও; প্রাচীর/টাওয়ারকে দৃশ্যমান প্রমাণ হিসেবে দেখাও।"
+    },
+    {
+      "id": "short-06-indus-drains",
+      "title": "How Did Indus Cities Manage Water?",
+      "topic": "সিন্ধু সভ্যতার শহর, পানি নিষ্কাশন ও নগর পরিকল্পনা",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["ঢাকা drain-এর hook", "শহুরে layout-এর পরিচয়", "প্রত্নতাত্ত্বিকভাবে দেখা পানি ব্যবস্থার বৈশিষ্ট্য", "যা এখনও নিশ্চিতভাবে জানা যায় না"],
+      "prompt": "সিন্ধু/হরপ্পা নগরীর প্রত্নতাত্ত্বিকভাবে পর্যবেক্ষিত পানি নিষ্কাশন ও পরিকল্পনা দেখাও। সব বাড়ি/শহরে একই ব্যবস্থা ছিল বা আধুনিক sanitation-এর সমান ছিল—এমন দাবি কোরো না; layout diagram ও drain close-up ব্যবহার করো।"
+    },
+    {
+      "id": "short-07-trade",
+      "title": "How Can One Artifact Reveal Ancient Trade?",
+      "topic": "একটি কাঁচামাল/বস্তু ধরে প্রাচীন বাণিজ্য নেটওয়ার্ক বোঝা",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["দূরদেশের পাথর/বস্তুর hook", "উৎপত্তি শনাক্তের পদ্ধতি", "মানুষ ও পণ্যের সম্ভাব্য পথ", "প্রমাণ বনাম অনুমান"],
+      "prompt": "প্রত্নতাত্ত্বিকভাবে নথিভুক্ত একটি বস্তু বা উপাদানের উদাহরণ বেছে নিয়ে দেখাও কীভাবে provenance/উপাদান বিশ্লেষণ বিনিময়ের ধারণা দেয়। যাচাই না করে নির্দিষ্ট বাণিজ্যপথ বা দূরত্ব বানিও না; map ও artifact close-up ব্যবহার করো।"
+    },
+    {
+      "id": "short-08-dogs",
+      "title": "How Did Dogs Become Human Companions?",
+      "topic": "কুকুর ও মানুষের দীর্ঘ সহাবস্থানের বিবর্তন",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["মানুষের camp-এর পাশে নেকড়ের hook", "সহাবস্থানের সম্ভাব্য সুবিধা", "DNA/প্রত্নতাত্ত্বিক প্রমাণ ও তার সীমা", "আজকের সম্পর্কের callback"],
+      "prompt": "কুকুর domestication-এর সময়, স্থান ও প্রক্রিয়া নিয়ে গবেষণায় অনিশ্চয়তা আছে—বহু-পর্যায়ের সহাবস্থানের ধারণা ব্যাখ্যা করো এবং একটিমাত্র নিশ্চিত origin story বানিও না। Dog/wolf-কে background plate-এ নয়, supported চরিত্র/prop rules অনুযায়ী আলাদা রাখো।"
+    },
+    {
+      "id": "short-09-stone-tools",
+      "title": "Why Did Ancient Stone Tools Keep Changing?",
+      "topic": "পাথরের হাতিয়ার, দক্ষতা ও পরিবর্তিত জীবনযাত্রা",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["একটি ধারালো flake-এর hook", "পাথর বাছাই ও আঘাতের কৌশল", "হাতিয়ার কী ইঙ্গিত দেয়", "প্রযুক্তি বদলের takeaway"],
+      "prompt": "পাথরের হাতিয়ারকে 'আদিম থেকে উন্নত' সরল সিঁড়ি হিসেবে দেখিও না। একটি যাচাইযোগ্য tool type/উদাহরণ নিয়ে উপাদান, তৈরি করার কৌশল ও সম্ভাব্য ব্যবহারের প্রমাণ ব্যাখ্যা করো; নিশ্চিত না হলে ব্যবহারকে সম্ভাবনা হিসেবে বলো।"
+    },
+    {
+      "id": "short-10-homes",
+      "title": "Why Did Early Homes Look Different?",
+      "topic": "পরিবেশ, উপাদান ও জীবনযাত্রা অনুযায়ী প্রাচীন আশ্রয়ের বৈচিত্র্য",
+      "duration_seconds": [30, 60],
+      "target_word_count": [95, 115],
+      "scene_count": [5, 7],
+      "story_arc": ["ঝড়/রোদ থেকে আশ্রয়ের hook", "স্থানীয় উপাদান ও আবহাওয়া", "অস্থায়ী ও স্থায়ী বাসস্থানের তুলনা", "বসতি ও জীবনযাত্রার যোগসূত্র"],
+      "prompt": "একটি নির্দিষ্ট অঞ্চল/সময় বেছে নিয়ে আশ্রয়ের নকশা কীভাবে জলবায়ু, উপকরণ ও জীবনযাত্রার সঙ্গে যুক্ত ছিল তা বোঝাও। সব প্রাচীন মানুষ একই ধরনের কুঁড়েঘরে থাকত—এমন সাধারণীকরণ নয়; প্রত্নতাত্ত্বিক প্রমাণ ও অনিশ্চয়তা উল্লেখ করো।"
+    }
+  ],
+  "long_prompts": [
+    {
+      "id": "long-01-first-cities",
+      "title": "From Farming to the First Cities",
+      "topic": "কৃষি, উদ্বৃত্ত, পেশা, প্রশাসন ও প্রাথমিক নগর গঠনের বহু-কারণভিত্তিক গল্প",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["বর্তমান শহরের hook", "চলমান শিকারি-সংগ্রাহক জীবন", "কৃষির বৈচিত্র্য ও সীমা", "স্থায়ী বসতি/উদ্বৃত্ত", "পেশা/বাণিজ্য/নিয়ম", "একাধিক প্রাচীন নগর উদাহরণ", "সারাংশ ও callback"],
+      "prompt": "'প্রথম শহর' তৈরি হওয়ার সরল এক-কারণ গল্প নয়: কৃষি, পানি, জনসংখ্যা, বিনিময়, কাজের বিশেষায়ন ও ক্ষমতার জটিল সম্পর্ক দেখাও। Jericho, Mesopotamia বা Indus উদাহরণ নিলে আলাদা সময়-অঞ্চল ও সূত্র উল্লেখ করো।"
+    },
+    {
+      "id": "long-02-fire-human-history",
+      "title": "The Long Human Story of Fire",
+      "topic": "আগুন ব্যবহারের প্রমাণ, সময়কাল নিয়ে বিতর্ক, দৈনন্দিন প্রভাব ও সীমাবদ্ধতা",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["রাতের আগুনের hook", "প্রাকৃতিক আগুন বনাম নিয়ন্ত্রিত ব্যবহার", "প্রত্নতাত্ত্বিক প্রমাণ", "সম্ভাব্য রান্না/তাপ/আলো/সমাবেশের প্রভাব", "আঞ্চলিক ও সময়গত অনিশ্চয়তা", "আজকের আগুনে callback"],
+      "prompt": "আগুন নিয়ন্ত্রণের প্রাচীনতম প্রমাণ নিয়ে গবেষণার বিতর্ককে পরিষ্কারভাবে বোঝাও। সম্ভাব্য জৈবিক/সামাজিক প্রভাবকে প্রমাণিত সরল কারণ হিসেবে উপস্থাপন কোরো না; গুরুত্বপূর্ণ প্রতিটি সাল ও স্থান source_notes-এ যাচাই করে দাও।"
+    },
+    {
+      "id": "long-03-wheel-transport",
+      "title": "The Wheel: From Rolling Logs to Transport",
+      "topic": "রোলার, চাকা, অক্ষ, গাড়ি, আঞ্চলিক প্রমাণ ও প্রযুক্তির বিস্তার",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["ভারী বোঝা সরানোর hook", "রোলার ও sliding", "চাকা-অক্ষের mechanics", "প্রাচীন নিদর্শন ও date uncertainty", "বাণিজ্য/যুদ্ধ/কাজে বিভিন্ন ব্যবহার", "আজকের চাকায় callback"],
+      "prompt": "প্রযুক্তিগত ব্যাখ্যায় rolling friction, axle ও wheel-এর পার্থক্য সহজ চিত্রে দেখাও। 'কবে/কোথায় প্রথম' বিষয়ে archaeological evidence-এর সীমা বোঝাও এবং চাকা আবিষ্কার বনাম চাকার যান ব্যবহারের ধাপ আলাদা রাখো।"
+    },
+    {
+      "id": "long-04-writing-accounting",
+      "title": "How Writing Grew from Records and Symbols",
+      "topic": "প্রাথমিক চিহ্ন, হিসাব, প্রশাসনিক নথি ও লেখন পদ্ধতির বিকাশ",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["tablet-এর mystery hook", "বস্তু/সংখ্যা নথির প্রয়োজন", "চিহ্ন ও প্রশাসনিক রেকর্ড", "লেখন পদ্ধতির পরিবর্তন", "লেখার নতুন ব্যবহার", "লিপির উত্তরাধিকার"],
+      "prompt": "লিখন পদ্ধতির ইতিহাসে region-specific evidence ব্যবহার করো এবং একাধিক সমাজের বিকাশকে এক রেখায় মিশিও না। প্রাথমিক প্রশাসনিক চিহ্ন, ভাষা লিপিবদ্ধ করা এবং পরবর্তী সাহিত্য—এসব পার্থক্য করো; অনুবাদ/উদ্ধৃতি বানিও না।"
+    },
+    {
+      "id": "long-05-farming-revolution",
+      "title": "The Farming Transition: Gains, Costs, and Many Beginnings",
+      "topic": "বিশ্বের ভিন্ন অঞ্চলে কৃষির উদ্ভব, খাদ্যব্যবস্থা, জনবসতি ও জীবনের trade-off",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["খাদ্যের একটি বীজের hook", "শেষ বরফযুগ-পরবর্তী পরিবেশের প্রেক্ষাপট", "বিভিন্ন গৃহপালিত ফসল/অঞ্চল", "গ্রাম ও খাদ্য সঞ্চয়", "স্বাস্থ্য/শ্রম/সমাজের trade-off", "বহুমুখী উপসংহার"],
+      "prompt": "কৃষি পৃথিবীর একাধিক অঞ্চলে আলাদা সময়ে উদ্ভূত হয়েছে—উদাহরণ ও কালক্রম নির্ভরযোগ্য সূত্রে যাচাই করো। কৃষিকে অনিবার্য অগ্রগতি বা সবার জন্য একই ফল বলে দেখিও না; খাদ্যনিরাপত্তা, শ্রম ও সামাজিক পরিবর্তনের প্রমাণ-ভিত্তিক তুলনা করো।"
+    },
+    {
+      "id": "long-06-ancient-trade",
+      "title": "How Ancient Trade Connected Distant Communities",
+      "topic": "উপাদান বিশ্লেষণ, পণ্য, নৌ/স্থলপথ ও বিনিময় নেটওয়ার্কের প্রমাণ",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["দূরদেশি artifact-এর hook", "বস্তু কোথা থেকে এসেছে জানা", "স্থানীয় ও দূরপাল্লার বিনিময়", "নদী/সমুদ্র/স্থল পথ", "পণ্য ছাড়াও ধারণা/প্রযুক্তির চলাচল", "প্রমাণ বনাম অনুমান recap"],
+      "prompt": "বাণিজ্য নেটওয়ার্ক দেখাতে নির্দিষ্ট, গবেষণায় নথিভুক্ত artifact/material বেছে নাও। বস্তু কোথায় তৈরি হয়েছে বা কীভাবে এসেছে তা নিশ্চিত না হলে সম্ভাব্য ব্যাখ্যা হিসেবে দাও। Map, route, artifact comparison ও scale graphic ব্যবহার করো; কাল্পনিক বণিক/পণ্যতালিকা নয়।"
+    },
+    {
+      "id": "long-07-indus-water-cities",
+      "title": "Water, Streets, and Life in Indus Cities",
+      "topic": "সিন্ধু সভ্যতার নগর বিন্যাস, পানি ব্যবস্থাপনা, বসতি ও অজানা প্রশ্ন",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["নগর পরিকল্পনার visual hook", "Indus geography/time frame", "রাস্তা/ঘর/পানি-নিষ্কাশনের নিদর্শন", "শহরগুলোর সাদৃশ্য ও পার্থক্য", "লিপি/রাজনীতি নিয়ে অজানা", "প্রত্নতত্ত্ব কী বলতে পারে"],
+      "prompt": "Harappa, Mohenjo-daro বা অন্য site ব্যবহার করলে site-specific, museum/academic sources যাচাই করো। অনুবাদ-অজানা লিপি থেকে শাসনব্যবস্থা/জাতিগত পরিচয় অনুমান কোরো না; নগর অবকাঠামোর দৃশ্যমান প্রমাণ ও ব্যাখ্যার সীমা আলাদা রাখো।"
+    },
+    {
+      "id": "long-08-pyramids-labor",
+      "title": "How Were Ancient Egyptian Pyramids Built? What Evidence Says",
+      "topic": "পিরামিড নির্মাণ, উপাদান পরিবহন, শ্রম সংগঠন এবং বিতর্কিত অংশগুলো",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["পাথরখণ্ডের scale hook", "সময়ের/রাজবংশের প্রেক্ষাপট", "quarry ও transport evidence", "শ্রমিক বসতি/সংগঠন", "র‍্যাম্প/নির্মাণ কৌশলের প্রমাণ ও বিতর্ক", "myth-busting recap"],
+      "prompt": "একটি নির্দিষ্ট পিরামিড ও সময়কাল বেছে নাও। নির্মাণ কৌশলের যেসব অংশ নিশ্চিত নয় সেগুলো সম্ভাব্য মডেল হিসেবে চিহ্নিত করো; দাসশ্রম বা aliens-সংক্রান্ত জনপ্রিয় মিথকে প্রমাণ ছাড়াই সত্য হিসেবে দেখিও না। প্রত্নতাত্ত্বিক সূত্র ও evidence caveat দাও।"
+    },
+    {
+      "id": "long-09-predators-survival",
+      "title": "How Did Early Humans Face Dangerous Predators?",
+      "topic": "প্রাগৈতিহাসিক শিকারি, পরিবেশ, দলগত আচরণ ও প্রতিরক্ষার সম্ভাব্য কৌশল",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["predator encounter hook", "habitat/সময়/প্রজাতির context", "fossil ও tool evidence", "group behaviour/avoidance/defence hypotheses", "adaptation vs uncertainty", "present-day callback"],
+      "prompt": "একটি বা দুটি নির্দিষ্ট predator ও মানবগোষ্ঠী/সময়ের উদাহরণ বেছে নিয়ে ecological evidence দিয়ে গল্প সাজাও। আধুনিক প্রাণীর আচরণকে সরাসরি প্রাগৈতিহাসিক প্রমাণ ধরে নিও না; বিপদের দৃশ্য non-graphic রাখো এবং কল্পিত লড়াইকে তথ্য হিসেবে উপস্থাপন কোরো না।"
+    },
+    {
+      "id": "long-10-human-migrations",
+      "title": "How Humans Moved Across Continents",
+      "topic": "মানুষের অভিবাসন, পরিবেশ, প্রত্নতত্ত্ব ও জিনগত প্রমাণের সীমা",
+      "duration_seconds": [420, 600],
+      "target_word_count": [950, 1250],
+      "scene_count": [24, 30],
+      "story_arc": ["মানচিত্রে পথের hook", "Africa-তে প্রাথমিক প্রেক্ষাপট", "ভিন্ন সময়ে বিস্তার ও পরিবেশ", "archaeological/genetic evidence", "স্থানীয় অভিযোজন ও একাধিক পথ", "যা এখনও বিতর্কিত recap"],
+      "prompt": "মানব অভিবাসনকে একটিমাত্র সরল রেখা বা একমুখী যাত্রা হিসেবে নয়—সময়ের সঙ্গে একাধিক গতিবিধি ও অনিশ্চয়তাসহ ব্যাখ্যা করো। date range, route ও ancestry claim নির্ভরযোগ্য সাম্প্রতিক academic/museum সূত্রে যাচাই করো; মানচিত্রে অনিশ্চিত পথকে dotted/সম্ভাব্য হিসেবে দেখাও।"
+    }
+  ]
+}
