@@ -1,0 +1,6 @@
+{
+  "name": "RigForge 2D",
+  "description": "Interactive 2D character rigging, inverse kinematics, mesh skinning, and keyframe animation studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

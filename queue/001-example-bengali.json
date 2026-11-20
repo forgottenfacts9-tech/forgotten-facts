@@ -1,0 +1,52 @@
+{
+  "format": "forgotten-facts-rigforge-script",
+  "version": "1.0.0",
+  "title": "প্রাগৈতিহাসিক পৃথিবীর গল্প",
+  "lang": "bn",
+  "character": {
+    "variant": "apose",
+    "rigPackagePath": "public/rig-data/apose/complete-rig-package.json",
+    "lockAppearance": true,
+    "preserveOriginalFace": false
+  },
+  "output": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "backgroundColor": "#101828",
+    "aspect": "16:9"
+  },
+  "transitionSec": 0.45,
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "রহস্যময় বন",
+      "animationId": "idle",
+      "durationSec": 5,
+      "bg_prompt": "ancient prehistoric dense forest at dawn, mist between giant trees, cinematic warm sunlight",
+      "voice": "হাজার হাজার বছর আগে পৃথিবীর বিস্তীর্ণ অঞ্চল ঢেকে ছিল ঘন অরণ্যে।",
+      "sfx": "whoosh",
+      "sfxAt": 0.3
+    },
+    {
+      "id": "scene_02",
+      "title": "শিকারি মানুষের যাত্রা",
+      "animationId": "walking",
+      "durationSec": 6,
+      "bg_prompt": "prehistoric rocky valley, distant mountains, dramatic cloudy sky, cinematic documentary illustration",
+      "voice": "মানুষ তখন প্রকৃতির সঙ্গে লড়াই করে বেঁচে থাকার কৌশল শিখছিল।",
+      "sfx": "step",
+      "sfxAt": 0.5
+    },
+    {
+      "id": "scene_03",
+      "title": "বিপদের মুখোমুখি",
+      "animationId": "face_scared",
+      "durationSec": 4,
+      "bg_prompt": "dark prehistoric cave entrance, firelight, dramatic shadows, detailed cinematic illustration",
+      "voice": "প্রতিটি পদক্ষেপে লুকিয়ে ছিল অজানা বিপদ।",
+      "sfx": "impact",
+      "sfxAt": 1.1
+    }
+  ]
+}

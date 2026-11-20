@@ -1,0 +1,220 @@
+{
+  "format": "rigforge-script",
+  "version": "1.0.0",
+  "title": "DISCIPLINE \u2014 Day One or One Day",
+  "description": "A cinematic 2 minute 30 second animated short about building discipline through small daily choices.",
+  "lang": "en",
+  "character": {
+    "variant": "apose",
+    "rigPackagePath": "public/rig-data/apose/complete-rig-package.json",
+    "lockAppearance": true,
+    "preserveOriginalFace": false
+  },
+  "output": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "backgroundColor": "#101827",
+    "aspect": "16:9",
+    "formats": [
+      "mp4",
+      "webm_alpha",
+      "png_sequence"
+    ]
+  },
+  "transitionSec": 0.45,
+  "targetDurationSec": 150,
+  "musicFile": "assets/discipline/music/ambient.wav",
+  "scenes": [
+    {
+      "id": "discipline_01",
+      "title": "The First Alarm",
+      "animationId": "idle",
+      "durationSec": 15.4,
+      "loopClip": true,
+      "bg_prompt": "A quiet bedroom before sunrise, digital alarm clock glowing at 5:00 AM, cool midnight blue lighting, cinematic minimalist 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_00.png",
+      "voice": "Discipline begins before the world wakes up. It starts with one small decision: get up when you said you would.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_00.mp3",
+      "sfx": "alarm",
+      "sfxFile": "assets/discipline/sfx/scene_00.wav",
+      "sfxAt": 0.5,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "id": "discipline_02",
+      "title": "The Hard Choice",
+      "animationId": "sitting",
+      "durationSec": 15.4,
+      "loopClip": false,
+      "bg_prompt": "A dark bedroom with an unmade bed and a bright window hinting at dawn, dramatic contrast, minimalist cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_01.png",
+      "voice": "The bed feels comfortable. The excuses sound convincing. But every time you keep a promise to yourself, your confidence grows.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_01.mp3",
+      "sfx": "whoosh",
+      "sfxFile": "assets/discipline/sfx/scene_01.wav",
+      "sfxAt": 1.0,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.035
+      }
+    },
+    {
+      "id": "discipline_03",
+      "title": "Show Up",
+      "animationId": "standing_up",
+      "durationSec": 15.4,
+      "loopClip": false,
+      "bg_prompt": "A lone pair of running shoes beside a doorway, early morning light spilling across the floor, cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_02.png",
+      "voice": "You do not need to feel motivated. You only need to begin. Put your feet on the floor, take a breath, and show up.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_02.mp3",
+      "sfx": "step",
+      "sfxFile": "assets/discipline/sfx/scene_02.wav",
+      "sfxAt": 0.5,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "id": "discipline_04",
+      "title": "One Step at a Time",
+      "animationId": "walking",
+      "durationSec": 15.4,
+      "loopClip": true,
+      "bg_prompt": "An empty city street at dawn with long shadows and warm streetlights fading, cinematic minimalist 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_03.png",
+      "voice": "Big changes are built from ordinary actions. One page. One workout. One focused hour. Small steps become a powerful routine.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_03.mp3",
+      "sfx": "step",
+      "sfxFile": "assets/discipline/sfx/scene_03.wav",
+      "sfxAt": 0.5,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.035
+      }
+    },
+    {
+      "id": "discipline_05",
+      "title": "Ignore the Noise",
+      "animationId": "running",
+      "durationSec": 15.4,
+      "loopClip": true,
+      "bg_prompt": "A moody city street with blurred neon distractions and a clear path leading forward, cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_04.png",
+      "voice": "Distractions will always be there. Notifications, doubts, and easy entertainment compete for your attention. Choose what matters most.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_04.mp3",
+      "sfx": "whoosh",
+      "sfxFile": "assets/discipline/sfx/scene_04.wav",
+      "sfxAt": 1.0,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "id": "discipline_06",
+      "title": "Climb the Hill",
+      "animationId": "climbing",
+      "durationSec": 15.4,
+      "loopClip": false,
+      "bg_prompt": "A steep staircase rising toward a bright sunrise above a dark city, dramatic cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_05.png",
+      "voice": "Some days feel harder than others. Progress may be slow, and nobody may notice. Keep climbing anyway. Consistency is quiet strength.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_05.mp3",
+      "sfx": "step",
+      "sfxFile": "assets/discipline/sfx/scene_05.wav",
+      "sfxAt": 0.5,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.035
+      }
+    },
+    {
+      "id": "discipline_07",
+      "title": "When You Fall",
+      "animationId": "getting_up",
+      "durationSec": 15.4,
+      "loopClip": false,
+      "bg_prompt": "A rainy pavement with a small pool reflecting a break in the clouds, hopeful cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_06.png",
+      "voice": "You will miss a day. You will make mistakes. That does not erase your progress. Stand up, learn, and return to the plan.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_06.mp3",
+      "sfx": "impact",
+      "sfxFile": "assets/discipline/sfx/scene_06.wav",
+      "sfxAt": 1.0,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "id": "discipline_08",
+      "title": "Build the Habit",
+      "animationId": "pointing_right",
+      "durationSec": 15.4,
+      "loopClip": false,
+      "bg_prompt": "A simple desk with an open notebook, pencil, water bottle, and warm desk lamp, cinematic minimalist 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_07.png",
+      "voice": "Make discipline easier: prepare your space, remove distractions, set a clear goal, and repeat the action until it becomes part of you.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_07.mp3",
+      "sfx": "click",
+      "sfxFile": "assets/discipline/sfx/scene_07.wav",
+      "sfxAt": 1.0,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.035
+      }
+    },
+    {
+      "id": "discipline_09",
+      "title": "The Turning Point",
+      "animationId": "jumping",
+      "durationSec": 15.4,
+      "loopClip": false,
+      "bg_prompt": "A mountain ridge at sunrise with a glowing horizon and dramatic clouds, cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_08.png",
+      "voice": "One day, the work that once felt difficult becomes normal. You stop waiting for motivation because your habits carry you forward.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_08.mp3",
+      "sfx": "whoosh",
+      "sfxFile": "assets/discipline/sfx/scene_08.wav",
+      "sfxAt": 1.0,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "id": "discipline_10",
+      "title": "Day One or One Day",
+      "animationId": "idle",
+      "durationSec": 15.45,
+      "loopClip": true,
+      "bg_prompt": "A bold sunrise over a quiet mountain road stretching into the distance, inspiring cinematic 2D illustration, no people, no text.",
+      "backgroundImage": "assets/discipline/backgrounds/scene_09.png",
+      "voice": "Discipline is not about being perfect. It is about keeping promises, especially when nobody is watching. Start today. Day one, or one day.",
+      "lang": "en",
+      "voiceFile": "assets/discipline/voice/scene_09.mp3",
+      "sfx": "impact",
+      "sfxFile": "assets/discipline/sfx/scene_09.wav",
+      "sfxAt": 1.0,
+      "sfxVolume": 0.55,
+      "camera": {
+        "zoom": 1.035
+      }
+    }
+  ]
+}

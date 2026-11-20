@@ -1,0 +1,56 @@
+{
+  "format": "rigforge-script",
+  "version": "1.0.0",
+  "title": "RigForge A-Pose Multi-Scene Choreography",
+  "character": {
+    "variant": "apose",
+    "rigPackagePath": "public/rig-data/apose/complete-rig-package.json",
+    "lockAppearance": true,
+    "preserveOriginalFace": false
+  },
+  "output": {
+    "width": 720,
+    "height": 1080,
+    "fps": 24,
+    "backgroundColor": "#1E2430",
+    "formats": ["mp4", "webm_alpha", "png_sequence"]
+  },
+  "scenes": [
+    {
+      "id": "scene_01_idle",
+      "title": "Idle Intro",
+      "animationId": "idle",
+      "durationSec": 1.25,
+      "loopClip": true,
+      "transition": { "type": "crossfade", "durationSec": 0.25 },
+      "camera": { "x": 512, "y": 768, "zoom": 1.0 }
+    },
+    {
+      "id": "scene_02_wave",
+      "title": "Friendly Wave",
+      "animationId": "waving",
+      "durationSec": 1.5,
+      "loopClip": true,
+      "transition": { "type": "crossfade", "durationSec": 0.3 },
+      "camera": { "x": 512, "y": 748, "zoom": 1.04 }
+    },
+    {
+      "id": "scene_03_walk",
+      "title": "Confident Walk",
+      "animationId": "walking",
+      "durationSec": 1.5,
+      "loopClip": true,
+      "transition": { "type": "crossfade", "durationSec": 0.3 },
+      "camera": { "x": 512, "y": 768, "zoom": 1.0 }
+    },
+    {
+      "id": "scene_04_jump",
+      "title": "Athletic Jump",
+      "animationId": "jumping",
+      "durationSec": 1.0,
+      "loopClip": false,
+      "transition": { "type": "ease", "durationSec": 0.2 },
+      "camera": { "x": 512, "y": 768, "zoom": 0.96 }
+    }
+  ]
+}

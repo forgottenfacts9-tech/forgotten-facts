@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-11-20T08:42:03.684Z",
+  "variant": "tpose",
+  "overallStatus": "pass",
+  "passedCount": 7,
+  "warnCount": 0,
+  "failCount": 0,
+  "checks": [
+    {
+      "id": "meshTearing",
+      "title": "Mesh Tearing & Topology",
+      "titleBn": "মেশ ছিঁড়ে যাওয়া ও টপোলজি পরীক্ষা",
+      "status": "pass",
+      "summary": "Verified 3059 vertices & 5406 triangles with normalized dual weights.",
+      "metrics": {
+        "totalVerts": 3059,
+        "totalTris": 5406,
+        "badWeightVerts": 0,
+        "degenerateTris": 0
+      }
+    },
+    {
+      "id": "elbowKneeBending",
+      "title": "Elbow & Knee Bending",
+      "titleBn": "কনুই ও হাঁটু বাঁকা হওয়ার পরীক্ষা",
+      "status": "pass",
+      "summary": "2-Bone IK elbow & knee solver accuracy within 0.00px.",
+      "metrics": {
+        "maxIkTargetErrorPx": 0
+      }
+    },
+    {
+      "id": "handFootJointDrift",
+      "title": "Hand & Foot Joint Continuity",
+      "titleBn": "হাত-পায়ের জয়েন্ট সরে যাচ্ছে কি না",
+      "status": "pass",
+      "summary": "Zero-gap joint continuity verified (max parent-child drift: 0.0000px).",
+      "metrics": {
+        "maxJointDriftPx": 0,
+        "checkedClips": 24
+      }
+    },
+    {
+      "id": "textureDistortion",
+      "title": "Texture Distortion & Winding",
+      "titleBn": "টেক্সচার বিকৃত হচ্ছে কি না",
+      "status": "pass",
+      "summary": "No inverted UV triangles under limb flexion (max area ratio 2.26x).",
+      "metrics": {
+        "invertedTriangles": 0,
+        "maxStretchRatio": 2.259
+      }
+    },
+    {
+      "id": "faceIntegrity",
+      "title": "Character Face Preservation",
+      "titleBn": "ক্যারেক্টারের চেহারা ঠিক আছে কি না",
+      "status": "pass",
+      "summary": "Original front face preserved (56738 opaque px) with bounded facial overlay support.",
+      "metrics": {
+        "variant": "tpose",
+        "headOpaquePixels": 56738,
+        "dynamicFaceDisabledOnSideAndBack": true
+      }
+    },
+    {
+      "id": "layerOverlap",
+      "title": "Layer Segmentation & Seam Overlap",
+      "titleBn": "এনিমেশনে লেয়ার ওভারল্যাপ পরীক্ষা",
+      "status": "pass",
+      "summary": "All 6 deformation layers populated with interior joint seam bleeds.",
+      "metrics": {
+        "head": 56738,
+        "torso": 119772,
+        "arm_l": 35313,
+        "arm_r": 35359,
+        "leg_l": 110990,
+        "leg_r": 111427
+      }
+    },
+    {
+      "id": "emptyFrames",
+      "title": "Frame Completeness (All Clips)",
+      "titleBn": "কোনো ফ্রেম ফাঁকা হচ্ছে কি না",
+      "status": "pass",
+      "summary": "Evaluated 640 frames across 128 animations with 0 empty/NaN frames.",
+      "metrics": {
+        "totalClips": 128,
+        "checkedFrames": 640,
+        "emptyOrInvalidFrames": 0
+      }
+    }
+  ]
+}
