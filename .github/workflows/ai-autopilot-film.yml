@@ -3,107 +3,44 @@ name: DayOne Studio - Co-Authored Film Pipeline
 on:
   workflow_dispatch:
     inputs:
-      topic:
-        description: 'Video topic or psychological theme'
+      short_1m:
+        description: "1-Minute Shorts mode (up to 60s)"
         required: true
-        default: 'Why discipline happens in silence'
-        type: string
-      personal_angle:
-        description: 'Your personal story, real observation, or core thesis (prevents generic AI content)'
-        required: false
-        default: ''
-        type: string
-      workflow_mode:
-        description: 'Pipeline Mode: generate Draft JSON to edit & voice in Studio first (Recommended) or direct MP4 render'
-        required: true
-        default: 'draft_json_for_human_review'
+        default: "off"
         type: choice
         options:
-          - 'draft_json_for_human_review'
-          - 'render_mp4'
-      story_format:
-        description: 'Narrative Format'
-        required: true
-        default: 'story_parable'
-        type: choice
-        options:
-          - 'story_parable'
-          - 'historical_case'
-          - 'first_person_diary'
-          - 'contrarian_breakdown'
-          - 'socratic_dialogue'
-      visual_theme:
-        description: 'Canvas Visual Theme / Film Stock'
-        required: true
-        default: 'auto'
-        type: choice
-        options:
-          - 'auto'
-          - 'cinema_noir'
-          - 'warm_paper'
-          - 'cyber_blueprint'
-          - 'vintage_sepia'
-      character_style:
-        description: 'Lead Character Style'
-        required: true
-        default: 'auto'
-        type: choice
-        options:
-          - 'auto'
-          - 'comic_hoodie'
-          - 'hoodie_hero'
-          - 'trench_detective'
-          - 'sketch_pencil'
-          - 'geometric_astronaut'
-          - 'silhouette'
-          - 'image_card'
-      rotate_styles:
-        description: 'Rotate characters, comic poses & visual themes across scenes inside this video'
-        required: true
-        default: true
-        type: boolean
-      voice_persona:
-        description: 'Default Voice Persona (auto picks dynamically)'
-        required: true
-        default: 'auto'
-        type: choice
-        options:
-          - 'auto'
-          - 'Charon'
-          - 'Fenrir'
-          - 'Kore'
-          - 'Puck'
-          - 'Zephyr'
+          - "off"
+          - "short_60s"
       scene_count:
-        description: 'Number of scenes (40 = ~8+ min YouTube)'
+        description: "Number of scenes (40 = ~8+ min YouTube)"
         required: true
-        default: '12'
+        default: "6"
         type: choice
         options:
-          - '6'
-          - '12'
-          - '24'
-          - '40'
+          - "6"
+          - "12"
+          - "24"
+          - "40"
       aspect_ratio:
-        description: 'Video format'
+        description: "Video format"
         required: true
-        default: '16:9'
+        default: "9:16"
         type: choice
         options:
-          - '16:9'
-          - '9:16'
+          - "16:9"
+          - "9:16"
       resolution:
-        description: 'Render resolution (when render_mp4 is selected)'
+        description: "Render resolution"
         required: true
-        default: '1080p'
+        default: "1080p"
         type: choice
         options:
-          - '1080p'
-          - '4k'
+          - "1080p"
+          - "4k"
       watermark:
-        description: 'Optional channel handle watermark (e.g. @YourChannel)'
+        description: "Optional channel handle watermark (e.g. @YourChannel)"
         required: false
-        default: ''
+        default: ""
         type: string
 
 jobs:
@@ -124,13 +61,15 @@ jobs:
       - name: Generate Co-Authored Film Script Draft via Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TOPIC: ${{ inputs.topic }}
-          PERSONAL_ANGLE: ${{ inputs.personal_angle }}
-          STORY_FORMAT: ${{ inputs.story_format }}
-          VISUAL_THEME: ${{ inputs.visual_theme }}
-          CHARACTER_STYLE: ${{ inputs.character_style }}
-          ROTATE_STYLES: ${{ inputs.rotate_styles }}
-          VOICE_PERSONA: ${{ inputs.voice_persona }}
+          TOPIC: "Why discipline happens in silence"
+          PERSONAL_ANGLE: ""
+          STORY_FORMAT: "story_parable"
+          VISUAL_THEME: "auto"
+          CHARACTER_STYLE: "auto"
+          ROTATE_STYLES: "true"
+          VOICE_PERSONA: "auto"
+          SHORT_1M_MODE: ${{ inputs.short_1m }}
+          MAX_DURATION_SEC: ${{ inputs.short_1m == 'short_60s' && '60' || '0' }}
           SCENE_COUNT: ${{ inputs.scene_count }}
           ASPECT_RATIO: ${{ inputs.aspect_ratio }}
           WATERMARK_TEXT: ${{ inputs.watermark }}
@@ -138,15 +77,17 @@ jobs:
         run: npx tsx scripts/ci-ai-script.ts
 
       - name: Build soundtrack (stock Gemini narration + music + SFX)
-        if: inputs.workflow_mode == 'render_mp4'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SHORT_1M_MODE: ${{ inputs.short_1m }}
+          MAX_DURATION_SEC: ${{ inputs.short_1m == 'short_60s' && '60' || '0' }}
         run: npx tsx scripts/ci-audio.ts --film films/ai-generated.json --public-dir .remotion-ci/public
 
       - name: Prepare Remotion project
-        if: inputs.workflow_mode == 'render_mp4'
         env:
           RES: ${{ inputs.resolution }}
+          SHORT_1M_MODE: ${{ inputs.short_1m }}
+          MAX_DURATION_SEC: ${{ inputs.short_1m == 'short_60s' && '60' || '0' }}
         run: >
           npx tsx scripts/ci-render.ts
           --film "films/ai-generated.json"
@@ -155,14 +96,12 @@ jobs:
           --prepare-only
 
       - name: Install Remotion & Chromium
-        if: inputs.workflow_mode == 'render_mp4'
         working-directory: .remotion-ci
         run: |
           npm install --no-audit --no-fund
           npx remotion browser ensure
 
       - name: Render MP4 Video
-        if: inputs.workflow_mode == 'render_mp4'
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/ai-film.mp4
 
