@@ -145,6 +145,8 @@ jobs:
           ASPECT_RATIO: ${{ inputs.aspect_ratio }}
           WATERMARK_TEXT: ${{ inputs.watermark }}
           OUT_JSON: 'films/ai-generated.json'
+          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.8-flash
+          GEMINI_MAX_ATTEMPTS: '8'
         run: npx tsx scripts/ci-ai-script.ts
 
       - name: Build soundtrack (stock Gemini narration + music + SFX)
