@@ -56,7 +56,7 @@ if (!apiKey) {
 }
 
 async function main() {
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1beta' } });
   const isLongForm = sceneCount >= 10;
 
   const formatInstructions: Record<string, string> = {
