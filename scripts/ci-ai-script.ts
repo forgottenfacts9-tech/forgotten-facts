@@ -72,7 +72,7 @@ async function main() {
       'STORY FORMAT — Inner Socratic Dialogue (Two Voices): Alternate between two distinct voices/perspectives — the Reactive Inner Critic ("Fenrir"/"Puck") and Calm Wise Observer ("Kore"/"Charon") scene by scene.',
   };
 
-  const response = await ai.models.generateContent({
+  const response = await withRetry("gemini", () => ai.models.generateContent({
     model: 'gemini-4-hydrogen',
     contents: `Create a minimalist psychological animated ${isLongForm ? 'long-form YouTube film' : 'short film'} script and scene plan about: "${topic}".
 Language for headline, subtext, and narration: ${language}.
@@ -187,7 +187,7 @@ Each scene needs:
         required: ['title', 'accentColor', 'musicMood', 'captionFont', 'scenes'],
       },
     },
-  });
+  }));
 
   const parsed = JSON.parse((response.text ?? '{}').trim());
   const allowedChars = new Set([
