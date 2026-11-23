@@ -1,0 +1,12 @@
+name: List Gemini models
+on: workflow_dispatch
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List models
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" | grep '"name"'
