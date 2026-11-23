@@ -1,0 +1,204 @@
+name: DayOne Studio - Trigger Kaggle F5-TTS Kernel
+
+on:
+  workflow_dispatch:
+    inputs:
+      film_file:
+        description: 'Film JSON path in repo whose narration will be cloned'
+        required: true
+        default: 'films/sample-film.json'
+        type: string
+      run_mode:
+        description: 'Execution Mode: synthesize all scenes on Kaggle GPU & download WAVs, or start Gradio share tunnel'
+        required: true
+        default: 'batch_synthesize_film'
+        type: choice
+        options:
+          - 'batch_synthesize_film'
+          - 'start_gradio_share'
+      reference_audio_url:
+        description: 'Direct HTTPS link to 5-15s clean reference WAV/MP3 (optional if using Kaggle Dataset or voice-samples/reference.wav)'
+        required: false
+        default: ''
+        type: string
+      kaggle_dataset_source:
+        description: 'Optional Kaggle Dataset slug containing reference audio (e.g. yourname/my-voice-sample)'
+        required: false
+        default: ''
+        type: string
+      reference_text:
+        description: 'Exact transcript spoken in your reference voice sample (blank = Whisper auto-transcribe)'
+        required: false
+        default: ''
+        type: string
+      speed:
+        description: 'Cloned speech speed multiplier (0.75 to 1.25)'
+        required: true
+        default: '1.0'
+        type: string
+      remove_silence:
+        description: 'Trim long pauses from cloned output'
+        required: true
+        default: false
+        type: boolean
+      render_mp4:
+        description: 'After cloning, mix your cloned voice + music + SFX and render the final MP4 here (batch mode only)'
+        required: true
+        default: true
+        type: boolean
+      resolution:
+        description: 'Render resolution'
+        required: true
+        default: '1080p'
+        type: choice
+        options:
+          - '1080p'
+          - '4k'
+      aspect_ratio:
+        description: 'Video format'
+        required: true
+        default: 'project-default'
+        type: choice
+        options:
+          - 'project-default'
+          - '16:9'
+          - '9:16'
+      kernel_slug:
+        description: 'Target Kaggle Kernel slug under your account'
+        required: true
+        default: 'dayone-f5-tts-voice-clone'
+        type: string
+
+jobs:
+  trigger-kaggle-f5-tts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install studio dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Set up Python & Kaggle CLI
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kaggle CLI
+        run: pip install --quiet --upgrade kaggle
+
+      - name: Configure Kaggle Credentials
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then
+            printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/kaggle.json
+          elif [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
+            python - <<'PY'
+          import json, os
+          data = {"username": os.environ["KAGGLE_USERNAME"], "key": os.environ["KAGGLE_KEY"]}
+          with open(os.path.expanduser("~/.kaggle/kaggle.json"), "w") as f:
+              json.dump(data, f)
+          PY
+          else
+            echo "::error::Missing Kaggle credentials. Add KAGGLE_API_TOKEN (kaggle.json) OR KAGGLE_USERNAME + KAGGLE_KEY in Repository Secrets."
+            exit 1
+          fi
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Prepare Kaggle Kernel Package
+        env:
+          FILM_FILE: ${{ inputs.film_file }}
+          RUN_MODE: ${{ inputs.run_mode }}
+          REF_AUDIO_URL: ${{ inputs.reference_audio_url }}
+          KAGGLE_DATASET: ${{ inputs.kaggle_dataset_source }}
+          REF_TEXT: ${{ inputs.reference_text }}
+          SPEED: ${{ inputs.speed }}
+          REMOVE_SILENCE: ${{ inputs.remove_silence }}
+          KERNEL_SLUG: ${{ inputs.kernel_slug }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+        run: npx tsx scripts/prepare-kaggle-kernel.ts
+
+      - name: Push & Trigger Kaggle GPU Kernel
+        run: kaggle kernels push -p kaggle/f5-tts-kernel
+
+      - name: Wait for Kaggle Kernel Completion & Fetch Cloned Audio
+        if: inputs.run_mode == 'batch_synthesize_film'
+        run: |
+          KERNEL_ID=$(python -c "import json; print(json.load(open('kaggle/f5-tts-kernel/kernel-metadata.json'))['id'])")
+          echo "Monitoring Kaggle Kernel: $KERNEL_ID"
+          ATTEMPTS=0
+          MAX_ATTEMPTS=270
+          while [ $ATTEMPTS -lt $MAX_ATTEMPTS ]; do
+            STATUS_OUT=$(kaggle kernels status "$KERNEL_ID" || true)
+            echo "Status [$ATTEMPTS]: $STATUS_OUT"
+            if echo "$STATUS_OUT" | grep -qi "complete"; then
+              break
+            elif echo "$STATUS_OUT" | grep -qiE "error|cancel"; then
+              echo "::error::Kaggle Kernel failed: $STATUS_OUT"
+              mkdir -p kaggle-output
+              kaggle kernels output "$KERNEL_ID" -p kaggle-output || true
+              exit 1
+            fi
+            ATTEMPTS=$((ATTEMPTS + 1))
+            sleep 20
+          done
+          mkdir -p kaggle-output
+          kaggle kernels output "$KERNEL_ID" -p kaggle-output
+
+      - name: Build soundtrack from your cloned voice
+        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        env:
+          FILM: ${{ inputs.film_file }}
+        run: npx tsx scripts/ci-audio.ts --film "$FILM" --voice-dir kaggle-output --public-dir .remotion-ci/public
+
+      - name: Prepare Remotion project
+        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        env:
+          FILM: ${{ inputs.film_file }}
+          RES: ${{ inputs.resolution }}
+          ASPECT: ${{ inputs.aspect_ratio }}
+        run: >
+          npx tsx scripts/ci-render.ts
+          --film "$FILM"
+          --resolution "$RES"
+          --aspect "$ASPECT"
+          --out "out/dayone-film.mp4"
+          --prepare-only
+
+      - name: Install Remotion & Chromium
+        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        working-directory: .remotion-ci
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Render MP4 Video
+        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        working-directory: .remotion-ci
+        run: npx remotion render src/index.ts DayOneFilm ../out/dayone-film.mp4
+
+      - name: Upload final MP4 (cloned voice)
+        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: dayone-film-cloned-voice
+          path: out/dayone-film.mp4
+          retention-days: 14
+
+      - name: Upload Cloned Voiceover Artifact
+        if: always() && inputs.run_mode == 'batch_synthesize_film'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dayone-kaggle-f5-tts-audio
+          path: kaggle-output/
+          if-no-files-found: warn
+          retention-days: 14

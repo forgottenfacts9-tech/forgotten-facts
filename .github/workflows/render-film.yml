@@ -1,0 +1,112 @@
+name: DayOne Studio - Render Film MP4
+
+on:
+  workflow_dispatch:
+    inputs:
+      film_file:
+        description: 'Path to film JSON file in repo'
+        required: true
+        default: 'films/sample-film.json'
+        type: string
+      resolution:
+        description: 'Output video resolution'
+        required: true
+        default: '1080p'
+        type: choice
+        options:
+          - '1080p'
+          - '4k'
+      aspect_ratio:
+        description: 'Override aspect ratio or keep project default'
+        required: true
+        default: 'project-default'
+        type: choice
+        options:
+          - 'project-default'
+          - '16:9'
+          - '9:16'
+      narration:
+        description: 'Add stock AI narration via Gemini (needs GEMINI_API_KEY). Off = music + SFX only. For YOUR cloned voice use the Kaggle F5-TTS workflow.'
+        required: true
+        default: false
+        type: boolean
+  push:
+    paths:
+      - 'films/*.json'
+
+jobs:
+  render-mp4:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install root studio dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Resolve film file on push or dispatch
+        id: target
+        shell: bash
+        env:
+          IN_FILM: ${{ inputs.film_file }}
+          IN_RES: ${{ inputs.resolution }}
+          IN_ASPECT: ${{ inputs.aspect_ratio }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "film=$IN_FILM" >> "$GITHUB_OUTPUT"
+            echo "res=$IN_RES" >> "$GITHUB_OUTPUT"
+            echo "aspect=$IN_ASPECT" >> "$GITHUB_OUTPUT"
+          else
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'films/*.json' | head -n 1 || true)
+            if [ -z "$CHANGED" ]; then
+              CHANGED="films/sample-film.json"
+            fi
+            echo "film=$CHANGED" >> "$GITHUB_OUTPUT"
+            echo "res=1080p" >> "$GITHUB_OUTPUT"
+            echo "aspect=project-default" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build soundtrack (music + SFX, optional stock narration)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NO_VOICE: ${{ (github.event_name == 'workflow_dispatch' && inputs.narration) && '0' || '1' }}
+          FILM: ${{ steps.target.outputs.film }}
+        run: npx tsx scripts/ci-audio.ts --film "$FILM" --public-dir .remotion-ci/public
+
+      - name: Prepare Remotion project from JSON
+        env:
+          FILM: ${{ steps.target.outputs.film }}
+          RES: ${{ steps.target.outputs.res }}
+          ASPECT: ${{ steps.target.outputs.aspect }}
+        run: >
+          npx tsx scripts/ci-render.ts
+          --film "$FILM"
+          --resolution "$RES"
+          --aspect "$ASPECT"
+          --out "out/dayone-film.mp4"
+          --prepare-only
+
+      - name: Install Remotion & Chromium headless browser
+        working-directory: .remotion-ci
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Render MP4 Video
+        working-directory: .remotion-ci
+        run: npx remotion render src/index.ts DayOneFilm ../out/dayone-film.mp4
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dayone-rendered-film
+          path: out/dayone-film.mp4
+          retention-days: 14

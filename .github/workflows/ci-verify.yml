@@ -1,0 +1,21 @@
+name: DayOne Studio - CI Verify
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - 'films/*.json'
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
