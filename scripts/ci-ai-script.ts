@@ -72,8 +72,6 @@ async function main() {
       'STORY FORMAT — Inner Socratic Dialogue (Two Voices): Alternate between two distinct voices/perspectives — the Reactive Inner Critic ("Fenrir"/"Puck") and Calm Wise Observer ("Kore"/"Charon") scene by scene.',
   };
 
-  const primaryModel = process.env.GEMINI_SCRIPT_MODEL || "gemini-4-hydrogen";
-  const fallbackModel = (process.env.GEMINI_SCRIPT_FALLBACK_MODEL || "").trim();
   const buildRequest = (model: string) => ({
     model,
     contents: `Create a minimalist psychological animated ${isLongForm ? 'long-form YouTube film' : 'short film'} script and scene plan about: "${topic}".
