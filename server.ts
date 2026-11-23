@@ -11,6 +11,52 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
+const GEMINI_TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || 'gemini-4-hydrogen';
+const GEMINI_TEXT_FALLBACK_MODEL = (process.env.GEMINI_TEXT_FALLBACK_MODEL || '').trim();
+// Keep attempts low for interactive requests so users aren't left waiting too long.
+const GEMINI_MAX_ATTEMPTS = Math.max(1, Number(process.env.GEMINI_MAX_ATTEMPTS || 3));
+
+function isRetryableGeminiError(err: unknown): boolean {
+  const status = (err as { status?: number })?.status;
+  if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) return true;
+  const msg = String((err as Error)?.message || err);
+  return /UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|high demand|ECONNRESET|ETIMEDOUT|fetch failed/i.test(msg);
+}
+
+async function retryGemini<T>(label: string, fn: () => Promise<T>): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= GEMINI_MAX_ATTEMPTS; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (!isRetryableGeminiError(err) || attempt === GEMINI_MAX_ATTEMPTS) break;
+      const delay = Math.min(15_000, 1500 * 2 ** (attempt - 1)) + Math.floor(Math.random() * 500);
+      console.warn(`[gemini:${label}] attempt ${attempt}/${GEMINI_MAX_ATTEMPTS} failed, retrying in ${delay}ms`);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  throw lastErr;
+}
+
+type GenerateParams = Parameters<GoogleGenAI['models']['generateContent']>[0];
+
+// Retries a single model's call on transient errors (503/429/etc.).
+function generateWithRetryOnModel(ai: GoogleGenAI, params: GenerateParams) {
+  return retryGemini(String(params.model), () => ai.models.generateContent(params));
+}
+
+// Text generation: retries the primary model, then optionally falls back to another model.
+async function generateWithRetry(ai: GoogleGenAI, params: GenerateParams) {
+  try {
+    return await generateWithRetryOnModel(ai, { ...params, model: GEMINI_TEXT_MODEL });
+  } catch (err) {
+    if (!GEMINI_TEXT_FALLBACK_MODEL || !isRetryableGeminiError(err)) throw err;
+    console.warn(`[gemini] "${GEMINI_TEXT_MODEL}" unavailable, falling back to "${GEMINI_TEXT_FALLBACK_MODEL}"`);
+    return await generateWithRetryOnModel(ai, { ...params, model: GEMINI_TEXT_FALLBACK_MODEL });
+  }
+}
+
 async function createServer() {
   const app = express();
   app.use(express.json({ limit: '15mb' }));

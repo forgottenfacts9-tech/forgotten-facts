@@ -14,6 +14,35 @@ const voicePersonaInput = process.env.VOICE_PERSONA || 'auto';
 const rotateStyles = process.env.ROTATE_STYLES !== 'false';
 const personalAngle = (process.env.PERSONAL_ANGLE || '').trim();
 const outFile = process.env.OUT_JSON || 'films/ai-generated.json';
+const primaryModel = process.env.GEMINI_SCRIPT_MODEL || 'gemini-4-hydrogen';
+const fallbackModel = (process.env.GEMINI_SCRIPT_FALLBACK_MODEL || '').trim();
+const maxAttempts = Math.max(1, Number(process.env.GEMINI_MAX_ATTEMPTS || 6));
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function isRetryable(err: unknown): boolean {
+  const status = (err as { status?: number })?.status;
+  if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) return true;
+  const msg = String((err as Error)?.message || err);
+  return /UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|high demand|ECONNRESET|ETIMEDOUT|fetch failed/i.test(msg);
+}
+
+async function withRetry<T>(label: string, fn: () => Promise<T>): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (!isRetryable(err) || attempt === maxAttempts) break;
+      // Exponential backoff with jitter: ~2s, 4s, 8s, 16s, 32s (capped at 60s)
+      const delay = Math.min(60_000, 2000 * 2 ** (attempt - 1)) + Math.floor(Math.random() * 1000);
+      console.warn(`[${label}] attempt ${attempt}/${maxAttempts} failed (retryable). Retrying in ${Math.round(delay / 1000)}s...`);
+      await sleep(delay);
+    }
+  }
+  throw lastErr;
+}
 
 if (!topic) {
   console.error('Missing TOPIC environment variable or CLI argument.');
