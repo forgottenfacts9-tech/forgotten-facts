@@ -72,8 +72,10 @@ async function main() {
       'STORY FORMAT — Inner Socratic Dialogue (Two Voices): Alternate between two distinct voices/perspectives — the Reactive Inner Critic ("Fenrir"/"Puck") and Calm Wise Observer ("Kore"/"Charon") scene by scene.',
   };
 
-  const response = await withRetry("gemini", () => ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+  const primaryModel = process.env.GEMINI_SCRIPT_MODEL || "gemini-4-hydrogen";
+  const fallbackModel = (process.env.GEMINI_SCRIPT_FALLBACK_MODEL || "").trim();
+  const buildRequest = (model: string) => ({
+    model,
     contents: `Create a minimalist psychological animated ${isLongForm ? 'long-form YouTube film' : 'short film'} script and scene plan about: "${topic}".
 Language for headline, subtext, and narration: ${language}.
 Number of scenes: ${sceneCount}.
@@ -187,7 +189,16 @@ Each scene needs:
         required: ['title', 'accentColor', 'musicMood', 'captionFont', 'scenes'],
       },
     },
-  }));
+  });
+
+  let response;
+  try {
+    response = await withRetry(primaryModel, () => ai.models.generateContent(buildRequest(primaryModel)));
+  } catch (err) {
+    if (!fallbackModel) throw err;
+    console.warn(`Primary model "${primaryModel}" unavailable; falling back to "${fallbackModel}".`);
+    response = await withRetry(fallbackModel, () => ai.models.generateContent(buildRequest(fallbackModel)));
+  }
 
   const parsed = JSON.parse((response.text ?? '{}').trim());
   const allowedChars = new Set([
