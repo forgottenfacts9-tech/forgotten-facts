@@ -146,8 +146,8 @@ jobs:
           WATERMARK_TEXT: ${{ inputs.watermark }}
           OUT_JSON: 'films/ai-generated.json'
           GEMINI_SCRIPT_MODEL: gemini-4-hydrogen
-          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.8-flash
-          GEMINI_MAX_ATTEMPTS: '8'
+          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.8-flash,gemini-2.5-flash,gemini-2.5-flash-lite
+          GEMINI_MAX_ATTEMPTS: '4'
         run: npx tsx scripts/ci-ai-script.ts
 
       - name: Build soundtrack (stock Gemini narration + music + SFX)

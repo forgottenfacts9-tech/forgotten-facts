@@ -15,7 +15,7 @@ const rotateStyles = process.env.ROTATE_STYLES !== 'false';
 const personalAngle = (process.env.PERSONAL_ANGLE || '').trim();
 const outFile = process.env.OUT_JSON || 'films/ai-generated.json';
 const primaryModel = process.env.GEMINI_SCRIPT_MODEL || 'gemini-4-hydrogen';
-const fallbackModel = (process.env.GEMINI_SCRIPT_FALLBACK_MODEL || '').trim();
+const fallbackModels = (process.env.GEMINI_SCRIPT_FALLBACK_MODEL || '').split(',').map((s) => s.trim()).filter(Boolean);
 const maxAttempts = Math.max(1, Number(process.env.GEMINI_MAX_ATTEMPTS || 6));
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -190,13 +190,18 @@ Each scene needs:
   });
 
   let response;
-  try {
-    response = await withRetry(primaryModel, () => ai.models.generateContent(buildRequest(primaryModel)));
-  } catch (err) {
-    if (!fallbackModel) throw err;
-    console.warn(`Primary model "${primaryModel}" unavailable; falling back to "${fallbackModel}".`);
-    response = await withRetry(fallbackModel, () => ai.models.generateContent(buildRequest(fallbackModel)));
+  const modelChain = [primaryModel, ...fallbackModels];
+  for (let i = 0; i < modelChain.length; i++) {
+    const m = modelChain[i];
+    try {
+      response = await withRetry(m, () => ai.models.generateContent(buildRequest(m)));
+      break;
+    } catch (err) {
+      if (i === modelChain.length - 1 || !isRetryable(err)) throw err;
+      console.warn(`Model "${m}" unavailable; falling back to "${modelChain[i + 1]}".`);
+    }
   }
+  if (!response) throw new Error('No model returned a response');
 
   const parsed = JSON.parse((response.text ?? '{}').trim());
   const allowedChars = new Set([
