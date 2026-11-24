@@ -1319,7 +1319,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
       {sceneVisualTheme === 'warm_paper' && (
         <AbsoluteFill
           style={{
-            backgroundColor: 'rgba(243, 239, 230, 0.86)',
+            backgroundColor: 'rgba(243, 239, 230, 0.14)',
             backgroundImage: 'repeating-linear-gradient(to bottom, transparent, transparent 36px, rgba(28, 25, 23, 0.045) 36px, rgba(28, 25, 23, 0.045) 37px)',
             pointerEvents: 'none',
           }}

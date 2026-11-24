@@ -964,6 +964,11 @@ function drawHoodieHero(
   accent: string,
   options: CharacterRigOptions | 'crossed' | 'walking' | 'sitting' | 'closeup_head' = {}
 ) {
+  // Global subject framing: enlarge the character so it reads as the main
+  // on-screen subject instead of a tiny distant figure in 16:9 compositions.
+  // All poses and character styles share this multiplier.
+  charScale *= 2.75;
+
   const opts: CharacterRigOptions =
     typeof options === 'string'
       ? {
@@ -2441,8 +2446,8 @@ function drawKineticTypography(
   const scrim = ctx.createLinearGradient(0, scrimTop, 0, h);
   if (isWarmPaper) {
     scrim.addColorStop(0, 'rgba(243, 239, 230, 0)');
-    scrim.addColorStop(0.48, 'rgba(243, 239, 230, 0.78)');
-    scrim.addColorStop(1, 'rgba(243, 239, 230, 0.96)');
+    scrim.addColorStop(0.48, 'rgba(243, 239, 230, 0.38)');
+    scrim.addColorStop(1, 'rgba(243, 239, 230, 0.58)');
   } else {
     scrim.addColorStop(0, 'rgba(9, 10, 13, 0)');
     scrim.addColorStop(0.48, 'rgba(9, 10, 13, 0.78)');
@@ -2771,7 +2776,7 @@ export function renderFilmFrame(
 
     if (visualTheme === 'warm_paper') {
       // Warm editorial sketchbook wash + crisp notebook rules
-      ctx.fillStyle = 'rgba(243, 239, 230, 0.86)';
+      ctx.fillStyle = 'rgba(243, 239, 230, 0.14)';
       ctx.fillRect(0, 0, w, h);
       ctx.save();
       ctx.strokeStyle = 'rgba(28, 25, 23, 0.045)';
@@ -2823,7 +2828,8 @@ export function renderFilmFrame(
       layoutZoom = 1.28;
       layoutShiftY = h * 0.04;
     } else if (scene.layout === 'wide_establishing') {
-      layoutZoom = 0.82;
+      // Keep the subject readable; the background already establishes the wide shot.
+      layoutZoom = 1.0;
       layoutShiftY = -h * 0.02;
     }
 
