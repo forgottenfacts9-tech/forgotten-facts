@@ -86,8 +86,11 @@ jobs:
 
       - name: Install Kaggle CLI
         run: |
-          python -m pip install --no-cache-dir --force-reinstall six kaggle
-          python -c "import six, kaggle; print('six version:', six.__version__)" 
+          echo "Python: $(which python) ($(python --version))"
+          echo "Kaggle before: $(which kaggle || echo none)"
+          python -m pip install --no-cache-dir --force-reinstall --break-system-packages six kaggle
+          echo "Kaggle after: $(which kaggle)"
+          python -c "import six, kaggle; print('six:', six.__version__, 'six file:', six.__file__)"  
 
       - name: Configure Kaggle Credentials
         env:
