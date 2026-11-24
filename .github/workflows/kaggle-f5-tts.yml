@@ -131,7 +131,9 @@ jobs:
         run: npx tsx scripts/prepare-kaggle-kernel.ts
 
       - name: Push & Trigger Kaggle GPU Kernel
-        run: kaggle kernels push -p kaggle/f5-tts-kernel
+        run: python -m pip install --no-cache-dir --upgrade --break-system-packages six kaggle
+          python -c "import six; print('six loaded from:', six.__file__)"
+          kaggle kernels push -p kaggle/f5-tts-kernel
 
       - name: Wait for Kaggle Kernel Completion & Fetch Cloned Audio
         if: inputs.run_mode == 'batch_synthesize_film'
