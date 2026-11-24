@@ -41,11 +41,6 @@ on:
         required: true
         default: false
         type: boolean
-      render_mp4:
-        description: 'After cloning, mix your cloned voice + music + SFX and render the final MP4 here (batch mode only)'
-        required: true
-        default: true
-        type: boolean
       resolution:
         description: 'Render resolution'
         required: true
@@ -158,13 +153,13 @@ jobs:
           kaggle kernels output "$KERNEL_ID" -p kaggle-output
 
       - name: Build soundtrack from your cloned voice
-        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        if: inputs.run_mode == 'batch_synthesize_film'
         env:
           FILM: ${{ inputs.film_file }}
         run: npx tsx scripts/ci-audio.ts --film "$FILM" --voice-dir kaggle-output --public-dir .remotion-ci/public
 
       - name: Prepare Remotion project
-        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        if: inputs.run_mode == 'batch_synthesize_film'
         env:
           FILM: ${{ inputs.film_file }}
           RES: ${{ inputs.resolution }}
@@ -178,23 +173,30 @@ jobs:
           --prepare-only
 
       - name: Install Remotion & Chromium
-        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        if: inputs.run_mode == 'batch_synthesize_film'
         working-directory: .remotion-ci
         run: |
           npm install --no-audit --no-fund
           npx remotion browser ensure
 
       - name: Render MP4 Video
-        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        if: inputs.run_mode == 'batch_synthesize_film'
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/dayone-film.mp4
 
+      - name: Verify final MP4 exists
+        if: inputs.run_mode == 'batch_synthesize_film'
+        run: |
+          ls -la out/ kaggle-output/ || true
+          test -s out/dayone-film.mp4 || { echo "::error::Final MP4 was not created"; exit 1; }
+
       - name: Upload final MP4 (cloned voice)
-        if: inputs.run_mode == 'batch_synthesize_film' && inputs.render_mp4
+        if: inputs.run_mode == 'batch_synthesize_film'
         uses: actions/upload-artifact@v4
         with:
           name: dayone-film-cloned-voice
           path: out/dayone-film.mp4
+          if-no-files-found: error
           retention-days: 14
 
       - name: Upload Cloned Voiceover Artifact
