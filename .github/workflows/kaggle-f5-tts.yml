@@ -100,7 +100,10 @@ jobs:
         run: |
           mkdir -p ~/.kaggle
           if [ -n "$KAGGLE_API_TOKEN" ]; then
-            printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/kaggle.json
+            case "$KAGGLE_API_TOKEN" in
+              "{"*) printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/kaggle.json ;;
+              *) printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token ;;
+            esac
           elif [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_KEY" ]; then
             python - <<'PY'
           import json, os
@@ -112,7 +115,7 @@ jobs:
             echo "::error::Missing Kaggle credentials. Add KAGGLE_API_TOKEN (kaggle.json) OR KAGGLE_USERNAME + KAGGLE_KEY in Repository Secrets."
             exit 1
           fi
-          chmod 600 ~/.kaggle/kaggle.json
+          chmod -R go-rwx ~/.kaggle
 
       - name: Prepare Kaggle Kernel Package
         env:
