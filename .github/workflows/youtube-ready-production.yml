@@ -130,7 +130,9 @@ jobs:
         run: npx tsx scripts/prepare-kaggle-kernel.ts
 
       - name: Start Kaggle GPU voice synthesis
-        run: kaggle kernels push -p kaggle/f5-tts-kernel
+        run: |
+          python -m pip install six "kaggle==1.6.17"
+          kaggle kernels push -p kaggle/f5-tts-kernel
 
       - name: Wait for cloned voice clips and download them
         shell: bash
