@@ -2,20 +2,19 @@ import React, { useState } from 'react';
 import { Loader2, Wand2, X } from 'lucide-react';
 import {
   AI_VOICE_LABELS,
-  CHARACTER_STYLE_LABELS,
   STORY_FORMAT_LABELS,
   VISUAL_THEME_LABELS,
   type AspectRatio,
-  type CharacterStyle,
   type FilmProject,
   type StoryFormat,
   type VisualTheme,
 } from '../types/film';
+import { KIT_CHARACTERS, type KitCharacter } from '../engine/storyKit';
 
 interface AiDirectorModalProps {
   isOpen: boolean;
   defaultAspectRatio: AspectRatio;
-  defaultCharacterStyle: CharacterStyle;
+  defaultCharacter: KitCharacter;
   onClose: () => void;
   onGenerated: (project: FilmProject) => void;
 }
@@ -23,7 +22,7 @@ interface AiDirectorModalProps {
 export function AiDirectorModal({
   isOpen,
   defaultAspectRatio,
-  defaultCharacterStyle,
+  defaultCharacter,
   onClose,
   onGenerated,
 }: AiDirectorModalProps) {
@@ -34,9 +33,7 @@ export function AiDirectorModal({
   const [sceneCount, setSceneCount] = useState(12);
   const [storyFormat, setStoryFormat] = useState<StoryFormat>('story_parable');
   const [visualTheme, setVisualTheme] = useState<VisualTheme | 'auto'>('auto');
-  const [characterStyle, setCharacterStyle] = useState<CharacterStyle | 'auto'>(
-    defaultCharacterStyle || 'auto'
-  );
+  const [character, setCharacter] = useState<KitCharacter | 'auto'>(defaultCharacter || 'auto');
   const [aiVoiceName, setAiVoiceName] = useState<string>('auto');
   const [rotateStyles, setRotateStyles] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -66,7 +63,7 @@ export function AiDirectorModal({
           language,
           storyFormat,
           visualTheme,
-          characterStyle,
+          character,
           aiVoiceName,
           rotateStyles,
         }),
@@ -182,18 +179,18 @@ export function AiDirectorModal({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label htmlFor="ai-char" className="block text-xs font-medium text-neutral-400">
-                Character Archetype
+                Main Character (Story Kit)
               </label>
               <select
                 id="ai-char"
-                value={characterStyle}
-                onChange={(e) => setCharacterStyle(e.target.value as CharacterStyle | 'auto')}
+                value={character}
+                onChange={(e) => setCharacter(e.target.value as KitCharacter | 'auto')}
                 className="w-full px-3 py-2 text-xs bg-[#0A0B0D] border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-[#F97316]"
               >
                 <option value="auto">Auto (Vary per Film)</option>
-                {Object.entries(CHARACTER_STYLE_LABELS).map(([key, label]) => (
+                {KIT_CHARACTERS.map((key) => (
                   <option key={key} value={key}>
-                    {label}
+                    {key}
                   </option>
                 ))}
               </select>

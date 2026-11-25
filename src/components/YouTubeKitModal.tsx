@@ -10,12 +10,11 @@ import {
   X,
 } from 'lucide-react';
 import {
-  CHARACTER_STYLE_LABELS,
   STORY_FORMAT_LABELS,
   VISUAL_THEME_LABELS,
   type FilmProject,
 } from '../types/film';
-import { generateThumbnailDataUrl, getTotalDuration } from '../engine/canvasRenderer';
+import { generateThumbnail, getTotalDuration } from '../engine/canvasRenderer';
 
 export type VoiceSourceType = 'none' | 'human' | 'cloned' | 'ai';
 
@@ -64,17 +63,20 @@ export function YouTubeKitModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    const url = generateThumbnailDataUrl(project, thumbSceneIdx);
-    setThumbDataUrl(url);
+    let cancelled = false;
+    generateThumbnail(project, thumbSceneIdx).then((url) => {
+      if (!cancelled) setThumbDataUrl(url);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isOpen, project, thumbSceneIdx]);
 
   if (!isOpen) return null;
 
   const totalSec = getTotalDuration(project);
-  const distinctArchetypes = new Set(project.scenes.map((s) => s.archetype)).size;
-  const distinctBackgrounds = new Set(
-    project.scenes.map((s) => s.background || s.archetype)
-  ).size;
+  const distinctArchetypes = new Set(project.scenes.map((s) => s.kit?.pose)).size;
+  const distinctBackgrounds = new Set(project.scenes.map((s) => s.kit?.set)).size;
   const distinctLayouts = new Set(
     project.scenes.map((s) => s.layout || 'center_stage')
   ).size;
@@ -82,7 +84,7 @@ export function YouTubeKitModal({
   const hasConsecutiveRepeat = project.scenes.some(
     (s, idx) =>
       idx > 0 &&
-      (s.archetype === project.scenes[idx - 1].archetype ||
+      (s.kit?.set === project.scenes[idx - 1].kit?.set ||
         (s.layout || 'center_stage') ===
           (project.scenes[idx - 1].layout || 'center_stage'))
   );
@@ -103,11 +105,7 @@ export function YouTubeKitModal({
     )
   ).size;
   const distinctCharacters = new Set(
-    project.scenes.map((s) =>
-      s.characterStyleOverride && s.characterStyleOverride !== 'auto'
-        ? s.characterStyleOverride
-        : project.characterStyle || 'hoodie_hero'
-    )
+    project.scenes.map((s) => s.kit?.character || project.character || 'hero')
   ).size;
   const distinctThemes = new Set(
     project.scenes.map((s) =>
@@ -116,7 +114,8 @@ export function YouTubeKitModal({
         : project.visualTheme || 'cinema_noir'
     )
   ).size;
-  const hasMixedMediaVariety = distinctCharacters >= 2 || distinctThemes >= 2;
+  const hasMixedMediaVariety =
+    distinctCharacters >= 2 || distinctThemes >= 2 || distinctArchetypes >= 4;
   const hasHumanCoAuthorship =
     humanEditCount > 0 ||
     voiceSourceType === 'human' ||
@@ -124,8 +123,7 @@ export function YouTubeKitModal({
     Boolean(project.personalAngle?.trim());
   const activeVisualThemeLabel =
     VISUAL_THEME_LABELS[project.visualTheme || 'cinema_noir'];
-  const activeCharStyleLabel =
-    CHARACTER_STYLE_LABELS[project.characterStyle || 'hoodie_hero'];
+  const activeCharStyleLabel = `Story kit · ${project.character || 'hero'}`;
   const activeStoryFormatLabel =
     STORY_FORMAT_LABELS[project.storyFormat || 'story_parable'];
 

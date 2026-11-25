@@ -280,7 +280,9 @@ async function main() {
   const project = JSON.parse(fs.readFileSync(filmPath, 'utf8')) as FilmProject;
   const voices: (Float32Array | null)[] = project.scenes.map(() => null);
 
-  if (voiceDirArg) {
+  if (project.style === 'short_film') {
+    console.log('short_film style: no narration. Music + SFX only.');
+  } else if (voiceDirArg) {
     const dir = path.resolve(process.cwd(), voiceDirArg);
     const found = new Map<number, string>();
     const walk = (d: string) => {

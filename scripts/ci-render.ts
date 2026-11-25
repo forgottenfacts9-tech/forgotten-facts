@@ -56,12 +56,14 @@ fs.mkdirSync(ciSrcDir, { recursive: true });
 fs.mkdirSync(ciPublicDir, { recursive: true });
 fs.mkdirSync(path.dirname(outAbsPath), { recursive: true });
 
-// Copy public assets so HERO_IMAGE_URL paths resolve inside Remotion
+// Copy public assets (if any) into Remotion's public/ folder
 const rootPublicDir = path.resolve(rootDir, 'public');
 if (fs.existsSync(rootPublicDir)) {
   fs.cpSync(rootPublicDir, ciPublicDir, { recursive: true });
 }
 
+// The scene visuals/animation come from the story kit; ship it next to the generated composition.
+fs.copyFileSync(path.resolve(rootDir, 'src', 'engine', 'storyKit.ts'), path.join(ciSrcDir, 'storyKit.ts'));
 fs.writeFileSync(path.join(ciSrcDir, 'DayOneFilm.tsx'), remotionTsx, 'utf8');
 fs.writeFileSync(
   path.join(ciSrcDir, 'index.ts'),

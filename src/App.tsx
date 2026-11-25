@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FILM_PRESETS } from './data/presets';
 import type { AspectRatio, CinemaFps, FilmProject, FilmScene } from './types/film';
-import { getSceneAtTime, getTotalDuration, renderFilmFrame } from './engine/canvasRenderer';
+import { KIT_FRAME_READY_EVENT, getSceneAtTime, getTotalDuration, renderFilmFrame } from './engine/canvasRenderer';
+import { KIT_POSES, KIT_SETS } from './engine/storyKit';
 import { CinemaAudioEngine } from './engine/audioEngine';
 import { TopBar, type WorkspaceTab } from './components/TopBar';
 import { CanvasStage } from './components/CanvasStage';
@@ -64,6 +65,16 @@ export default function App() {
     if (!ctx) return;
     renderFilmFrame(ctx, project, currentTime);
   }, [project, currentTime, activeTab]);
+
+  // A kit frame finished decoding: repaint the current time so paused previews never stay blank
+  useEffect(() => {
+    const repaint = () => {
+      const ctx = canvasRef.current?.getContext('2d');
+      if (ctx) renderFilmFrame(ctx, project, currentTimeRef.current);
+    };
+    window.addEventListener(KIT_FRAME_READY_EVENT, repaint);
+    return () => window.removeEventListener(KIT_FRAME_READY_EVENT, repaint);
+  }, [project]);
 
   // Playback loop
   useEffect(() => {
@@ -288,8 +299,7 @@ export default function App() {
     try {
       const scenePayloads = project.scenes.map((s) => ({
         text: s.narration?.trim() || s.headline,
-        expression: s.characterExpression || 'calm',
-        archetype: s.archetype,
+        expression: s.kit?.face || 'calm',
         voiceName:
           s.voiceOverride && s.voiceOverride !== 'auto' ? s.voiceOverride : voiceName,
       }));
@@ -382,21 +392,14 @@ export default function App() {
         'hard_cut',
         'light_flash',
       ] as const;
-      const bgs = [
-        'minimal_desk_lamp',
-        'misty_pine_forest',
-        'rainy_streetlamp',
-        'aurora_night',
-        'rooftop_overlook',
-      ] as const;
       const idx = prev.scenes.length;
       const nextLayout =
         layouts.find((l) => l !== (last?.layout || 'center_stage')) || layouts[idx % layouts.length];
-      const nextBg = bgs.find((b) => b !== last?.background) || bgs[idx % bgs.length];
+      const nextSet = KIT_SETS[(KIT_SETS.indexOf(last?.kit?.set as never) + 1 + idx) % KIT_SETS.length];
+      const nextPose = KIT_POSES[(KIT_POSES.indexOf(last?.kit?.pose as never) + 3) % KIT_POSES.length];
       const newScene: FilmScene = {
         id: `scene-${Date.now()}`,
-        archetype: last?.archetype === 'minimal_monolith' ? 'lonely_horizon' : 'minimal_monolith',
-        background: nextBg,
+        kit: { set: nextSet, pose: nextPose, face: 'calm', fx: ['vignette'], character: last?.kit?.character },
         layout: nextLayout,
         transition: transitions[idx % transitions.length],
         headline: 'Every quiet rep compounds in the dark.',
@@ -661,7 +664,7 @@ export default function App() {
       <AiDirectorModal
         isOpen={isAiModalOpen}
         defaultAspectRatio={project.aspectRatio}
-        defaultCharacterStyle={project.characterStyle || 'hoodie_hero'}
+        defaultCharacter={project.character || 'hero'}
         onClose={() => setIsAiModalOpen(false)}
         onGenerated={(generated) => {
           setIsPlaying(false);

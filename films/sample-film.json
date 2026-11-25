@@ -7,8 +7,6 @@
   "fps": 24,
   "grainIntensity": 0.45,
   "droneEnabled": true,
-  "characterStyle": "hoodie_hero",
-  "characterImageUrl": "/assets/aistudio/file_0000000054e481fab424ac0204e79ddf_4e2ba33e.png",
   "captionFont": "outfit",
   "cinemaBars": true,
   "showProgressBar": true,
@@ -16,8 +14,15 @@
   "scenes": [
     {
       "id": "roots-1",
-      "archetype": "minimal_monolith",
-      "background": "minimal_desk_lamp",
+      "kit": {
+        "set": "desk",
+        "pose": "stand",
+        "face": "focused",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
       "layout": "wide_establishing",
       "transition": "dip_black",
       "accentOverride": "#38BDF8",
@@ -27,15 +32,19 @@
       "narration": "You have been working in silence for months, and nothing seems to be moving.",
       "durationSec": 5,
       "sfxCue": "boom",
-      "cameraZoom": "in",
-      "characterPose": "standing_idle",
-      "characterExpression": "thoughtful",
-      "characterFacing": "center"
+      "cameraZoom": "in"
     },
     {
       "id": "roots-2",
-      "archetype": "roots_underground",
-      "background": "misty_pine_forest",
+      "kit": {
+        "set": "forest",
+        "pose": "point",
+        "face": "smile",
+        "fx": [
+          "fog",
+          "vignette"
+        ]
+      },
       "layout": "rule_of_thirds_left",
       "transition": "cross_dissolve",
       "accentOverride": "#F97316",
@@ -45,15 +54,20 @@
       "narration": "Every unseen hour is quietly building your roots beneath the surface.",
       "durationSec": 8,
       "sfxCue": "whoosh",
-      "cameraZoom": "in",
-      "characterPose": "explaining",
-      "characterExpression": "talking",
-      "characterFacing": "right"
+      "cameraZoom": "in"
     },
     {
       "id": "roots-3",
-      "archetype": "comparison_stairs",
-      "background": "cyber_city_rain",
+      "kit": {
+        "set": "street",
+        "pose": "walk",
+        "face": "determined",
+        "fx": [
+          "rain",
+          "night",
+          "vignette"
+        ]
+      },
       "layout": "rule_of_thirds_right",
       "transition": "hard_cut",
       "accentOverride": "#EF4444",
@@ -63,15 +77,19 @@
       "narration": "Stop measuring your quiet chapter against someone else's loud highlight reel.",
       "durationSec": 6,
       "sfxCue": "tick",
-      "cameraZoom": "out",
-      "characterPose": "walking",
-      "characterExpression": "determined",
-      "characterFacing": "right"
+      "cameraZoom": "out"
     },
     {
       "id": "roots-4",
-      "archetype": "lonely_horizon",
-      "background": "aurora_night",
+      "kit": {
+        "set": "mountain",
+        "pose": "look_up",
+        "face": "smile",
+        "fx": [
+          "aurora",
+          "vignette"
+        ]
+      },
       "layout": "cinematic_closeup",
       "transition": "light_flash",
       "accentOverride": "#F97316",
@@ -81,10 +99,8 @@
       "narration": "Stay buried. Keep building. Your season will break through.",
       "durationSec": 7,
       "sfxCue": "chime",
-      "cameraZoom": "out",
-      "characterPose": "reaching_up",
-      "characterExpression": "smiling",
-      "characterFacing": "center"
+      "cameraZoom": "out"
     }
-  ]
+  ],
+  "character": "hero"
 }

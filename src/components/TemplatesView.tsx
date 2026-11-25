@@ -1,6 +1,6 @@
 import { Play } from 'lucide-react';
 import { FILM_PRESETS } from '../data/presets';
-import { ARCHETYPE_LABELS, type FilmProject } from '../types/film';
+import type { FilmProject } from '../types/film';
 import { getTotalDuration } from '../engine/canvasRenderer';
 
 interface TemplatesViewProps {
@@ -65,7 +65,7 @@ export function TemplatesView({ activeProjectId, onSelectPreset }: TemplatesView
                 </ul>
 
                 <p className="text-xs text-neutral-500">
-                  Visuals: {preset.scenes.map((s) => ARCHETYPE_LABELS[s.archetype]).slice(0, 2).join(', ')}
+                  Visuals: {preset.scenes.map((s) => s.kit.set.replace(/_/g, ' ')).slice(0, 2).join(', ')}
                 </p>
               </div>
 

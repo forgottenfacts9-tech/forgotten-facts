@@ -2,12 +2,14 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
+import { KIT_PROMPT_FIELDS, kitFromAi, resolveKitCharacter } from '../src/engine/kitPrompt.ts';
+import { KIT_CHARACTERS } from '../src/engine/storyKit.ts';
 
 const topic = (process.env.TOPIC || process.argv[2] || '').trim();
 const language = 'English';
 const sceneCount = Math.max(3, Math.min(40, Number(process.env.SCENE_COUNT || 12)));
 const aspectRatio = process.env.ASPECT_RATIO === '9:16' ? '9:16' : '16:9';
-const characterStyleInput = process.env.CHARACTER_STYLE || 'auto';
+const characterInput = process.env.CHARACTER || process.env.CHARACTER_STYLE || 'auto';
 const visualThemeInput = process.env.VISUAL_THEME || 'auto';
 const storyFormatInput = process.env.STORY_FORMAT || 'story_parable';
 const voicePersonaInput = process.env.VOICE_PERSONA || 'auto';
@@ -90,26 +92,22 @@ ${
 
 ANTI-MASS-PRODUCTION & HUMAN ORIGINALITY RULES:
 1. Avoid generic AI clichés ("In today's fast-paced world", "Unlock your potential", "Delve into"). Use specific, grounded human sensory moments.
-2. NEVER repeat the same archetype, background, or layout on consecutive scenes.
+2. NEVER repeat the same kitSet or layout on consecutive scenes.
 3. Vary durationSec organically across scenes (mix brisk hooks with slower reflective beats).
 4. Shift accentOverride across emotional acts (cool/heavy tones during struggle -> warm amber/ivory during breakthrough).
 
 Global fields:
 - musicMood: one of ["melancholic_am", "hopeful_c", "tense_dm", "zen_pentatonic"]
 - captionFont: one of ["outfit", "serif", "mono"]
-- suggestedCharacterStyle: one of ["comic_hoodie", "hoodie_hero", "trench_detective", "sketch_pencil", "geometric_astronaut", "silhouette"]
+- suggestedCharacter: one of ${JSON.stringify(KIT_CHARACTERS)}
 - suggestedVisualTheme: one of ["cinema_noir", "warm_paper", "cyber_blueprint", "vintage_sepia"]
 - suggestedVoice: one of ["Charon", "Fenrir", "Kore", "Puck", "Zephyr"]
 
 Each scene needs:
-- archetype: one of ["phone_glow", "roots_underground", "overthinking_spiral", "lonely_horizon", "comparison_stairs", "minimal_monolith"]
-- background: vary across scenes from ["midnight_void", "moonlit_bedroom", "cyber_city_rain", "crimson_sunset", "dawn_sunrise", "deep_ocean_abyss", "starry_cosmos", "rainy_streetlamp", "misty_pine_forest", "minimal_desk_lamp", "aurora_night", "subway_tunnel", "snowfall_winter", "desert_dunes", "storm_lightning", "library_archive", "zen_temple_mist", "rooftop_overlook", "volcanic_embers"]
 - layout: one of ["center_stage", "rule_of_thirds_left", "rule_of_thirds_right", "cinematic_closeup", "wide_establishing"]
 - transition: one of ["dip_black", "cross_dissolve", "hard_cut", "light_flash"]
 - accentOverride: hex accent color for this scene (e.g. "#38BDF8", "#EF4444", "#F97316", "#E7E5E4")
 - voiceOverride: "${storyFormatInput === 'socratic_dialogue' ? 'alternate between contrasting voices from [\"Fenrir\", \"Kore\", \"Puck\", \"Charon\", \"Zephyr\"]' : 'usually \"auto\", or pick a contrasting voice from [\"Charon\", \"Fenrir\", \"Kore\", \"Puck\", \"Zephyr\"] on turning-point scenes'}"
-- characterStyleOverride: "${rotateStyles ? 'rotate characterStyleOverride across scenes between [\"comic_hoodie\", \"hoodie_hero\", \"sketch_pencil\", \"trench_detective\", \"geometric_astronaut\", \"auto\"]' : 'use \"auto\"'}"
-- spritePoseId: "${rotateStyles ? 'when using comic_hoodie, pick matching pose from [\"standing_pockets\", \"crossed_arms\", \"pointing\", \"back_turn\", \"walking\", \"running\", \"crouching\", \"sitting_zen\", \"rock_thinking\", \"leaning_wall\", \"blue_aura\", \"energy_orb\", \"lying_up\", \"hugging_knees\", \"moon_sit\", \"reading_book\", \"laptop_night\", \"thumbs_thinking\", \"open_hand_stop\", \"moon_cliff_stand\", \"fire_aura\", \"blue_sword\", \"ground_slam\", \"meditation_orbit\"]; otherwise \"auto\"' : 'use \"auto\"'}"
 - visualThemeOverride: "${rotateStyles ? 'rotate film aesthetic across acts between [\"auto\", \"cinema_noir\", \"warm_paper\", \"cyber_blueprint\", \"vintage_sepia\"]' : 'use \"auto\"'}"
 - headline: punchy 6-11 word sentence
 - highlightWord: exact 1-2 word substring inside headline
@@ -118,9 +116,7 @@ Each scene needs:
 - durationSec: organic integer between ${sceneCount >= 30 ? '10 and 15' : isLongForm ? '6 and 12' : '4 and 9'}
 - sfxCue: one of ["boom", "whoosh", "tick", "chime", "none"]
 - cameraZoom: one of ["in", "out", "static"]
-- characterPose: one of ["standing_idle", "walking", "explaining", "thinking", "crossed_arms", "phone_scroll", "sitting_deep", "reaching_up"]
-- characterExpression: one of ["determined", "calm", "talking", "thoughtful", "sad", "smiling"]
-- characterFacing: one of ["center", "left", "right"]`,
+${KIT_PROMPT_FIELDS}`,
     config: {
       systemInstruction:
         'You are an auteur minimalist animated film director crafting deeply human, non-repetitive YouTube video essays with varied visual themes, storytelling structures, and multi-voice pacing.',
@@ -132,7 +128,7 @@ Each scene needs:
           accentColor: { type: Type.STRING },
           musicMood: { type: Type.STRING },
           captionFont: { type: Type.STRING },
-          suggestedCharacterStyle: { type: Type.STRING },
+          suggestedCharacter: { type: Type.STRING },
           suggestedVisualTheme: { type: Type.STRING },
           suggestedVoice: { type: Type.STRING },
           scenes: {
@@ -140,14 +136,10 @@ Each scene needs:
             items: {
               type: Type.OBJECT,
               properties: {
-                archetype: { type: Type.STRING },
-                background: { type: Type.STRING },
                 layout: { type: Type.STRING },
                 transition: { type: Type.STRING },
                 accentOverride: { type: Type.STRING },
                 voiceOverride: { type: Type.STRING },
-                characterStyleOverride: { type: Type.STRING },
-                spritePoseId: { type: Type.STRING },
                 visualThemeOverride: { type: Type.STRING },
                 headline: { type: Type.STRING },
                 highlightWord: { type: Type.STRING },
@@ -156,19 +148,20 @@ Each scene needs:
                 durationSec: { type: Type.INTEGER },
                 sfxCue: { type: Type.STRING },
                 cameraZoom: { type: Type.STRING },
-                characterPose: { type: Type.STRING },
-                characterExpression: { type: Type.STRING },
-                characterFacing: { type: Type.STRING },
+                kitSet: { type: Type.STRING },
+                kitPose: { type: Type.STRING },
+                kitFace: { type: Type.STRING },
+                kitFx: { type: Type.ARRAY, items: { type: Type.STRING } },
+                kitProp: { type: Type.STRING },
+                kitCharacter: { type: Type.STRING },
+                kitPos: { type: Type.STRING },
+                kitFlip: { type: Type.BOOLEAN },
               },
               required: [
-                'archetype',
-                'background',
                 'layout',
                 'transition',
                 'accentOverride',
                 'voiceOverride',
-                'characterStyleOverride',
-                'spritePoseId',
                 'visualThemeOverride',
                 'headline',
                 'highlightWord',
@@ -177,9 +170,14 @@ Each scene needs:
                 'durationSec',
                 'sfxCue',
                 'cameraZoom',
-                'characterPose',
-                'characterExpression',
-                'characterFacing',
+                'kitSet',
+                'kitPose',
+                'kitFace',
+                'kitFx',
+                'kitProp',
+                'kitCharacter',
+                'kitPos',
+                'kitFlip',
               ],
             },
           },
@@ -204,24 +202,10 @@ Each scene needs:
   if (!response) throw new Error('No model returned a response');
 
   const parsed = JSON.parse((response.text ?? '{}').trim());
-  const allowedChars = new Set([
-    'hoodie_hero',
-    'comic_hoodie',
-    'trench_detective',
-    'sketch_pencil',
-    'geometric_astronaut',
-    'image_card',
-    'silhouette',
-  ]);
   const allowedThemes = new Set(['cinema_noir', 'warm_paper', 'cyber_blueprint', 'vintage_sepia']);
   const allowedVoices = new Set(['Charon', 'Fenrir', 'Kore', 'Puck', 'Zephyr']);
 
-  const resolvedChar =
-    characterStyleInput === 'auto' && allowedChars.has(String(parsed.suggestedCharacterStyle))
-      ? String(parsed.suggestedCharacterStyle)
-      : allowedChars.has(characterStyleInput)
-      ? characterStyleInput
-      : 'hoodie_hero';
+  const resolvedChar = resolveKitCharacter(characterInput === 'auto' ? parsed.suggestedCharacter : characterInput);
 
   const resolvedTheme =
     visualThemeInput === 'auto' && allowedThemes.has(String(parsed.suggestedVisualTheme))
@@ -266,8 +250,7 @@ Each scene needs:
     fps: 24,
     grainIntensity: resolvedTheme === 'warm_paper' ? 0.25 : 0.45,
     droneEnabled: true,
-    characterStyle: resolvedChar,
-    characterImageUrl: '/assets/aistudio/file_0000000054e481fab424ac0204e79ddf_4e2ba33e.png',
+    character: resolvedChar,
     captionFont: ['outfit', 'serif', 'mono'].includes(String(parsed.captionFont))
       ? String(parsed.captionFont)
       : 'outfit',
@@ -277,8 +260,7 @@ Each scene needs:
     scenes: Array.isArray(parsed.scenes)
       ? parsed.scenes.map((s: Record<string, unknown>, idx: number) => ({
           id: `ci-scene-${idx}`,
-          archetype: String(s.archetype || 'minimal_monolith'),
-          background: String(s.background || 'auto'),
+          kit: kitFromAi(s, idx, resolvedChar),
           layout: String(s.layout || layoutCycle[idx % layoutCycle.length]),
           transition: String(s.transition || 'dip_black'),
           accentOverride:
@@ -286,12 +268,6 @@ Each scene needs:
               ? s.accentOverride
               : undefined,
           voiceOverride: allowedVoices.has(String(s.voiceOverride)) ? String(s.voiceOverride) : 'auto',
-          characterStyleOverride: rotateStyles
-            ? allowedChars.has(String(s.characterStyleOverride))
-              ? String(s.characterStyleOverride)
-              : ['comic_hoodie', 'hoodie_hero', 'sketch_pencil', 'comic_hoodie'][idx % 4]
-            : 'auto',
-          spritePoseId: s.spritePoseId ? String(s.spritePoseId) : 'auto',
           visualThemeOverride: rotateStyles
             ? allowedThemes.has(String(s.visualThemeOverride))
               ? String(s.visualThemeOverride)
@@ -304,12 +280,19 @@ Each scene needs:
           durationSec: Math.max(4, Math.min(16, Number(s.durationSec) || 6)),
           sfxCue: String(s.sfxCue || 'whoosh'),
           cameraZoom: String(s.cameraZoom || 'in'),
-          characterPose: String(s.characterPose || 'standing_idle'),
-          characterExpression: String(s.characterExpression || 'determined'),
-          characterFacing: String(s.characterFacing || 'center'),
         }))
       : [],
   };
+
+  // never the same set twice in a row
+  for (let i = 1; i < project.scenes.length; i++) {
+    project.scenes[i].kit = kitFromAi(
+      (parsed.scenes as Record<string, unknown>[])[i],
+      i,
+      resolvedChar,
+      project.scenes[i - 1].kit
+    );
+  }
 
   const outAbs = path.resolve(process.cwd(), outFile);
   fs.mkdirSync(path.dirname(outAbs), { recursive: true });

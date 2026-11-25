@@ -51,22 +51,22 @@ on:
           - 'warm_paper'
           - 'cyber_blueprint'
           - 'vintage_sepia'
-      character_style:
-        description: 'Lead Character Style'
+      character:
+        description: 'Main character from the story kit'
         required: true
-        default: 'auto'
+        default: 'hero'
         type: choice
         options:
-          - 'auto'
-          - 'comic_hoodie'
-          - 'hoodie_hero'
-          - 'trench_detective'
-          - 'sketch_pencil'
-          - 'geometric_astronaut'
-          - 'silhouette'
-          - 'image_card'
+          - 'hero'
+          - 'girl'
+          - 'kid'
+          - 'elder'
+          - 'rival'
+          - 'robot'
+          - 'cat'
+          - 'coach'
       rotate_styles:
-        description: 'Rotate characters, comic poses & visual themes across scenes inside this video'
+        description: 'Rotate visual themes across scenes inside this video'
         required: true
         default: true
         type: boolean
@@ -136,7 +136,7 @@ jobs:
           PERSONAL_ANGLE: ${{ inputs.personal_angle }}
           STORY_FORMAT: ${{ inputs.story_format }}
           VISUAL_THEME: ${{ inputs.visual_theme }}
-          CHARACTER_STYLE: ${{ inputs.character_style }}
+          CHARACTER: ${{ inputs.character }}
           ROTATE_STYLES: ${{ inputs.rotate_styles }}
           VOICE_PERSONA: ${{ inputs.voice_persona }}
           SHORT_1M_MODE: ${{ inputs.short_1m }}

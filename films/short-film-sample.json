@@ -1,0 +1,179 @@
+{
+  "id": "short-film-sample",
+  "title": "THE LONG WAY UP (short film sample)",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "melancholic_am",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "sf-1",
+      "kit": {
+        "set": "bedroom",
+        "pose": "sleep",
+        "day": "DAY 1",
+        "caption": "The alarm rings.|You negotiate with it."
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "sf-2",
+      "kit": {
+        "set": "sofa",
+        "pose": "sit_phone",
+        "day": "DAY 18",
+        "villain": "later.",
+        "fx": [
+          "blue_tint"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-3",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "tired",
+        "day": "DAY 40",
+        "villain": "same as yesterday."
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-4",
+      "kit": {
+        "set": "bedroom",
+        "pose": "stand",
+        "band": true,
+        "face": "determined",
+        "day": "DAY 41",
+        "caption": "Nobody claps at 5 a.m.|Do it anyway."
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-5",
+      "kit": {
+        "set": "gym",
+        "pose": "lift",
+        "band": true,
+        "day": "DAY 64",
+        "fx": [
+          "spotlight"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-6",
+      "kit": {
+        "set": "gym",
+        "pose": "punch",
+        "band": true,
+        "day": "DAY 90",
+        "fx": [
+          "spotlight"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-7",
+      "kit": {
+        "set": "stairs",
+        "pose": "climb",
+        "band": true,
+        "day": "DAY 200",
+        "caption": "Motivation starts it.|Habit finishes it.",
+        "captionPos": "top"
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-8",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "band": true,
+        "day": "DAY 365",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "You became who you kept showing up as.|"
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "narration": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ]
+}

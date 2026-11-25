@@ -1,40 +1,33 @@
-import { useRef } from 'react';
-import { Plus, Trash2, ArrowUp, ArrowDown, Upload } from 'lucide-react';
+import { Plus, Trash2, ArrowUp, ArrowDown, X } from 'lucide-react';
 import {
-  COMIC_SPRITE_CATEGORY_LABELS,
-  COMIC_SPRITE_POSES,
-  COMIC_SPRITE_SHEET_1,
-  COMIC_SPRITE_SHEET_2,
-  type SpriteCategory,
-} from '../data/comicSprites';
+  KIT_CHARACTERS,
+  KIT_FACES,
+  KIT_FX,
+  KIT_POSES,
+  KIT_PROPS,
+  KIT_SETS,
+  type KitCharacter,
+  type KitFace,
+  type KitFx,
+  type KitPose,
+  type KitProp,
+  type KitSet,
+} from '../engine/storyKit';
 import {
   ACCENT_PRESETS,
   AI_VOICE_LABELS,
   AI_VOICE_STYLE_LABELS,
-  ARCHETYPE_LABELS,
-  BACKGROUND_LABELS,
-  CHARACTER_STYLE_LABELS,
-  CUSTOM_SVG_SNIPPETS,
-  DEFAULT_HERO_IMAGE,
-  EXPRESSION_LABELS,
   LAYOUT_LABELS,
   MUSIC_MOOD_LABELS,
-  RIG_POSE_LABELS,
   SFX_LABELS,
   TRANSITION_LABELS,
   VISUAL_THEME_LABELS,
   type AiVoiceName,
   type AiVoiceStyle,
   type CaptionFont,
-  type CharacterExpression,
-  type CharacterFacing,
-  type CharacterRigPose,
-  type CharacterStyle,
   type FilmProject,
   type FilmScene,
   type MusicMood,
-  type SceneArchetype,
-  type SceneBackground,
   type SceneLayout,
   type SceneTransition,
   type SfxCue,
@@ -62,15 +55,14 @@ export function SceneInspector({
   onDeleteScene,
   onMoveScene,
 }: SceneInspectorProps) {
-  const charImageInputRef = useRef<HTMLInputElement>(null);
-  const sceneCharImageInputRef = useRef<HTMLInputElement>(null);
-  const bgImageInputRef = useRef<HTMLInputElement>(null);
   const safeIndex = Math.min(selectedSceneIndex, Math.max(0, project.scenes.length - 1));
   const scene = project.scenes[safeIndex];
-  const effectiveSceneChar: CharacterStyle =
-    scene?.characterStyleOverride && scene.characterStyleOverride !== 'auto'
-      ? scene.characterStyleOverride
-      : project.characterStyle || 'hoodie_hero';
+  const updateKit = (patch: Partial<FilmScene['kit']>) =>
+    onUpdateScene(safeIndex, { kit: { ...scene.kit, ...patch } });
+  const selectCls =
+    'w-full px-2.5 py-2 text-xs bg-[#12151B] border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-[#F97316]';
+  const labelCls = 'block text-xs font-medium text-neutral-400';
+  const pretty = (v: string) => v.replace(/_/g, ' ');
 
   return (
     <aside className="w-full lg:w-[390px] xl:w-[420px] shrink-0 flex flex-col gap-5 bg-[#0D0F13] border border-neutral-800/80 rounded-xl p-5 overflow-y-auto max-h-[calc(100vh-112px)]">
@@ -116,7 +108,7 @@ export function SceneInspector({
                     </span>
                   </div>
                   <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-neutral-500">
-                    <span className="truncate">{ARCHETYPE_LABELS[item.archetype]}</span>
+                    <span className="truncate">{pretty(item.kit?.set || 'bedroom')} · {pretty(item.kit?.pose || 'stand')}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">{item.durationSec}s</span>
                   </div>
@@ -166,137 +158,106 @@ export function SceneInspector({
             Scene {safeIndex + 1} Properties
           </h3>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="scene-archetype"
-                className="block text-xs font-medium text-neutral-400"
-              >
-                Visual Metaphor
-              </label>
-              <select
-                id="scene-archetype"
-                value={scene.archetype}
-                onChange={(e) => {
-                  const nextType = e.target.value as SceneArchetype;
-                  onUpdateScene(safeIndex, {
-                    archetype: nextType,
-                    customSvg:
-                      nextType === 'custom_svg' && !scene.customSvg
-                        ? CUSTOM_SVG_SNIPPETS[0].svg
-                        : scene.customSvg,
-                  });
-                }}
-                className="w-full px-3 py-2 text-xs bg-[#12151B] border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-[#F97316]"
-              >
-                {Object.entries(ARCHETYPE_LABELS).map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {/* Story Kit: every visual + animation comes from storyKit.ts */}
+          <div className="p-3 bg-[#11141A] border border-neutral-800 rounded-lg space-y-3">
+            <span className="block text-xs font-medium text-neutral-300">
+              Story Kit &middot; set, character, pose &amp; fx
+            </span>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="scene-background"
-                className="block text-xs font-medium text-neutral-400"
-              >
-                Background World
-              </label>
-              <select
-                id="scene-background"
-                value={scene.background || 'auto'}
-                onChange={(e) =>
-                  onUpdateScene(safeIndex, {
-                    background: e.target.value as SceneBackground,
-                  })
-                }
-                className="w-full px-3 py-2 text-xs bg-[#12151B] border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-[#F97316]"
-              >
-                {Object.entries(BACKGROUND_LABELS).map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {scene.background === 'custom_image' && (
-            <div className="flex items-center justify-between gap-2 p-2.5 bg-[#11141A] border border-neutral-800 rounded-lg">
-              <input
-                type="text"
-                value={scene.backgroundImageUrl || ''}
-                onChange={(e) =>
-                  onUpdateScene(safeIndex, { backgroundImageUrl: e.target.value })
-                }
-                placeholder="Paste image URL or upload..."
-                className="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] bg-[#090A0D] border border-neutral-800 rounded text-neutral-200 focus:outline-none focus:border-[#F97316]"
-              />
-              <input
-                ref={bgImageInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) {
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                      if (typeof reader.result === 'string') {
-                        onUpdateScene(safeIndex, { backgroundImageUrl: reader.result });
-                      }
-                    };
-                    reader.readAsDataURL(file);
-                  }
-                  e.target.value = '';
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => bgImageInputRef.current?.click()}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded whitespace-nowrap shrink-0"
-              >
-                <Upload className="w-3 h-3" />
-                <span>Upload BG</span>
-              </button>
-            </div>
-          )}
-
-          {scene.archetype === 'custom_svg' && (
-            <div className="space-y-2 p-3 bg-[#11141A] border border-neutral-800 rounded-lg">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="scene-custom-svg"
-                  className="text-xs font-medium text-neutral-300"
-                >
-                  Custom SVG Markup
-                </label>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="space-y-1">
+                <label htmlFor="kit-set" className={labelCls}>Set ({KIT_SETS.length})</label>
+                <select id="kit-set" value={scene.kit?.set || 'bedroom'} onChange={(e) => updateKit({ set: e.target.value as KitSet })} className={selectCls}>
+                  {KIT_SETS.map((k) => (<option key={k} value={k}>{pretty(k)}</option>))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="kit-pose" className={labelCls}>Pose ({KIT_POSES.length})</label>
+                <select id="kit-pose" value={scene.kit?.pose || 'stand'} onChange={(e) => updateKit({ pose: e.target.value as KitPose })} className={selectCls}>
+                  {KIT_POSES.map((k) => (<option key={k} value={k}>{pretty(k)}</option>))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="kit-face" className={labelCls}>Face</label>
+                <select id="kit-face" value={scene.kit?.face || ''} onChange={(e) => updateKit({ face: (e.target.value || undefined) as KitFace | undefined })} className={selectCls}>
+                  <option value="">Pose default</option>
+                  {KIT_FACES.map((k) => (<option key={k} value={k}>{pretty(k)}</option>))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="kit-prop" className={labelCls}>Prop</label>
+                <select id="kit-prop" value={scene.kit?.prop || ''} onChange={(e) => updateKit({ prop: (e.target.value || undefined) as KitProp | undefined })} className={selectCls}>
+                  <option value="">Pose default</option>
+                  {KIT_PROPS.map((k) => (<option key={k} value={k}>{pretty(k)}</option>))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="kit-character" className={labelCls}>Character</label>
+                <select id="kit-character" value={scene.kit?.character || project.character || 'hero'} onChange={(e) => updateKit({ character: e.target.value as KitCharacter })} className={selectCls}>
+                  {KIT_CHARACTERS.map((k) => (<option key={k} value={k}>{k}</option>))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <span className={labelCls}>Position &amp; facing</span>
                 <div className="flex items-center gap-1">
-                  {CUSTOM_SVG_SNIPPETS.map((snippet) => (
+                  {(['left', 'center', 'right'] as const).map((dir) => (
                     <button
-                      key={snippet.name}
+                      key={dir}
                       type="button"
-                      onClick={() => onUpdateScene(safeIndex, { customSvg: snippet.svg })}
-                      className="px-2 py-0.5 text-[10px] text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded transition-colors whitespace-nowrap"
+                      onClick={() => updateKit({ pos: dir })}
+                      className={`flex-1 px-2 py-2 text-[10px] capitalize rounded border transition-colors ${
+                        (scene.kit?.pos || 'center') === dir
+                          ? 'bg-neutral-800 text-white border-neutral-600'
+                          : 'text-neutral-500 border-neutral-800 hover:text-neutral-300'
+                      }`}
                     >
-                      {snippet.name.split(' ')[0]}
+                      {dir}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => updateKit({ flip: !scene.kit?.flip })}
+                    className={`px-2 py-2 text-[10px] rounded border transition-colors ${
+                      scene.kit?.flip ? 'bg-neutral-800 text-white border-neutral-600' : 'text-neutral-500 border-neutral-800 hover:text-neutral-300'
+                    }`}
+                  >
+                    Flip
+                  </button>
                 </div>
               </div>
-              <textarea
-                id="scene-custom-svg"
-                rows={5}
-                spellCheck={false}
-                value={scene.customSvg || ''}
-                onChange={(e) => onUpdateScene(safeIndex, { customSvg: e.target.value })}
-                placeholder='<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">...</svg>'
-                className="w-full px-2.5 py-2 text-[11px] font-mono leading-5 bg-[#090A0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316] resize-y"
-              />
             </div>
-          )}
+
+            <div className="space-y-1.5">
+              <label htmlFor="kit-fx" className={labelCls}>Effects ({KIT_FX.length} available)</label>
+              <select
+                id="kit-fx"
+                value=""
+                onChange={(e) => {
+                  const fx = e.target.value as KitFx;
+                  if (fx && !(scene.kit?.fx || []).includes(fx)) updateKit({ fx: [...(scene.kit?.fx || []), fx] });
+                }}
+                className={selectCls}
+              >
+                <option value="">Add an effect…</option>
+                {KIT_FX.filter((k) => !(scene.kit?.fx || []).includes(k)).map((k) => (
+                  <option key={k} value={k}>{pretty(k)}</option>
+                ))}
+              </select>
+              <div className="flex flex-wrap gap-1.5">
+                {(scene.kit?.fx || []).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => updateKit({ fx: (scene.kit?.fx || []).filter((x) => x !== k) })}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-full"
+                  >
+                    {pretty(k)}
+                    <X className="w-2.5 h-2.5" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
 
           <div className="space-y-1.5">
             <label
@@ -528,248 +489,6 @@ export function SceneInspector({
               />
             </div>
           </div>
-
-          <div className="p-3 bg-[#11141A] border border-neutral-800 rounded-lg space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-neutral-300">
-                Character, Photo &amp; Style Rotation
-              </span>
-              <div className="flex items-center p-0.5 bg-[#090A0D] border border-neutral-800 rounded-md">
-                {(['left', 'center', 'right'] as CharacterFacing[]).map((dir) => (
-                  <button
-                    key={dir}
-                    type="button"
-                    onClick={() => onUpdateScene(safeIndex, { characterFacing: dir })}
-                    className={`px-2 py-0.5 text-[10px] capitalize rounded transition-colors ${
-                      (scene.characterFacing || 'center') === dir
-                        ? 'bg-neutral-800 text-white'
-                        : 'text-neutral-500 hover:text-neutral-300'
-                    }`}
-                  >
-                    {dir}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="space-y-1">
-                <label
-                  htmlFor="scene-char-override"
-                  className="block text-[11px] font-medium text-neutral-400"
-                >
-                  Scene Character
-                </label>
-                <select
-                  id="scene-char-override"
-                  value={scene.characterStyleOverride || 'auto'}
-                  onChange={(e) =>
-                    onUpdateScene(safeIndex, {
-                      characterStyleOverride: e.target.value as CharacterStyle | 'auto',
-                    })
-                  }
-                  className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-                >
-                  <option value="auto">Auto (Film Default)</option>
-                  {Object.entries(CHARACTER_STYLE_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="scene-theme-override"
-                  className="block text-[11px] font-medium text-neutral-400"
-                >
-                  Scene Visual Theme
-                </label>
-                <select
-                  id="scene-theme-override"
-                  value={scene.visualThemeOverride || 'auto'}
-                  onChange={(e) =>
-                    onUpdateScene(safeIndex, {
-                      visualThemeOverride: e.target.value as VisualTheme | 'auto',
-                    })
-                  }
-                  className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-                >
-                  <option value="auto">Auto (Film Default)</option>
-                  {Object.entries(VISUAL_THEME_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {(effectiveSceneChar === 'comic_hoodie' ||
-              (effectiveSceneChar === 'image_card' &&
-                ((scene.characterImageUrl || '').includes('file_00000000c19481fa95ecdde8abaf6825') ||
-                  (scene.characterImageUrl || '').includes('file_000000005e44823092150d115566ccf7')))) && (
-              <div className="space-y-1">
-                <label
-                  htmlFor="scene-sprite-pose"
-                  className="block text-[11px] font-medium text-neutral-400"
-                >
-                  Rigged Reference Pose ({Object.keys(COMIC_SPRITE_POSES).length} Poses &amp; Heads)
-                </label>
-                <select
-                  id="scene-sprite-pose"
-                  value={scene.spritePoseId || 'auto'}
-                  onChange={(e) =>
-                    onUpdateScene(safeIndex, {
-                      spritePoseId: e.target.value,
-                    })
-                  }
-                  className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-                >
-                  <option value="auto">Auto (Match Action Pose &amp; Scene)</option>
-                  {(Object.keys(COMIC_SPRITE_CATEGORY_LABELS) as SpriteCategory[]).map((cat) => {
-                    const items = Object.values(COMIC_SPRITE_POSES).filter(
-                      (p) => p.category === cat
-                    );
-                    if (items.length === 0) return null;
-                    return (
-                      <optgroup key={cat} label={COMIC_SPRITE_CATEGORY_LABELS[cat]}>
-                        {items.map((poseItem) => (
-                          <option key={poseItem.id} value={poseItem.id}>
-                            {poseItem.label}
-                          </option>
-                        ))}
-                      </optgroup>
-                    );
-                  })}
-                </select>
-              </div>
-            )}
-
-            {effectiveSceneChar === 'image_card' && (
-              <div className="space-y-2 p-2 bg-[#0A0B0D] border border-neutral-800/80 rounded-md">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-neutral-400">
-                    Scene Photo / Art
-                  </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onUpdateScene(safeIndex, { characterImageUrl: DEFAULT_HERO_IMAGE })}
-                      className="px-1.5 py-0.5 text-[10px] text-neutral-300 bg-neutral-800 hover:bg-neutral-700 rounded"
-                    >
-                      Hero
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onUpdateScene(safeIndex, { characterImageUrl: COMIC_SPRITE_SHEET_1 })}
-                      className="px-1.5 py-0.5 text-[10px] text-neutral-300 bg-neutral-800 hover:bg-neutral-700 rounded"
-                    >
-                      Sheet 1
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onUpdateScene(safeIndex, { characterImageUrl: COMIC_SPRITE_SHEET_2 })}
-                      className="px-1.5 py-0.5 text-[10px] text-neutral-300 bg-neutral-800 hover:bg-neutral-700 rounded"
-                    >
-                      Sheet 2
-                    </button>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={scene.characterImageUrl || ''}
-                    onChange={(e) =>
-                      onUpdateScene(safeIndex, { characterImageUrl: e.target.value })
-                    }
-                    placeholder="Inherits Film Art or paste URL..."
-                    className="flex-1 min-w-0 px-2 py-1 text-[11px] bg-[#12151B] border border-neutral-800 rounded text-neutral-200 focus:outline-none focus:border-[#F97316]"
-                  />
-                  <input
-                    ref={sceneCharImageInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        const reader = new FileReader();
-                        reader.onload = () => {
-                          if (typeof reader.result === 'string') {
-                            onUpdateScene(safeIndex, { characterImageUrl: reader.result });
-                          }
-                        };
-                        reader.readAsDataURL(file);
-                      }
-                      e.target.value = '';
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => sceneCharImageInputRef.current?.click()}
-                    className="inline-flex items-center gap-1 px-2 py-1 text-[11px] text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded whitespace-nowrap shrink-0"
-                  >
-                    <Upload className="w-3 h-3" />
-                    <span>Upload</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="space-y-1">
-                <label
-                  htmlFor="scene-rig-pose"
-                  className="block text-[11px] font-medium text-neutral-400"
-                >
-                  Action Pose Rig
-                </label>
-                <select
-                  id="scene-rig-pose"
-                  value={scene.characterPose || 'auto'}
-                  onChange={(e) =>
-                    onUpdateScene(safeIndex, {
-                      characterPose: e.target.value as CharacterRigPose,
-                    })
-                  }
-                  className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-                >
-                  {Object.entries(RIG_POSE_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="scene-rig-expression"
-                  className="block text-[11px] font-medium text-neutral-400"
-                >
-                  Facial Expression
-                </label>
-                <select
-                  id="scene-rig-expression"
-                  value={scene.characterExpression || 'determined'}
-                  onChange={(e) =>
-                    onUpdateScene(safeIndex, {
-                      characterExpression: e.target.value as CharacterExpression,
-                    })
-                  }
-                  className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-                >
-                  {Object.entries(EXPRESSION_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
         </div>
       )}
 
@@ -812,66 +531,22 @@ export function SceneInspector({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="film-character-style" className="block text-xs font-medium text-neutral-400">
-              Character Rig Style
+            <label htmlFor="film-character" className="block text-xs font-medium text-neutral-400">
+              Main Character (Story Kit)
             </label>
             <select
-              id="film-character-style"
-              value={project.characterStyle || 'hoodie_hero'}
-              onChange={(e) => onUpdateProject({ characterStyle: e.target.value as CharacterStyle })}
+              id="film-character"
+              value={project.character || 'hero'}
+              onChange={(e) => onUpdateProject({ character: e.target.value as KitCharacter })}
               className="w-full px-2.5 py-2 text-xs bg-[#12151B] border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-[#F97316]"
             >
-              {Object.entries(CHARACTER_STYLE_LABELS).map(([key, label]) => (
+              {KIT_CHARACTERS.map((key) => (
                 <option key={key} value={key}>
-                  {label}
+                  {key}
                 </option>
               ))}
             </select>
           </div>
-        </div>
-
-        <div className="space-y-2">
-          {project.characterStyle === 'image_card' && (
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <div className="flex items-center gap-2 min-w-0">
-                <img
-                  src={project.characterImageUrl || DEFAULT_HERO_IMAGE}
-                  alt="Active character artwork"
-                  className="w-8 h-8 rounded object-cover border border-neutral-700 shrink-0"
-                />
-                <span className="text-[11px] text-neutral-400 truncate">
-                  Active Character Art
-                </span>
-              </div>
-              <input
-                ref={charImageInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) {
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                      if (typeof reader.result === 'string') {
-                        onUpdateProject({ characterImageUrl: reader.result });
-                      }
-                    };
-                    reader.readAsDataURL(file);
-                  }
-                  e.target.value = '';
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => charImageInputRef.current?.click()}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-md whitespace-nowrap shrink-0"
-              >
-                <Upload className="w-3 h-3" />
-                <span>Replace Art</span>
-              </button>
-            </div>
-          )}
         </div>
 
         <div className="space-y-1.5">
