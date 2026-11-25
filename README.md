@@ -33,6 +33,8 @@ Set `"style": "short_film"` in the film JSON (see `films/short-film-sample.json`
 - only the storyKit scene is shown; text comes from the kit (`kit.day` = "DAY 64" counter, `kit.villain` = red inner-voice line, `kit.caption` = bottom/top line, `|` bolds the second part)
 - `kit.band: true` gives the character the red headband (the "committed" look)
 - no narration, headline cards, cinema bars, grain, progress bar, watermark or camera shake; music + SFX only
+- soundtrack: soft chord pad + bell motif, designed SFX (boom, whoosh, tick-tock, chime) with shared reverb, music ducking under SFX, mastered to about -17 dB RMS. A soft swish is added on plain hard cuts; set `SF_CUT_WHOOSH=0` to turn it off
+- 9:16: the 16:9 kit scene is shown uncropped (so no set props are cut), the empty top/bottom is filled with a blurred copy of the scene, and day label / inner voice / caption are drawn as large text in that space
 - `headline`, `highlightWord`, `subtext`, `narration` stay in the JSON as empty strings
 
 ```

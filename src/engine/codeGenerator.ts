@@ -90,6 +90,7 @@ const ACCENT_COLOR = '${project.accentColor}';
 const VISUAL_THEME = '${project.visualTheme || 'cinema_noir'}';
 const CAPTION_FONT = '${project.captionFont || 'outfit'}';
 const SHORT_FILM = ${shortFilm};
+const FILM_FONT = "'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive";
 const CINEMA_BARS = ${!shortFilm && project.cinemaBars !== false};
 const SHOW_PROGRESS_BAR = ${!shortFilm && project.showProgressBar !== false};
 const WATERMARK_TEXT = ${JSON.stringify(shortFilm ? '' : project.watermarkText?.trim() || '')};
@@ -187,6 +188,17 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
     scene.visualThemeOverride && scene.visualThemeOverride !== 'auto'
       ? scene.visualThemeOverride
       : VISUAL_THEME;
+  // Vertical short film: zoom into the character and draw the on-screen text as big HTML overlays.
+  const vertFilm = SHORT_FILM && isVert;
+  const tSec = frame / fps;
+  const durSec = scene.durationInFrames / fps;
+  // No horizontal crop: kit sets keep key props (mirror, bed, bag) at different x, so cropping would cut story objects.
+  const zoomX = 1;
+  const stageW = width * zoomX;
+  const stageShiftX = 0;
+  const kitScene = vertFilm ? { ...scene.kit, villain: undefined, caption: undefined, day: undefined } : scene.kit;
+  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+  const capParts = (scene.kit?.caption || '').split('|');
   const shakeX = SHORT_FILM ? 0 : Math.sin(frame * 0.088 + sceneIndex * 1.7) * 1.6 * resScale;
   const shakeY = SHORT_FILM ? 0 : Math.cos(frame * 0.071 + sceneIndex * 2.3) * 1.5 * resScale;
 
@@ -230,9 +242,9 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
               height,
               aspectRatio: '16 / 9',
               transform: 'translate(-50%, -50%)',
-              filter: 'blur(36px) brightness(0.45) saturate(1.15)',
+              filter: 'blur(30px) brightness(0.6) saturate(1.2)',
             }}
-            dangerouslySetInnerHTML={{ __html: renderKit(scene.kit, frame / fps, scene.durationInFrames / fps) }}
+            dangerouslySetInnerHTML={{ __html: renderKit(kitScene, frame / fps, scene.durationInFrames / fps) }}
           />
         </div>
       )}
@@ -244,17 +256,47 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
           display: 'flex',
           justifyContent: 'center',
           alignItems: isVert ? 'flex-start' : 'center',
-          paddingTop: isVert ? (height - (width * 9) / 16) * 0.42 : 0,
+          paddingTop: isVert ? (height - (stageW * 9) / 16) * (vertFilm ? 0.5 : 0.42) : 0,
           opacity,
           transform: \`translate(\${layoutShiftX + shakeX}px, \${layoutShiftY + shakeY}px) scale(\${camScale * layoutZoom})\`,
           pointerEvents: 'none',
         }}
       >
         <div
-          style={{ aspectRatio: '16 / 9', width: isVert ? '100%' : undefined, height: isVert ? undefined : '100%' }}
-          dangerouslySetInnerHTML={{ __html: renderKit(scene.kit, frame / fps, scene.durationInFrames / fps) }}
+          style={{ aspectRatio: '16 / 9', flexShrink: 0, width: isVert ? stageW : undefined, height: isVert ? undefined : '100%', transform: stageShiftX ? 'translateX(' + stageShiftX + 'px)' : undefined }}
+          dangerouslySetInnerHTML={{ __html: renderKit(kitScene, frame / fps, scene.durationInFrames / fps) }}
         />
       </div>
+
+      {vertFilm && (
+        <div style={{ position: 'absolute', inset: 0, opacity, pointerEvents: 'none', fontFamily: FILM_FONT }}>
+          {scene.kit?.day ? (
+            <div style={{ position: 'absolute', left: 64, top: 150, color: '#bdbab0', fontSize: 36, letterSpacing: 7 }}>{scene.kit.day}</div>
+          ) : null}
+          {scene.kit?.villain ? (
+            <div
+              style={{
+                position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center', color: '#ff4d4d', fontSize: 104,
+                opacity: clamp01((tSec - durSec * 0.35) / 0.5), textShadow: '0 0 30px rgba(255,60,60,0.45)',
+              }}
+            >
+              {scene.kit.villain}
+            </div>
+          ) : null}
+          {scene.kit?.caption ? (
+            <div
+              style={{
+                position: 'absolute', left: 0, right: 0, padding: '0 72px', textAlign: 'center', color: '#f1efe6',
+                fontSize: 70, lineHeight: 1.25, opacity: clamp01(tSec / 0.5), textShadow: '0 4px 24px rgba(0,0,0,0.6)',
+                ...(scene.kit.captionPos === 'bottom' ? { bottom: 330 } : { top: scene.kit?.villain ? 470 : 300 }),
+              }}
+            >
+              {capParts[0]}
+              {capParts[1] ? <div style={{ fontWeight: 800, fontSize: 78 }}>{capParts[1]}</div> : null}
+            </div>
+          ) : null}
+        </div>
+      )}
 
       {!SHORT_FILM && (<>
       {/* Bottom Contrast Scrim */}
