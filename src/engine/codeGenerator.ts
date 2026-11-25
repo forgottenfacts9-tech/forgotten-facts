@@ -219,6 +219,23 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
           }}
         />
       )}
+      {/* Vertical short film: fill the empty top/bottom with a blurred, darkened copy of the stage */}
+      {SHORT_FILM && isVert && (
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', opacity, pointerEvents: 'none' }}>
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              height,
+              aspectRatio: '16 / 9',
+              transform: 'translate(-50%, -50%)',
+              filter: 'blur(36px) brightness(0.45) saturate(1.15)',
+            }}
+            dangerouslySetInnerHTML={{ __html: renderKit(scene.kit, frame / fps, scene.durationInFrames / fps) }}
+          />
+        </div>
+      )}
       {/* storyKit stage: set + character + pose + face + prop + fx, animated by renderKit() */}
       <div
         style={{
