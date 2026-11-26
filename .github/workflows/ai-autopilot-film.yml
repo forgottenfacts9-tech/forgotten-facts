@@ -14,7 +14,7 @@ on:
         default: ''
         type: string
       workflow_mode:
-        description: 'Pipeline Mode: generate Draft JSON to edit & voice in Studio first (Recommended) or direct MP4 render'
+        description: 'Pipeline Mode: generate Draft JSON to edit in Studio first (Recommended) or direct MP4 render'
         required: true
         default: 'draft_json_for_human_review'
         type: choice
@@ -39,49 +39,7 @@ on:
           - 'historical_case'
           - 'first_person_diary'
           - 'contrarian_breakdown'
-          - 'socratic_dialogue'
-      visual_theme:
-        description: 'Canvas Visual Theme / Film Stock'
-        required: true
-        default: 'auto'
-        type: choice
-        options:
-          - 'auto'
-          - 'cinema_noir'
-          - 'warm_paper'
-          - 'cyber_blueprint'
-          - 'vintage_sepia'
-      character:
-        description: 'Main character from the story kit'
-        required: true
-        default: 'hero'
-        type: choice
-        options:
-          - 'hero'
-          - 'girl'
-          - 'kid'
-          - 'elder'
-          - 'rival'
-          - 'robot'
-          - 'cat'
-          - 'coach'
-      rotate_styles:
-        description: 'Rotate visual themes across scenes inside this video'
-        required: true
-        default: true
-        type: boolean
-      voice_persona:
-        description: 'Default Voice Persona (auto picks dynamically)'
-        required: true
-        default: 'auto'
-        type: choice
-        options:
-          - 'auto'
-          - 'Charon'
-          - 'Fenrir'
-          - 'Kore'
-          - 'Puck'
-          - 'Zephyr'
+          - 'silent_two_perspectives'
       scene_count:
         description: 'Number of scenes (40 = ~8+ min YouTube)'
         required: true
@@ -135,25 +93,38 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           PERSONAL_ANGLE: ${{ inputs.personal_angle }}
           STORY_FORMAT: ${{ inputs.story_format }}
-          VISUAL_THEME: ${{ inputs.visual_theme }}
-          CHARACTER: ${{ inputs.character }}
-          ROTATE_STYLES: ${{ inputs.rotate_styles }}
-          VOICE_PERSONA: ${{ inputs.voice_persona }}
+          VISUAL_THEME: 'cinema_noir'
+          CHARACTER: 'hero'
           SHORT_1M_MODE: ${{ inputs.short_1m }}
           MAX_DURATION_SEC: ${{ inputs.short_1m == 'short_60s' && '60' || '0' }}
           SCENE_COUNT: ${{ inputs.scene_count }}
           ASPECT_RATIO: ${{ inputs.aspect_ratio }}
           WATERMARK_TEXT: ${{ inputs.watermark }}
+          ORIGINALITY_ARCHIVE_DIR: 'films/archive'
           OUT_JSON: 'films/ai-generated.json'
-          GEMINI_SCRIPT_MODEL: gemini-4-hydrogen
-          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.8-flash,gemini-2.5-flash,gemini-2.5-flash-lite
+          GEMINI_SCRIPT_MODEL: gemini-3.8-flash
+          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.6-flash,gemini-3.5-flash-lite
           GEMINI_MAX_ATTEMPTS: '4'
         run: npx tsx scripts/ci-ai-script.ts
 
-      - name: Build soundtrack (stock Gemini narration + music + SFX)
+      - name: Run StoryKit pre-render policy and structure audit
+        env:
+          ORIGINALITY_ARCHIVE_DIR: 'films/archive'
+          MAX_DURATION_SEC: ${{ inputs.short_1m == 'short_60s' && '60' || '0' }}
+        run: node scripts/ci-policy-audit.mjs films/ai-generated.json --strict
+
+      - name: Install FFmpeg and fetch Mixkit sound effects (no speech assets)
+        if: inputs.workflow_mode == 'render_mp4'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 scripts/download-mixkit-sfx.py
+          mkdir -p out
+          cp public/audio/sfx/download-manifest.json out/sfx-download-manifest.json 2>/dev/null || true
+
+      - name: Build silent soundtrack (background music + ambience + SFX only)
         if: inputs.workflow_mode == 'render_mp4'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SHORT_1M_MODE: ${{ inputs.short_1m }}
           MAX_DURATION_SEC: ${{ inputs.short_1m == 'short_60s' && '60' || '0' }}
         run: npx tsx scripts/ci-audio.ts --film films/ai-generated.json --public-dir .remotion-ci/public
@@ -182,6 +153,11 @@ jobs:
         if: inputs.workflow_mode == 'render_mp4'
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/ai-film.mp4
+
+      - name: Validate final MP4 media integrity
+        if: inputs.workflow_mode == 'render_mp4'
+        run: |
+          python3 scripts/ci-media-qc.py "out/ai-film.mp4" "${{ inputs.aspect_ratio }}" "${{ inputs.resolution }}"
 
       - name: Upload Draft JSON & Optional MP4
         uses: actions/upload-artifact@v4

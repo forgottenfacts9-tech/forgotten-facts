@@ -4,6 +4,7 @@ import type { AspectRatio, CinemaFps, FilmProject, FilmScene } from './types/fil
 import { KIT_FRAME_READY_EVENT, getSceneAtTime, getTotalDuration, renderFilmFrame } from './engine/canvasRenderer';
 import { KIT_POSES, KIT_SETS } from './engine/storyKit';
 import { CinemaAudioEngine } from './engine/audioEngine';
+import { selectSceneSfx } from './engine/sfxSelector';
 import { TopBar, type WorkspaceTab } from './components/TopBar';
 import { CanvasStage } from './components/CanvasStage';
 import { SceneInspector } from './components/SceneInspector';
@@ -11,8 +12,7 @@ import { CodeWorkbench } from './components/CodeWorkbench';
 import { TemplatesView } from './components/TemplatesView';
 import { WorkflowGuide } from './components/WorkflowGuide';
 import { AiDirectorModal } from './components/AiDirectorModal';
-import { YouTubeKitModal, type VoiceSourceType } from './components/YouTubeKitModal';
-import { VoiceCloneModal } from './components/VoiceCloneModal';
+import { YouTubeKitModal } from './components/YouTubeKitModal';
 
 export default function App() {
   const [project, setProject] = useState<FilmProject>(() => structuredClone(FILM_PRESETS[0]));
@@ -21,16 +21,9 @@ export default function App() {
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [voiceoverName, setVoiceoverName] = useState<string | null>(null);
-  const [voiceSourceType, setVoiceSourceType] = useState<VoiceSourceType>('none');
   const [humanEditCount, setHumanEditCount] = useState(0);
-  const [isGeneratingVoice, setIsGeneratingVoice] = useState(false);
-  const [voiceProgress, setVoiceProgress] = useState<string | null>(null);
-  const [isRecordingVoice, setIsRecordingVoice] = useState(false);
-  const [recordingSec, setRecordingSec] = useState(0);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [isYouTubeKitOpen, setIsYouTubeKitOpen] = useState(false);
-  const [isVoiceCloneOpen, setIsVoiceCloneOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [exportProgress, setExportProgress] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
@@ -41,9 +34,6 @@ export default function App() {
   const lastFrameTsRef = useRef<number>(0);
   const currentTimeRef = useRef<number>(0);
   const lastSceneIdxRef = useRef<number>(-1);
-  const micRecorderRef = useRef<MediaRecorder | null>(null);
-  const micStreamRef = useRef<MediaStream | null>(null);
-  const micTimerRef = useRef<number | null>(null);
 
   if (!audioRef.current) {
     audioRef.current = new CinemaAudioEngine();
@@ -100,12 +90,13 @@ export default function App() {
         audioRef.current?.startPlayback(project.droneEnabled, 0, project.musicMood);
       }
 
-      const { index, scene } = getSceneAtTime(project, nextTime);
-      if (index !== lastSceneIdxRef.current) {
-        lastSceneIdxRef.current = index;
+      const { index, clipIndex, scene } = getSceneAtTime(project, nextTime);
+      const shotToken = index * 10000 + clipIndex;
+      if (shotToken !== lastSceneIdxRef.current) {
+        lastSceneIdxRef.current = shotToken;
         setSelectedSceneIndex(index);
-        audioRef.current?.triggerSfx(scene.sfxCue);
-        audioRef.current?.playSceneVoiceover(index);
+        if (scene.audioEvents?.length) scene.audioEvents.forEach((event) => void audioRef.current?.triggerLibrarySfx(event.soundId, event));
+        else { const selectedSfx = selectSceneSfx(scene); if (selectedSfx) void audioRef.current?.triggerLibrarySfx(selectedSfx.id); else audioRef.current?.triggerSfx(scene.sfxCue); }
       }
 
       currentTimeRef.current = nextTime;
@@ -129,16 +120,10 @@ export default function App() {
     };
   }, [isPlaying, isExporting, project]);
 
-  useEffect(() => {
-    audioRef.current?.setVoiceStudioWarmth(project.voiceStudioWarmth !== false);
-  }, [project.voiceStudioWarmth]);
-
-  // Cleanup audio and mic stream on unmount
+  // Cleanup background music and SFX engine on unmount
   useEffect(() => {
     return () => {
       audioRef.current?.stopPlayback();
-      if (micTimerRef.current !== null) clearInterval(micTimerRef.current);
-      micStreamRef.current?.getTracks().forEach((t) => t.stop());
     };
   }, []);
 
@@ -172,8 +157,8 @@ export default function App() {
     (timeSec: number) => {
       currentTimeRef.current = timeSec;
       setCurrentTime(timeSec);
-      const { index } = getSceneAtTime(project, timeSec);
-      lastSceneIdxRef.current = index;
+      const { index, clipIndex } = getSceneAtTime(project, timeSec);
+      lastSceneIdxRef.current = index * 10000 + clipIndex;
       setSelectedSceneIndex(index);
       if (isPlaying) {
         audioRef.current?.startPlayback(project.droneEnabled, timeSec, project.musicMood);
@@ -190,11 +175,10 @@ export default function App() {
         startSec += project.scenes[i].durationSec;
       }
       currentTimeRef.current = startSec + 0.05;
-      lastSceneIdxRef.current = index;
+      lastSceneIdxRef.current = index * 10000;
       setCurrentTime(startSec + 0.05);
       if (isPlaying) {
         audioRef.current?.startPlayback(project.droneEnabled, startSec, project.musicMood);
-        audioRef.current?.playSceneVoiceover(index);
       }
     },
     [project, isPlaying]
@@ -207,160 +191,6 @@ export default function App() {
       return next;
     });
   }, []);
-
-  const handleUploadVoiceover = useCallback(
-    async (file: File) => {
-      try {
-        const dur = await audioRef.current?.loadVoiceoverFile(file);
-        setVoiceoverName(file.name);
-        setVoiceSourceType('human');
-        setHumanEditCount((c) => c + 1);
-        showNotice(`Loaded voiceover (${dur ? dur.toFixed(1) : '?'}s)`);
-      } catch {
-        showNotice('Could not decode audio file. Please use MP3 or WAV.');
-      }
-    },
-    [showNotice]
-  );
-
-  const handleClearVoiceover = useCallback(() => {
-    audioRef.current?.clearVoiceover();
-    setVoiceoverName(null);
-    setVoiceSourceType('none');
-  }, []);
-
-  const handleToggleRecordVoice = useCallback(async () => {
-    if (isRecordingVoice) {
-      if (micTimerRef.current !== null) {
-        clearInterval(micTimerRef.current);
-        micTimerRef.current = null;
-      }
-      if (micRecorderRef.current && micRecorderRef.current.state !== 'inactive') {
-        micRecorderRef.current.stop();
-      }
-      setIsRecordingVoice(false);
-      return;
-    }
-
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      showNotice('Microphone recording is not supported in this browser.');
-      return;
-    }
-
-    try {
-      setIsPlaying(false);
-      audioRef.current?.stopPlayback();
-
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micStreamRef.current = stream;
-
-      const chunks: BlobPart[] = [];
-      const recorder = new MediaRecorder(stream);
-      micRecorderRef.current = recorder;
-
-      recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data);
-      };
-
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        micStreamRef.current = null;
-        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-        try {
-          const dur = await audioRef.current?.loadVoiceoverBlob(blob);
-          setVoiceoverName('Human Voice (Recorded)');
-          setVoiceSourceType('human');
-          setHumanEditCount((c) => c + 1);
-          showNotice(`Recorded human voiceover (${dur ? dur.toFixed(1) : '?'}s)`);
-        } catch {
-          showNotice('Could not decode recorded audio.');
-        }
-      };
-
-      setRecordingSec(0);
-      setIsRecordingVoice(true);
-      recorder.start();
-      const startedAt = Date.now();
-      micTimerRef.current = window.setInterval(() => {
-        setRecordingSec((Date.now() - startedAt) / 1000);
-      }, 100);
-    } catch {
-      showNotice('Microphone access denied. Please allow mic permission.');
-    }
-  }, [isRecordingVoice, showNotice]);
-
-  const handleGenerateAiVoiceover = useCallback(async () => {
-    if (isGeneratingVoice || project.scenes.length === 0) return;
-    setIsGeneratingVoice(true);
-
-    const voiceName = project.aiVoiceName || 'Charon';
-    const voiceStyle = project.aiVoiceStyle || 'natural_human';
-
-    try {
-      const scenePayloads = project.scenes.map((s) => ({
-        text: s.narration?.trim() || s.headline,
-        expression: s.kit?.face || 'calm',
-        voiceName:
-          s.voiceOverride && s.voiceOverride !== 'auto' ? s.voiceOverride : voiceName,
-      }));
-      const distinctVoices = new Set(scenePayloads.map((p) => p.voiceName)).size;
-      const batchSize = 6;
-      const allClips: (string | null)[] = [];
-
-      for (let start = 0; start < scenePayloads.length; start += batchSize) {
-        const batch = scenePayloads.slice(start, start + batchSize);
-        const endCount = Math.min(start + batch.length, scenePayloads.length);
-        setVoiceProgress(`Synthesizing ${endCount}/${scenePayloads.length}...`);
-
-        const res = await fetch('/api/generate-voiceover', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            scenes: batch,
-            voiceName,
-            voiceStyle,
-          }),
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Voiceover synthesis failed.');
-        }
-
-        const clips = Array.isArray(data.clips) ? (data.clips as (string | null)[]) : [];
-        allClips.push(...clips);
-      }
-
-      const durations = (await audioRef.current?.loadSceneVoiceovers(allClips)) ?? [];
-
-      setProject((prev) => ({
-        ...prev,
-        scenes: prev.scenes.map((s, idx) => {
-          const clipDur = durations[idx] || 0;
-          return clipDur > 0
-            ? { ...s, durationSec: Math.max(4, Math.ceil(clipDur + 1.1)) }
-            : s;
-        }),
-      }));
-
-      setVoiceoverName(
-        distinctVoices > 1
-          ? `Multi-Voice (${distinctVoices} personas)`
-          : `${voiceName} (${scenePayloads.length} scenes)`
-      );
-      setVoiceSourceType('ai');
-      showNotice(
-        distinctVoices > 1
-          ? `Synced ${distinctVoices} human AI voice personas across ${scenePayloads.length} scenes.`
-          : `Synced natural AI voice (${voiceName}) across ${scenePayloads.length} scenes.`
-      );
-    } catch (err) {
-      showNotice(err instanceof Error ? err.message : 'Failed to generate AI voiceover.');
-    } finally {
-      setIsGeneratingVoice(false);
-      setVoiceProgress(null);
-    }
-  }, [isGeneratingVoice, project.aiVoiceName, project.aiVoiceStyle, project.scenes, showNotice]);
 
   const handleUpdateProject = useCallback((patch: Partial<FilmProject>) => {
     setHumanEditCount((c) => c + 1);
@@ -405,7 +235,6 @@ export default function App() {
         headline: 'Every quiet rep compounds in the dark.',
         highlightWord: 'compounds',
         subtext: 'Keep showing up on Day One.',
-        narration: 'Every quiet repetition compounds in the dark.',
         durationSec: last?.durationSec === 6 ? 7 : 6,
         sfxCue: 'whoosh',
         cameraZoom: last?.cameraZoom === 'in' ? 'out' : 'in',
@@ -526,11 +355,12 @@ export default function App() {
         return;
       }
 
-      const { index, scene } = getSceneAtTime(project, elapsed);
-      if (index !== lastScene) {
-        lastScene = index;
-        audio.triggerSfx(scene.sfxCue);
-        audio.playSceneVoiceover(index);
+      const { index, clipIndex, scene } = getSceneAtTime(project, elapsed);
+      const shotToken = index * 10000 + clipIndex;
+      if (shotToken !== lastScene) {
+        lastScene = shotToken;
+        if (scene.audioEvents?.length) scene.audioEvents.forEach((event) => void audio.triggerLibrarySfx(event.soundId, event));
+        else { const selectedSfx = selectSceneSfx(scene); if (selectedSfx) void audio.triggerLibrarySfx(selectedSfx.id); else audio.triggerSfx(scene.sfxCue); }
       }
 
       if (ctx) {
@@ -596,11 +426,6 @@ export default function App() {
               currentTime={currentTime}
               isPlaying={isPlaying}
               isMuted={isMuted}
-              voiceoverName={voiceoverName}
-              isGeneratingVoice={isGeneratingVoice}
-              voiceProgress={voiceProgress}
-              isRecordingVoice={isRecordingVoice}
-              recordingSec={recordingSec}
               onTogglePlay={handleTogglePlay}
               onRestart={handleRestart}
               onSeek={handleSeek}
@@ -610,11 +435,6 @@ export default function App() {
               onChangeFps={(fps: CinemaFps) => handleUpdateProject({ fps })}
               onOpenAiDirector={() => setIsAiModalOpen(true)}
               onOpenYouTubeKit={() => setIsYouTubeKitOpen(true)}
-              onToggleRecordVoice={handleToggleRecordVoice}
-              onGenerateAiVoiceover={handleGenerateAiVoiceover}
-              onOpenVoiceClone={() => setIsVoiceCloneOpen(true)}
-              onUploadVoiceover={handleUploadVoiceover}
-              onClearVoiceover={handleClearVoiceover}
             />
             <SceneInspector
               project={project}
@@ -664,7 +484,6 @@ export default function App() {
       <AiDirectorModal
         isOpen={isAiModalOpen}
         defaultAspectRatio={project.aspectRatio}
-        defaultCharacter={project.character || 'hero'}
         onClose={() => setIsAiModalOpen(false)}
         onGenerated={(generated) => {
           setIsPlaying(false);
@@ -682,33 +501,10 @@ export default function App() {
         isOpen={isYouTubeKitOpen}
         project={project}
         selectedSceneIndex={selectedSceneIndex}
-        voiceSourceType={voiceSourceType}
         humanEditCount={humanEditCount}
         onClose={() => setIsYouTubeKitOpen(false)}
       />
 
-      <VoiceCloneModal
-        isOpen={isVoiceCloneOpen}
-        scenes={project.scenes}
-        selectedSceneIndex={selectedSceneIndex}
-        onClose={() => setIsVoiceCloneOpen(false)}
-        onClonedClipsReady={async (clips, label) => {
-          const durations = (await audioRef.current?.loadSceneVoiceovers(clips)) ?? [];
-          setProject((prev) => ({
-            ...prev,
-            scenes: prev.scenes.map((s, idx) => {
-              const clipDur = durations[idx] || 0;
-              return clipDur > 0
-                ? { ...s, durationSec: Math.max(4, Math.ceil(clipDur + 1.1)) }
-                : s;
-            }),
-          }));
-          setVoiceoverName(label);
-          setVoiceSourceType('cloned');
-          setHumanEditCount((c) => c + 1);
-          showNotice(`Synced F5-TTS cloned voice across ${clips.filter(Boolean).length} scenes.`);
-        }}
-      />
     </div>
   );
 }

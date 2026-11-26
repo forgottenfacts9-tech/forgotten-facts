@@ -15,14 +15,15 @@ export type StoryFormat =
   | 'historical_case'
   | 'first_person_diary'
   | 'contrarian_breakdown'
-  | 'socratic_dialogue';
+  | 'silent_two_perspectives'
+  | 'socratic_dialogue'; // legacy ID; still silent, no spoken dialogue
 
 export type SfxCue = 'none' | 'boom' | 'whoosh' | 'tick' | 'chime';
 
 export type CinemaFps = 12 | 24 | 60;
 
 /**
- * 'cards'      (default) headline + subtext cards, narration, cinema bars, grain.
+ * 'cards'      (default) headline + subtext cards, cinema bars, grain.
  * 'short_film' silent animated short: only the storyKit scene is shown. Text comes from the
  *              kit itself (kit.day, kit.villain, kit.caption). No narration, no cards,
  *              no bars / grain / progress bar / watermark / camera shake. Music + SFX only.
@@ -50,13 +51,37 @@ export type MusicMood =
   | 'tense_dm'
   | 'zen_pentatonic';
 
-export type AiVoiceName = 'Charon' | 'Zephyr' | 'Kore' | 'Fenrir' | 'Puck';
+export interface SceneAudioEvent {
+  soundId: string;
+  /** Offset within the parent scene or clip. */
+  atSec?: number;
+  gain?: number;
+  /** For ambience beds, repeat/hold the source for this many seconds. */
+  durationSec?: number;
+  loop?: boolean;
+}
 
-export type AiVoiceStyle =
-  | 'natural_human'
-  | 'intimate_whisper'
-  | 'warm_documentary'
-  | 'conversational';
+export interface FilmClip {
+  /** A separate visual shot/cut inside its parent scene. */
+  durationSec?: number;
+  kit?: KitSceneInput;
+  cameraZoom?: 'in' | 'out' | 'static';
+  transition?: SceneTransition;
+  /** Clip-level direction is retained and passed to the renderer. */
+  layout?: SceneLayout;
+  accentOverride?: string;
+  visualThemeOverride?: VisualTheme | 'auto';
+  shotType?: string;
+  visualDescription?: string;
+  action?: string;
+  cameraAngle?: string;
+  cameraMove?: string;
+  lighting?: string;
+  composition?: string;
+  focus?: string;
+  sfxCue?: SfxCue;
+  audioEvents?: SceneAudioEvent[];
+}
 
 export interface FilmScene {
   id: string;
@@ -65,18 +90,34 @@ export interface FilmScene {
    * storyKit.ts. The JSON just names the kit pieces; renderKit() animates them.
    */
   kit: KitSceneInput;
+  /** Detailed Gemini director notes retained in the project JSON. */
+  storyBeat?: string;
+  visualDescription?: string;
+  locationDetail?: string;
+  atmosphere?: string;
+  lighting?: string;
+  cameraAngle?: string;
+  cameraMove?: string;
+  shotType?: string;
+  action?: string;
+  composition?: string;
+  focus?: string;
+  continuityNotes?: string;
+  /** Optional multi-shot timeline. When present, clips are cut within this scene duration. */
+  clips?: FilmClip[];
   layout?: SceneLayout;
   transition?: SceneTransition;
   accentOverride?: string;
   headline: string;
   highlightWord: string;
   subtext: string;
-  narration: string;
   durationSec: number;
+  /** Legacy single cue; retained for old projects and manual editing. */
   sfxCue: SfxCue;
+  /** Optional precise/multiple sound events. When omitted, the renderer auto-selects from scene text. */
+  audioEvents?: SceneAudioEvent[];
   cameraZoom: 'in' | 'out' | 'static';
   visualThemeOverride?: VisualTheme | 'auto';
-  voiceOverride?: AiVoiceName | 'auto';
 }
 
 export interface FilmProject {
@@ -93,9 +134,27 @@ export interface FilmProject {
   visualTheme?: VisualTheme;
   storyFormat?: StoryFormat;
   personalAngle?: string;
-  aiVoiceName?: AiVoiceName;
-  aiVoiceStyle?: AiVoiceStyle;
-  voiceStudioWarmth?: boolean;
+  /** Creator-supplied perspective only; Gemini must not invent lived experience. */
+  creatorPerspective?: string;
+  /** AI-generated editorial interpretation, explicitly not claimed as the creator's personal view. */
+  editorialPerspective?: string;
+  /** Concrete value or insight intended for viewers; not a voice track. */
+  viewerValue?: string;
+  storyPremise?: string;
+  centralInsight?: string;
+  storyArc?: { beginning?: string; escalation?: string; turningPoint?: string; consequence?: string; ending?: string };
+  sourceNotes?: { claim: string; sourceTitle: string; sourceUrl: string }[];
+  /** Gemini's honest anti-template self-audit (see src/engine/geminiStrictPolicy.ts). */
+  uniquenessProof?: {
+    uniqueHook: string;
+    whyNotGenericTemplate: string;
+    topicSpecificElements: string[];
+    patternsAvoided: string[];
+    couldBeReusedForAnyTopic: boolean;
+    humanEditorialActionsRequired: string[];
+  };
+  strictValidation?: { passed: boolean; checkedAt: string };
+  originalityReport?: { checkedAgainst?: number; nearestPreviousFilms?: { file: string; similarity: number }[]; note?: string };
   /** Default main character for every scene (a scene's kit.character overrides it). */
   character?: KitCharacter;
   captionFont?: CaptionFont;
@@ -127,21 +186,6 @@ export const MUSIC_MOOD_LABELS: Record<MusicMood, string> = {
   zen_pentatonic: 'Calm Zen Pentatonic',
 };
 
-export const AI_VOICE_LABELS: Record<AiVoiceName, string> = {
-  Charon: 'Charon — Deep Reflective Male',
-  Zephyr: 'Zephyr — Warm Storyteller',
-  Kore: 'Kore — Calm Empathetic Female',
-  Fenrir: 'Fenrir — Grounded Documentary',
-  Puck: 'Puck — Candid Conversational',
-};
-
-export const AI_VOICE_STYLE_LABELS: Record<AiVoiceStyle, string> = {
-  natural_human: 'Natural Human Storyteller',
-  intimate_whisper: 'Late-Night Close Mic (Intimate)',
-  warm_documentary: 'Warm Video Essayist',
-  conversational: 'Casual Unscripted Feel',
-};
-
 export const VISUAL_THEME_LABELS: Record<VisualTheme, string> = {
   cinema_noir: '35mm Obsidian Cinema',
   warm_paper: 'Warm Parchment & Ink Essay',
@@ -154,7 +198,8 @@ export const STORY_FORMAT_LABELS: Record<StoryFormat, string> = {
   historical_case: 'Real Case Study & Science',
   first_person_diary: 'Raw First-Person Journal',
   contrarian_breakdown: 'Myth-Busting Essay',
-  socratic_dialogue: 'Two-Voice Inner Dialogue',
+  silent_two_perspectives: 'Silent Two-Perspective Visual Contrast',
+  socratic_dialogue: 'Silent Two-Perspective Visual Contrast (legacy ID)',
 };
 
 export const SFX_LABELS: Record<SfxCue, string> = {

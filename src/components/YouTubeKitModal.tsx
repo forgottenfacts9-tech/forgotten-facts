@@ -9,20 +9,14 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import {
-  STORY_FORMAT_LABELS,
-  VISUAL_THEME_LABELS,
-  type FilmProject,
-} from '../types/film';
+import type { FilmProject } from '../types/film';
 import { generateThumbnail, getTotalDuration } from '../engine/canvasRenderer';
-
-export type VoiceSourceType = 'none' | 'human' | 'cloned' | 'ai';
+import { auditProjectOriginality } from '../engine/originalityAudit';
 
 interface YouTubeKitModalProps {
   isOpen: boolean;
   project: FilmProject;
   selectedSceneIndex: number;
-  voiceSourceType: VoiceSourceType;
   humanEditCount: number;
   onClose: () => void;
 }
@@ -44,8 +38,6 @@ export function YouTubeKitModal({
   isOpen,
   project,
   selectedSceneIndex,
-  voiceSourceType,
-  humanEditCount,
   onClose,
 }: YouTubeKitModalProps) {
   const [thumbSceneIdx, setThumbSceneIdx] = useState(selectedSceneIndex);
@@ -75,58 +67,7 @@ export function YouTubeKitModal({
   if (!isOpen) return null;
 
   const totalSec = getTotalDuration(project);
-  const distinctArchetypes = new Set(project.scenes.map((s) => s.kit?.pose)).size;
-  const distinctBackgrounds = new Set(project.scenes.map((s) => s.kit?.set)).size;
-  const distinctLayouts = new Set(
-    project.scenes.map((s) => s.layout || 'center_stage')
-  ).size;
-  const distinctDurations = new Set(project.scenes.map((s) => s.durationSec)).size;
-  const hasConsecutiveRepeat = project.scenes.some(
-    (s, idx) =>
-      idx > 0 &&
-      (s.kit?.set === project.scenes[idx - 1].kit?.set ||
-        (s.layout || 'center_stage') ===
-          (project.scenes[idx - 1].layout || 'center_stage'))
-  );
-  const hasVariedPacing = project.scenes.length <= 1 || distinctDurations >= 2;
-  const hasVisualUniqueness =
-    distinctArchetypes >= 3 &&
-    distinctBackgrounds >= Math.min(3, project.scenes.length) &&
-    distinctLayouts >= 2 &&
-    !hasConsecutiveRepeat;
-  const hasWatermark = Boolean(project.watermarkText?.trim());
-  const isShortsEligible = project.aspectRatio === '9:16' && totalSec <= 60;
-  const isMidRollEligible = project.aspectRatio === '16:9' && totalSec >= 480;
-  const distinctVoices = new Set(
-    project.scenes.map((s) =>
-      s.voiceOverride && s.voiceOverride !== 'auto'
-        ? s.voiceOverride
-        : project.aiVoiceName || 'Charon'
-    )
-  ).size;
-  const distinctCharacters = new Set(
-    project.scenes.map((s) => s.kit?.character || project.character || 'hero')
-  ).size;
-  const distinctThemes = new Set(
-    project.scenes.map((s) =>
-      s.visualThemeOverride && s.visualThemeOverride !== 'auto'
-        ? s.visualThemeOverride
-        : project.visualTheme || 'cinema_noir'
-    )
-  ).size;
-  const hasMixedMediaVariety =
-    distinctCharacters >= 2 || distinctThemes >= 2 || distinctArchetypes >= 4;
-  const hasHumanCoAuthorship =
-    humanEditCount > 0 ||
-    voiceSourceType === 'human' ||
-    voiceSourceType === 'cloned' ||
-    Boolean(project.personalAngle?.trim());
-  const activeVisualThemeLabel =
-    VISUAL_THEME_LABELS[project.visualTheme || 'cinema_noir'];
-  const activeCharStyleLabel = `Story kit · ${project.character || 'hero'}`;
-  const activeStoryFormatLabel =
-    STORY_FORMAT_LABELS[project.storyFormat || 'story_parable'];
-
+  const originalityAudit = auditProjectOriginality(project);
   let chapterElapsed = 0;
   const chaptersText = project.scenes
     .map((s, idx) => {
@@ -215,157 +156,42 @@ export function YouTubeKitModal({
           </button>
         </div>
 
-        {/* Monetization Readiness Checklist */}
+        {/* Editorial originality self-check — not a monetization prediction */}
         <section className="space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
-            Monetization Readiness Audit
-          </h3>
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Original Story & Viewer-Value Audit</h3>
+            <span className="rounded-full border border-neutral-700 px-3 py-1 text-xs text-neutral-200">Editorial score: {originalityAudit.score}/100</span>
+          </div>
+          <p className="text-xs text-neutral-400 leading-relaxed">The same recurring character, art style, animation quality, and editing identity are intentional channel branding. This audit checks whether the actual story, interpretation, scene progression, and viewer takeaway are meaningfully developed.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
-              {voiceSourceType === 'human' || voiceSourceType === 'cloned' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle
-                  className={`w-4 h-4 shrink-0 mt-0.5 ${
-                    voiceSourceType === 'ai' ? 'text-amber-400' : 'text-neutral-500'
-                  }`}
-                />
-              )}
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200">
-                  {voiceSourceType === 'human'
-                    ? 'Human Voiceover Loaded'
-                    : voiceSourceType === 'cloned'
-                    ? 'Cloned Personal Voice Loaded (F5-TTS)'
-                    : voiceSourceType === 'ai'
-                    ? 'AI Voiceover Loaded'
-                    : 'No Voiceover Loaded'}
+            {originalityAudit.checks.map((check) => (
+              <div key={check.id} className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
+                {check.status === 'pass' ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /> : <AlertCircle className={`w-4 h-4 shrink-0 mt-0.5 ${check.status === 'warning' ? 'text-amber-400' : 'text-sky-400'}`} />}
+                <div className="text-xs space-y-1 min-w-0">
+                  <div className="flex justify-between gap-2"><span className="font-medium text-neutral-200">{check.label}</span><span className="text-neutral-500 tabular-nums">{check.score}%</span></div>
+                  <p className="text-neutral-400 leading-relaxed">{check.detail}</p>
                 </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {voiceSourceType === 'human'
-                    ? 'Strongest YPP signal: authentic human voice narration.'
-                    : voiceSourceType === 'cloned'
-                    ? 'Your unique cloned voice cadence — pair with edited visuals & personal angle for strong originality.'
-                    : voiceSourceType === 'ai'
-                    ? 'Safe with unique visuals & script. Recording or cloning your own voice gives highest YPP safety.'
-                    : 'Use Record Voice, Clone Voice (F5-TTS), or AI Voiceover before exporting.'}
-                </p>
               </div>
-            </div>
+            ))}
+          </div>
+          <div className="rounded-lg border border-neutral-800 bg-[#0A0B0D] p-3 space-y-2 text-xs">
+            <div className="font-medium text-neutral-200">Film's editorial core</div>
+            <p className="text-neutral-400"><span className="text-neutral-300">Premise:</span> {project.storyPremise || 'Not supplied in this project JSON.'}</p>
+            <p className="text-neutral-400"><span className="text-neutral-300">Central insight:</span> {project.centralInsight || 'Not supplied in this project JSON.'}</p>
+            <p className="text-neutral-400"><span className="text-neutral-300">Creator-supplied perspective:</span> {project.creatorPerspective || project.personalAngle || 'No personal angle supplied; no personal experience is invented.'}</p>
+            <p className="text-neutral-400"><span className="text-neutral-300">Editorial interpretation:</span> {project.editorialPerspective || 'Not supplied in this project JSON.'}</p>
+            <p className="text-neutral-400"><span className="text-neutral-300">Viewer value:</span> {project.viewerValue || 'Needs a clear viewer takeaway.'}</p>
+            <p className="text-neutral-400"><span className="text-neutral-300">Research notes:</span> {project.sourceNotes?.length ? `${project.sourceNotes.length} claim/source note(s) — manually verify each source before publishing.` : 'No source notes. Add research sources for factual or historical claims.'}</p>
+          </div>
+          <p className="text-[11px] text-amber-300/90 leading-relaxed">{originalityAudit.disclaimer}</p>
+          <p className="text-[11px] text-neutral-500">This audit does not inspect YouTube's private review systems, verify factual claims, verify asset licences, decide AI disclosure, or guarantee YPP approval. Human review, fact-checking, rights checks and any required disclosure remain necessary.</p>
+        </section>
 
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
-              {hasVisualUniqueness ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              )}
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200 tabular-nums">
-                  Anti-Template Visuals ({distinctBackgrounds} worlds · {distinctLayouts} framings)
-                </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {hasVisualUniqueness
-                    ? 'Non-repeating camera framings, backgrounds & metaphors protect against mass-produced flags.'
-                    : 'Vary Background World and Camera Framing on consecutive scenes so cuts never look automated.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
-              {hasVariedPacing ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              )}
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200 tabular-nums">
-                  {hasVariedPacing
-                    ? `Human Pacing & Rubato Audio (${distinctDurations} beat lengths)`
-                    : 'Uniform Scene Pacing Detected'}
-                </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {hasVariedPacing
-                    ? 'Organic timing & human-rubato soundtrack avoid robotic cadence signatures.'
-                    : 'Mix shorter 5s hooks and longer 8s scenes so pacing does not look copy-pasted.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
-              {hasWatermark ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
-              )}
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200">
-                  {hasWatermark ? `Channel Watermark: ${project.watermarkText}` : 'Channel Watermark Missing'}
-                </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {hasWatermark
-                    ? 'Brand identity embedded cleanly to deter re-uploads.'
-                    : 'Add @YourChannel in Film Look to protect originality.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
-              {hasHumanCoAuthorship ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              )}
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200 tabular-nums">
-                  {hasHumanCoAuthorship
-                    ? `Human Co-Authored (${humanEditCount} edits${project.personalAngle ? ' + personal angle' : ''})`
-                    : 'Unedited AI Draft Warning'}
-                </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {hasHumanCoAuthorship
-                    ? 'Manual script/visual edits or personal thesis detected — protects against zero-edit autopilot flags.'
-                    : 'Edit at least 1 scene line, change character/theme, or record your own voice before exporting.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800">
-              {hasMixedMediaVariety ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              )}
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200 tabular-nums">
-                  {hasMixedMediaVariety
-                    ? `Mixed-Media Variety (${distinctCharacters} chars · ${distinctThemes} themes)`
-                    : `Single Style: ${activeCharStyleLabel}`}
-                </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {activeVisualThemeLabel} · {activeStoryFormatLabel} · {distinctVoices} voice{distinctVoices > 1 ? 's' : ''}. {hasMixedMediaVariety ? 'In-video character & theme rotation avoids repetitive looks.' : 'Vary Scene Character or Visual Theme in Scene Inspector to break monotony.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#0A0B0D] border border-neutral-800 sm:col-span-2">
-              <CheckCircle2 className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
-              <div className="text-xs space-y-0.5">
-                <div className="font-medium text-neutral-200 tabular-nums">
-                  {isShortsEligible
-                    ? `Shorts Ready (${Math.round(totalSec)}s · 9:16)`
-                    : isMidRollEligible
-                    ? `Mid-Roll Ads Eligible (${formatChapterTime(totalSec)} · 16:9)`
-                    : `Standard Video (${formatChapterTime(totalSec)} · ${project.aspectRatio})`}
-                </div>
-                <p className="text-neutral-400 leading-relaxed">
-                  {isMidRollEligible
-                    ? '8+ minute length unlocks mid-roll ads for higher RPM.'
-                    : isShortsEligible
-                    ? 'Ready for YouTube Shorts ad revenue pool.'
-                    : 'Tip: Reach 8:00+ (16:9) for mid-roll ads, or keep <= 60s (9:16) for Shorts.'}
-                </p>
-              </div>
-            </div>
+        <section className="space-y-3 pt-3 border-t border-neutral-800/80">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Publishing Format Check</h3>
+          <div className="rounded-lg border border-neutral-800 bg-[#0A0B0D] p-3 text-xs text-neutral-300">
+            {project.aspectRatio === '9:16' && totalSec <= 60 ? `Short-form format · ${Math.round(totalSec)}s · 9:16` : `${formatChapterTime(totalSec)} · ${project.aspectRatio}`}
+            <p className="mt-1 text-neutral-500">Format eligibility is separate from monetization and originality review.</p>
           </div>
         </section>
 

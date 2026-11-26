@@ -1,23 +1,18 @@
 /**
  * Builds the soundtrack for a film JSON, for the GitHub Actions render:
- *   1. Gemini TTS narration for every scene (skipped when NO_VOICE=1 or no API key)
- *   2. Ambient drone + sparse piano motif (mirrors src/engine/audioEngine.ts)
- *   3. Per-scene SFX cues
+ *   1. Background music / ambient bed
+ *   2. Per-scene and per-clip SFX cues / licensed WAV assets
+ *   Speech, dialogue, narration, voiceover and TTS are intentionally disabled.
  * Everything is mixed into ONE wav: <public-dir>/audio/soundtrack.wav
- * Scene durations are extended in the film JSON so narration never gets cut off.
  *
- * Narration source (first match wins):
- *   1. --voice-dir <dir>: your cloned-voice clips (scene_00.wav, scene_01.wav ... from the Kaggle F5-TTS workflow)
- *   2. Gemini TTS stock voice (needs GEMINI_API_KEY, skipped when NO_VOICE=1)
- *   3. none (music + SFX only)
  *
  * Usage: tsx scripts/ci-audio.ts --film films/x.json --public-dir .remotion-ci/public
  */
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import { GoogleGenAI } from '@google/genai';
 import type { FilmProject, MusicMood } from '../src/types/film.ts';
+import { SFX_LIBRARY, selectSceneSfx } from '../src/engine/sfxSelector.ts';
 
 const SR = 44100;
 
@@ -28,11 +23,6 @@ function getArg(name: string, fallback: string): string {
 
 const filmPath = path.resolve(process.cwd(), getArg('film', 'films/sample-film.json'));
 const publicDir = path.resolve(process.cwd(), getArg('public-dir', '.remotion-ci/public'));
-const noVoice = process.env.NO_VOICE === '1';
-const apiKey = process.env.GEMINI_API_KEY;
-const voiceDirArg = getArg('voice-dir', '');
-const TTS_MODEL = process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts';
-const TTS_FALLBACK_MODEL = process.env.GEMINI_TTS_FALLBACK_MODEL || 'gemini-3.8-flash-lite-tts';
 
 const SCALES: Record<MusicMood, { bass1: number; bass2: number; motif: number[]; stepSec: number }> = {
   melancholic_am: { bass1: 55, bass2: 82.41, motif: [220, 261.63, 329.63, 246.94, 174.61, 220, 261.63, 196.0], stepSec: 1.85 },
@@ -53,7 +43,7 @@ function mulberry32(seed: number) {
   };
 }
 
-/** Decode a Gemini TTS clip (base64). Handles real WAV files and raw 16-bit PCM @24 kHz. */
+/** Decode a WAV/PCM audio asset (base64), used for licensed SFX files. */
 function decodeClip(b64: string): Float32Array {
   const buf = Buffer.from(b64, 'base64');
   let rate = 24000;
@@ -103,32 +93,6 @@ function decodeClip(b64: string): Float32Array {
     out[i] = mono[i0] * (1 - frac) + (mono[Math.min(i0 + 1, mono.length - 1)] ?? 0) * frac;
   }
   return out;
-}
-
-async function synthesize(ai: GoogleGenAI, text: string, voiceName: string, model: string): Promise<string | null> {
-  const res = await ai.models.generateContent({
-    model,
-    contents: [{ role: 'user', parts: [{ text }] }],
-    config: {
-      responseModalities: ['AUDIO'],
-      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
-    },
-  });
-  return res.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data ?? null;
-}
-
-async function ttsWithRetry(ai: GoogleGenAI, text: string, voiceName: string): Promise<string | null> {
-  const attempts: string[] = [TTS_MODEL, TTS_MODEL, TTS_FALLBACK_MODEL];
-  for (let i = 0; i < attempts.length; i++) {
-    try {
-      const data = await synthesize(ai, text, voiceName, attempts[i]);
-      if (data) return data;
-    } catch (err) {
-      console.warn(`  TTS attempt ${i + 1} (${attempts[i]}) failed: ${err instanceof Error ? err.message : err}`);
-      await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
-    }
-  }
-  return null;
 }
 
 function addAt(mix: Float32Array, src: Float32Array, startSample: number, gain: number) {
@@ -195,35 +159,28 @@ function sfx(cue: string): Float32Array | null {
   return null;
 }
 
-function renderMusic(totalSec: number, mood: MusicMood, hasVoice: boolean, voiceWindows: [number, number][]): Float32Array {
+function renderMusic(totalSec: number, mood: MusicMood): Float32Array {
   const scale = SCALES[mood] ?? SCALES.melancholic_am;
   const n = Math.floor(totalSec * SR);
   const out = new Float32Array(n);
   const rnd = mulberry32(1234);
 
-  // Drone: sawtooth + triangle through a low-pass, with ducking under narration.
-  const baseGain = hasVoice ? 0.088 : 0.155;
-  const duckGain = 0.05;
+  // Drone: sawtooth + triangle through a low-pass, with no speech ducking (silent film mix).
+  const baseGain = 0.155;
   const cutoff = mood === 'tense_dm' ? 195 : 165;
   const lpA = 1 - Math.exp((-2 * Math.PI * cutoff) / SR);
   let lp = 0;
-  let duck = baseGain;
   let p1 = 0;
   let p2 = 0;
-  let w = 0;
   for (let i = 0; i < n; i++) {
     const t = i / SR;
-    while (w < voiceWindows.length && t > voiceWindows[w][1]) w++;
-    const speaking = w < voiceWindows.length && t >= voiceWindows[w][0];
-    const target = speaking ? duckGain : baseGain;
-    duck += (target - duck) * (speaking ? 0.00035 : 0.00012);
     p1 = (p1 + scale.bass1 / SR) % 1;
     p2 = (p2 + scale.bass2 / SR) % 1;
     const saw = 2 * p1 - 1;
     const tri = 4 * Math.abs(p2 - 0.5) - 1;
     lp += lpA * ((saw * 0.5 + tri * 0.5) - lp);
     const fadeIn = Math.min(1, t / 1.2);
-    out[i] = lp * duck * fadeIn * 2.2;
+    out[i] = lp * baseGain * fadeIn * 2.2;
   }
 
   // Sparse piano-ish motif.
@@ -242,9 +199,7 @@ function renderMusic(totalSec: number, mood: MusicMood, hasVoice: boolean, voice
       const env = Math.min(1, tt / 0.01) * Math.exp(-tt * 1.7);
       const raw = Math.sin(2 * Math.PI * freq * tt) * 0.6 + Math.sin(2 * Math.PI * freq * 2 * tt) * 0.25;
       flt += a * (raw - flt);
-      let g = hasVoice ? 0.5 : 0.8;
-      const mid = t + tt;
-      if (voiceWindows.some(([a0, a1]) => mid >= a0 && mid <= a1)) g *= 0.6;
+      const g = 0.8;
       out[start + i] += flt * env * vel * 0.16 * g;
     }
     idx = (idx + (rnd() > 0.8 ? 2 : 1)) % scale.motif.length;
@@ -467,6 +422,51 @@ function sfxV2(cue: string): Float32Array | null {
   return null;
 }
 
+function loadLibrarySfx(id: string): Float32Array | null {
+  const entry = SFX_LIBRARY.find((item) => item.id === id);
+  if (!entry?.file) return null;
+  const candidates = [path.resolve(process.cwd(), 'public', entry.file), path.resolve(process.cwd(), entry.file)];
+  const file = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!file) return null;
+  try { return decodeClip(fs.readFileSync(file).toString('base64')); }
+  catch (error) { console.warn(`Could not decode SFX ${entry.id}:`, error); return null; }
+}
+
+function resolveSceneFx(scene: FilmProject['scenes'][number]): { samples: Float32Array; gain: number; atSec: number; durationSec?: number; loop?: boolean }[] {
+  const rawEvents: { soundId: string; atSec?: number; gain?: number; durationSec?: number; loop?: boolean }[] = [...(scene.audioEvents || [])];
+  const clips = Array.isArray(scene.clips) ? scene.clips.filter((clip) => clip && Number(clip.durationSec) > 0) : [];
+  if (clips.length) {
+    const weightTotal = clips.reduce((sum, clip) => sum + Math.max(0.1, Number(clip.durationSec) || 0.1), 0);
+    let elapsed = 0;
+    for (const clip of clips) {
+      const clipDuration = scene.durationSec * Math.max(0.1, Number(clip.durationSec) || 0.1) / weightTotal;
+      for (const event of clip.audioEvents || []) rawEvents.push({ ...event, atSec: elapsed + (event.atSec || 0) });
+      if (!(clip.audioEvents || []).length && clip.sfxCue && clip.sfxCue !== 'none') {
+        const fallbackId: Record<string, string> = { boom: 'cinematic_impact', whoosh: 'whoosh_transition', tick: 'clock_tick', chime: 'ending' };
+        const fallback = SFX_LIBRARY.find((entry) => entry.id === fallbackId[clip.sfxCue!]);
+        if (fallback) rawEvents.push({ soundId: fallback.id, atSec: elapsed, gain: fallback.gain ?? 0.55 });
+      }
+      elapsed += clipDuration;
+    }
+  }
+  if (rawEvents.length) {
+    return rawEvents.flatMap((event) => {
+      const entry = SFX_LIBRARY.find((item) => item.id === event.soundId);
+      if (!entry) return [];
+      const samples = loadLibrarySfx(entry.id) ?? sfxV2(entry.cue);
+      return samples ? [{ samples, gain: event.gain ?? entry.gain ?? 0.55, atSec: event.atSec ?? 0.08, durationSec: event.durationSec, loop: event.loop }] : [];
+    });
+  }
+  const selected = selectSceneSfx(scene);
+  if (selected) {
+    const samples = loadLibrarySfx(selected.id) ?? sfxV2(selected.cue);
+    if (samples) return [{ samples, gain: selected.gain ?? 0.55, atSec: 0.08 }];
+  }
+  const cue = scene.sfxCue;
+  const samples = sfxV2(cue);
+  return samples ? [{ samples, gain: ({ boom: 0.9, whoosh: 0.6, tick: 0.75, chime: 0.85 } as Record<string, number>)[cue] ?? 0.7, atSec: 0.08 }] : [];
+}
+
 function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: number): Float32Array {
   const n = Math.floor(totalSec * SR);
   const mood = project.musicMood || 'melancholic_am';
@@ -474,27 +474,29 @@ function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: num
   const sfxBus = new Float32Array(n);
   const duck = new Float32Array(n).fill(1);
   const cutWhoosh = Number(process.env.SF_CUT_WHOOSH ?? '0.2'); // soft swish on plain hard cuts; 0 = off
-  const gains: Record<string, number> = { boom: 0.9, whoosh: 0.6, tick: 0.75, chime: 0.85 };
 
   project.scenes.forEach((scene, i) => {
-    let cue = scene.sfxCue;
-    let gain = gains[cue] ?? 0.7;
-    if ((!cue || cue === 'none') && i > 0 && scene.transition === 'hard_cut' && cutWhoosh > 0) {
-      cue = 'whoosh';
-      gain = cutWhoosh;
+    let events = resolveSceneFx(scene);
+    if (!events.length && (!scene.sfxCue || scene.sfxCue === 'none') && i > 0 && scene.transition === 'hard_cut' && cutWhoosh > 0) {
+      const fx = sfxV2('whoosh');
+      if (fx) events = [{ samples: fx, gain: cutWhoosh, atSec: 0.08 }];
     }
-    const fx = sfxV2(cue);
-    if (!fx) return;
-    const at = Math.floor((starts[i] + 0.08) * SR);
-    addAt(sfxBus, fx, at, gain);
-    // duck the music briefly so the effect reads clearly
-    const depth = gain >= 0.5 ? 0.55 : 0.8;
-    for (let k = 0; k < SR * 1.8; k++) {
-      const j = at + k;
-      if (j < 0 || j >= n) continue;
-      const t = k / SR;
-      const d = t < 0.05 ? 1 - (1 - depth) * (t / 0.05) : t < 0.6 ? depth : depth + (1 - depth) * Math.min(1, (t - 0.6) / 1.2);
-      if (d < duck[j]) duck[j] = d;
+    for (const event of events) {
+      const at = Math.floor((starts[i] + event.atSec) * SR);
+      if (event.loop && event.durationSec && event.durationSec > 0) {
+        const endAt = Math.min(n, at + Math.floor(event.durationSec * SR));
+        for (let cursor = at; cursor < endAt; cursor += event.samples.length) addAt(sfxBus, event.samples, cursor, event.gain);
+      } else {
+        addAt(sfxBus, event.samples, at, event.gain);
+      }
+      const depth = event.gain >= 0.5 ? 0.55 : 0.8;
+      for (let k = 0; k < SR * 1.8; k++) {
+        const j = at + k;
+        if (j < 0 || j >= n) continue;
+        const t = k / SR;
+        const d = t < 0.05 ? 1 - (1 - depth) * (t / 0.05) : t < 0.6 ? depth : depth + (1 - depth) * Math.min(1, (t - 0.6) / 1.2);
+        if (d < duck[j]) duck[j] = d;
+      }
     }
   });
 
@@ -544,66 +546,8 @@ function writeWav(file: string, samples: Float32Array) {
 
 async function main() {
   const project = JSON.parse(fs.readFileSync(filmPath, 'utf8')) as FilmProject;
-  const voices: (Float32Array | null)[] = project.scenes.map(() => null);
-
-  if (project.style === 'short_film') {
-    console.log('short_film style: no narration. Music + SFX only.');
-  } else if (voiceDirArg) {
-    const dir = path.resolve(process.cwd(), voiceDirArg);
-    const found = new Map<number, string>();
-    const walk = (d: string) => {
-      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-        const full = path.join(d, e.name);
-        if (e.isDirectory()) walk(full);
-        else {
-          const m = /scene_(\d+)\.wav$/i.exec(e.name);
-          if (m) found.set(Number(m[1]), full);
-        }
-      }
-    };
-    if (fs.existsSync(dir)) walk(dir);
-    console.log(`Using cloned-voice clips from ${dir}: found ${found.size} scene file(s).`);
-    const missing: number[] = [];
-    project.scenes.forEach((scene, i) => {
-      const text = (scene.narration || scene.headline || '').trim();
-      if (!text) return;
-      const file = found.get(i);
-      if (!file) {
-        missing.push(i + 1);
-        return;
-      }
-      voices[i] = decodeClip(fs.readFileSync(file).toString('base64'));
-    });
-    if (missing.length) {
-      // Never mix your cloned voice with a different one.
-      throw new Error(`Cloned-voice clip missing for scene(s): ${missing.join(', ')}. Re-run the Kaggle voice step.`);
-    }
-  } else if (!noVoice && apiKey) {
-    const ai = new GoogleGenAI({ apiKey });
-    const voiceName = project.aiVoiceName || process.env.VOICE_NAME || 'Charon';
-    console.log(`Synthesizing narration (Gemini ${voiceName}) for ${project.scenes.length} scenes...`);
-    const conc = 3;
-    for (let start = 0; start < project.scenes.length; start += conc) {
-      await Promise.all(
-        project.scenes.slice(start, start + conc).map(async (scene, k) => {
-          const i = start + k;
-          const text = (scene.narration || scene.headline || '').replace(/\s+/g, ' ').trim();
-          if (!text) return;
-          const b64 = await ttsWithRetry(ai, text, voiceName);
-          if (b64) voices[i] = decodeClip(b64);
-          else console.warn(`  Scene ${i + 1}: no narration audio (continuing without it).`);
-        })
-      );
-    }
-  } else {
-    console.log('No narration (no --voice-dir, and NO_VOICE=1 or no GEMINI_API_KEY). Music + SFX only.');
-  }
-
-  // Extend scenes so narration is never cut off (same rule as the studio UI).
-  project.scenes.forEach((scene, i) => {
-    const v = voices[i];
-    if (v) scene.durationSec = Math.max(4, Math.ceil(v.length / SR + 1.1));
-  });
+  // StoryKit is intentionally silent: only background music, ambience and SFX are mixed.
+  console.log('Silent StoryKit audio mode: speech, dialogue, narration, voiceover and TTS are disabled. Music + ambience + SFX only.');
 
   const starts: number[] = [];
   let acc = 0;
@@ -612,25 +556,24 @@ async function main() {
     acc += s.durationSec;
   }
   const totalSec = acc;
-  const hasVoice = voices.some(Boolean);
-  const voiceOffsetSec = 0.4;
-  const windows: [number, number][] = voices
-    .map((v, i) => (v ? ([starts[i] + voiceOffsetSec, starts[i] + voiceOffsetSec + v.length / SR] as [number, number]) : null))
-    .filter((w): w is [number, number] => w !== null);
 
   let mix: Float32Array;
   if (project.style === 'short_film') {
     mix = buildShortFilmMix(project, starts, totalSec);
   } else {
-    mix = renderMusic(totalSec, project.musicMood || 'melancholic_am', hasVoice, project.droneEnabled === false ? [] : windows);
+    mix = renderMusic(totalSec, project.musicMood || 'melancholic_am');
     if (project.droneEnabled === false) mix.fill(0);
 
     const mixRef = mix;
     project.scenes.forEach((scene, i) => {
-      const fx = sfx(scene.sfxCue);
-      if (fx) addAt(mixRef, fx, Math.floor(starts[i] * SR), 0.7);
-      const v = voices[i];
-      if (v) addAt(mixRef, v, Math.floor((starts[i] + voiceOffsetSec) * SR), 1.0);
+      const events = resolveSceneFx(scene);
+      for (const event of events) {
+        const at = Math.floor((starts[i] + event.atSec) * SR);
+        if (event.loop && event.durationSec && event.durationSec > 0) {
+          const endAt = Math.min(mixRef.length, at + Math.floor(event.durationSec * SR));
+          for (let cursor = at; cursor < endAt; cursor += event.samples.length) addAt(mixRef, event.samples, cursor, event.gain);
+        } else addAt(mixRef, event.samples, at, event.gain);
+      }
     });
 
     // Fade out the last 2 s, then soft-limit so nothing clips.
@@ -642,7 +585,7 @@ async function main() {
   const outFile = path.join(publicDir, 'audio', 'soundtrack.wav');
   writeWav(outFile, mix);
   fs.writeFileSync(filmPath, JSON.stringify(project, null, 2), 'utf8');
-  console.log(`Soundtrack written: ${outFile} (${totalSec}s, voice ${hasVoice ? 'yes' : 'no'}). Scene durations synced in ${filmPath}.`);
+  console.log(`Soundtrack written: ${outFile} (${totalSec}s, speech disabled; music + ambience + SFX only).`);
 }
 
 main().catch((err) => {

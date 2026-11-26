@@ -25,11 +25,6 @@ on:
           - 'project-default'
           - '16:9'
           - '9:16'
-      narration:
-        description: 'Add stock AI narration via Gemini (needs GEMINI_API_KEY). Off = music + SFX only. For YOUR cloned voice use the Kaggle F5-TTS workflow.'
-        required: true
-        default: false
-        type: boolean
   push:
     paths:
       - 'films/*.json'
@@ -63,7 +58,9 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ]; then
             echo "film=$IN_FILM" >> "$GITHUB_OUTPUT"
             echo "res=$IN_RES" >> "$GITHUB_OUTPUT"
-            echo "aspect=$IN_ASPECT" >> "$GITHUB_OUTPUT"
+            ASPECT="$IN_ASPECT"
+            if [ "$ASPECT" = "project-default" ]; then ASPECT=$(python3 -c "import json; print(json.load(open('$IN_FILM')).get('aspectRatio','16:9'))"); fi
+            echo "aspect=$ASPECT" >> "$GITHUB_OUTPUT"
           else
             CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'films/*.json' | head -n 1 || true)
             if [ -z "$CHANGED" ]; then
@@ -71,13 +68,25 @@ jobs:
             fi
             echo "film=$CHANGED" >> "$GITHUB_OUTPUT"
             echo "res=1080p" >> "$GITHUB_OUTPUT"
-            echo "aspect=project-default" >> "$GITHUB_OUTPUT"
+            ASPECT=$(python3 -c "import json; print(json.load(open('$CHANGED')).get('aspectRatio','16:9'))")
+            echo "aspect=$ASPECT" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build soundtrack (music + SFX, optional stock narration)
+      - name: Run StoryKit pre-render policy and structure audit
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NO_VOICE: ${{ (github.event_name == 'workflow_dispatch' && inputs.narration) && '0' || '1' }}
+          FILM: ${{ steps.target.outputs.film }}
+        run: node scripts/ci-policy-audit.mjs "$FILM"
+
+      - name: Install FFmpeg for SFX WAV fallback conversion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download licensed Mixkit SFX WAV library (speech-free asset list)
+        run: python3 scripts/download-mixkit-sfx.py
+
+      - name: Build silent soundtrack (music + ambience + SFX only)
+        env:
           FILM: ${{ steps.target.outputs.film }}
         run: npx tsx scripts/ci-audio.ts --film "$FILM" --public-dir .remotion-ci/public
 
@@ -104,9 +113,16 @@ jobs:
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/dayone-film.mp4
 
+      - name: Validate final MP4 media integrity
+        run: |
+          python3 scripts/ci-media-qc.py "out/dayone-film.mp4" "${{ steps.target.outputs.aspect }}" "${{ steps.target.outputs.res }}"
+
       - name: Upload rendered MP4 artifact
         uses: actions/upload-artifact@v4
         with:
           name: dayone-rendered-film
-          path: out/dayone-film.mp4
+          path: |
+            out/dayone-film.mp4
+            out/policy-audit.json
+            out/sfx-download-manifest.json
           retention-days: 14

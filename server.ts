@@ -1,11 +1,20 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
-import { Client, handle_file } from '@gradio/client';
 import { KIT_PROMPT_FIELDS, kitFromAi, resolveKitCharacter } from './src/engine/kitPrompt.ts';
-import { KIT_CHARACTERS } from './src/engine/storyKit.ts';
+import { SFX_LIBRARY } from './src/engine/sfxSelector.ts';
+import {
+  STRICT_LIMITS,
+  STRICT_PROMPT_BLOCK,
+  STRICT_SYSTEM_INSTRUCTION,
+  STRICT_UNIQUENESS_SCHEMA,
+  archiveTooSimilar,
+  buildStrictRepairPrompt,
+  validateStrictFilmJson,
+} from './src/engine/geminiStrictPolicy.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,8 +22,43 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
-const GEMINI_TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || 'gemini-4-hydrogen';
-const GEMINI_TEXT_FALLBACK_MODEL = (process.env.GEMINI_TEXT_FALLBACK_MODEL || '').trim();
+function collectGeminiAudioEvents(scene: Record<string, unknown>, sceneDuration: number) {
+  const items = Array.isArray(scene.audioEvents) ? (scene.audioEvents as Record<string, unknown>[]).slice(0, 100) : [];
+  return items.map((ev) => ({
+    soundId: String(ev.soundId || ''),
+    atSec: Math.max(0, Math.min(sceneDuration, Number(ev.atSec) || 0)),
+    gain: Math.max(0, Math.min(2, Number(ev.gain) || 1)),
+    durationSec: Number.isFinite(Number(ev.durationSec)) ? Math.max(0.1, Number(ev.durationSec)) : undefined,
+    loop: ev.loop === true,
+  })).filter((ev) => !!ev.soundId && SFX_LIBRARY.some((entry) => entry.id === ev.soundId));
+}
+
+function compareApprovedArchiveProject(project: Record<string, unknown>) {
+  const archiveDir = path.resolve(process.cwd(), process.env.ORIGINALITY_ARCHIVE_DIR || 'films/archive');
+  const collect = (value: Record<string, unknown>) => {
+    const scenes = Array.isArray(value.scenes) ? value.scenes as Record<string, unknown>[] : [];
+    return [value.title, value.storyPremise, value.centralInsight, value.viewerValue,
+      ...scenes.flatMap((scene) => [scene.storyBeat, scene.visualDescription, scene.headline,
+        ...(Array.isArray(scene.clips) ? (scene.clips as Record<string, unknown>[]).flatMap((clip) => [clip.action, clip.visualDescription]) : [])])]
+      .filter((item) => typeof item === 'string').join(' ').toLowerCase();
+  };
+  const tokens = (value: string) => new Set(value.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((w) => w.length > 3));
+  const current = tokens(collect(project));
+  const matches = fs.existsSync(archiveDir) ? fs.readdirSync(archiveDir).filter((name) => name.endsWith('.json')).slice(0, 300).map((name) => {
+    try {
+      const previous = JSON.parse(fs.readFileSync(path.join(archiveDir, name), 'utf8')) as Record<string, unknown>;
+      const old = tokens(collect(previous));
+      let common = 0; for (const token of current) if (old.has(token)) common++;
+      return { file: name, similarity: common / Math.max(1, current.size + old.size - common) };
+    } catch { return { file: name, similarity: 0 }; }
+  }).sort((a, b) => b.similarity - a.similarity).slice(0, 5) : [];
+  const result = { ...project, originalityReport: { checkedAgainst: matches.length, nearestPreviousFilms: matches, note: 'Approximate text overlap only; review the actual stories. This is not a monetization guarantee.' } };
+  // Approved archive is read-only. Only creator-reviewed/published JSON is manually committed here.
+  return result;
+}
+
+const GEMINI_TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || 'gemini-3.8-flash';
+const GEMINI_TEXT_FALLBACK_MODELS = (process.env.GEMINI_TEXT_FALLBACK_MODEL || 'gemini-3.6-flash,gemini-3.5-flash-lite').split(',').map((v) => v.trim()).filter(Boolean);
 // Keep attempts low for interactive requests so users aren't left waiting too long.
 const GEMINI_MAX_ATTEMPTS = Math.max(1, Number(process.env.GEMINI_MAX_ATTEMPTS || 3));
 
@@ -22,7 +66,7 @@ function isRetryableGeminiError(err: unknown): boolean {
   const status = (err as { status?: number })?.status;
   if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) return true;
   const msg = String((err as Error)?.message || err);
-  return /UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|high demand|ECONNRESET|ETIMEDOUT|fetch failed/i.test(msg);
+  return /UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|high demand|ECONNRESET|ETIMEDOUT|fetch failed|NOT_FOUND|MODEL_NOT_FOUND|model.*not found|404/i.test(msg);
 }
 
 async function retryGemini<T>(label: string, fn: () => Promise<T>): Promise<T> {
@@ -50,13 +94,18 @@ function generateWithRetryOnModel(ai: GoogleGenAI, params: GenerateParams) {
 
 // Text generation: retries the primary model, then optionally falls back to another model.
 async function generateWithRetry(ai: GoogleGenAI, params: GenerateParams) {
-  try {
-    return await generateWithRetryOnModel(ai, { ...params, model: GEMINI_TEXT_MODEL });
-  } catch (err) {
-    if (!GEMINI_TEXT_FALLBACK_MODEL || !isRetryableGeminiError(err)) throw err;
-    console.warn(`[gemini] "${GEMINI_TEXT_MODEL}" unavailable, falling back to "${GEMINI_TEXT_FALLBACK_MODEL}"`);
-    return await generateWithRetryOnModel(ai, { ...params, model: GEMINI_TEXT_FALLBACK_MODEL });
+  const models = [GEMINI_TEXT_MODEL, ...GEMINI_TEXT_FALLBACK_MODELS];
+  let lastError: unknown;
+  for (let i = 0; i < models.length; i++) {
+    try {
+      return await generateWithRetryOnModel(ai, { ...params, model: models[i] });
+    } catch (err) {
+      lastError = err;
+      if (i === models.length - 1 || !isRetryableGeminiError(err)) throw err;
+      console.warn(`[gemini] model "${models[i]}" unavailable; trying "${models[i + 1]}"`);
+    }
   }
+  throw lastError;
 }
 
 async function createServer() {
@@ -70,12 +119,8 @@ async function createServer() {
         aspectRatio = '16:9',
         sceneCount = 4,
         language = 'English',
-        character = 'hero',
-        visualTheme = 'cinema_noir',
         storyFormat = 'story_parable',
         personalAngle = '',
-        aiVoiceName = 'Charon',
-        rotateStyles = true,
       } = req.body ?? {};
 
       if (!topic || typeof topic !== 'string' || !topic.trim()) {
@@ -110,21 +155,25 @@ async function createServer() {
         historical_case:
           'STORY FORMAT — Historical / Real Case Study: Anchor every act in real-world psychology experiments, historical turning points, or documented human behavior — zero abstract self-help fluff.',
         first_person_diary:
-          'STORY FORMAT — Confessional 1st-Person Diary: Write as an unfiltered intimate late-night journal entry ("I used to...", "At 2:15 AM I noticed...") that feels deeply human and autobiographical.',
+          'STORY FORMAT — Silent First-Person Visual Diary: tell the story through visible actions, environments, objects, and cinematic visual metaphors. No spoken words.',
         contrarian_breakdown:
           'STORY FORMAT — Contrarian Essay: Open by dismantling a popular myth or mainstream productivity lie, show the hidden counter-intuitive truth with evidence, and reframe the viewer’s mental model.',
+        silent_two_perspectives:
+          'STORY FORMAT — Silent Two-Perspective Visual Contrast: show opposing perspectives through separate character actions, framing, lighting, and visual metaphors. No dialogue or speech.',
         socratic_dialogue:
-          'STORY FORMAT — Inner Socratic Dialogue (Two Voices): Alternate between two distinct voices/perspectives — the Anxious/Reactive Inner Critic (assign voiceOverride "Fenrir" or "Puck") and the Calm Wise Observer (assign voiceOverride "Kore" or "Charon") debating each other scene by scene!',
+          'LEGACY STORY FORMAT — Silent Two-Perspective Visual Contrast. No speech or dialogue.',
       };
 
       const selectedFormatRule =
         formatInstructions[String(storyFormat)] || formatInstructions.story_parable;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+      const genParams: GenerateParams = {
+        model: GEMINI_TEXT_MODEL,
         contents: `Create a minimalist psychological animated ${isLongForm ? 'long-form YouTube film' : 'short film'} script and scene plan about: "${topic.trim()}".
-Language for headline, subtext, and narration: ${language}.
+Language for on-screen headline and subtext: ${language}.
 Number of scenes: ${clampedScenes}.
+
+SILENT FILM RULE (MANDATORY): This film contains NO speech, NO dialogue, NO narration, NO voiceover, NO TTS, and NO spoken words. Do not generate spoken text. Audio is background music, ambience, and sound effects only. Storytelling must be visual.
 Target aspect ratio: ${aspectRatio}.
 
 ${selectedFormatRule}
@@ -133,54 +182,74 @@ ${
   safeAngle
     ? `CREATOR PERSONAL ANGLE / REAL-LIFE INPUT (HIGHEST PRIORITY — WEAVE THIS AUTHENTICALLY INTO THE HOOK AND CORE THESIS):
 "${safeAngle}"
-Make sure the script genuinely reflects this creator's voice, real observation, or personal example rather than generic AI thoughts.`
+Make sure the script genuinely reflects this creator's perspective, real observation, or personal example rather than generic AI thoughts.`
     : ''
 }
 
-ANTI-MASS-PRODUCTION & HUMAN ORIGINALITY RULES (MANDATORY):
-1. NEVER write generic AI clichés (ban phrases like "In today's fast-paced world", "Unlock your potential", "Here is the harsh truth", "At the end of the day", "Delve into"). Write grounded, specific, lived-in human moments with concrete sensory details.
-2. NEVER give consecutive scenes the same kitSet or layout. Every cut must feel visually composed like a real director edited it.
-3. Vary durationSec organically across scenes to create human pacing (mix crisp 5s hooks with deeper 8-12s reflections — NEVER make every scene the same uniform duration).
-4. Evolve the emotional color arc using accentOverride across acts (e.g., cool #38BDF8 or urgent #EF4444 during tension -> warm #F97316, #B45309, or #E7E5E4 during clarity/resolution).
+ORIGINALITY & VIEWER-VALUE RULES (MANDATORY):
+1. Create a topic-specific premise and non-obvious central insight; do not make a generic motivational template with topic words swapped.
+2. Include an original editorialPerspective and a concrete viewer takeaway. creatorPerspective must contain only the supplied PERSONAL_ANGLE; if none is supplied, return an empty string. Never invent personal experiences.
+3. Every scene must advance a meaningful cause-and-effect story or argument. Avoid interchangeable scenes, repeated emotional beats, and stock outcomes.
+4. Keep the same main character and coherent art direction. Reuse a location when continuity requires it; do not force scene/background changes just to look different.
+5. Use specific objects, choices, consequences, and visual metaphors unique to this topic. End with a consequence or insight earned by this story.
+6. Avoid generic AI clichés and fabricated facts. Claims about history/science must be listed in sourceNotes for human verification.
+7. Silent storytelling only: action, staging, visual metaphor and concise on-screen text; never dialogue or voiceover.
 
 Global fields:
 - musicMood: choose the best musical scale from ["melancholic_am", "hopeful_c", "tense_dm", "zen_pentatonic"]
 - captionFont: choose best editorial font ["outfit", "serif", "mono"] matching the mood
-- suggestedCharacter: choose the best lead character from ${JSON.stringify(KIT_CHARACTERS)}
-- suggestedVisualTheme: choose best base visual aesthetic from ["cinema_noir", "warm_paper", "cyber_blueprint", "vintage_sepia"]
-- suggestedVoice: choose best narrator voice from ["Charon", "Fenrir", "Kore", "Puck", "Zephyr"]
+- editorialPerspective: original analytical interpretation; not the creator's lived experience or spoken narration.
+- creatorPerspective: only the exact PERSONAL_ANGLE supplied; otherwise empty string.
+- storyPremise, centralInsight, viewerValue, storyArc (beginning/escalation/turningPoint/consequence/ending), sourceNotes (claim/sourceTitle/sourceUrl)
 
 Each scene needs:
 - layout: camera framing from ["center_stage", "rule_of_thirds_left", "rule_of_thirds_right", "cinematic_closeup", "wide_establishing"] (NEVER repeat the same layout consecutively)
 - transition: cut style from ["dip_black", "cross_dissolve", "hard_cut", "light_flash"]
 - accentOverride: hex accent color matching this scene's emotion (e.g. "#38BDF8", "#EF4444", "#F97316", "#E7E5E4")
-- voiceOverride: "${storyFormat === 'socratic_dialogue' ? 'alternate between contrasting voices from [\"Fenrir\", \"Kore\", \"Puck\", \"Charon\", \"Zephyr\"] across dialogue turns' : 'usually \"auto\", or pick a contrasting voice from [\"Charon\", \"Fenrir\", \"Kore\", \"Puck\", \"Zephyr\"] for dramatic quote/turning-point scenes'}"
-- visualThemeOverride: "${rotateStyles ? 'rotate film aesthetic across acts between [\"auto\", \"cinema_noir\", \"warm_paper\", \"cyber_blueprint\", \"vintage_sepia\"] (e.g. \"warm_paper\" for journal memory beats, \"cyber_blueprint\" for breakdown beats, \"vintage_sepia\" for flashback/historical beats, \"cinema_noir\" for night hooks)' : 'use \"auto\"'}"
+- visualThemeOverride: use one consistent cinema_noir visual theme for every scene; do not rotate art style
 - headline: punchy 6-11 word sentence
 - highlightWord: exact 1-2 word substring inside headline to highlight in the accent color
 - subtext: concise 6-12 word supporting line
-- narration: natural, human-sounding spoken voiceover (${clampedScenes >= 30 ? '22-36' : isLongForm ? '16-28' : '10-18'} words). Write like a real person speaking into a quiet microphone: use contractions (don't, you're, it's), short breathing clauses, and natural pauses (commas or "..."). If Bengali, write natural everyday spoken Bengali (চলিত ভাষা), never stiff bookish prose.
 - durationSec: organic integer between ${clampedScenes >= 30 ? '10 and 15' : isLongForm ? '6 and 12' : '4 and 9'}
 - sfxCue: one of ["boom", "whoosh", "tick", "chime", "none"]
 - cameraZoom: one of ["in", "out", "static"]
-${KIT_PROMPT_FIELDS}`,
+- storyBeat: explain the exact narrative purpose of this scene (1-2 sentences).
+- visualDescription: detailed visible composition and what the viewer should see (2-4 sentences).
+- locationDetail: specific location details that fit the selected StoryKit set.
+- atmosphere: emotional/environmental atmosphere.
+- lighting: light direction, quality, and color.
+- cameraAngle: e.g. eye_level, low_angle, high_angle, overhead, dutch_angle.
+- cameraMove: e.g. slow_push_in, pull_back, pan_left, pan_right, tracking, locked_off.
+- continuityNotes: preserve character, prop, screen direction and spatial continuity.
+- audioEvents: scene-wide sound events {soundId, atSec, gain, durationSec?, loop?}; use loop:true and durationSec only for continuous non-verbal ambience; soundId MUST be an exact id from this library: ${SFX_LIBRARY.filter((entry) => !['footstep','machine','animal_roar','night_insects','rain_ambience','thunder','water','vehicle_pass','fire','gunshot'].includes(entry.id)).map((entry) => entry.id).join(', ')}. Use [] if none.
+- clips: create as many DISTINCT visual shots as the story needs (normally 2-5, more for fast montages; maximum 100 per scene). Each clip is a real cut with its own detailed visual direction and StoryKit selections. Clip durations are relative weights fitted to scene durationSec. Do not add filler.
+Each clip must include: durationSec, shotType, visualDescription, action, cameraAngle, cameraMove, lighting, composition, focus, cameraZoom, transition, kitTemplate, kitSet, kitPose, kitFace, kitFx, kitProp, kitCharacter, kitPos, kitFlip, kitScale, kitBand, kitCast, kitDay, kitVillain, kitCaption, kitCaptionPos, sfxCue, audioEvents.
+For clip audioEvents use {soundId, atSec, gain, durationSec?, loop?}; soundId MUST be one of these exact library IDs: ${SFX_LIBRARY.filter((entry) => !['footstep','machine','animal_roar','night_insects','rain_ambience','thunder','water','vehicle_pass','fire','gunshot'].includes(entry.id)).map((entry) => entry.id).join(', ')}. Use [] if none.
+${KIT_PROMPT_FIELDS}
+${STRICT_PROMPT_BLOCK}`,
         config: {
-          systemInstruction:
-            'You are an auteur minimalist animated film director crafting deeply human, non-repetitive, policy-safe YouTube video essays with varied visual themes, storytelling structures, and multi-voice pacing.',
+          systemInstruction: STRICT_SYSTEM_INSTRUCTION,
+          temperature: 0.9,
           responseMimeType: 'application/json',
+          maxOutputTokens: 32768,
           responseSchema: {
             type: Type.OBJECT,
             properties: {
               title: { type: Type.STRING },
+              storyPremise: { type: Type.STRING },
+              centralInsight: { type: Type.STRING },
+              creatorPerspective: { type: Type.STRING },
+              editorialPerspective: { type: Type.STRING },
+              viewerValue: { type: Type.STRING },
+              storyArc: { type: Type.OBJECT, properties: { beginning: { type: Type.STRING }, escalation: { type: Type.STRING }, turningPoint: { type: Type.STRING }, consequence: { type: Type.STRING }, ending: { type: Type.STRING } }, required: ['beginning','escalation','turningPoint','consequence','ending'] },
+              sourceNotes: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { claim: { type: Type.STRING }, sourceTitle: { type: Type.STRING }, sourceUrl: { type: Type.STRING } }, required: ['claim','sourceTitle','sourceUrl'] } },
+              uniquenessProof: STRICT_UNIQUENESS_SCHEMA,
               accentColor: {
                 type: Type.STRING,
                 description: 'Hex color like #F97316, #38BDF8, #EF4444, or #B45309',
               },
               musicMood: { type: Type.STRING },
               captionFont: { type: Type.STRING },
-              suggestedCharacter: { type: Type.STRING },
-              suggestedVisualTheme: { type: Type.STRING },
-              suggestedVoice: { type: Type.STRING },
               scenes: {
                 type: Type.ARRAY,
                 items: {
@@ -189,15 +258,71 @@ ${KIT_PROMPT_FIELDS}`,
                     layout: { type: Type.STRING },
                     transition: { type: Type.STRING },
                     accentOverride: { type: Type.STRING },
-                    voiceOverride: { type: Type.STRING },
                     visualThemeOverride: { type: Type.STRING },
                     headline: { type: Type.STRING },
                     highlightWord: { type: Type.STRING },
                     subtext: { type: Type.STRING },
-                    narration: { type: Type.STRING },
                     durationSec: { type: Type.INTEGER },
                     sfxCue: { type: Type.STRING },
                     cameraZoom: { type: Type.STRING },
+                    storyBeat: { type: Type.STRING },
+                    visualDescription: { type: Type.STRING },
+                    locationDetail: { type: Type.STRING },
+                    atmosphere: { type: Type.STRING },
+                    lighting: { type: Type.STRING },
+                    cameraAngle: { type: Type.STRING },
+                    cameraMove: { type: Type.STRING },
+                    continuityNotes: { type: Type.STRING },
+                    audioEvents: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { soundId: { type: Type.STRING }, atSec: { type: Type.NUMBER }, gain: { type: Type.NUMBER }, durationSec: { type: Type.NUMBER }, loop: { type: Type.BOOLEAN } }, required: ['soundId', 'atSec', 'gain'] } },
+                    clips: {
+                      type: Type.ARRAY,
+                      items: {
+                        type: Type.OBJECT,
+                        properties: {
+                          durationSec: { type: Type.NUMBER },
+                          layout: { type: Type.STRING },
+                          accentOverride: { type: Type.STRING },
+                          visualThemeOverride: { type: Type.STRING },
+                          shotType: { type: Type.STRING },
+                          visualDescription: { type: Type.STRING },
+                          action: { type: Type.STRING },
+                          cameraAngle: { type: Type.STRING },
+                          cameraMove: { type: Type.STRING },
+                          lighting: { type: Type.STRING },
+                          composition: { type: Type.STRING },
+                          focus: { type: Type.STRING },
+                          cameraZoom: { type: Type.STRING },
+                          transition: { type: Type.STRING },
+                          sfxCue: { type: Type.STRING },
+                          audioEvents: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { soundId: { type: Type.STRING }, atSec: { type: Type.NUMBER }, gain: { type: Type.NUMBER }, durationSec: { type: Type.NUMBER }, loop: { type: Type.BOOLEAN } }, required: ['soundId', 'atSec', 'gain'] } },
+                          kitTemplate: { type: Type.STRING },
+                    kitScale: { type: Type.NUMBER },
+                    kitBand: { type: Type.BOOLEAN },
+                    kitCast: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { character: { type: Type.STRING }, pose: { type: Type.STRING }, face: { type: Type.STRING }, band: { type: Type.BOOLEAN }, prop: { type: Type.STRING }, pos: { type: Type.STRING }, flip: { type: Type.BOOLEAN }, scale: { type: Type.NUMBER } }, required: ['character','pose','face','band','prop','pos','flip','scale'] } },
+                    kitDay: { type: Type.STRING },
+                    kitVillain: { type: Type.STRING },
+                    kitCaption: { type: Type.STRING },
+                    kitCaptionPos: { type: Type.STRING },
+                    kitSet: { type: Type.STRING },
+                          kitPose: { type: Type.STRING },
+                          kitFace: { type: Type.STRING },
+                          kitFx: { type: Type.ARRAY, items: { type: Type.STRING } },
+                          kitProp: { type: Type.STRING },
+                          kitCharacter: { type: Type.STRING },
+                          kitPos: { type: Type.STRING },
+                          kitFlip: { type: Type.BOOLEAN },
+                        },
+                        required: ['durationSec','shotType','visualDescription','action','cameraAngle','cameraMove','lighting','composition','focus','cameraZoom','transition','sfxCue','audioEvents','kitTemplate','kitScale','kitBand','kitCast','kitDay','kitVillain','kitCaption','kitCaptionPos','kitSet','kitPose','kitFace','kitFx','kitProp','kitCharacter','kitPos','kitFlip'],
+                      },
+                    },
+                    kitTemplate: { type: Type.STRING },
+                    kitScale: { type: Type.NUMBER },
+                    kitBand: { type: Type.BOOLEAN },
+                    kitCast: { type: Type.ARRAY, items: { type: Type.OBJECT, properties: { character: { type: Type.STRING }, pose: { type: Type.STRING }, face: { type: Type.STRING }, band: { type: Type.BOOLEAN }, prop: { type: Type.STRING }, pos: { type: Type.STRING }, flip: { type: Type.BOOLEAN }, scale: { type: Type.NUMBER } }, required: ['character','pose','face','band','prop','pos','flip','scale'] } },
+                    kitDay: { type: Type.STRING },
+                    kitVillain: { type: Type.STRING },
+                    kitCaption: { type: Type.STRING },
+                    kitCaptionPos: { type: Type.STRING },
                     kitSet: { type: Type.STRING },
                     kitPose: { type: Type.STRING },
                     kitFace: { type: Type.STRING },
@@ -211,16 +336,24 @@ ${KIT_PROMPT_FIELDS}`,
                     'layout',
                     'transition',
                     'accentOverride',
-                    'voiceOverride',
                     'visualThemeOverride',
                     'headline',
                     'highlightWord',
                     'subtext',
-                    'narration',
                     'durationSec',
                     'sfxCue',
                     'cameraZoom',
-                    'kitSet',
+                    'storyBeat',
+                    'visualDescription',
+                    'locationDetail',
+                    'atmosphere',
+                    'lighting',
+                    'cameraAngle',
+                    'cameraMove',
+                    'continuityNotes',
+                    'audioEvents',
+                    'clips',
+                    'kitTemplate','kitScale','kitBand','kitCast','kitDay','kitVillain','kitCaption','kitCaptionPos','kitSet',
                     'kitPose',
                     'kitFace',
                     'kitFx',
@@ -232,13 +365,35 @@ ${KIT_PROMPT_FIELDS}`,
                 },
               },
             },
-            required: ['title', 'accentColor', 'musicMood', 'captionFont', 'scenes'],
+            required: ['title', 'storyPremise', 'centralInsight', 'creatorPerspective', 'editorialPerspective', 'viewerValue', 'storyArc', 'sourceNotes', 'uniquenessProof', 'accentColor', 'musicMood', 'captionFont', 'scenes'],
           },
         },
-      });
+      };
 
-      const rawText = (response.text ?? '{}').trim();
-      const parsed = JSON.parse(rawText);
+      // ---- STRICT GATE: validate, ask Gemini to repair, then reject. Weak/templated output never passes. ----
+      let response = await generateWithRetry(ai, genParams);
+      let rawText = (response.text ?? '{}').trim();
+      const safeParse = (t: string): unknown => { try { return JSON.parse(t); } catch { return null; } };
+      let parsed = (safeParse(rawText) ?? {}) as Record<string, any>;
+      const strictInput = { sceneCount: clampedScenes, storyFormat: String(storyFormat) };
+      let strictCheck = validateStrictFilmJson(parsed, strictInput);
+      for (let attempt = 1; !strictCheck.ok && attempt <= STRICT_LIMITS.maxRepairAttempts; attempt++) {
+        console.warn(`[strict] attempt ${attempt}: ${strictCheck.problems.length} problem(s); asking Gemini to repair.`);
+        response = await generateWithRetry(ai, {
+          ...genParams,
+          contents: String(genParams.contents) + buildStrictRepairPrompt(strictCheck.problems, rawText),
+        });
+        rawText = (response.text ?? '{}').trim();
+        parsed = (safeParse(rawText) ?? {}) as Record<string, any>;
+        strictCheck = validateStrictFilmJson(parsed, strictInput);
+      }
+      if (!strictCheck.ok) {
+        res.status(422).json({
+          error: 'Gemini output was rejected by the strict anti-mass-production / complete-detail check. Try a more specific topic or add your personal angle.',
+          problems: strictCheck.problems,
+        });
+        return;
+      }
 
       const allowedSfx = new Set(['none', 'boom', 'whoosh', 'tick', 'chime']);
       const allowedZoom = new Set(['in', 'out', 'static']);
@@ -261,65 +416,28 @@ ${KIT_PROMPT_FIELDS}`,
         'tense_dm',
         'zen_pentatonic',
       ]);
-      const allowedVisualThemes = new Set([
-        'cinema_noir',
-        'warm_paper',
-        'cyber_blueprint',
-        'vintage_sepia',
-      ]);
       const allowedStoryFormats = new Set([
         'story_parable',
         'historical_case',
         'first_person_diary',
         'contrarian_breakdown',
+        'silent_two_perspectives',
         'socratic_dialogue',
       ]);
-      const allowedVoices = new Set(['Charon', 'Fenrir', 'Kore', 'Puck', 'Zephyr']);
       const allowedFonts = new Set(['outfit', 'serif', 'mono']);
-      const layoutFallbackCycle = [
-        'wide_establishing',
-        'rule_of_thirds_left',
-        'cinematic_closeup',
-        'rule_of_thirds_right',
-        'center_stage',
-      ];
-
-      const resolvedCharacter = resolveKitCharacter(
-        character === 'auto' ? parsed.suggestedCharacter : character
-      );
-
-      const resolvedVisualTheme =
-        visualTheme === 'auto' && allowedVisualThemes.has(String(parsed.suggestedVisualTheme))
-          ? String(parsed.suggestedVisualTheme)
-          : allowedVisualThemes.has(String(visualTheme))
-          ? String(visualTheme)
-          : 'cinema_noir';
-
-      const resolvedAiVoice =
-        aiVoiceName === 'auto' && allowedVoices.has(String(parsed.suggestedVoice))
-          ? String(parsed.suggestedVoice)
-          : allowedVoices.has(String(aiVoiceName))
-          ? String(aiVoiceName)
-          : 'Charon';
+      const resolvedCharacter = resolveKitCharacter('hero');
+      const resolvedVisualTheme = 'cinema_noir';
 
       const resolvedStoryFormat = allowedStoryFormats.has(String(storyFormat))
         ? String(storyFormat)
         : 'story_parable';
 
-      const themeRotationFallback = [
-        'auto',
-        'warm_paper',
-        'cyber_blueprint',
-        'vintage_sepia',
-      ];
 
       const scenes = Array.isArray(parsed.scenes)
         ? parsed.scenes.map((s: Record<string, unknown>, idx: number) => ({
             id: `ai-${Date.now()}-${idx}`,
-            kit: kitFromAi(s, idx, resolvedCharacter, undefined),
-            layout: allowedLayouts.has(String(s.layout))
-              ? String(s.layout)
-              : layoutFallbackCycle[idx % layoutFallbackCycle.length],
+            kit: kitFromAi({ ...s, kitCharacter: resolvedCharacter }, idx, resolvedCharacter, undefined),
+            layout: allowedLayouts.has(String(s.layout)) ? String(s.layout) : 'center_stage',
             transition: allowedTransitions.has(String(s.transition))
               ? String(s.transition)
               : 'dip_black',
@@ -327,28 +445,44 @@ ${KIT_PROMPT_FIELDS}`,
               typeof s.accentOverride === 'string' && /^#[0-9A-Fa-f]{6}$/.test(s.accentOverride)
                 ? s.accentOverride
                 : undefined,
-            voiceOverride: allowedVoices.has(String(s.voiceOverride))
-              ? String(s.voiceOverride)
-              : 'auto',
-            visualThemeOverride: rotateStyles
-              ? allowedVisualThemes.has(String(s.visualThemeOverride))
-                ? String(s.visualThemeOverride)
-                : themeRotationFallback[idx % themeRotationFallback.length]
-              : 'auto',
+            visualThemeOverride: 'auto',
             headline: String(s.headline || 'Begin in silence.'),
             highlightWord: String(s.highlightWord || ''),
             subtext: String(s.subtext || ''),
-            narration: String(s.narration || s.headline || ''),
             durationSec: Math.max(4, Math.min(16, Number(s.durationSec) || 6)),
-            sfxCue: allowedSfx.has(String(s.sfxCue)) ? String(s.sfxCue) : 'whoosh',
+            sfxCue: allowedSfx.has(String(s.sfxCue)) ? String(s.sfxCue) : 'none',
             cameraZoom: allowedZoom.has(String(s.cameraZoom)) ? String(s.cameraZoom) : 'in',
+            storyBeat: String(s.storyBeat || ''),
+            visualDescription: String(s.visualDescription || ''),
+            locationDetail: String(s.locationDetail || ''),
+            atmosphere: String(s.atmosphere || ''),
+            lighting: String(s.lighting || ''),
+            cameraAngle: String(s.cameraAngle || 'eye_level'),
+            cameraMove: String(s.cameraMove || 'slow_push_in'),
+            continuityNotes: String(s.continuityNotes || ''),
+            audioEvents: collectGeminiAudioEvents(s, Math.max(4, Math.min(16, Number(s.durationSec) || 6))),
+            clips: Array.isArray(s.clips) ? (s.clips as Record<string, unknown>[]).slice(0, 100).map((clip, clipIdx) => ({
+              durationSec: Math.max(0.5, Number(clip.durationSec) || 1),
+              kit: kitFromAi({ ...clip, kitCharacter: resolvedCharacter }, idx * 8 + clipIdx, resolvedCharacter),
+              cameraZoom: allowedZoom.has(String(clip.cameraZoom)) ? String(clip.cameraZoom) : 'in',
+              layout: allowedLayouts.has(String(clip.layout)) ? String(clip.layout) : /close|tight|macro/i.test(`${clip.shotType || ''} ${clip.composition || ''}`) ? 'cinematic_closeup' : /wide|establishing/i.test(`${clip.shotType || ''} ${clip.composition || ''}`) ? 'wide_establishing' : /left third|left side/i.test(String(clip.composition || '')) ? 'rule_of_thirds_left' : /right third|right side/i.test(String(clip.composition || '')) ? 'rule_of_thirds_right' : undefined,
+              accentOverride: typeof clip.accentOverride === 'string' && /^#[0-9A-Fa-f]{6}$/.test(clip.accentOverride) ? clip.accentOverride : undefined,
+              visualThemeOverride: undefined,
+              transition: allowedTransitions.has(String(clip.transition)) ? String(clip.transition) : (clipIdx ? 'hard_cut' : 'dip_black'),
+              shotType: String(clip.shotType || 'medium_shot'),
+              visualDescription: String(clip.visualDescription || ''),
+              action: String(clip.action || ''),
+              cameraAngle: String(clip.cameraAngle || 'eye_level'),
+              cameraMove: String(clip.cameraMove || 'locked_off'),
+              lighting: String(clip.lighting || s.lighting || ''),
+              composition: String(clip.composition || ''),
+              focus: String(clip.focus || ''),
+              sfxCue: allowedSfx.has(String(clip.sfxCue)) ? String(clip.sfxCue) : 'none',
+              audioEvents: Array.isArray(clip.audioEvents) ? (clip.audioEvents as Record<string, unknown>[]).slice(0, 100).map((ev) => ({ soundId: String(ev.soundId || ''), atSec: Math.max(0, Number(ev.atSec) || 0), gain: Math.max(0, Math.min(2, Number(ev.gain) || 1)), durationSec: Number.isFinite(Number(ev.durationSec)) ? Math.max(0.1, Number(ev.durationSec)) : undefined, loop: ev.loop === true })).filter((ev) => !!ev.soundId) : [],
+            })) : [],
           }))
         : [];
-      for (let i = 1; i < scenes.length; i++) {
-        scenes[i].kit = kitFromAi(parsed.scenes[i], i, resolvedCharacter, scenes[i - 1].kit);
-      }
-
-      res.json({
+      const generatedProject = {
         id: `film-${Date.now()}`,
         title: String(parsed.title || topic.trim()),
         aspectRatio: aspectRatio === '9:16' ? '9:16' : '16:9',
@@ -362,15 +496,18 @@ ${KIT_PROMPT_FIELDS}`,
         visualTheme: resolvedVisualTheme,
         storyFormat: resolvedStoryFormat,
         personalAngle: safeAngle || undefined,
-        aiVoiceName: resolvedAiVoice,
-        aiVoiceStyle:
-          resolvedStoryFormat === 'first_person_diary'
-            ? 'intimate_whisper'
-            : resolvedStoryFormat === 'historical_case'
-            ? 'warm_documentary'
-            : 'natural_human',
+        storyPremise: String(parsed.storyPremise || ''),
+        centralInsight: String(parsed.centralInsight || ''),
+        creatorPerspective: safeAngle,
+        editorialPerspective: String(parsed.editorialPerspective || ''),
+        style: 'short_film',
+        viewerValue: String(parsed.viewerValue || ''),
+        storyArc: parsed.storyArc || {},
+        sourceNotes: Array.isArray(parsed.sourceNotes) ? parsed.sourceNotes : [],
+        uniquenessProof: parsed.uniquenessProof,
+        strictValidation: { passed: true, checkedAt: strictCheck.checkedAt },
         fps: 24,
-        grainIntensity: resolvedVisualTheme === 'warm_paper' ? 0.25 : 0.45,
+        grainIntensity: 0,
         droneEnabled: true,
         character: resolvedCharacter,
         captionFont: allowedFonts.has(String(parsed.captionFont))
@@ -380,380 +517,23 @@ ${KIT_PROMPT_FIELDS}`,
           : resolvedVisualTheme === 'cyber_blueprint'
           ? 'mono'
           : 'outfit',
-        cinemaBars: resolvedVisualTheme !== 'warm_paper',
-        showProgressBar: true,
+        cinemaBars: false,
+        showProgressBar: false,
         watermarkText: '',
         scenes,
-      });
+      };
+      const auditedProject = compareApprovedArchiveProject(generatedProject);
+      const dup = archiveTooSimilar((auditedProject as any).originalityReport?.nearestPreviousFilms);
+      if (dup.tooSimilar && process.env.ALLOW_SIMILAR_FILMS !== '1') {
+        res.status(409).json({
+          error: `Rejected: too similar to your earlier film "${dup.file}" (${Math.round((dup.similarity ?? 0) * 100)}% text overlap). Choose a clearly different topic/story.`,
+        });
+        return;
+      }
+      res.json(auditedProject);
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to generate film script.';
       res.status(500).json({ error: message });
-    }
-  });
-
-  app.post('/api/generate-voiceover', async (req, res) => {
-    try {
-      const {
-        texts,
-        scenes,
-        voiceName = 'Charon',
-        voiceStyle = 'natural_human',
-      } = req.body ?? {};
-
-      const sceneInputs: {
-        text: string;
-        expression?: string;
-        voiceName?: string;
-      }[] =
-        Array.isArray(scenes) && scenes.length > 0
-          ? scenes.map((item: Record<string, unknown>) => ({
-              text: String(item?.text ?? '').trim(),
-              expression: item?.expression ? String(item.expression) : undefined,
-              voiceName: item?.voiceName ? String(item.voiceName) : undefined,
-            }))
-          : Array.isArray(texts)
-          ? texts.map((t: unknown) => ({ text: String(t ?? '').trim() }))
-          : [];
-
-      if (sceneInputs.length === 0) {
-        res.status(400).json({ error: 'Please provide an array of narration texts.' });
-        return;
-      }
-
-      const apiKey = process.env.GEMINI_API_KEY;
-      if (!apiKey) {
-        res.status(500).json({
-          error: 'GEMINI_API_KEY is missing. Please configure it in Settings > Secrets.',
-        });
-        return;
-      }
-
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build',
-          },
-        },
-      });
-
-      const allowedVoices = new Set(['Charon', 'Fenrir', 'Kore', 'Puck', 'Zephyr']);
-      const safeVoice = allowedVoices.has(String(voiceName)) ? String(voiceName) : 'Charon';
-
-      const baseStyleMap: Record<string, string> = {
-        natural_human:
-          'Natural, human close-mic narrator speaking authentically with soft breaths between sentences, subtle pitch inflection, and zero robotic stiffness',
-        intimate_whisper:
-          'Quiet 2 AM close-microphone voiceover, soft breathy warmth, intimate and personal as if speaking calmly to one close friend',
-        warm_documentary:
-          'Grounded human video-essayist, warm chest resonance, thoughtful phrasing, natural emphasis on key emotional words',
-        conversational:
-          'Candid, relaxed everyday human speaker, unscripted conversational cadence, gentle natural pauses and organic flow',
-      };
-
-      const emotionMap: Record<string, string> = {
-        sad: 'gentle vulnerability, slightly weary and quiet emotional weight',
-        thoughtful: 'reflective, unhurried, thinking out loud with natural micro-pauses',
-        talking: 'earnest, relatable, conversational warmth',
-        determined: 'grounded quiet conviction, steady calm resolve',
-        smiling: 'soft hopeful warmth, subtle uplift at the end of phrases',
-        calm: 'peaceful stillness, unforced relaxed breathing rhythm',
-        tired: 'heavy tiredness, slow drained delivery',
-        angry: 'controlled frustration, tight and firm',
-        scared: 'tense, hushed, nervous energy',
-        surprised: 'sudden realization, a lift of surprise',
-        smile: 'soft hopeful warmth, subtle uplift at the end of phrases',
-        smirk: 'knowing, lightly wry tone',
-        worried: 'concerned, hesitant and careful',
-        focused: 'grounded quiet conviction, steady calm resolve',
-        cry: 'gentle vulnerability, slightly weary and quiet emotional weight',
-        excited: 'bright, energetic, quickened pace',
-      };
-
-      const baseStyle = baseStyleMap[String(voiceStyle)] || baseStyleMap.natural_human;
-
-      const shapeNaturalSpeechText = (raw: string, useFlagshipTags: boolean): string => {
-        let cleaned = raw.replace(/\s+/g, ' ').replace(/\s*—\s*/g, '... ').trim();
-        if (!useFlagshipTags || /<(breath|gasp|laugh)>/.test(cleaned)) {
-          return cleaned;
-        }
-        // Insert at most one subtle natural breath between two sentences for flagship TTS
-        const sentences = cleaned.split(/(?<=[.!?।])\s+/);
-        if (sentences.length >= 2) {
-          cleaned = `${sentences[0]} <breath> ${sentences.slice(1).join(' ')}`;
-        }
-        return cleaned;
-      };
-
-      const clips = await Promise.all(
-        sceneInputs.slice(0, 40).map(async (item) => {
-          const text = item.text;
-          if (!text) return null;
-
-          const sceneVoice =
-            item.voiceName && allowedVoices.has(item.voiceName) ? item.voiceName : safeVoice;
-          const isBengali = /[\u0980-\u09FF]/.test(text);
-          const emotionCue = item.expression && emotionMap[item.expression]
-            ? `, conveying ${emotionMap[item.expression]}`
-            : '';
-          const langCue = isBengali
-            ? ', natural fluent native Bengali pronunciation and conversational rhythm'
-            : '';
-          const dynamicStyle = `${baseStyle}${emotionCue}${langCue}`;
-
-          const synthesizeWithModel = async (modelName: string, useTags: boolean) => {
-            const ttsRes = await ai.models.generateContent({
-              model: modelName,
-              contents: [
-                {
-                  role: 'user',
-                  parts: [
-                    {
-                      text: shapeNaturalSpeechText(text, useTags),
-                      speechMetadata: {
-                        style: dynamicStyle,
-                      },
-                    },
-                  ],
-                },
-              ],
-              config: {
-                responseModalities: ['AUDIO'],
-                speechConfig: {
-                  voiceConfig: {
-                    prebuiltVoiceConfig: { voiceName: sceneVoice },
-                  },
-                },
-              },
-            });
-            return ttsRes.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data ?? null;
-          };
-
-          try {
-            return await synthesizeWithModel('gemini-3.8-flash-tts', true);
-          } catch {
-            // Fallback to general TTS model without breath tags if needed
-            return await synthesizeWithModel('gemini-3.8-flash-lite-tts', false);
-          }
-        })
-      );
-
-      res.json({ clips });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to synthesize voiceover.';
-      res.status(500).json({ error: message });
-    }
-  });
-
-  app.post('/api/transcribe-audio', async (req, res) => {
-    try {
-      const { audioBase64, mimeType = 'audio/wav' } = req.body ?? {};
-      if (!audioBase64 || typeof audioBase64 !== 'string') {
-        res.status(400).json({ error: 'Please provide audio data to transcribe.' });
-        return;
-      }
-
-      const apiKey = process.env.GEMINI_API_KEY;
-      if (!apiKey) {
-        res.status(500).json({
-          error: 'GEMINI_API_KEY is missing. Please configure it in Settings > Secrets.',
-        });
-        return;
-      }
-
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build',
-          },
-        },
-      });
-
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.5-transcribe',
-        contents: {
-          parts: [
-            {
-              inlineData: {
-                mimeType: String(mimeType || 'audio/wav'),
-                data: audioBase64,
-              },
-            },
-            {
-              text: 'Transcribe the exact spoken words in this reference voice clip verbatim in the original spoken language (e.g. Bengali or English). Return only the transcript text with no labels or explanations.',
-            },
-          ],
-        },
-      });
-
-      res.json({ transcript: (response.text ?? '').trim() });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to transcribe reference audio.';
-      res.status(500).json({ error: message });
-    }
-  });
-
-  app.post('/api/f5-tts-clone', async (req, res) => {
-    let gradioClient: Client | null = null;
-    try {
-      const {
-        refAudioBase64,
-        refAudioMime = 'audio/wav',
-        refText = '',
-        scenes = [],
-        speed = 1.0,
-        removeSilence = false,
-        crossFadeDuration = 0.15,
-      } = req.body ?? {};
-
-      if (!refAudioBase64 || typeof refAudioBase64 !== 'string') {
-        res.status(400).json({
-          error: 'Please upload or record a 5–15 second reference voice sample first.',
-        });
-        return;
-      }
-
-      const sceneTexts: string[] = Array.isArray(scenes)
-        ? scenes.map((s: Record<string, unknown>) => String(s?.text ?? '').trim())
-        : [];
-
-      if (sceneTexts.length === 0 || sceneTexts.every((t) => !t)) {
-        res.status(400).json({ error: 'Please provide narration text for at least one scene.' });
-        return;
-      }
-
-      const f5Endpoint = 'SWivid/F5-TTS';
-      gradioClient = await Client.connect(f5Endpoint);
-      const apiInfo = await gradioClient.view_api();
-      const namedEndpoints = apiInfo?.named_endpoints ?? {};
-      const endpointNames = Object.keys(namedEndpoints);
-
-      const selectedEndpoint =
-        endpointNames.find((name) => name === '/basic_tts' || name === 'basic_tts') ||
-        endpointNames.find((name) => name.includes('basic_tts')) ||
-        endpointNames.find((name) => name === '/infer' || name.includes('infer')) ||
-        endpointNames.find((name) => {
-          const params = namedEndpoints[name]?.parameters ?? [];
-          const paramNames = params.map((p) => (p.parameter_name || p.label || '').toLowerCase());
-          return (
-            paramNames.some((n) => n.includes('ref_audio')) &&
-            paramNames.some((n) => n.includes('gen_text'))
-          );
-        });
-
-      if (!selectedEndpoint) {
-        res.status(502).json({
-          error: `Connected to "${f5Endpoint}", but could not find an F5-TTS /basic_tts endpoint.`,
-        });
-        return;
-      }
-
-      const endpointSchema = namedEndpoints[selectedEndpoint];
-      const audioBuffer = Buffer.from(refAudioBase64, 'base64');
-      const refBlob = new Blob([audioBuffer], { type: String(refAudioMime || 'audio/wav') });
-      const clampedSpeed = Math.max(0.6, Math.min(1.5, Number(speed) || 1.0));
-      const clampedCrossFade = Math.max(0, Math.min(0.5, Number(crossFadeDuration) || 0.15));
-      const cleanRefText = String(refText || '').trim();
-
-      const buildPayloadForScene = (genText: string): Record<string, unknown> => {
-        const payload: Record<string, unknown> = {};
-        for (const param of endpointSchema.parameters) {
-          const key = param.parameter_name;
-          const lower = `${key} ${param.label || ''}`.toLowerCase();
-          if (lower.includes('ref_audio') || lower.includes('prompt_audio')) {
-            payload[key] = handle_file(refBlob);
-          } else if (lower.includes('ref_text') || lower.includes('prompt_text')) {
-            payload[key] = cleanRefText;
-          } else if (
-            lower.includes('gen_text') ||
-            lower.includes('target_text') ||
-            lower.includes('text_to_generate')
-          ) {
-            payload[key] = genText;
-          } else if (lower.includes('remove_silence')) {
-            payload[key] = Boolean(removeSilence);
-          } else if (lower.includes('cross_fade')) {
-            payload[key] = clampedCrossFade;
-          } else if (lower.includes('speed')) {
-            payload[key] = clampedSpeed;
-          } else if (lower.includes('randomize_seed')) {
-            payload[key] = false;
-          } else if (lower.includes('seed')) {
-            payload[key] = 42;
-          } else if (param.parameter_has_default) {
-            payload[key] = param.parameter_default;
-          }
-        }
-        return payload;
-      };
-
-      const fetchOutputAudioBase64 = async (outputItem: unknown): Promise<string | null> => {
-        if (!outputItem) return null;
-        if (typeof outputItem === 'string') {
-          if (outputItem.startsWith('data:audio')) {
-            return outputItem.split(',')[1] || null;
-          }
-          const resp = await gradioClient!.fetch(outputItem);
-          if (!resp.ok) return null;
-          const ab = await resp.arrayBuffer();
-          return Buffer.from(ab).toString('base64');
-        }
-        if (typeof outputItem === 'object') {
-          const fileObj = outputItem as { url?: string; path?: string };
-          const targetUrl = fileObj.url || fileObj.path;
-          if (!targetUrl) return null;
-          let resolvedUrl = targetUrl;
-          if (!resolvedUrl.startsWith('http')) {
-            const root = gradioClient?.config?.root || '';
-            const prefix = gradioClient?.api_prefix || '';
-            resolvedUrl = `${root}${prefix}/file=${resolvedUrl.replace(/^\/+/, '')}`;
-          }
-          const resp = await gradioClient!.fetch(resolvedUrl);
-          if (!resp.ok) return null;
-          const ab = await resp.arrayBuffer();
-          return Buffer.from(ab).toString('base64');
-        }
-        return null;
-      };
-
-      const clips: (string | null)[] = [];
-      let inferredRefText = cleanRefText;
-
-      for (const sceneText of sceneTexts.slice(0, 40)) {
-        if (!sceneText) {
-          clips.push(null);
-          continue;
-        }
-        const payload = buildPayloadForScene(sceneText);
-        const result = await gradioClient.predict(selectedEndpoint, payload);
-        const outputArray = Array.isArray(result?.data) ? result.data : [result?.data];
-        const base64Wav = await fetchOutputAudioBase64(outputArray[0]);
-        clips.push(base64Wav);
-        if (!inferredRefText && typeof outputArray[2] === 'string' && outputArray[2].trim()) {
-          inferredRefText = outputArray[2].trim();
-        }
-      }
-
-      res.json({
-        clips,
-        endpoint: f5Endpoint,
-        inferredRefText: inferredRefText || undefined,
-      });
-    } catch (err) {
-      const rawMessage = err instanceof Error ? err.message : String(err);
-      const isQuotaOrSleep =
-        /quota|gpu|zerogpu|sleeping|queue|429|503|rate|exceeded/i.test(rawMessage);
-      const friendlyMessage = isQuotaOrSleep
-        ? `Public F5-TTS server is busy or quota-limited (${rawMessage}). Trigger the Kaggle F5-TTS GitHub Workflow and import cloned_voice_pack.json via "Import Kaggle Pack (.json)".`
-        : `F5-TTS Voice Clone failed: ${rawMessage}`;
-      res.status(502).json({ error: friendlyMessage });
-    } finally {
-      try {
-        gradioClient?.close();
-      } catch {
-        // ignore close errors
-      }
     }
   });
 
@@ -787,8 +567,8 @@ ${KIT_PROMPT_FIELDS}`,
             .join('\n')
         : '';
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+      const response = await generateWithRetry(ai, {
+        model: GEMINI_TEXT_MODEL,
         contents: `Generate a high-CTR, policy-safe YouTube SEO packaging kit in ${language} for a minimalist animated psychological film titled "${String(title)}".
 Scenes:
 ${sceneSummaries}
@@ -802,6 +582,7 @@ Return:
           systemInstruction:
             'You are a YouTube growth strategist specializing in animated self-improvement and psychological video essays.',
           responseMimeType: 'application/json',
+          maxOutputTokens: 32768,
           responseSchema: {
             type: Type.OBJECT,
             properties: {

@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       film_file:
-        description: 'Film JSON to produce (must be inside films/)'
+        description: 'Reviewed film JSON to produce (inside films/). It must pass the strict audit: editorial fields, story arc, clips; legacy headline-card films will fail.'
         required: true
-        default: 'films/my-video.json'
+        default: 'films/ai-generated.json'
         type: string
-      reference_audio_file:
-        description: 'Path to your clean 5–15 second voice sample inside the repository'
+      human_review_confirmed:
+        description: 'I reviewed the story, facts/sources, asset rights, advertiser-friendliness and AI-disclosure criteria (YOUTUBE-PREUPLOAD-CHECKLIST-BN.md)'
         required: true
-        default: 'voice-samples/reference.wav'
-        type: string
+        default: false
+        type: boolean
       resolution:
         description: 'Final video resolution'
         required: true
@@ -30,16 +30,6 @@ on:
           - 'project-default'
           - '16:9'
           - '9:16'
-      reference_text:
-        description: 'Exact transcript of your voice sample (leave blank for F5-TTS transcription)'
-        required: false
-        default: ''
-        type: string
-      voice_speed:
-        description: 'Cloned voice speed (0.75–1.25)'
-        required: true
-        default: '1.0'
-        type: string
 
 permissions:
   contents: read
@@ -61,8 +51,13 @@ jobs:
         shell: bash
         env:
           FILM_FILE: ${{ inputs.film_file }}
+          REVIEWED: ${{ inputs.human_review_confirmed }}
         run: |
           set -euo pipefail
+          if [ "$REVIEWED" != "true" ]; then
+            echo "::error::Human review is required before a YouTube-ready export. Read YOUTUBE-PREUPLOAD-CHECKLIST-BN.md, then tick human_review_confirmed."
+            exit 1
+          fi
           case "$FILM_FILE" in
             films/*.json) ;;
             *) echo "::error::Choose a JSON file inside films/"; exit 1 ;;
@@ -78,97 +73,26 @@ jobs:
       - name: Install studio dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Run StoryKit pre-render policy and structure audit
+        env:
+          FILM: ${{ inputs.film_file }}
+          ORIGINALITY_ARCHIVE_DIR: films/archive
+        run: node scripts/ci-policy-audit.mjs "$FILM" --strict
+
       - name: Install FFmpeg tools for final media QC
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      # Narration is always generated with the user's reference voice on Kaggle GPU.
-      - name: Validate voice reference audio
-        env:
-          REF_AUDIO_FILE: ${{ inputs.reference_audio_file }}
-        run: |
-          set -euo pipefail
-          test -s "$REF_AUDIO_FILE" || { echo "::error::Voice sample not found: $REF_AUDIO_FILE"; exit 1; }
+      - name: Download licensed Mixkit SFX WAV library (speech-free asset list)
+        run: python3 scripts/download-mixkit-sfx.py
 
-      - name: Set up Python and Kaggle CLI
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install Kaggle CLI
-        run: pip install --quiet --upgrade kaggle
-
-      - name: Configure Kaggle credentials
-        env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-        run: |
-          set -euo pipefail
-          if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then
-            echo "::error::Cloned voice requires KAGGLE_USERNAME and KAGGLE_KEY repository secrets." 
-            exit 1
-          fi
-          mkdir -p ~/.kaggle
-          python - <<'PY'
-          import json, os
-          with open(os.path.expanduser('~/.kaggle/kaggle.json'), 'w') as f:
-              json.dump({'username': os.environ['KAGGLE_USERNAME'], 'key': os.environ['KAGGLE_KEY']}, f)
-          PY
-          chmod 600 ~/.kaggle/kaggle.json
-
-      - name: Prepare F5-TTS Kaggle GPU job
-        env:
-          FILM_FILE: ${{ inputs.film_file }}
-          REF_AUDIO_FILE: ${{ inputs.reference_audio_file }}
-          RUN_MODE: batch_synthesize_film
-          REF_TEXT: ${{ inputs.reference_text }}
-          SPEED: ${{ inputs.voice_speed }}
-          REMOVE_SILENCE: 'true'
-          KERNEL_SLUG: dayone-youtube-f5-tts
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-        run: npx tsx scripts/prepare-kaggle-kernel.ts
-
-      - name: Start Kaggle GPU voice synthesis
-        run: |
-          python -m pip install six "kaggle==1.6.17"
-          kaggle kernels push -p kaggle/f5-tts-kernel
-
-      - name: Wait for cloned voice clips and download them
-        shell: bash
-        run: |
-          set -euo pipefail
-          KERNEL_ID=$(python -c "import json; print(json.load(open('kaggle/f5-tts-kernel/kernel-metadata.json'))['id'])")
-          echo "Waiting for Kaggle kernel: $KERNEL_ID"
-          completed=0
-          for attempt in $(seq 1 180); do
-            status="$(kaggle kernels status "$KERNEL_ID" 2>&1 || true)"
-            echo "[$attempt/180] $status"
-            if echo "$status" | grep -Eqi '(^|[^a-z])complete([^a-z]|$)'; then
-              completed=1
-              break
-            fi
-            if echo "$status" | grep -Eqi 'error|cancel|failed'; then
-              echo "::error::Kaggle voice synthesis failed: $status"
-              exit 1
-            fi
-            sleep 20
-          done
-          if [ "$completed" -ne 1 ]; then
-            echo "::error::Timed out waiting for Kaggle voice synthesis (60 minutes)."
-            exit 1
-          fi
-          mkdir -p kaggle-output
-          kaggle kernels output "$KERNEL_ID" -p kaggle-output
-          find kaggle-output -type f -name 'scene_*.wav' -print
-
-      - name: Build complete soundtrack using cloned voice (narration + music + SFX + ducking)
+      - name: Build silent soundtrack (music + ambience + SFX only)
         env:
           FILM: ${{ inputs.film_file }}
         run: |
           set -euo pipefail
-          # --voice-dir is mandatory: ci-audio fails if any narrated scene lacks its Kaggle clone.
-          npx tsx scripts/ci-audio.ts --film "$FILM" --voice-dir kaggle-output --public-dir .remotion-ci/public
+          npx tsx scripts/ci-audio.ts --film "$FILM" --public-dir .remotion-ci/public
           test -s .remotion-ci/public/audio/soundtrack.wav || { echo "::error::Soundtrack WAV was not created."; exit 1; }
 
       - name: Prepare Remotion video project
@@ -194,41 +118,6 @@ jobs:
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/youtube-ready.mp4
 
-      - name: Generate scene-aligned SRT subtitle sidecar
-        env:
-          FILM: ${{ inputs.film_file }}
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-
-          film_path = Path(os.environ['FILM'])
-          project = json.loads(film_path.read_text(encoding='utf-8'))
-          def stamp(seconds):
-              ms = max(0, round(seconds * 1000))
-              h, ms = divmod(ms, 3_600_000)
-              m, ms = divmod(ms, 60_000)
-              s, ms = divmod(ms, 1000)
-              return f'{h:02}:{m:02}:{s:02},{ms:03}'
-
-          rows, cursor, number = [], 0.0, 1
-          for scene in project.get('scenes', []):
-              duration = max(0.0, float(scene.get('durationSec') or 0))
-              text = ' '.join(str(scene.get('narration') or '').split()).strip()
-              if text and duration > 0:
-                  start = cursor + min(0.4, duration * 0.05)
-                  end = max(start + 0.5, cursor + duration - 0.15)
-                  rows.append(f'{number}\n{stamp(start)} --> {stamp(end)}\n{text}\n')
-                  number += 1
-              cursor += duration
-
-          Path('out/youtube-ready.srt').write_text('\n'.join(rows), encoding='utf-8')
-          if not rows:
-              print('No narration text found; an empty SRT sidecar was created.')
-          else:
-              print(f'Created {number - 1} scene-aligned subtitle entries.')
-          PY
-
       - name: Verify MP4 audio, video, duration and resolution
         run: |
           set -euo pipefail
@@ -253,6 +142,7 @@ jobs:
           print(f"QC PASSED: H.264 {video.get('width')}x{video.get('height')}, {duration:.2f}s, audio+video streams present.")
           PY
           ffmpeg -v error -i out/youtube-ready.mp4 -f null -
+          python3 scripts/ci-media-qc.py out/youtube-ready.mp4 "${{ inputs.aspect_ratio }}" "${{ inputs.resolution }}"
 
       - name: Package final YouTube upload files
         env:
@@ -261,18 +151,26 @@ jobs:
           set -euo pipefail
           cp "$FILM_FILE" out/final-film-project.json
           cp .remotion-ci/public/audio/soundtrack.wav out/final-soundtrack.wav
+          cp out/policy-audit.json out/final-policy-audit.json 2>/dev/null || true
+          cp public/audio/sfx/download-manifest.json out/sfx-download-manifest.json 2>/dev/null || true
+          cp YOUTUBE-PREUPLOAD-CHECKLIST-BN.md out/YOUTUBE-PREUPLOAD-CHECKLIST-BN.md
+          cp YOUTUBE-MONETIZATION-FULL-GUIDE-BN.md out/YOUTUBE-MONETIZATION-FULL-GUIDE-BN.md
           cat > out/UPLOAD-README.txt <<'TXT'
           YOUTUBE-READY EXPORT
 
           Main upload: youtube-ready.mp4
-          Subtitle sidecar: youtube-ready.srt (scene-aligned; review timing/text before publishing)
           Audio master: final-soundtrack.wav
           Project source: final-film-project.json
 
           The MP4 has been checked for an H.264 video stream, an audio stream, valid duration,
-          and successful full-file decoding. Review the finished video and subtitles before
-          publishing. Add your title, description, thumbnail, audience setting, and any required
-          disclosures in YouTube Studio.
+          and successful full-file decoding. Review the finished video before
+          publishing. This is a silent cinematic soundtrack: background music, ambience and SFX only.
+          Add your title (max 100 characters), description, thumbnail, audience setting,
+          and any required AI/altered-content disclosure in YouTube Studio.
+          Complete YOUTUBE-PREUPLOAD-CHECKLIST-BN.md first (originality, sources, asset
+          licences, advertiser-friendly title/thumbnail/description/tags, Earn tab eligibility).
+          Keep out/sfx-download-manifest.json as your Mixkit licence record.
+          No automated check can guarantee YouTube Partner Program approval.
           TXT
 
       - name: Upload complete YouTube-ready package

@@ -11,17 +11,17 @@ on:
         required: true
         default: 'Why discipline beats motivation'
         type: string
-      story_shape:
-        description: 'Story template (auto = random, so films do not share one skeleton)'
+      story_format:
+        description: 'Narrative format (silent visual storytelling only)'
         required: true
-        default: 'auto'
+        default: 'story_parable'
         type: choice
         options:
-          - 'auto'
-          - 'inner_struggle'
-          - 'dark_humor'
-          - 'symbolic'
-          - 'one_day'
+          - 'story_parable'
+          - 'historical_case'
+          - 'first_person_diary'
+          - 'contrarian_breakdown'
+          - 'silent_two_perspectives'
       personal_angle:
         description: 'Optional: your own real detail or experience to build the film around'
         required: false
@@ -49,20 +49,6 @@ on:
           - 'hopeful_c'
           - 'tense_dm'
           - 'zen_pentatonic'
-      character:
-        description: 'Main character from the story kit'
-        required: true
-        default: 'hero'
-        type: choice
-        options:
-          - 'hero'
-          - 'girl'
-          - 'kid'
-          - 'elder'
-          - 'rival'
-          - 'robot'
-          - 'cat'
-          - 'coach'
       aspect_ratio:
         description: 'Video format (9:16 for Shorts)'
         required: true
@@ -96,34 +82,53 @@ jobs:
       - name: Install studio dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Write the short film script with Gemini
+      - name: Generate detailed silent StoryKit JSON with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOPIC: ${{ inputs.topic }}
-          STORY_SHAPE: ${{ inputs.story_shape }}
+          STORY_FORMAT: ${{ inputs.story_format }}
           PERSONAL_ANGLE: ${{ inputs.personal_angle }}
           SCENE_COUNT: ${{ inputs.scene_count }}
           MUSIC_MOOD: ${{ inputs.music_mood }}
-          CHARACTER: ${{ inputs.character }}
+          MAX_DURATION_SEC: '60'
+          CHARACTER: 'hero'
           ASPECT_RATIO: ${{ inputs.aspect_ratio }}
           OUT_JSON: 'films/ai-short-film.json'
-          GEMINI_SCRIPT_MODEL: gemini-4-hydrogen
-          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.8-flash,gemini-2.5-flash,gemini-2.5-flash-lite
+          ORIGINALITY_ARCHIVE_DIR: 'films/archive'
+          GEMINI_SCRIPT_MODEL: gemini-3.8-flash
+          GEMINI_SCRIPT_FALLBACK_MODEL: gemini-3.6-flash,gemini-3.5-flash-lite
           GEMINI_MAX_ATTEMPTS: '4'
-        run: npx tsx scripts/ci-short-film-script.ts
+        run: npx tsx scripts/ci-ai-script.ts
 
-      - name: Build soundtrack (music + SFX, no narration)
+      - name: Run StoryKit pre-render policy and structure audit
+        env:
+          ORIGINALITY_ARCHIVE_DIR: 'films/archive'
+          MAX_DURATION_SEC: '60'
+        run: node scripts/ci-policy-audit.mjs films/ai-short-film.json --strict
+
+      - name: Install FFmpeg and fetch Mixkit sound effects (no speech assets)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 scripts/download-mixkit-sfx.py
+          mkdir -p out
+          cp public/audio/sfx/download-manifest.json out/sfx-download-manifest.json 2>/dev/null || true
+
+      - name: Build soundtrack (music + ambience + SFX, no narration)
         env:
           NO_VOICE: '1'
+          MAX_DURATION_SEC: '60'
         run: npx tsx scripts/ci-audio.ts --film films/ai-short-film.json --public-dir .remotion-ci/public
 
       - name: Prepare Remotion project
         env:
           RES: ${{ inputs.resolution }}
+          MAX_DURATION_SEC: '60'
         run: >
           npx tsx scripts/ci-render.ts
           --film "films/ai-short-film.json"
           --resolution "$RES"
+          --aspect "${{ inputs.aspect_ratio }}"
           --out "out/short-film.mp4"
           --prepare-only
 
@@ -137,6 +142,10 @@ jobs:
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/short-film.mp4
 
+      - name: Validate final MP4 media integrity
+        run: |
+          python3 scripts/ci-media-qc.py "out/short-film.mp4" "${{ inputs.aspect_ratio }}" "${{ inputs.resolution }}"
+
       - name: Upload MP4 and script JSON
         uses: actions/upload-artifact@v4
         with:
@@ -144,4 +153,5 @@ jobs:
           path: |
             out/short-film.mp4
             films/ai-short-film.json
+            out/policy-audit.json
           retention-days: 14

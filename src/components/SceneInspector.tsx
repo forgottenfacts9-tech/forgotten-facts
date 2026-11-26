@@ -6,6 +6,7 @@ import {
   KIT_POSES,
   KIT_PROPS,
   KIT_SETS,
+  KIT_TEMPLATES,
   type KitCharacter,
   type KitFace,
   type KitFx,
@@ -15,15 +16,11 @@ import {
 } from '../engine/storyKit';
 import {
   ACCENT_PRESETS,
-  AI_VOICE_LABELS,
-  AI_VOICE_STYLE_LABELS,
   LAYOUT_LABELS,
   MUSIC_MOOD_LABELS,
   SFX_LABELS,
   TRANSITION_LABELS,
   VISUAL_THEME_LABELS,
-  type AiVoiceName,
-  type AiVoiceStyle,
   type CaptionFont,
   type FilmProject,
   type FilmScene,
@@ -163,6 +160,33 @@ export function SceneInspector({
             <span className="block text-xs font-medium text-neutral-300">
               Story Kit &middot; set, character, pose &amp; fx
             </span>
+
+            <div className="space-y-1.5">
+              <label htmlFor="kit-template" className={labelCls}>Scene Template ({KIT_TEMPLATES.length} available)</label>
+              <select
+                id="kit-template"
+                value=""
+                onChange={(e) => {
+                  const template = KIT_TEMPLATES.find((item) => item.id === e.target.value);
+                  if (!template) return;
+                  updateKit({
+                    set: template.set,
+                    pose: template.pose,
+                    face: template.face,
+                    fx: [...template.fx],
+                    ...(template.prop ? { prop: template.prop } : { prop: undefined }),
+                    ...(template.pos ? { pos: template.pos } : {}),
+                  });
+                }}
+                className={selectCls}
+              >
+                <option value="">Choose a visual template…</option>
+                {KIT_TEMPLATES.map((template) => (
+                  <option key={template.id} value={template.id}>{template.label} — {template.description}</option>
+                ))}
+              </select>
+              <p className="text-[10px] text-neutral-500">Template applies a complete starting composition. You can edit every field below.</p>
+            </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               <div className="space-y-1">
@@ -332,41 +356,7 @@ export function SceneInspector({
             />
           </div>
 
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="scene-narration"
-                className="block text-xs font-medium text-neutral-400"
-              >
-                Voiceover Narration
-              </label>
-              <select
-                aria-label="Scene voice override"
-                value={scene.voiceOverride || 'auto'}
-                onChange={(e) =>
-                  onUpdateScene(safeIndex, {
-                    voiceOverride: e.target.value as AiVoiceName | 'auto',
-                  })
-                }
-                className="px-2 py-0.5 text-[11px] bg-[#12151B] border border-neutral-800 rounded text-neutral-300 focus:outline-none focus:border-[#F97316]"
-              >
-                <option value="auto">Voice: Auto ({project.aiVoiceName || 'Charon'})</option>
-                {Object.entries(AI_VOICE_LABELS).map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <textarea
-              id="scene-narration"
-              rows={2}
-              value={scene.narration}
-              onChange={(e) => onUpdateScene(safeIndex, { narration: e.target.value })}
-              placeholder="Spoken narration line for this scene..."
-              className="w-full px-3 py-2 text-xs bg-[#12151B] border border-neutral-800 rounded-lg text-neutral-100 focus:outline-none focus:border-[#F97316] resize-none"
-            />
-          </div>
+
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -595,56 +585,7 @@ export function SceneInspector({
           </select>
         </div>
 
-        <div className="p-3 bg-[#11141A] border border-neutral-800 rounded-lg space-y-2.5">
-          <span className="block text-xs font-medium text-neutral-300">
-            Natural AI Voice Settings
-          </span>
-          <div className="space-y-1.5">
-            <label htmlFor="ai-voice-name" className="block text-[11px] font-medium text-neutral-400">
-              Voice Persona
-            </label>
-            <select
-              id="ai-voice-name"
-              value={project.aiVoiceName || 'Charon'}
-              onChange={(e) => onUpdateProject({ aiVoiceName: e.target.value as AiVoiceName })}
-              className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-            >
-              {Object.entries(AI_VOICE_LABELS).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="ai-voice-style" className="block text-[11px] font-medium text-neutral-400">
-              Human Delivery Style
-            </label>
-            <select
-              id="ai-voice-style"
-              value={project.aiVoiceStyle || 'natural_human'}
-              onChange={(e) => onUpdateProject({ aiVoiceStyle: e.target.value as AiVoiceStyle })}
-              className="w-full px-2.5 py-1.5 text-[11px] bg-[#0A0B0D] border border-neutral-800 rounded-md text-neutral-200 focus:outline-none focus:border-[#F97316]"
-            >
-              {Object.entries(AI_VOICE_STYLE_LABELS).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <label className="flex items-center justify-between gap-3 pt-0.5 cursor-pointer">
-            <span className="text-[11px] font-medium text-neutral-400">
-              Studio Mic Warmth EQ
-            </span>
-            <input
-              type="checkbox"
-              checked={project.voiceStudioWarmth !== false}
-              onChange={(e) => onUpdateProject({ voiceStudioWarmth: e.target.checked })}
-              className="w-3.5 h-3.5 accent-[#F97316] rounded cursor-pointer"
-            />
-          </label>
-        </div>
+
 
         <div className="space-y-1.5">
           <span className="block text-xs font-medium text-neutral-400">Caption Font</span>

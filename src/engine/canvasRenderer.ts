@@ -39,7 +39,7 @@ export function getTotalDuration(project: FilmProject): number {
 export function getSceneAtTime(
   project: FilmProject,
   timeSec: number
-): { scene: FilmScene; index: number; localTime: number; progress: number } {
+): { scene: FilmScene; index: number; clipIndex: number; localTime: number; progress: number } {
   const scenes = project.scenes;
   if (scenes.length === 0) {
     return {
@@ -49,12 +49,12 @@ export function getSceneAtTime(
         headline: 'Add a scene to begin.',
         highlightWord: 'begin',
         subtext: '',
-        narration: '',
         durationSec: 5,
         sfxCue: 'none',
         cameraZoom: 'static',
       },
       index: 0,
+      clipIndex: 0,
       localTime: 0,
       progress: 0,
     };
@@ -64,12 +64,50 @@ export function getSceneAtTime(
   for (let i = 0; i < scenes.length; i++) {
     const s = scenes[i];
     if (timeSec < elapsed + s.durationSec || i === scenes.length - 1) {
-      const local = clamp(timeSec - elapsed, 0, s.durationSec);
+      const sceneLocal = clamp(timeSec - elapsed, 0, s.durationSec);
+      const clips = Array.isArray(s.clips) ? s.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
+      if (clips.length) {
+        const rawTotal = clips.reduce((sum, c) => sum + Math.max(0.1, Number(c.durationSec) || 0.1), 0);
+        let clipElapsed = 0;
+        for (let ci = 0; ci < clips.length; ci++) {
+          const clip = clips[ci];
+          const clipDuration = ci === clips.length - 1
+            ? Math.max(0.1, s.durationSec - clipElapsed)
+            : s.durationSec * Math.max(0.1, Number(clip.durationSec) || 0.1) / rawTotal;
+          if (sceneLocal < clipElapsed + clipDuration || ci === clips.length - 1) {
+            const local = clamp(sceneLocal - clipElapsed, 0, clipDuration);
+            const clipScene: FilmScene = {
+              ...s,
+              kit: clip.kit || s.kit,
+              layout: clip.layout || s.layout,
+              accentOverride: clip.accentOverride || s.accentOverride,
+              visualThemeOverride: clip.visualThemeOverride || s.visualThemeOverride,
+              cameraZoom: clip.cameraZoom || s.cameraZoom,
+              cameraAngle: clip.cameraAngle || s.cameraAngle,
+              cameraMove: clip.cameraMove || s.cameraMove,
+              shotType: clip.shotType,
+              action: clip.action,
+              composition: clip.composition,
+              focus: clip.focus,
+              lighting: clip.lighting || s.lighting,
+              visualDescription: clip.visualDescription || s.visualDescription,
+              audioEvents: ci === 0 ? [...(s.audioEvents || []), ...(clip.audioEvents || [])] : (clip.audioEvents || []),
+              sfxCue: clip.sfxCue || (ci === 0 ? s.sfxCue : 'none'),
+              transition: clip.transition || (ci === 0 ? s.transition : 'hard_cut'),
+              durationSec: clipDuration,
+              clips: undefined,
+            };
+            return { scene: clipScene, index: i, clipIndex: ci, localTime: local, progress: clamp(local / clipDuration, 0, 1) };
+          }
+          clipElapsed += clipDuration;
+        }
+      }
       return {
         scene: s,
         index: i,
-        localTime: local,
-        progress: clamp(local / s.durationSec, 0, 1),
+        clipIndex: 0,
+        localTime: sceneLocal,
+        progress: clamp(sceneLocal / s.durationSec, 0, 1),
       };
     }
     elapsed += s.durationSec;
@@ -79,6 +117,7 @@ export function getSceneAtTime(
   return {
     scene: last,
     index: scenes.length - 1,
+    clipIndex: Math.max(0, (last.clips?.length || 1) - 1),
     localTime: last.durationSec,
     progress: 1,
   };
@@ -440,12 +479,19 @@ function drawKitScene(
 ) {
   const img = getKitFrame(sceneKey, resolveSceneKit(scene, project), localTime, scene.durationSec, project.fps);
   if (!img) return;
-  // Fit the 16:9 kit stage into the frame (centered; vertical videos get the stage in the upper-middle).
-  const fit = Math.min(w / KIT_W, h / KIT_H);
+  // Use cover framing in portrait so the actual artwork fills the complete
+  // 9:16 frame (no empty top/bottom bands). Landscape remains contain/fit.
+  const fit = h > w ? Math.max(w / KIT_W, h / KIT_H) : Math.min(w / KIT_W, h / KIT_H);
   const dw = KIT_W * fit;
   const dh = KIT_H * fit;
-  const dy = h > w ? (h - dh) * 0.42 : (h - dh) / 2;
-  ctx.drawImage(img, (w - dw) / 2, dy, dw, dh);
+  const dx = (w - dw) / 2;
+  const dy = (h - dh) / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.clip();
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
 }
 
 export function renderFilmFrame(
@@ -481,19 +527,37 @@ export function renderFilmFrame(
   let layoutShiftX = 0;
   let layoutShiftY = 0;
   let layoutZoom = 1;
-  if (scene.layout === 'rule_of_thirds_left') layoutShiftX = -w * (isVertical ? 0.08 : 0.16);
-  else if (scene.layout === 'rule_of_thirds_right') layoutShiftX = w * (isVertical ? 0.08 : 0.16);
+  const move = (scene.cameraMove || '').toLowerCase();
+  const panProgress = clamp(progress, 0, 1);
+  if (/pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move)) layoutShiftX += (0.5 - panProgress) * w * 0.07;
+  else if (/pan[_ -]?right|track[_ -]?right|truck[_ -]?right/.test(move)) layoutShiftX += (panProgress - 0.5) * w * 0.07;
+  if (/tilt[_ -]?up|crane[_ -]?up/.test(move)) layoutShiftY += (0.5 - panProgress) * h * 0.05;
+  else if (/tilt[_ -]?down|crane[_ -]?down/.test(move)) layoutShiftY += (panProgress - 0.5) * h * 0.05;
+  if (/push[_ -]?in|dolly[_ -]?in/.test(move)) zoom *= 1 + 0.09 * panProgress;
+  else if (/pull[_ -]?out|dolly[_ -]?out/.test(move)) zoom *= 1.09 - 0.09 * panProgress;
+  const angle = (scene.cameraAngle || '').toLowerCase();
+  let angleRotation = 0;
+  if (/low[_ -]?angle/.test(angle)) { zoom *= 1.025; layoutShiftY += h * 0.018; }
+  else if (/high[_ -]?angle|overhead/.test(angle)) { zoom *= 0.985; layoutShiftY -= h * 0.018; }
+  if (/dutch/.test(angle)) angleRotation = 1.6 * Math.PI / 180;
+  if (scene.layout === 'rule_of_thirds_left') layoutShiftX += -w * (isVertical ? 0.08 : 0.16);
+  else if (scene.layout === 'rule_of_thirds_right') layoutShiftX += w * (isVertical ? 0.08 : 0.16);
   else if (scene.layout === 'cinematic_closeup') {
     layoutZoom = 1.28;
-    layoutShiftY = h * 0.04;
+    layoutShiftY += h * 0.04;
   }
 
   ctx.save();
   ctx.translate(w / 2 + layoutShiftX, h / 2 + layoutShiftY);
+  if (angleRotation) ctx.rotate(angleRotation);
   ctx.scale(zoom * layoutZoom, zoom * layoutZoom);
   ctx.translate(-w / 2, -h / 2);
   drawKitScene(ctx, w, h, project, scene, kitSceneKey(project, index, resolveSceneKit(scene, project), scene.durationSec), localTime);
   ctx.restore();
+
+  if (scene.lighting && /warm|golden|sunset|amber/i.test(scene.lighting)) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(255,174,74,0.10)'; ctx.fillRect(0, 0, w, h); ctx.restore(); }
+  if (scene.lighting && /cold|blue|moonlight|night/i.test(scene.lighting)) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(35,80,150,0.10)'; ctx.fillRect(0, 0, w, h); ctx.restore(); }
+  if (scene.focus && /shallow|subject|foreground|center focus/i.test(scene.focus)) { ctx.save(); const gradient = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.22, w / 2, h / 2, Math.max(w, h) * 0.72); gradient.addColorStop(0, 'rgba(0,0,0,0)'); gradient.addColorStop(1, 'rgba(0,0,0,0.22)'); ctx.fillStyle = gradient; ctx.fillRect(0, 0, w, h); ctx.restore(); }
 
   const shortFilm = project.style === 'short_film';
   if (!shortFilm) drawKineticTypography(ctx, w, h, scene, progress, effectiveAccent, project.captionFont, visualTheme);

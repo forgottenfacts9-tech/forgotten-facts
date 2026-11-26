@@ -1,4 +1,5 @@
-import type { MusicMood, SfxCue } from '../types/film';
+import type { MusicMood, SceneAudioEvent, SfxCue } from '../types/film';
+import { SFX_LIBRARY } from './sfxSelector';
 
 const MUSIC_SCALES: Record<
   MusicMood,
@@ -40,14 +41,7 @@ export class CinemaAudioEngine {
   private noiseSource: AudioBufferSourceNode | null = null;
   private noiseGain: GainNode | null = null;
   private pianoTimer: number | null = null;
-  private voiceBuffer: AudioBuffer | null = null;
-  private voiceSource: AudioBufferSourceNode | null = null;
-  private sceneVoiceBuffers: (AudioBuffer | null)[] = [];
-  private activeSceneVoice: AudioBufferSourceNode | null = null;
   private isMuted = false;
-  private voiceStudioWarmth = true;
-  private duckRestoreTimer: number | null = null;
-  private baseDroneGain = 0.085;
 
   private ensureContext(): AudioContext {
     if (!this.ctx) {
@@ -90,149 +84,6 @@ export class CinemaAudioEngine {
     }
   }
 
-  public setVoiceStudioWarmth(enabled: boolean): void {
-    this.voiceStudioWarmth = enabled;
-  }
-
-  private connectVoiceWithWarmth(ctx: AudioContext, source: AudioBufferSourceNode, destination: AudioNode, durationSec: number): void {
-    const voiceGain = ctx.createGain();
-    const now = ctx.currentTime;
-    // Soft 25ms fade-in and 60ms fade-out so scene voice clips never pop or cut abruptly
-    const endAt = now + Math.max(0.12, durationSec);
-    voiceGain.gain.setValueAtTime(0.001, now);
-    voiceGain.gain.linearRampToValueAtTime(1.16, now + 0.025);
-    voiceGain.gain.setValueAtTime(1.16, Math.max(now + 0.03, endAt - 0.06));
-    voiceGain.gain.linearRampToValueAtTime(0.001, endAt);
-
-    if (!this.voiceStudioWarmth) {
-      source.connect(voiceGain);
-      voiceGain.connect(destination);
-      return;
-    }
-
-    // Broadcast Shure-style Studio Mic EQ chain: clean rumble, add chest warmth, tame digital sibilance
-    const hp = ctx.createBiquadFilter();
-    hp.type = 'highpass';
-    hp.frequency.value = 85;
-
-    const chestWarmth = ctx.createBiquadFilter();
-    chestWarmth.type = 'peaking';
-    chestWarmth.frequency.value = 175;
-    chestWarmth.Q.value = 0.9;
-    chestWarmth.gain.value = 2.8;
-
-    const presence = ctx.createBiquadFilter();
-    presence.type = 'peaking';
-    presence.frequency.value = 2900;
-    presence.Q.value = 1.1;
-    presence.gain.value = 1.6;
-
-    const deEssSmooth = ctx.createBiquadFilter();
-    deEssSmooth.type = 'lowpass';
-    deEssSmooth.frequency.value = 10500;
-
-    source.connect(hp);
-    hp.connect(chestWarmth);
-    chestWarmth.connect(presence);
-    presence.connect(deEssSmooth);
-    deEssSmooth.connect(voiceGain);
-    voiceGain.connect(destination);
-  }
-
-  public async loadVoiceoverFile(file: File): Promise<number> {
-    const ctx = this.ensureContext();
-    const arr = await file.arrayBuffer();
-    this.voiceBuffer = await ctx.decodeAudioData(arr);
-    this.sceneVoiceBuffers = [];
-    return this.voiceBuffer.duration;
-  }
-
-  public async loadVoiceoverBlob(blob: Blob): Promise<number> {
-    const ctx = this.ensureContext();
-    const arr = await blob.arrayBuffer();
-    this.voiceBuffer = await ctx.decodeAudioData(arr);
-    this.sceneVoiceBuffers = [];
-    return this.voiceBuffer.duration;
-  }
-
-  public async loadSceneVoiceovers(base64WavClips: (string | null)[]): Promise<number[]> {
-    const ctx = this.ensureContext();
-    this.voiceBuffer = null;
-    const durations: number[] = [];
-
-    const decoded = await Promise.all(
-      base64WavClips.map(async (b64) => {
-        if (!b64) return null;
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) {
-          bytes[i] = bin.charCodeAt(i);
-        }
-        try {
-          return await ctx.decodeAudioData(bytes.buffer);
-        } catch {
-          return null;
-        }
-      })
-    );
-
-    this.sceneVoiceBuffers = decoded;
-    for (const buf of decoded) {
-      durations.push(buf ? buf.duration : 0);
-    }
-    return durations;
-  }
-
-  public clearVoiceover(): void {
-    this.stopVoiceover();
-    this.voiceBuffer = null;
-    this.sceneVoiceBuffers = [];
-  }
-
-  public hasSceneVoiceovers(): boolean {
-    return this.sceneVoiceBuffers.some((b) => b !== null);
-  }
-
-  public hasAnyVoiceover(): boolean {
-    return this.voiceBuffer !== null || this.hasSceneVoiceovers();
-  }
-
-  public playSceneVoiceover(sceneIndex: number): void {
-    const buf = this.sceneVoiceBuffers[sceneIndex];
-    if (!buf || !this.masterGain) return;
-    const ctx = this.ensureContext();
-
-    if (this.activeSceneVoice) {
-      try {
-        this.activeSceneVoice.stop();
-      } catch {
-        // ignore
-      }
-      this.activeSceneVoice.disconnect();
-      this.activeSceneVoice = null;
-    }
-    if (this.duckRestoreTimer !== null) {
-      clearTimeout(this.duckRestoreTimer);
-      this.duckRestoreTimer = null;
-    }
-
-    // Dynamic music ducking while speaking, smoothly swelling back during silent breaths
-    if (this.droneGain) {
-      this.droneGain.gain.setTargetAtTime(0.05, ctx.currentTime, 0.18);
-      this.duckRestoreTimer = window.setTimeout(() => {
-        if (this.droneGain && this.ctx) {
-          this.droneGain.gain.setTargetAtTime(this.baseDroneGain, this.ctx.currentTime, 0.45);
-        }
-      }, Math.max(150, (buf.duration + 0.12) * 1000));
-    }
-
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    this.connectVoiceWithWarmth(ctx, src, this.masterGain, buf.duration);
-    src.start(0);
-    this.activeSceneVoice = src;
-  }
-
   private playMelancholicPianoNote(freq: number, velocity = 1): void {
     if (!this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
@@ -249,10 +100,9 @@ export class CinemaAudioEngine {
     filter.frequency.setValueAtTime(950 + velocity * 260, now);
     filter.frequency.exponentialRampToValueAtTime(300, now + 2.5);
 
-    const ducked = this.hasAnyVoiceover();
     const env = this.ctx.createGain();
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime((ducked ? 0.046 : 0.082) * velocity, now + 0.04);
+    env.gain.linearRampToValueAtTime(0.082 * velocity, now + 0.04);
     env.gain.exponentialRampToValueAtTime(0.0008, now + 3.2);
 
     const overGain = this.ctx.createGain();
@@ -286,8 +136,7 @@ export class CinemaAudioEngine {
       filter.type = 'lowpass';
       filter.frequency.value = musicMood === 'tense_dm' ? 195 : 165;
 
-      const targetDroneGain = this.hasAnyVoiceover() ? 0.088 : 0.155;
-      this.baseDroneGain = targetDroneGain;
+      const targetDroneGain = 0.155;
       this.droneGain = ctx.createGain();
       this.droneGain.gain.setValueAtTime(0.001, ctx.currentTime);
       this.droneGain.gain.exponentialRampToValueAtTime(targetDroneGain, ctx.currentTime + 1.2);
@@ -344,45 +193,10 @@ export class CinemaAudioEngine {
       scheduleNextNote();
     }
 
-    if (this.voiceBuffer && this.masterGain && offsetSec < this.voiceBuffer.duration) {
-      this.voiceSource = ctx.createBufferSource();
-      this.voiceSource.buffer = this.voiceBuffer;
-      this.connectVoiceWithWarmth(
-        ctx,
-        this.voiceSource,
-        this.masterGain,
-        this.voiceBuffer.duration - Math.max(0, offsetSec)
-      );
-      this.voiceSource.start(0, Math.max(0, offsetSec));
-    }
-  }
 
-  private stopVoiceover(): void {
-    if (this.voiceSource) {
-      try {
-        this.voiceSource.stop();
-      } catch {
-        // already stopped
-      }
-      this.voiceSource.disconnect();
-      this.voiceSource = null;
-    }
-    if (this.activeSceneVoice) {
-      try {
-        this.activeSceneVoice.stop();
-      } catch {
-        // already stopped
-      }
-      this.activeSceneVoice.disconnect();
-      this.activeSceneVoice = null;
-    }
   }
 
   public stopPlayback(): void {
-    if (this.duckRestoreTimer !== null) {
-      clearTimeout(this.duckRestoreTimer);
-      this.duckRestoreTimer = null;
-    }
     if (this.pianoTimer !== null) {
       clearTimeout(this.pianoTimer);
       this.pianoTimer = null;
@@ -422,7 +236,32 @@ export class CinemaAudioEngine {
       this.noiseGain.disconnect();
       this.noiseGain = null;
     }
-    this.stopVoiceover();
+  }
+
+  /** Play a recorded StoryKit library WAV in preview/export when the asset is locally available. */
+  public async triggerLibrarySfx(soundId: string, event?: SceneAudioEvent): Promise<void> {
+    const entry = SFX_LIBRARY.find((item) => item.id === soundId);
+    if (!entry) return;
+    if (!entry.file) { this.triggerSfx(entry.cue); return; }
+    try {
+      const ctx = this.ensureContext();
+      const response = await fetch(`/${entry.file.replace(/^\//, '')}`);
+      if (!response.ok) throw new Error(`SFX asset unavailable: ${entry.file}`);
+      const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+      gain.gain.value = event?.gain ?? entry.gain ?? 0.55;
+      source.loop = event?.loop === true;
+      source.connect(gain);
+      gain.connect(this.masterGain!);
+      const startAt = ctx.currentTime + Math.max(0, event?.atSec || 0);
+      source.start(startAt);
+      if (source.loop && event?.durationSec && event.durationSec > 0) source.stop(startAt + event!.durationSec!);
+    } catch {
+      // Keep preview usable when a licensed source asset has not been downloaded locally.
+      this.triggerSfx(entry.cue);
+    }
   }
 
   public triggerSfx(cue: SfxCue): void {

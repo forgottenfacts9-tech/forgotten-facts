@@ -29,7 +29,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 8,
       "sfxCue": "tick",
       "cameraZoom": "static"
@@ -51,7 +50,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 7,
       "sfxCue": "boom",
       "cameraZoom": "in"
@@ -73,7 +71,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 8,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -96,7 +93,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -118,7 +114,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -142,7 +137,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "tick",
       "cameraZoom": "in"
@@ -166,7 +160,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "boom",
       "cameraZoom": "in"
@@ -190,7 +183,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -214,7 +206,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -237,7 +228,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 8,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -261,7 +251,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "boom",
       "cameraZoom": "in"
@@ -286,7 +275,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -309,7 +297,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 9,
       "sfxCue": "none",
       "cameraZoom": "in"
@@ -334,7 +321,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 10,
       "sfxCue": "whoosh",
       "cameraZoom": "in"
@@ -358,7 +344,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 11,
       "sfxCue": "chime",
       "cameraZoom": "out"
@@ -380,7 +365,6 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "narration": "",
       "durationSec": 7,
       "sfxCue": "chime",
       "cameraZoom": "static"

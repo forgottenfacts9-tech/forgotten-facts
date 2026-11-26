@@ -31,8 +31,7 @@ export function WorkflowGuide() {
               সিনের ভিজ্যুয়াল, অ্যাকসেন্ট কালার, টাইমিং ও সাউন্ড ইফেক্ট কাস্টমাইজ করুন।
             </li>
             <li>
-              চাইলে <strong className="text-neutral-200">Add Voiceover Audio</strong> দিয়ে আপনার
-              রেকর্ড করা বা ElevenLabs ভয়েস যোগ করুন।
+              StoryKit সম্পূর্ণ silent থাকবে; শুধু background music, ambience ও scene অনুযায়ী SFX যোগ হবে।
             </li>
             <li>
               উপরে ডানদিকের <strong className="text-neutral-200">Export Video</strong> বাটনে ক্লিক
@@ -71,20 +70,13 @@ export function WorkflowGuide() {
           <span>৩. টেমপ্লেট ও Mass-Produced Content ঝুঁকি এড়ানোর সেফটি চেকলিস্ট</span>
         </div>
         <ul className="space-y-2 text-sm text-neutral-400 leading-relaxed">
-          <li>
-            <strong className="text-neutral-200">একই ভিডিওতে ক্যারেক্টার, ছবি ও ভিজ্যুয়াল থিম রোটেশন:</strong>{' '}
-            ডান পাশের <span className="text-neutral-200">Character, Photo &amp; Style Rotation</span> থেকে প্রতিটি সিনেই{' '}
-            <span className="text-neutral-200">Anime Comic Hoodie (২৪টি পোজ), Ink Sketch, Trench Detective, Custom Photo</span> এবং{' '}
-            <span className="text-neutral-200">Warm Paper / Blueprint / Vintage Sepia</span> থিম ঘুরিয়ে ব্যবহার করুন—যাতে ভিডিও কখনোই একই টেমপ্লেট মনে না হয়।
-          </li>
-          <li>
-            <strong className="text-neutral-200">মাল্টি-ভয়েস ও নিজস্ব অভিজ্ঞতা (Personal Angle):</strong>{' '}
-            সিন অনুযায়ী আলাদা AI Voice পারসোনা দিন অথবা <span className="text-neutral-200 font-medium">Record Own Voice</span> ব্যবহার করুন। স্ক্রিপ্ট জেনারেট করার সময় নিজের বাস্তব অভিজ্ঞতা দিলে ভিডিও কখনোই জেনেরিক AI কপি মনে হবে না।
-          </li>
-          <li>
-            <strong className="text-neutral-200">YouTube Kit অডিট ও 8+ Min:</strong> এক্সপোর্টের আগে{' '}
-            <span className="text-neutral-200 font-medium">YouTube Kit</span> খুলে Human Co-Authorship ও Anti-Template স্কোর যাচাই করুন।
-          </li>
+          <li><strong className="text-neutral-200">স্থায়ী Channel Identity:</strong> একই মূল Character, Art Style, Animation Quality, Rendering ও Editing Identity রাখুন। শুধু ভিন্ন দেখানোর জন্য Character বা Art Style ঘোরাবেন না।</li>
+          <li><strong className="text-neutral-200">প্রতিটি ভিডিওর নিজস্ব গল্প:</strong> আলাদা premise, central insight, conflict, character choice, consequence ও ending তৈরি করুন। একই template-এ শুধু topic বদলে ভিডিও প্রকাশ করবেন না।</li>
+          <li><strong className="text-neutral-200">Creator Perspective ও Viewer Value:</strong> Gemini-র draft-এ নিজের বাস্তব পর্যবেক্ষণ/থিসিস যোগ করুন। নিজের অভিজ্ঞতা না থাকলে মিথ্যা anecdote নয়—নিজস্ব বিশ্লেষণ ও যাচাইযোগ্য তথ্য ব্যবহার করুন।</li>
+          <li><strong className="text-neutral-200">Silent Cinematic Audio:</strong> কোনো AI Voice, narration, dialogue বা TTS নয়। শুধু background music, ambience এবং scene/clip অনুযায়ী SFX থাকবে।</li>
+          <li><strong className="text-neutral-200">YouTube Kit Originality Audit:</strong> scene specificity, story arc, clip-action variety, editorial interpretation, viewer value, research notes, silent-audio fields, SFX mapping ও approved-film overlap পরীক্ষা করুন। এটি monetization guarantee নয়।</li>
+          <li><strong className="text-neutral-200">Approved-film archive:</strong> শুধু নিজে review/approve করা বা প্রকাশিত JSON <span className="font-mono text-neutral-200">films/archive/</span>-এ রাখুন। Gemini draft নিজে archive করে না, যাতে অসম্পাদিত draft ভবিষ্যৎ similarity check নষ্ট না করে।</li>
+          <li><strong className="text-neutral-200">Research & rights:</strong> factual claims-এর source খুলে যাচাই করুন এবং music/SFX/artwork-এর licence record রাখুন। AI disclosure ও advertiser-friendliness প্রকাশের আগে মানুষকে যাচাই করতে হবে।</li>
         </ul>
       </div>
 
@@ -138,8 +130,8 @@ npx remotion render src/index.ts DayOneFilm out/final-film.mp4`}
             থেকে <span className="font-mono text-neutral-200">personal_angle</span>,{' '}
             <span className="font-mono text-neutral-200">story_format</span>,{' '}
             <span className="font-mono text-neutral-200">visual_theme</span> ও{' '}
-            <span className="font-mono text-neutral-200">voice_persona</span> বেছে ড্রাফট JSON তৈরি করুন, তারপর Studio-র{' '}
-            <strong>Code Export → Import JSON</strong>-এ নিয়ে নিজের মতো এডিট ও ভয়েস যোগ করুন।
+            <span className="font-mono text-neutral-200">visual_theme</span> বেছে silent visual draft JSON তৈরি করুন, তারপর Studio-র{' '}
+            <strong>Code Export → Import JSON</strong>-এ নিয়ে Scene, Clip, Camera ও Sound Design এডিট করুন।
           </li>
           <li>
             <strong className="text-neutral-200">২. ফাইনাল 1080p/4K MP4 রেন্ডার:</strong>{' '}
@@ -153,53 +145,14 @@ npx remotion render src/index.ts DayOneFilm out/final-film.mp4`}
       <div className="p-6 rounded-xl bg-[#0D0F13] border border-neutral-800/80 space-y-3">
         <div className="flex items-center gap-2.5 text-white font-display font-semibold">
           <Volume2 className="w-4 h-4 text-emerald-400" />
-          <span>৭. F5-TTS দিয়ে নিজের ভয়েস ক্লোন করার গাইড</span>
+          <span>৭. Silent Cinematic Sound Design</span>
         </div>
-        <ol className="space-y-2 text-sm text-neutral-400 list-decimal list-inside leading-relaxed">
-          <li>
-            স্টুডিওর নিচের ট্রান্সপোর্ট বার থেকে{' '}
-            <strong className="text-neutral-200">Clone Voice (F5-TTS)</strong> বাটনে ক্লিক করুন।
-          </li>
-          <li>
-            ব্যাকগ্রাউন্ড মিউজিক ছাড়া পরিষ্কার ৫–১৫ সেকেন্ডের একটি{' '}
-            <strong className="text-neutral-200">Reference Voice Sample</strong> রেকর্ড করুন বা আপলোড করুন, তারপর{' '}
-            <strong className="text-neutral-200">Auto-Transcribe</strong> চাপুন।
-          </li>
-          <li>
-            সবচেয়ে নির্ভরযোগ্য ও ফ্রি GPU-তে ক্লোন করতে নিচের <strong>৮ নং ধাপে</strong> দেখানো GitHub Workflow থেকে সরাসরি Kaggle Kernel রান করুন এবং পাওয়া <span className="font-mono text-neutral-200">cloned_voice_pack.json</span> ফাইলটি <strong className="text-neutral-200">Import Kaggle Pack (.json)</strong> দিয়ে লোড করুন।
-          </li>
-        </ol>
+        <p className="text-sm text-neutral-400 leading-relaxed">
+          StoryKit-এ কোনো spoken dialogue, narration, voiceover বা TTS ব্যবহার হয় না। শুধু background music, non-verbal ambience এবং প্রতিটি Scene/Clip অনুযায়ী SFX ব্যবহার হবে। CI-তে speech-free Mixkit WAV fetch করার চেষ্টা হয়; local preview-তে recorded WAV রাখতে হলে <span className="font-mono text-neutral-200">public/audio/sfx/</span>-এ রাখুন এবং <span className="font-mono text-neutral-200">public/audio/sfx/library.json</span>-এ licence/source metadata-সহ sound ID যুক্ত করুন।
+        </p>
       </div>
 
-      <div className="p-6 rounded-xl bg-[#0D0F13] border border-neutral-800/80 space-y-3">
-        <div className="flex items-center gap-2.5 text-white font-display font-semibold">
-          <Terminal className="w-4 h-4 text-emerald-400" />
-          <span>৮. GitHub Workflow থেকেই Kaggle GPU Kernel ট্রিগার করার গাইড</span>
-        </div>
-        <ol className="space-y-2 text-sm text-neutral-400 list-decimal list-inside leading-relaxed">
-          <li>
-            Kaggle-এর <strong className="text-neutral-200">Settings → API → Create New Token</strong>{' '}
-            থেকে পাওয়া <span className="font-mono text-neutral-200">kaggle.json</span>-এর ক্রেডেনশিয়াল আপনার GitHub Repo-এর{' '}
-            <strong className="text-neutral-200">Settings → Secrets and variables → Actions</strong>-এ যোগ করুন:
-            <span className="font-mono text-neutral-200"> KAGGLE_USERNAME</span> ও{' '}
-            <span className="font-mono text-neutral-200">KAGGLE_KEY</span> (অথবা পুরো JSON{' '}
-            <span className="font-mono text-neutral-200">KAGGLE_API_TOKEN</span> হিসেবে)।
-          </li>
-          <li>
-            GitHub-এর <strong className="text-neutral-200">Actions</strong> ট্যাব থেকে{' '}
-            <span className="font-mono text-neutral-200">DayOne Studio - Trigger Kaggle F5-TTS Kernel</span>{' '}
-            সিলেক্ট করে <span className="font-mono text-neutral-200">film_file</span> ও আপনার ভয়েস ক্লিপ{' '}
-            (<span className="font-mono text-neutral-200">reference_audio_url</span>, Kaggle Dataset অথবা রেপোর{' '}
-            <span className="font-mono text-neutral-200">voice-samples/reference.wav</span>) দিয়ে রান করুন।
-          </li>
-          <li>
-            Kaggle GPU-তে সব সিনের ভয়েস ক্লোন হয়ে অটোমেটিক GitHub Artifact হিসেবে{' '}
-            <span className="font-mono text-neutral-200">cloned_voice_pack.json</span> ও প্রতিটি{' '}
-            <span className="font-mono text-neutral-200">scene_XX.wav</span> ডাউনলোড হয়ে যাবে—যা Studio-র{' '}
-            <strong className="text-neutral-200">Clone Voice (F5-TTS) → Import Kaggle Pack (.json)</strong> দিয়ে ১ ক্লিকেই লোড করতে পারবেন।
-          </li>
-        </ol>
-      </div>
+
     </div>
   );
 }

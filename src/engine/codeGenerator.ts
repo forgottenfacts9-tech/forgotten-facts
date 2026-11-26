@@ -3,7 +3,7 @@ import type { ExportResolution, FilmProject } from '../types/film';
 export interface RemotionCodeOptions {
   /**
    * CI mode: loads Google Fonts through @remotion/google-fonts and plays the
-   * pre-mixed soundtrack (voiceover + music + SFX) found at public/<audioFile>.
+   * pre-mixed soundtrack (background music + ambience + SFX) found at public/<audioFile>.
    */
   ci?: boolean;
   audioFile?: string;
@@ -26,23 +26,42 @@ export function generateRemotionCode(
   const fps = project.fps;
   const shortFilm = project.style === 'short_film';
 
-  const scenesJson = JSON.stringify(
-    project.scenes.map((s) => ({
-      kit: { ...s.kit, character: s.kit?.character || project.character || 'hero' },
-      layout: s.layout || 'center_stage',
-      transition: s.transition || 'dip_black',
-      accentOverride: s.accentOverride || '',
-      headline: s.headline,
-      highlightWord: s.highlightWord,
-      subtext: s.subtext,
-      durationInFrames: Math.round(s.durationSec * fps),
-      cameraZoom: s.cameraZoom,
-      sfxCue: s.sfxCue,
-      visualThemeOverride: s.visualThemeOverride || 'auto',
-    })),
-    null,
-    2
-  );
+  // Expand each script scene into as many visual clips/shots as its JSON requests.
+  // Clip durations are proportionally fitted to the parent scene duration so the visual shot timeline and sound effects stay in sync.
+  const renderShots = project.scenes.flatMap((s) => {
+    const requested = Array.isArray(s.clips) ? s.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
+    const clips = requested.length ? requested : [{ durationSec: s.durationSec, kit: s.kit, cameraZoom: s.cameraZoom, transition: s.transition }];
+    const rawTotal = clips.reduce((sum, c) => sum + Math.max(0.1, Number(c.durationSec) || 0.1), 0);
+    let framesLeft = Math.max(clips.length, Math.round(s.durationSec * fps));
+    return clips.map((clip, clipIndex) => {
+      const frames = clipIndex === clips.length - 1
+        ? framesLeft
+        : Math.max(1, Math.floor(Math.max(0.1, Number(clip.durationSec) || 0.1) / rawTotal * Math.max(clips.length, Math.round(s.durationSec * fps))));
+      framesLeft -= frames;
+      return {
+        kit: { ...(clip.kit || s.kit), character: (clip.kit || s.kit)?.character || project.character || 'hero' },
+        layout: clip.layout || s.layout || 'center_stage',
+        transition: clip.transition || (clipIndex === 0 ? s.transition : 'hard_cut') || 'hard_cut',
+        accentOverride: clip.accentOverride || s.accentOverride || '',
+        headline: clipIndex === 0 ? s.headline : '',
+        highlightWord: clipIndex === 0 ? s.highlightWord : '',
+        subtext: clipIndex === 0 ? s.subtext : '',
+        durationInFrames: Math.max(1, frames),
+        cameraZoom: clip.cameraZoom || s.cameraZoom,
+        cameraAngle: clip.cameraAngle || s.cameraAngle || 'eye_level',
+        cameraMove: clip.cameraMove || s.cameraMove || 'locked_off',
+        shotType: clip.shotType || 'medium_shot',
+        visualDescription: clip.visualDescription || s.visualDescription || '',
+        action: clip.action || '',
+        lighting: clip.lighting || s.lighting || '',
+        composition: clip.composition || '',
+        focus: clip.focus || '',
+        sfxCue: clipIndex === 0 ? s.sfxCue : 'none',
+        visualThemeOverride: clip.visualThemeOverride || s.visualThemeOverride || 'auto',
+      };
+    });
+  });
+  const scenesJson = JSON.stringify(renderShots, null, 2);
 
   return `import React from 'react';
 import {
@@ -82,6 +101,14 @@ interface SceneData {
   subtext: string;
   durationInFrames: number;
   cameraZoom: 'in' | 'out' | 'static';
+  cameraAngle?: string;
+  cameraMove?: string;
+  shotType?: string;
+  visualDescription?: string;
+  action?: string;
+  lighting?: string;
+  composition?: string;
+  focus?: string;
   sfxCue: string;
   visualThemeOverride?: string;
 }
@@ -125,7 +152,8 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
     [1, 0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
-  const opacity = fadeIn * fadeOut;
+  // Hard-cut shots stay fully visible: do not fade each cut to black. Other transitions keep their fades.
+  const opacity = scene.transition === 'hard_cut' ? 1 : fadeIn * fadeOut;
 
   const camScale =
     scene.cameraZoom === 'in'
@@ -133,6 +161,17 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
       : scene.cameraZoom === 'out'
       ? interpolate(progress, [0, 1], [1.07, 1])
       : 1;
+  const move = (scene.cameraMove || '').toLowerCase();
+  const moveProgress = clamp01(progress);
+  const panX = /pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move) ? interpolate(moveProgress, [0, 1], [width * 0.035, -width * 0.035])
+    : /pan[_ -]?right|track[_ -]?right|truck[_ -]?right/.test(move) ? interpolate(moveProgress, [0, 1], [-width * 0.035, width * 0.035]) : 0;
+  const panY = /tilt[_ -]?up|crane[_ -]?up/.test(move) ? interpolate(moveProgress, [0, 1], [height * 0.025, -height * 0.025])
+    : /tilt[_ -]?down|crane[_ -]?down/.test(move) ? interpolate(moveProgress, [0, 1], [-height * 0.025, height * 0.025]) : 0;
+  const moveZoom = /push[_ -]?in|dolly[_ -]?in/.test(move) ? interpolate(moveProgress, [0, 1], [1, 1.09])
+    : /pull[_ -]?out|dolly[_ -]?out/.test(move) ? interpolate(moveProgress, [0, 1], [1.09, 1]) : 1;
+  const angle = (scene.cameraAngle || '').toLowerCase();
+  const angleZoom = /low[_ -]?angle/.test(angle) ? 1.025 : /high[_ -]?angle|overhead/.test(angle) ? 0.985 : 1;
+  const dutchRotate = /dutch/.test(angle) ? 1.6 : 0;
 
   // Per-scene camera framing layout transform
   const layout = scene.layout || 'center_stage';
@@ -192,8 +231,9 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
   const vertFilm = SHORT_FILM && isVert;
   const tSec = frame / fps;
   const durSec = scene.durationInFrames / fps;
-  // No horizontal crop: kit sets keep key props (mirror, bed, bag) at different x, so cropping would cut story objects.
-  const zoomX = 1;
+  // Portrait framing: scale the story stage to the full 9:16 height. This is a
+  // deliberate center crop of the 16:9 artwork so the character fills the phone screen.
+  const zoomX = isVert ? (height * 16) / 9 / width : 1;
   const stageW = width * zoomX;
   const stageShiftX = 0;
   const kitScene = vertFilm ? { ...scene.kit, villain: undefined, caption: undefined, day: undefined } : scene.kit;
@@ -231,8 +271,12 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
           }}
         />
       )}
-      {/* Vertical short film: fill the empty top/bottom with a blurred, darkened copy of the stage */}
-      {SHORT_FILM && isVert && (
+      {scene.lighting && /warm|golden|sunset|amber/i.test(scene.lighting) ? <AbsoluteFill style={{ background: 'linear-gradient(135deg, rgba(255,174,74,0.13), transparent 58%)', mixBlendMode: 'screen', pointerEvents: 'none' }} /> : null}
+      {scene.lighting && /cold|blue|moonlight|night/i.test(scene.lighting) ? <AbsoluteFill style={{ background: 'rgba(35,80,150,0.10)', mixBlendMode: 'multiply', pointerEvents: 'none' }} /> : null}
+      {scene.lighting && /backlight|silhouette|rim light/i.test(scene.lighting) ? <AbsoluteFill style={{ boxShadow: 'inset 0 0 100px rgba(255,220,150,0.18)', pointerEvents: 'none' }} /> : null}
+      {scene.focus && /shallow|subject|foreground|center focus/i.test(scene.focus) ? <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,0.22) 100%)', pointerEvents: 'none' }} /> : null}
+      {/* Portrait 9:16: extend every scene to the full frame with a blurred, darkened cover layer. The sharp 16:9 story stage remains centered so important props are not cropped. */}
+      {isVert && (
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', opacity, pointerEvents: 'none' }}>
           <div
             style={{
@@ -255,15 +299,15 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
           inset: 0,
           display: 'flex',
           justifyContent: 'center',
-          alignItems: isVert ? 'flex-start' : 'center',
-          paddingTop: isVert ? (height - (stageW * 9) / 16) * (vertFilm ? 0.5 : 0.42) : 0,
+          alignItems: 'center',
+          paddingTop: 0,
           opacity,
-          transform: \`translate(\${layoutShiftX + shakeX}px, \${layoutShiftY + shakeY}px) scale(\${camScale * layoutZoom})\`,
+          transform: \`translate(\${layoutShiftX + shakeX + panX}px, \${layoutShiftY + shakeY + panY}px) rotate(\${dutchRotate}deg) scale(\${camScale * moveZoom * layoutZoom * angleZoom})\`,
           pointerEvents: 'none',
         }}
       >
         <div
-          style={{ aspectRatio: '16 / 9', flexShrink: 0, width: isVert ? stageW : undefined, height: isVert ? undefined : '100%', transform: stageShiftX ? 'translateX(' + stageShiftX + 'px)' : undefined }}
+          style={{ aspectRatio: '16 / 9', flexShrink: 0, width: isVert ? stageW : undefined, height: isVert ? height : '100%', transform: stageShiftX ? 'translateX(' + stageShiftX + 'px)' : undefined }}
           dangerouslySetInnerHTML={{ __html: renderKit(kitScene, frame / fps, scene.durationInFrames / fps) }}
         />
       </div>

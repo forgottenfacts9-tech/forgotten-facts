@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "description": "Speech-free Mixkit SFX are fetched into the private render workspace at build time. No crowd-talking or voice recordings are included.",
+  "supportedFormat": "PCM WAV",
+  "assetDirectory": "public/audio/sfx",
+  "bundledRecordedAssets": 0,
+  "runtimeDownloadedAssets": [
+    "footsteps",
+    "rain",
+    "night_crickets",
+    "forest_birds",
+    "tech_ambience"
+  ],
+  "license": "Mixkit Sound Effects Free License",
+  "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+  "fallbackCues": [
+    "boom",
+    "whoosh",
+    "tick",
+    "chime"
+  ],
+  "assetLicenseMap": {
+    "footsteps": {
+      "file": "audio/sfx/footsteps.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/footsteps/"
+    },
+    "rain": {
+      "file": "audio/sfx/rain.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/rain/"
+    },
+    "night_crickets": {
+      "file": "audio/sfx/night_crickets.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/animals/"
+    },
+    "forest_birds": {
+      "file": "audio/sfx/forest_birds.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/animals/"
+    },
+    "tech_ambience": {
+      "file": "audio/sfx/tech_ambience.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/technology/"
+    },
+    "footstep": {
+      "file": "audio/sfx/footsteps.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/footsteps/",
+      "legacyAliasFor": "footsteps"
+    },
+    "machine": {
+      "file": "audio/sfx/tech_ambience.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/technology/",
+      "legacyAliasFor": "tech_ambience"
+    },
+    "animal_roar": {
+      "file": "audio/sfx/forest_birds.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/animals/",
+      "legacyAliasFor": "forest_birds"
+    },
+    "night_insects": {
+      "file": "audio/sfx/night_crickets.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/animals/",
+      "legacyAliasFor": "night_crickets"
+    },
+    "rain_ambience": {
+      "file": "audio/sfx/rain.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "sourceUrl": "https://mixkit.co/free-sound-effects/rain/",
+      "legacyAliasFor": "rain"
+    }
+  }
+}

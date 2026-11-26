@@ -52,6 +52,60 @@ export type KitFx = (typeof KIT_FX)[number];
 export type KitProp = (typeof KIT_PROPS)[number];
 export type KitCharacter = (typeof KIT_CHARACTERS)[number];
 
+/** Reusable visual/story compositions. Applying a template sets a coherent starting look;
+ * users and AI can still override any individual field afterwards. */
+export interface KitTemplate {
+  id: string;
+  label: string;
+  description: string;
+  set: KitSet;
+  pose: KitPose;
+  face: KitFace;
+  fx: KitFx[];
+  prop?: KitProp;
+  pos?: 'left' | 'center' | 'right';
+  cameraZoom?: 'in' | 'out' | 'static';
+}
+
+export const KIT_TEMPLATES: readonly KitTemplate[] = [
+  { id: 'cinematic_opening', label: 'Cinematic Opening', description: 'Establish the world and introduce the subject.', set: 'skyline', pose: 'stand', face: 'determined', fx: ['golden_hour', 'letterbox'], pos: 'center', cameraZoom: 'out' },
+  { id: 'wide_establishing', label: 'Wide Establishing Shot', description: 'A broad location shot before the action.', set: 'mountain', pose: 'look_up', face: 'calm', fx: ['godrays', 'dust'], pos: 'center', cameraZoom: 'out' },
+  { id: 'dramatic_closeup', label: 'Dramatic Close-up', description: 'Emotional reaction with a focused camera.', set: 'void_spot', pose: 'think', face: 'focused', fx: ['vignette', 'spotlight'], pos: 'center', cameraZoom: 'in' },
+  { id: 'documentary_interview', label: 'Documentary Interview', description: 'Calm presenter framing for explanation.', set: 'office', pose: 'point', face: 'calm', fx: ['grain'], prop: 'none', pos: 'left', cameraZoom: 'static' },
+  { id: 'historical_reenactment', label: 'Historical Reenactment', description: 'Old-world atmosphere and period mood.', set: 'castle', pose: 'stand', face: 'determined', fx: ['sepia', 'dust'], prop: 'lantern', cameraZoom: 'static' },
+  { id: 'mystery_reveal', label: 'Mystery Reveal', description: 'A hidden clue emerges from darkness.', set: 'corridor', pose: 'peek', face: 'surprised', fx: ['night', 'fog', 'spotlight'], prop: 'key', cameraZoom: 'in' },
+  { id: 'investigation', label: 'Investigation', description: 'Searching for evidence or connecting clues.', set: 'library', pose: 'reading', face: 'focused', fx: ['vignette'], prop: 'book', cameraZoom: 'in' },
+  { id: 'success_moment', label: 'Success Moment', description: 'A breakthrough or achievement.', set: 'podium', pose: 'victory', face: 'excited', fx: ['confetti', 'golden_hour', 'sparkles'], prop: 'trophy', cameraZoom: 'in' },
+  { id: 'failure_low_point', label: 'Failure / Low Point', description: 'A quiet setback or disappointment.', set: 'bedroom', pose: 'slump', face: 'sad', fx: ['rain', 'blue_tint', 'vignette'], cameraZoom: 'static' },
+  { id: 'training_montage', label: 'Training Montage', description: 'Effort, repetition and physical progress.', set: 'gym', pose: 'lift', face: 'determined', fx: ['speedlines', 'dust'], prop: 'dumbbell', cameraZoom: 'in' },
+  { id: 'running_action', label: 'Running Action', description: 'Fast movement through a location.', set: 'street', pose: 'sprint', face: 'determined', fx: ['speed', 'speedlines', 'shake'], cameraZoom: 'out' },
+  { id: 'fight_scene', label: 'Fight Scene', description: 'Combat-ready pose and impact energy.', set: 'boxing_ring', pose: 'punch', face: 'angry', fx: ['shake', 'flash', 'speedlines'], cameraZoom: 'in' },
+  { id: 'suspense_night', label: 'Suspense at Night', description: 'Dark scene with uneasy atmosphere.', set: 'alley', pose: 'sneak', face: 'scared', fx: ['night', 'fog', 'vignette'], cameraZoom: 'in' },
+  { id: 'storm_scene', label: 'Storm Scene', description: 'Rain, wind and lightning drama.', set: 'rooftop', pose: 'cower', face: 'worried', fx: ['rain', 'lightning', 'wind_lines'], cameraZoom: 'static' },
+  { id: 'nature_exploration', label: 'Nature Exploration', description: 'Discovering a forest or wild landscape.', set: 'forest', pose: 'look_up', face: 'surprised', fx: ['fireflies', 'godrays', 'leaves'], cameraZoom: 'out' },
+  { id: 'animal_encounter', label: 'Animal Encounter', description: 'A character notices an animal.', set: 'farm', pose: 'crouch', face: 'surprised', fx: ['dust'], cameraZoom: 'in' },
+  { id: 'ocean_discovery', label: 'Ocean Discovery', description: 'Underwater discovery or exploration.', set: 'underwater', pose: 'swim', face: 'excited', fx: ['sparkles', 'blue_tint'], cameraZoom: 'out' },
+  { id: 'space_science', label: 'Space / Science', description: 'Scientific or cosmic explanation.', set: 'space', pose: 'point_up', face: 'focused', fx: ['stars', 'aurora', 'glitch'], cameraZoom: 'out' },
+  { id: 'technology_lab', label: 'Technology Lab', description: 'A technical demonstration or discovery.', set: 'lab', pose: 'typing', face: 'focused', fx: ['blue_tint', 'scanlines'], prop: 'laptop', cameraZoom: 'in' },
+  { id: 'city_life', label: 'City Life', description: 'Everyday urban environment.', set: 'street', pose: 'walk', face: 'calm', fx: ['grain'], cameraZoom: 'static' },
+  { id: 'travel_journey', label: 'Travel Journey', description: 'A character setting out on a journey.', set: 'train', pose: 'wave', face: 'excited', fx: ['golden_hour'], prop: 'flag', cameraZoom: 'out' },
+  { id: 'conversation', label: 'Conversation', description: 'Two characters facing each other.', set: 'cafe', pose: 'sit', face: 'calm', fx: [], prop: 'coffee', pos: 'left', cameraZoom: 'static' },
+  { id: 'argument', label: 'Argument', description: 'A tense disagreement between characters.', set: 'courtroom', pose: 'shout', face: 'angry', fx: ['shake', 'red_tint'], pos: 'right', cameraZoom: 'in' },
+  { id: 'reflection', label: 'Quiet Reflection', description: 'A thoughtful pause or internal monologue.', set: 'rooftop', pose: 'sit_think', face: 'worried', fx: ['night', 'stars'], cameraZoom: 'in' },
+  { id: 'emotional_cry', label: 'Emotional Moment', description: 'A vulnerable emotional reaction.', set: 'bedroom', pose: 'cry', face: 'cry', fx: ['rain', 'blue_tint', 'vignette'], cameraZoom: 'in' },
+  { id: 'celebration', label: 'Celebration', description: 'A joyful group celebration.', set: 'festival', pose: 'dance', face: 'excited', fx: ['confetti', 'sparkles'], cameraZoom: 'out' },
+  { id: 'flashback', label: 'Flashback', description: 'A memory or past event.', set: 'clock_room', pose: 'look_up', face: 'sleepy', fx: ['sepia', 'grain', 'blur_in'], cameraZoom: 'static' },
+  { id: 'dream_sequence', label: 'Dream Sequence', description: 'Surreal or dreamlike visual beat.', set: 'void_spot', pose: 'levitate', face: 'surprised', fx: ['stars', 'purple_tint', 'sparkles'], cameraZoom: 'in' },
+  { id: 'danger_escape', label: 'Danger / Escape', description: 'Urgent escape from a threat.', set: 'cave', pose: 'run', face: 'scared', fx: ['shake', 'speed', 'dust'], cameraZoom: 'out' },
+  { id: 'heroic_reveal', label: 'Heroic Reveal', description: 'A confident character reveal.', set: 'stage', pose: 'arms_wide', face: 'determined', fx: ['spotlight', 'lens_flare', 'embers'], cameraZoom: 'in' },
+  { id: 'final_lesson', label: 'Final Lesson', description: 'A clear concluding message or takeaway.', set: 'hill', pose: 'point', face: 'smile', fx: ['golden_hour', 'godrays'], cameraZoom: 'in' },
+  { id: 'ending_silhouette', label: 'Ending Silhouette', description: 'A calm cinematic closing shot.', set: 'beach', pose: 'stand', face: 'calm', fx: ['golden_hour', 'letterbox', 'vignette'], cameraZoom: 'out' },
+] as const;
+
+export function getKitTemplate(id: string): KitTemplate | undefined {
+  return KIT_TEMPLATES.find((template) => template.id === id);
+}
+
 /** An additional character standing in the same scene (see KitSceneInput.cast). */
 export interface KitCastMember {
   character: KitCharacter;
@@ -77,7 +131,7 @@ export interface KitSceneInput {
   flip?: boolean; // face left
   scale?: number; // character size, 1 = normal
   day?: string; // "DAY 47"
-  villain?: string; // inner voice line
+  villain?: string; // optional silent on-screen thought caption
   caption?: string; // short; "|" bolds the second part
   captionPos?: 'top' | 'bottom';
 }

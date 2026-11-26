@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import {
   Play,
   Pause,
@@ -6,15 +6,7 @@ import {
   Volume2,
   VolumeX,
   Wand2,
-  Upload,
-  X,
-  Mic,
-  Square,
   Youtube,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  AudioWaveform,
 } from 'lucide-react';
 import type { AspectRatio, CinemaFps, FilmProject } from '../types/film';
 import { getSceneAtTime, getTotalDuration } from '../engine/canvasRenderer';
@@ -26,11 +18,6 @@ interface CanvasStageProps {
   currentTime: number;
   isPlaying: boolean;
   isMuted: boolean;
-  voiceoverName: string | null;
-  isGeneratingVoice: boolean;
-  voiceProgress: string | null;
-  isRecordingVoice: boolean;
-  recordingSec: number;
   onTogglePlay: () => void;
   onRestart: () => void;
   onSeek: (timeSec: number) => void;
@@ -40,11 +27,6 @@ interface CanvasStageProps {
   onChangeFps: (fps: CinemaFps) => void;
   onOpenAiDirector: () => void;
   onOpenYouTubeKit: () => void;
-  onToggleRecordVoice: () => void;
-  onGenerateAiVoiceover: () => void;
-  onOpenVoiceClone: () => void;
-  onUploadVoiceover: (file: File) => void;
-  onClearVoiceover: () => void;
 }
 
 function formatTime(sec: number): string {
@@ -61,11 +43,6 @@ export function CanvasStage({
   currentTime,
   isPlaying,
   isMuted,
-  voiceoverName,
-  isGeneratingVoice,
-  voiceProgress,
-  isRecordingVoice,
-  recordingSec,
   onTogglePlay,
   onRestart,
   onSeek,
@@ -75,16 +52,9 @@ export function CanvasStage({
   onChangeFps,
   onOpenAiDirector,
   onOpenYouTubeKit,
-  onToggleRecordVoice,
-  onGenerateAiVoiceover,
-  onOpenVoiceClone,
-  onUploadVoiceover,
-  onClearVoiceover,
 }: CanvasStageProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const totalDuration = getTotalDuration(project);
   const { index: activeSceneIndex } = getSceneAtTime(project, currentTime);
-  const prompterScene = project.scenes[Math.min(selectedSceneIndex, Math.max(0, project.scenes.length - 1))];
 
   const canvasW = project.aspectRatio === '9:16' ? 720 : 1280;
   const canvasH = project.aspectRatio === '9:16' ? 1280 : 720;
@@ -235,130 +205,10 @@ export function CanvasStage({
             </button>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
-              type="button"
-              onClick={onToggleRecordVoice}
-              disabled={isGeneratingVoice}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                isRecordingVoice
-                  ? 'text-white bg-red-600/90 hover:bg-red-600 border-red-500'
-                  : 'text-white bg-neutral-800 hover:bg-neutral-700 disabled:opacity-60 border-neutral-700'
-              }`}
-            >
-              {isRecordingVoice ? (
-                <>
-                  <Square className="w-3 h-3 fill-current" />
-                  <span className="tabular-nums">Stop Rec ({formatTime(recordingSec)})</span>
-                </>
-              ) : (
-                <>
-                  <Mic className="w-3.5 h-3.5 text-red-400" />
-                  <span>Record Own Voice</span>
-                </>
-              )}
-            </button>
 
-            <button
-              type="button"
-              onClick={onGenerateAiVoiceover}
-              disabled={isGeneratingVoice || isRecordingVoice}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-neutral-800 hover:bg-neutral-700 disabled:opacity-60 border border-neutral-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              {isGeneratingVoice ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F97316]" />
-                  <span className="tabular-nums">{voiceProgress || 'Synthesizing Voice...'}</span>
-                </>
-              ) : (
-                <>
-                  <Mic className="w-3.5 h-3.5 text-[#F97316]" />
-                  <span>AI Voice</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenVoiceClone}
-              disabled={isGeneratingVoice || isRecordingVoice}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-neutral-800 hover:bg-neutral-700 disabled:opacity-60 border border-neutral-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <AudioWaveform className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Clone Voice (F5-TTS)</span>
-            </button>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="audio/*"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) onUploadVoiceover(file);
-                e.target.value = '';
-              }}
-            />
-
-            {voiceoverName ? (
-              <div className="flex items-center gap-2 px-3 py-1.5 text-xs text-neutral-300 bg-[#0A0B0D] border border-neutral-800 rounded-lg">
-                <span className="truncate max-w-[140px]">{voiceoverName}</span>
-                <button
-                  type="button"
-                  onClick={onClearVoiceover}
-                  aria-label="Remove voiceover audio"
-                  className="text-neutral-500 hover:text-white"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-neutral-300 hover:text-white bg-transparent hover:bg-neutral-800 border border-neutral-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>Upload Audio</span>
-              </button>
-            )}
-          </div>
         </div>
 
-        {isRecordingVoice && prompterScene && (
-          <div className="flex items-center justify-between gap-3 p-3 bg-[#0A0B0D] border border-red-500/40 rounded-lg">
-            <div className="min-w-0 space-y-0.5">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-red-400 tabular-nums">
-                Teleprompter · Scene {selectedSceneIndex + 1}/{project.scenes.length}
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed">
-                {prompterScene.narration || prompterScene.headline}
-              </p>
-            </div>
-            <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => onSelectScene(Math.max(0, selectedSceneIndex - 1))}
-                disabled={selectedSceneIndex === 0}
-                aria-label="Previous scene script"
-                className="p-1.5 text-neutral-400 hover:text-white disabled:opacity-30 bg-neutral-900 border border-neutral-800 rounded"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onSelectScene(Math.min(project.scenes.length - 1, selectedSceneIndex + 1))
-                }
-                disabled={selectedSceneIndex >= project.scenes.length - 1}
-                aria-label="Next scene script"
-                className="p-1.5 text-neutral-400 hover:text-white disabled:opacity-30 bg-neutral-900 border border-neutral-800 rounded"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
+
       </div>
     </div>
   );
