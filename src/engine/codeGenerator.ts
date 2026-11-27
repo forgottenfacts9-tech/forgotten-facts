@@ -157,11 +157,11 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
 
   const camScale =
     scene.cameraZoom === 'in'
-      ? interpolate(progress, [0, 1], [1, 1.07])
+      ? interpolate(progress, [0, 1], [1, SHORT_FILM ? 1.035 : 1.07])
       : scene.cameraZoom === 'out'
-      ? interpolate(progress, [0, 1], [1.07, 1])
+      ? interpolate(progress, [0, 1], [SHORT_FILM ? 1.035 : 1.07, 1])
       : 1;
-  const move = (scene.cameraMove || '').toLowerCase();
+  const move = SHORT_FILM ? '' : (scene.cameraMove || '').toLowerCase();
   const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
   const moveProgress = clamp01(progress);
   const panX = /pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move) ? interpolate(moveProgress, [0, 1], [width * 0.035, -width * 0.035])
@@ -171,24 +171,26 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
   const moveZoom = /push[_ -]?in|dolly[_ -]?in/.test(move) ? interpolate(moveProgress, [0, 1], [1, 1.09])
     : /pull[_ -]?out|dolly[_ -]?out/.test(move) ? interpolate(moveProgress, [0, 1], [1.09, 1]) : 1;
   const angle = (scene.cameraAngle || '').toLowerCase();
-  const angleZoom = /low[_ -]?angle/.test(angle) ? 1.025 : /high[_ -]?angle|overhead/.test(angle) ? 0.985 : 1;
-  const dutchRotate = /dutch/.test(angle) ? 1.6 : 0;
+  const angleZoomRaw = /low[_ -]?angle/.test(angle) ? 1.025 : /high[_ -]?angle|overhead/.test(angle) ? 0.985 : 1;
+  const angleZoom = SHORT_FILM ? 1 : angleZoomRaw;
+  const dutchRotate = !SHORT_FILM && /dutch/.test(angle) ? 1.6 : 0;
 
   // Per-scene camera framing layout transform
   const layout = scene.layout || 'center_stage';
-  const layoutShiftX =
+  // Short films: keep the whole set + caption in frame (no thirds shift, no closeup crop, no wide inset box).
+  const layoutShiftX = SHORT_FILM ? 0 :
     layout === 'rule_of_thirds_left'
       ? -width * (isVert ? 0.08 : 0.16)
       : layout === 'rule_of_thirds_right'
       ? width * (isVert ? 0.08 : 0.16)
       : 0;
-  const layoutShiftY =
+  const layoutShiftY = SHORT_FILM ? 0 :
     layout === 'cinematic_closeup'
       ? height * 0.04
       : layout === 'wide_establishing'
       ? -height * 0.02
       : 0;
-  const layoutZoom =
+  const layoutZoom = SHORT_FILM ? 1 :
     layout === 'cinematic_closeup' ? 1.28 : layout === 'wide_establishing' ? 0.82 : 1;
 
   const slideY = spring({ frame, fps, config: { damping: 20 } });
