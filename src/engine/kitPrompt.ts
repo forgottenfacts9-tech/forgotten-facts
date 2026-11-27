@@ -21,7 +21,7 @@ const q = (list: readonly string[]) => '[' + list.map((x) => `"${x}"`).join(', '
 
 /** Prompt text describing the per-scene kit fields the model must fill in. */
 export const KIT_PROMPT_FIELDS = `- kitTemplate: optional visual composition preset, one of ${q(KIT_TEMPLATES.map((t) => t.id))}; use it when a scene matches a preset.
-- kitSet: the place the scene happens, one of ${q(KIT_SETS)}. Keep it consistent when the story remains in the same location; change it only when the story moves.
+- kitSet: the place the scene happens, one of ${q(KIT_SETS)}. Pick a NEW place for every scene (never the same as the previous scene); the place must express the story beat.
 - kitPose: what the main character is doing, one of ${q(KIT_POSES)}. Match it to the silent visual story beat and visible action.
 - kitFace: the character's face, one of ${q(KIT_FACES)}.
 - kitFx: 0-3 mood effects for this scene, each one of ${q(KIT_FX)} (e.g. rain+night for sadness, golden_hour+sparkles for a breakthrough). Use [] for none.

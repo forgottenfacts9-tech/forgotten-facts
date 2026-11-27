@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
 import { KIT_PROMPT_FIELDS, kitFromAi, resolveKitCharacter } from '../src/engine/kitPrompt.ts';
+import { STORYBOARD_PROMPT_BLOCK, validateStoryboard } from '../src/engine/storyboardPolicy.ts';
 import { SFX_LIBRARY } from '../src/engine/sfxSelector.ts';
 import {
   STRICT_LIMITS,
@@ -147,7 +148,7 @@ ORIGINALITY & VIEWER-VALUE RULES (MANDATORY):
 4. Design a beginning, escalation, meaningful turning point, consequence, and earned ending. Do not reuse a stock sequence such as wake up -> fail -> train -> succeed unless it is genuinely essential to this specific topic.
 5. Each scene must advance the argument or character journey. No filler scenes, repeated emotional beats, interchangeable visual descriptions, or repeated outcomes.
 6. Use specific objects, environments, cause-and-effect actions, and visual metaphors unique to this topic. Keep the same recurring character and stable art/animation identity; do NOT rotate characters merely to create superficial variety.
-7. Vary composition and camera only when motivated by the story. Continuity is allowed; forced background/layout changes are not originality.
+7. Each scene moves to a new place and pose because time passes or the story turns (see VISUAL STORYBOARD RULES). Keep camera and composition calm; do not repeat the same location.
 8. Use a distinct ending that follows from this film's central insight, not a generic inspirational quote.
 9. Avoid generic AI clichés and fabricated facts. For historical/scientific claims, distinguish documented facts from interpretation and include sourceNotes for claims that need verification.
 10. Silent film only: meaning must be conveyed through action, staging, visual metaphor, and concise on-screen text; never spoken dialogue or narration.
@@ -181,7 +182,7 @@ Each scene needs:
 - clips: create as many DISTINCT visual shots as the story needs (normally 2-5; may be more for fast montages). Never pad with filler. Each clip is a separate cut with its own shotType, visualDescription, action, cameraAngle, cameraMove, lighting, composition, focus, durationSec, cameraZoom, transition, sfxCue, audioEvents, and complete StoryKit selections. All clip durations are relative weights fitted to the parent scene timeline. Clip durations must add up approximately to scene durationSec. Do not return an empty clips array.
 - audioEvents: array of {soundId, atSec, gain, durationSec?, loop?}; use loop:true and durationSec for continuous ambience only; discrete effects must use loop:false; soundId MUST be an exact id from this library: ${SFX_LIBRARY.filter((entry) => !['footstep','machine','animal_roar','night_insects','rain_ambience','thunder','water','vehicle_pass','fire','gunshot'].includes(entry.id)).map((entry) => entry.id).join(', ')}. Use [] if none.
 ${KIT_PROMPT_FIELDS}
-${STRICT_PROMPT_BLOCK}${extraPrompt}`,
+${STRICT_PROMPT_BLOCK}${STORYBOARD_PROMPT_BLOCK}${extraPrompt}`,
     config: {
       systemInstruction: STRICT_SYSTEM_INSTRUCTION,
       temperature: 0.9,
@@ -334,12 +335,17 @@ ${STRICT_PROMPT_BLOCK}${extraPrompt}`,
   const strictInput = { sceneCount, storyFormat: storyFormatInput };
   let rawText = ((await generateOnce()).text ?? '{}').trim();
   let parsed = safeParse(rawText);
-  let strictCheck = validateStrictFilmJson(parsed, strictInput);
+  const fullCheck = (p: Record<string, any>) => {
+    const base = validateStrictFilmJson(p, strictInput);
+    const board = validateStoryboard(p, { sceneCount });
+    return { ...base, ok: base.ok && board.length === 0, problems: [...base.problems, ...board] };
+  };
+  let strictCheck = fullCheck(parsed);
   for (let attempt = 1; !strictCheck.ok && attempt <= STRICT_LIMITS.maxRepairAttempts; attempt++) {
     console.warn(`[strict] attempt ${attempt}: ${strictCheck.problems.length} problem(s) found; asking Gemini to repair.`);
     rawText = ((await generateOnce(buildStrictRepairPrompt(strictCheck.problems, rawText))).text ?? '{}').trim();
     parsed = safeParse(rawText);
-    strictCheck = validateStrictFilmJson(parsed, strictInput);
+    strictCheck = fullCheck(parsed);
   }
   if (!strictCheck.ok) {
     console.error('STRICT CHECK FAILED. Gemini output rejected (not templated-safe / not fully detailed):');
