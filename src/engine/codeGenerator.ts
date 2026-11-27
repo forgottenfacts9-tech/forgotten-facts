@@ -162,6 +162,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
       ? interpolate(progress, [0, 1], [1.07, 1])
       : 1;
   const move = (scene.cameraMove || '').toLowerCase();
+  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
   const moveProgress = clamp01(progress);
   const panX = /pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move) ? interpolate(moveProgress, [0, 1], [width * 0.035, -width * 0.035])
     : /pan[_ -]?right|track[_ -]?right|truck[_ -]?right/.test(move) ? interpolate(moveProgress, [0, 1], [-width * 0.035, width * 0.035]) : 0;
@@ -237,7 +238,6 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
   const stageW = width * zoomX;
   const stageShiftX = 0;
   const kitScene = vertFilm ? { ...scene.kit, villain: undefined, caption: undefined, day: undefined } : scene.kit;
-  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
   const capParts = (scene.kit?.caption || '').split('|');
   const shakeX = SHORT_FILM ? 0 : Math.sin(frame * 0.088 + sceneIndex * 1.7) * 1.6 * resScale;
   const shakeY = SHORT_FILM ? 0 : Math.cos(frame * 0.071 + sceneIndex * 2.3) * 1.5 * resScale;
