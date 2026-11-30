@@ -13,6 +13,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { FilmProject, MusicMood } from '../src/types/film.ts';
 import { SFX_LIBRARY, selectSceneSfx } from '../src/engine/sfxSelector.ts';
+import { kitSfxPlan, type KitSfxEvent } from '../src/engine/kitSfx.ts';
+import { bankSound } from './kit-foley.ts';
+import { normalizeProject, printNormalize } from '../src/engine/kitNormalize.ts';
 
 const SR = 44100;
 
@@ -432,38 +435,92 @@ function loadLibrarySfx(id: string): Float32Array | null {
   catch (error) { console.warn(`Could not decode SFX ${entry.id}:`, error); return null; }
 }
 
-function resolveSceneFx(scene: FilmProject['scenes'][number]): { samples: Float32Array; gain: number; atSec: number; durationSec?: number; loop?: boolean }[] {
-  const rawEvents: { soundId: string; atSec?: number; gain?: number; durationSec?: number; loop?: boolean }[] = [...(scene.audioEvents || [])];
+type FxEvent = { samples: Float32Array; gain: number; atSec: number; durationSec?: number; loop?: boolean; /** false = repeating foley/bed, do not duck the music for it */ duck?: boolean };
+
+/** KIT_SFX=off turns the kit-driven sound plan off (old text/cue based selection only). */
+const KIT_SFX_ON = (process.env.KIT_SFX ?? 'on').toLowerCase() !== 'off';
+
+/** What was scheduled per scene; written to out/sfx-plan.json and out/sfx-plan.md for review. */
+const sfxPlanLog: { scene: string; mode: string; events: { sound: string; at: number; gain: number; loop: boolean; why: string; played: boolean }[] }[] = [];
+
+function kitEventsToFx(plan: KitSfxEvent[], offsetSec: number, log: (typeof sfxPlanLog)[number]['events']): FxEvent[] {
+  const out: FxEvent[] = [];
+  for (const ev of plan) {
+    let samples: Float32Array | null = null;
+    if (ev.source === 'bank') samples = bankSound(ev.soundId);
+    else {
+      samples = loadLibrarySfx(ev.soundId);
+      const recordedOnly = (ev as KitSfxEvent & { recordedOnly?: boolean }).recordedOnly;
+      if (!samples && !recordedOnly) {
+        const entry = SFX_LIBRARY.find((item) => item.id === ev.soundId);
+        samples = entry ? sfxV2(entry.cue) : null;
+      }
+    }
+    log.push({ sound: `${ev.source}:${ev.soundId}`, at: Math.round((offsetSec + ev.atSec) * 100) / 100, gain: ev.gain, loop: !!ev.loop, why: ev.why, played: !!samples });
+    const repeating = !!ev.loop || (ev.source === 'bank' && ['step', 'keytap', 'pencil', 'heartbeat'].includes(ev.soundId));
+    if (samples) out.push({ samples, gain: ev.gain, atSec: offsetSec + ev.atSec, durationSec: ev.durationSec, loop: ev.loop, duck: !repeating });
+  }
+  return out;
+}
+
+function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
+  const explicitScene: { soundId: string; atSec?: number; gain?: number; durationSec?: number; loop?: boolean }[] = [...(scene.audioEvents || [])];
+  const rawEvents = [...explicitScene];
+  const kitFx: FxEvent[] = [];
+  const planEvents: (typeof sfxPlanLog)[number]['events'] = [];
   const clips = Array.isArray(scene.clips) ? scene.clips.filter((clip) => clip && Number(clip.durationSec) > 0) : [];
+  const useKit = KIT_SFX_ON && explicitScene.length === 0; // sounds written by hand in the JSON always win
+
   if (clips.length) {
     const weightTotal = clips.reduce((sum, clip) => sum + Math.max(0.1, Number(clip.durationSec) || 0.1), 0);
     let elapsed = 0;
     for (const clip of clips) {
       const clipDuration = scene.durationSec * Math.max(0.1, Number(clip.durationSec) || 0.1) / weightTotal;
       for (const event of clip.audioEvents || []) rawEvents.push({ ...event, atSec: elapsed + (event.atSec || 0) });
-      if (!(clip.audioEvents || []).length && clip.sfxCue && clip.sfxCue !== 'none') {
+      if (useKit && !(clip.audioEvents || []).length) {
+        kitFx.push(...kitEventsToFx(kitSfxPlan(clip.kit || scene.kit, clipDuration), elapsed, planEvents));
+      } else if (!(clip.audioEvents || []).length && clip.sfxCue && clip.sfxCue !== 'none') {
         const fallbackId: Record<string, string> = { boom: 'cinematic_impact', whoosh: 'whoosh_transition', tick: 'clock_tick', chime: 'ending' };
         const fallback = SFX_LIBRARY.find((entry) => entry.id === fallbackId[clip.sfxCue!]);
         if (fallback) rawEvents.push({ soundId: fallback.id, atSec: elapsed, gain: fallback.gain ?? 0.55 });
       }
       elapsed += clipDuration;
     }
+  } else if (useKit) {
+    kitFx.push(...kitEventsToFx(kitSfxPlan(scene.kit, scene.durationSec), 0, planEvents));
   }
-  if (rawEvents.length) {
-    return rawEvents.flatMap((event) => {
-      const entry = SFX_LIBRARY.find((item) => item.id === event.soundId);
-      if (!entry) return [];
-      const samples = loadLibrarySfx(entry.id) ?? sfxV2(entry.cue);
-      return samples ? [{ samples, gain: event.gain ?? entry.gain ?? 0.55, atSec: event.atSec ?? 0.08, durationSec: event.durationSec, loop: event.loop }] : [];
-    });
+
+  const fromRaw: FxEvent[] = rawEvents.flatMap((event) => {
+    const entry = SFX_LIBRARY.find((item) => item.id === event.soundId);
+    if (!entry) return [];
+    const samples = loadLibrarySfx(entry.id) ?? sfxV2(entry.cue);
+    return samples ? [{ samples, gain: event.gain ?? entry.gain ?? 0.55, atSec: event.atSec ?? 0.08, durationSec: event.durationSec, loop: event.loop }] : [];
+  });
+
+  if (kitFx.length) {
+    // A manual accent cue in the JSON (sfxCue: boom/chime...) is kept on top of the kit sounds.
+    const cue = scene.sfxCue;
+    const accent = cue && cue !== 'none' ? sfxV2(cue) : null;
+    const gain = ({ boom: 0.7, whoosh: 0.45, tick: 0.5, chime: 0.6 } as Record<string, number>)[String(cue)] ?? 0.5;
+    const extra: FxEvent[] = accent ? [{ samples: accent, gain, atSec: 0.08 }] : [];
+    sfxPlanLog.push({ scene: scene.id, mode: 'kit', events: planEvents });
+    return [...kitFx, ...fromRaw, ...extra];
+  }
+  if (fromRaw.length) {
+    sfxPlanLog.push({ scene: scene.id, mode: explicitScene.length ? 'json-audioEvents' : 'clip-events', events: [] });
+    return fromRaw;
   }
   const selected = selectSceneSfx(scene);
   if (selected) {
     const samples = loadLibrarySfx(selected.id) ?? sfxV2(selected.cue);
-    if (samples) return [{ samples, gain: selected.gain ?? 0.55, atSec: 0.08 }];
+    if (samples) {
+      sfxPlanLog.push({ scene: scene.id, mode: 'text-match', events: [{ sound: `library:${selected.id}`, at: 0.08, gain: selected.gain ?? 0.55, loop: false, why: 'scene text', played: true }] });
+      return [{ samples, gain: selected.gain ?? 0.55, atSec: 0.08 }];
+    }
   }
   const cue = scene.sfxCue;
   const samples = sfxV2(cue);
+  sfxPlanLog.push({ scene: scene.id, mode: samples ? 'sfxCue' : 'silent', events: [] });
   return samples ? [{ samples, gain: ({ boom: 0.9, whoosh: 0.6, tick: 0.75, chime: 0.85 } as Record<string, number>)[cue] ?? 0.7, atSec: 0.08 }] : [];
 }
 
@@ -490,7 +547,7 @@ function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: num
         addAt(sfxBus, event.samples, at, event.gain);
       }
       const depth = event.gain >= 0.5 ? 0.55 : 0.8;
-      for (let k = 0; k < SR * 1.8; k++) {
+      for (let k = 0; event.duck !== false && k < SR * 1.8; k++) {
         const j = at + k;
         if (j < 0 || j >= n) continue;
         const t = k / SR;
@@ -546,6 +603,9 @@ function writeWav(file: string, samples: Float32Array) {
 
 async function main() {
   const project = JSON.parse(fs.readFileSync(filmPath, 'utf8')) as FilmProject;
+  const kitCheck = normalizeProject(project);
+  printNormalize(kitCheck, 'ci-audio');
+  if (kitCheck.errors.length) process.exit(1);
   // StoryKit is intentionally silent: only background music, ambience and SFX are mixed.
   console.log('Silent StoryKit audio mode: speech, dialogue, narration, voiceover and TTS are disabled. Music + ambience + SFX only.');
 
@@ -585,6 +645,18 @@ async function main() {
   const outFile = path.join(publicDir, 'audio', 'soundtrack.wav');
   writeWav(outFile, mix);
   fs.writeFileSync(filmPath, JSON.stringify(project, null, 2), 'utf8');
+  // Review files: which kit piece produced which sound, scene by scene.
+  const planOut = path.resolve(process.cwd(), process.env.SFX_PLAN_OUT || 'out/sfx-plan.json');
+  fs.mkdirSync(path.dirname(planOut), { recursive: true });
+  fs.writeFileSync(planOut, JSON.stringify({ kitSfx: KIT_SFX_ON, scenes: sfxPlanLog }, null, 2), 'utf8');
+  const md: string[] = ['## Kit sound plan', '', `Kit-driven SFX: **${KIT_SFX_ON ? 'on' : 'off'}** · total ${totalSec}s`, '', '| Scene | Source | Sounds (kit piece → sound) |', '|---|---|---|'];
+  for (const row of sfxPlanLog) {
+    const groups = new Map<string, number>();
+    for (const e of row.events) { const k = `${e.why} → ${e.sound}${e.played ? '' : ' (skipped: no WAV)'}`; groups.set(k, (groups.get(k) || 0) + 1); }
+    const text = [...groups.entries()].map(([k, n]) => (n > 1 ? `${k} ×${n}` : k)).join('<br>') || '—';
+    md.push(`| ${row.scene} | ${row.mode} | ${text} |`);
+  }
+  fs.writeFileSync(planOut.replace(/\.json$/, '.md'), md.join('\n') + '\n', 'utf8');
   console.log(`Soundtrack written: ${outFile} (${totalSec}s, speech disabled; music + ambience + SFX only).`);
 }
 

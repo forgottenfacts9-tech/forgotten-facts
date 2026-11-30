@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import type { AspectRatio, ExportResolution, FilmProject } from '../src/types/film.ts';
 import { generateRemotionCode } from '../src/engine/codeGenerator.ts';
+import { normalizeProject, printNormalize } from '../src/engine/kitNormalize.ts';
 
 function getArg(name: string, fallback: string): string {
   const idx = process.argv.indexOf(`--${name}`);
@@ -30,6 +31,9 @@ if (!fs.existsSync(filmPath)) {
 
 const rawJson = fs.readFileSync(filmPath, 'utf8');
 const project = JSON.parse(rawJson) as FilmProject;
+const kitCheck = normalizeProject(project);
+printNormalize(kitCheck, 'ci-render');
+if (kitCheck.errors.length) process.exit(1);
 
 if (ratioArg === '16:9' || ratioArg === '9:16') {
   project.aspectRatio = ratioArg as AspectRatio;

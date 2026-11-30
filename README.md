@@ -101,3 +101,7 @@ See [ORIGINALITY-AND-VIEWER-VALUE-BN.md](./ORIGINALITY-AND-VIEWER-VALUE-BN.md) f
 ## YPP compliance
 
 See `docs/YPP-COMPLIANCE-MATRIX-BN.md` for which monetization rule is enforced by code and which still needs the creator. The YouTube-ready workflow now requires `human_review_confirmed`, runs the strict audit (with archive-overlap and advertiser-sensitive checks) and bundles the pre-upload checklist with the export.
+
+## JSON to video (kit + kit sound)
+
+Run the **JSON to Video (Kit + Kit Sound)** workflow with a film JSON: visuals come from `storyKit.ts`, sound effects are picked from the same kit data (`src/engine/kitSfx.ts`). See `JSON-TO-VIDEO-KIT-WORKFLOW-BN.md`.

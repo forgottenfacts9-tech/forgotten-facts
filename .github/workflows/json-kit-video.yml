@@ -1,0 +1,178 @@
+name: DayOne Studio - JSON to Video (Kit + Kit Sound)
+
+# Film JSON in -> every visual comes from storyKit.ts (set, character, pose, face, prop, fx)
+# -> every sound effect is chosen from the same kit data (src/engine/kitSfx.ts)
+# -> one finished MP4. No Gemini, no TTS, no Kaggle: only the JSON you give it.
+#
+# Two ways to give the JSON:
+#   1) film_file : path of a JSON already in the repo (default films/short-film-sample.json)
+#   2) film_json : paste the whole JSON here (overrides film_file; nothing is committed)
+
+on:
+  workflow_dispatch:
+    inputs:
+      film_file:
+        description: 'Film JSON path in the repo (used when film_json is empty)'
+        required: true
+        default: 'films/short-film-sample.json'
+        type: string
+      film_json:
+        description: 'OR paste the full film JSON here (overrides film_file)'
+        required: false
+        default: ''
+        type: string
+      kit_sound:
+        description: 'Sound effects: kit = chosen from kit pieces (default), off = music only + JSON audioEvents'
+        required: true
+        default: 'kit'
+        type: choice
+        options:
+          - 'kit'
+          - 'off'
+      aspect_ratio:
+        description: 'Aspect ratio (project-default = whatever the JSON says)'
+        required: true
+        default: 'project-default'
+        type: choice
+        options:
+          - 'project-default'
+          - '9:16'
+          - '16:9'
+      resolution:
+        description: 'Output resolution'
+        required: true
+        default: '1080p'
+        type: choice
+        options:
+          - '1080p'
+          - '4k'
+      music_mood:
+        description: 'Background music mood (project-default = whatever the JSON says)'
+        required: true
+        default: 'project-default'
+        type: choice
+        options:
+          - 'project-default'
+          - 'melancholic_am'
+          - 'hopeful_c'
+          - 'tense_dm'
+          - 'zen_pentatonic'
+
+jobs:
+  json-to-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install studio dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Resolve film JSON (pasted or from repo) and apply overrides
+        id: target
+        shell: bash
+        env:
+          IN_FILE: ${{ inputs.film_file }}
+          IN_JSON: ${{ inputs.film_json }}
+          IN_ASPECT: ${{ inputs.aspect_ratio }}
+          IN_MOOD: ${{ inputs.music_mood }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [ -n "${IN_JSON// }" ]; then
+            FILM="out/pasted-film.json"
+            printf '%s' "$IN_JSON" > "$FILM"
+            echo "Using pasted JSON ($(wc -c < "$FILM") bytes)"
+          else
+            FILM="$IN_FILE"
+            [ -f "$FILM" ] || { echo "::error::Film JSON not found: $FILM"; exit 1; }
+            # work on a copy so the repo file is never rewritten by the audio step
+            cp "$FILM" out/film.json
+            FILM="out/film.json"
+          fi
+          python3 - "$FILM" "$IN_MOOD" <<'PY'
+          import json, sys
+          path, mood = sys.argv[1], sys.argv[2]
+          try:
+              data = json.load(open(path, encoding='utf-8'))
+          except Exception as e:
+              print(f"::error::Film JSON is not valid JSON: {e}")
+              sys.exit(1)
+          if mood != 'project-default':
+              data['musicMood'] = mood
+          json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          PY
+          ASPECT="$IN_ASPECT"
+          if [ "$ASPECT" = "project-default" ]; then
+            ASPECT=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('aspectRatio','16:9'))" "$FILM")
+          fi
+          echo "film=$FILM" >> "$GITHUB_OUTPUT"
+          echo "aspect=$ASPECT" >> "$GITHUB_OUTPUT"
+
+      - name: Check every kit name in the JSON (set, pose, face, prop, fx)
+        env:
+          FILM: ${{ steps.target.outputs.film }}
+        run: npx tsx scripts/ci-kit-validate.ts "$FILM" --report out/kit-validation.json --write
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Fetch recorded sound effects for the kit (rain, birds, crickets, footstep ambience, machine hum)
+        continue-on-error: true
+        run: python3 scripts/download-mixkit-sfx.py
+
+      - name: Build soundtrack from the kit (music + kit sound effects)
+        env:
+          FILM: ${{ steps.target.outputs.film }}
+          KIT_SFX: ${{ inputs.kit_sound == 'off' && 'off' || 'on' }}
+          SFX_PLAN_OUT: out/sfx-plan.json
+        run: |
+          npx tsx scripts/ci-audio.ts --film "$FILM" --public-dir .remotion-ci/public
+          cat out/sfx-plan.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare Remotion project from the JSON and the kit
+        env:
+          FILM: ${{ steps.target.outputs.film }}
+          RES: ${{ inputs.resolution }}
+          ASPECT: ${{ steps.target.outputs.aspect }}
+        run: >
+          npx tsx scripts/ci-render.ts
+          --film "$FILM"
+          --resolution "$RES"
+          --aspect "$ASPECT"
+          --out "out/json-kit-video.mp4"
+          --prepare-only
+
+      - name: Install Remotion and Chromium
+        working-directory: .remotion-ci
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Render MP4
+        working-directory: .remotion-ci
+        run: npx remotion render src/index.ts DayOneFilm ../out/json-kit-video.mp4
+
+      - name: Validate final MP4
+        run: python3 scripts/ci-media-qc.py "out/json-kit-video.mp4" "${{ steps.target.outputs.aspect }}" "${{ inputs.resolution }}"
+
+      - name: Upload video and sound plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: json-kit-video
+          path: |
+            out/json-kit-video.mp4
+            out/sfx-plan.json
+            out/sfx-plan.md
+            out/kit-validation.json
+            public/audio/sfx/download-manifest.json
+          if-no-files-found: warn
+          retention-days: 14

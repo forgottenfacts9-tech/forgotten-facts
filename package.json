@@ -12,7 +12,9 @@
     "lint": "tsc --noEmit",
     "audit:film": "node scripts/ci-policy-audit.mjs",
     "test:storykit": "node scripts/test-storykit.mjs",
-    "sfx:download": "python3 scripts/download-mixkit-sfx.py"
+    "sfx:download": "python3 scripts/download-mixkit-sfx.py",
+    "kit:validate": "tsx scripts/ci-kit-validate.ts",
+    "kit:sound": "tsx scripts/ci-audio.ts --public-dir .remotion-ci/public --film"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

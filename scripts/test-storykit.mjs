@@ -33,3 +33,16 @@ assert.ok(ytWorkflow.includes('ci-policy-audit.mjs "$FILM" --strict'), 'YouTube-
 assert.ok(!server.includes('@gradio/client') && !pkg.dependencies['@gradio/client'], 'unused voice-capable gradio client must stay removed');
 assert.ok(fs.existsSync(path.join(root, 'docs/YPP-COMPLIANCE-MATRIX-BN.md')), 'compliance matrix must ship with the project');
 console.log('StoryKit structural tests passed.');
+
+// JSON -> kit -> kit sound -> video workflow
+for (const f of ['.github/workflows/json-kit-video.yml', 'src/engine/kitSfx.ts', 'scripts/kit-foley.ts', 'scripts/ci-kit-validate.ts']) assert.ok(fs.existsSync(path.join(root, f)), `${f} must ship with the project`);
+const audioScript = fs.readFileSync(path.join(root, 'scripts/ci-audio.ts'), 'utf8');
+assert.ok(audioScript.includes('kitSfxPlan'), 'ci-audio must take sound effects from the kit plan');
+const kitSfxSrc = fs.readFileSync(path.join(root, 'src/engine/kitSfx.ts'), 'utf8');
+const kitSrc = fs.readFileSync(path.join(root, 'src/engine/storyKit.ts'), 'utf8');
+const kitNames = (name) => [...kitSrc.match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const`))[1].matchAll(/'([a-z_0-9]+)'/g)].map((m) => m[1]);
+const poseSet = new Set(kitNames('KIT_POSES')), fxSet = new Set(kitNames('KIT_FX')), faceSet = new Set(kitNames('KIT_FACES')), setSet = new Set(kitNames('KIT_SETS')), propSet = new Set(kitNames('KIT_PROPS'));
+const tableKeys = (tbl) => [...kitSfxSrc.match(new RegExp(`const ${tbl}[^=]*= \\{([\\s\\S]*?)\\n\\};`))[1].matchAll(/^\\s{2}([a-z_0-9]+):/gm)].map((m) => m[1]);
+for (const [tbl, pool] of [['GAIT_RATE', poseSet], ['HITS', poseSet], ['LOOP_POSES', poseSet], ['ONE_SHOT_POSES', poseSet], ['FX_SOUND', fxSet], ['FACE_SOUND', faceSet], ['SET_AMBIENCE', setSet], ['PROP_ONE_SHOT', propSet]]) {
+  for (const key of tableKeys(tbl)) assert.ok(pool.has(key), `kitSfx.ts ${tbl} uses "${key}" which is not in the story kit`);
+}
