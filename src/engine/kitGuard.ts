@@ -22,6 +22,9 @@ const POSE_SETS: Record<string, string[] | '*'> = {
   drink: g(HOME, WORK, ['cafe', 'bus_stop', 'train', 'airport', 'park', 'market', 'balcony']),
 };
 const BANNED = ['handstand', 'cartwheel', 'flip', 'spin', 'fall'];
+const SEATED_SETS = [...HOME, ...WORK, 'train', 'bus_stop', 'subway', 'airport', 'park', 'cafe', 'stage', 'podium', 'classroom', 'hospital'];
+const OUTDOOR_SETS = ['street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline', 'beach', 'hill', 'mountain', 'forest', 'snow', 'desert', 'rooftop', 'playground', 'finish_line'];
+const SEATED_POSES = ['sit', 'sit_phone', 'sit_think', 'hug_knees', 'slump'];
 const POSE_PROP: Record<string, string> = { sit_phone: 'phone', phone_call: 'phone', reading: 'book', typing: 'laptop', lift: 'dumbbell', victory: 'trophy', drink: 'coffee', writing: 'pencil' };
 const PROP_SETS: Record<string, string[] | { not: string[] }> = {
   phone: { not: ['underwater', 'space', 'boxing_ring', 'dojo', 'waterfall', 'cave'] },
@@ -39,6 +42,7 @@ const PROP_SETS: Record<string, string[] | { not: string[] }> = {
 
 const poseOk = (pose: string, set: string) => {
   if (BANNED.includes(pose)) return false;
+  if (SEATED_POSES.includes(pose) && !SEATED_SETS.includes(set)) return false;
   const r = POSE_SETS[pose];
   return !r || r === '*' || r.includes(set);
 };
@@ -56,6 +60,8 @@ export function guardKit<T extends Record<string, any>>(kit: T): T {
   const k: Record<string, any> = kit;
   const set = String(k.set);
   if (!poseOk(String(k.pose), set)) k.pose = fallbackPose(set);
+  if (Array.isArray(k.fx)) k.fx = k.fx.filter((fx: unknown) => !(fx === 'rain' && !OUTDOOR_SETS.includes(set)));
+  if (Array.isArray(k.cast)) k.cast = k.cast.map((m: Record<string, any>) => ({ ...m, ...(SEATED_POSES.includes(String(m.pose)) && !SEATED_SETS.includes(set) ? { pose: fallbackPose(set) } : {}) }));
   const eff = k.prop === undefined ? POSE_PROP[String(k.pose)] || 'none' : String(k.prop);
   if (eff !== 'none' && !propOk(eff, set)) k.prop = 'none';
   k.band = process.env.KIT_BAND === '1';

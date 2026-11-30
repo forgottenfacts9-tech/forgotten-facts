@@ -299,12 +299,12 @@ function addPluck(out: Float32Array, freq: number, atSec: number, gain: number, 
   }
 }
 
-function renderMusicV2(totalSec: number, mood: MusicMood): Float32Array {
+function renderMusicV2(totalSec: number, mood: MusicMood, seed = 11): Float32Array {
   const set = CHORDS[mood] ?? CHORDS.melancholic_am;
   const scale = SCALES[mood] ?? SCALES.melancholic_am;
   const n = Math.floor(totalSec * SR);
   const out = new Float32Array(n);
-  const rnd = mulberry32(4321);
+  const rnd = mulberry32(seed);
 
   // Pad + bass: one chord every 8 s, overlapping so chords melt into each other.
   const chordSec = 8;
@@ -443,6 +443,14 @@ const KIT_SFX_ON = (process.env.KIT_SFX ?? 'on').toLowerCase() !== 'off';
 /** What was scheduled per scene; written to out/sfx-plan.json and out/sfx-plan.md for review. */
 const sfxPlanLog: { scene: string; mode: string; events: { sound: string; at: number; gain: number; loop: boolean; why: string; played: boolean }[] }[] = [];
 
+function ambienceFallback(seconds: number, seed: number): Float32Array {
+  const count = Math.max(1, Math.floor(Math.min(120, seconds) * SR));
+  let state = seed >>> 0;
+  const out = new Float32Array(count);
+  let low = 0;
+  for (let i = 0; i < count; i++) { state = (state * 1664525 + 1013904223) >>> 0; const noise = (state / 0xffffffff) * 2 - 1; low += 0.025 * (noise - low); out[i] = low * 0.11; }
+  return out;
+}
 function kitEventsToFx(plan: KitSfxEvent[], offsetSec: number, log: (typeof sfxPlanLog)[number]['events']): FxEvent[] {
   const out: FxEvent[] = [];
   for (const ev of plan) {
@@ -451,6 +459,7 @@ function kitEventsToFx(plan: KitSfxEvent[], offsetSec: number, log: (typeof sfxP
     else {
       samples = loadLibrarySfx(ev.soundId);
       const recordedOnly = (ev as KitSfxEvent & { recordedOnly?: boolean }).recordedOnly;
+      if (!samples && recordedOnly) samples = ambienceFallback(ev.durationSec || 4, ev.soundId.split('').reduce((a, c) => a + c.charCodeAt(0), 17));
       if (!samples && !recordedOnly) {
         const entry = SFX_LIBRARY.find((item) => item.id === ev.soundId);
         samples = entry ? sfxV2(entry.cue) : null;
@@ -497,6 +506,8 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
     return samples ? [{ samples, gain: event.gain ?? entry.gain ?? 0.55, atSec: event.atSec ?? 0.08, durationSec: event.durationSec, loop: event.loop }] : [];
   });
 
+  // Explicit clip events and automatic kit cues may point at the same sound; collapse near-identical starts.
+  const dedupe = (events: FxEvent[]) => events.filter((event, i, all) => !all.slice(0, i).some((prior) => prior.samples === event.samples && Math.abs(prior.atSec - event.atSec) < 0.12));
   if (kitFx.length) {
     // A manual accent cue in the JSON (sfxCue: boom/chime...) is kept on top of the kit sounds.
     const cue = scene.sfxCue;
@@ -504,11 +515,11 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
     const gain = ({ boom: 0.7, whoosh: 0.45, tick: 0.5, chime: 0.6 } as Record<string, number>)[String(cue)] ?? 0.5;
     const extra: FxEvent[] = accent ? [{ samples: accent, gain, atSec: 0.08 }] : [];
     sfxPlanLog.push({ scene: scene.id, mode: 'kit', events: planEvents });
-    return [...kitFx, ...fromRaw, ...extra];
+    return dedupe([...kitFx, ...fromRaw, ...extra]).map((event) => ({ ...event, gain: Math.min(event.gain, 0.62) }));
   }
   if (fromRaw.length) {
     sfxPlanLog.push({ scene: scene.id, mode: explicitScene.length ? 'json-audioEvents' : 'clip-events', events: [] });
-    return fromRaw;
+    return dedupe(fromRaw).map((event) => ({ ...event, gain: Math.min(event.gain, 0.72) }));
   }
   const selected = selectSceneSfx(scene);
   if (selected) {
@@ -524,10 +535,11 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
   return samples ? [{ samples, gain: ({ boom: 0.9, whoosh: 0.6, tick: 0.75, chime: 0.85 } as Record<string, number>)[cue] ?? 0.7, atSec: 0.08 }] : [];
 }
 
+function stableSeed(value: string): number { let h = 2166136261; for (const c of value) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: number): Float32Array {
   const n = Math.floor(totalSec * SR);
   const mood = project.musicMood || 'melancholic_am';
-  const music = project.droneEnabled === false ? new Float32Array(n) : renderMusicV2(totalSec, mood);
+  const music = project.droneEnabled === false ? new Float32Array(n) : renderMusicV2(totalSec, mood, stableSeed(project.id || project.title));
   const sfxBus = new Float32Array(n);
   const duck = new Float32Array(n).fill(1);
   const cutWhoosh = Number(process.env.SF_CUT_WHOOSH ?? '0.2'); // soft swish on plain hard cuts; 0 = off

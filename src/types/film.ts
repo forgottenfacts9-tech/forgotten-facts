@@ -67,6 +67,8 @@ export interface FilmClip {
   kit?: KitSceneInput;
   cameraZoom?: 'in' | 'out' | 'static';
   transition?: SceneTransition;
+  /** Optional timeline overlap into the next clip; used only with cross_dissolve. Defaults to 0.35s. */
+  transitionOverlapSec?: number;
   /** Clip-level direction is retained and passed to the renderer. */
   layout?: SceneLayout;
   accentOverride?: string;
@@ -107,6 +109,8 @@ export interface FilmScene {
   clips?: FilmClip[];
   layout?: SceneLayout;
   transition?: SceneTransition;
+  /** Optional timeline overlap into the next scene; used only with cross_dissolve. Defaults to 0.35s. */
+  transitionOverlapSec?: number;
   accentOverride?: string;
   headline: string;
   highlightWord: string;

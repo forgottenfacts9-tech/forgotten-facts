@@ -42,6 +42,7 @@ export function generateRemotionCode(
         kit: { ...(clip.kit || s.kit), character: (clip.kit || s.kit)?.character || project.character || 'hero' },
         layout: clip.layout || s.layout || 'center_stage',
         transition: clip.transition || (clipIndex === 0 ? s.transition : 'hard_cut') || 'hard_cut',
+        transitionOverlapInFrames: Math.round(Math.max(0, Math.min(2, Number(clip.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.35))) * fps),
         accentOverride: clip.accentOverride || s.accentOverride || '',
         headline: clipIndex === 0 ? s.headline : '',
         highlightWord: clipIndex === 0 ? s.highlightWord : '',
@@ -95,6 +96,7 @@ interface SceneData {
   kit: KitSceneInput;
   layout?: 'center_stage' | 'rule_of_thirds_left' | 'rule_of_thirds_right' | 'cinematic_closeup' | 'wide_establishing';
   transition?: 'dip_black' | 'cross_dissolve' | 'hard_cut' | 'light_flash';
+  transitionOverlapInFrames: number;
   accentOverride?: string;
   headline: string;
   highlightWord: string;
@@ -248,6 +250,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
     <AbsoluteFill
       style={{
         backgroundColor: sceneVisualTheme === 'warm_paper' ? '#F3EFE6' : '#090A0D',
+        opacity: scene.transition === 'cross_dissolve' ? fadeIn * fadeOut : 1,
         justifyContent: 'center',
         alignItems: 'center',
         overflow: 'hidden',
@@ -533,9 +536,11 @@ export const DayOneFilmComposition: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#090A0D' }}>
 ${withAudio ? `      <Audio src={staticFile('${audioFile}')} />\n` : ''}      {SCENES.map((scene, idx) => {
         const from = offset;
-        offset += scene.durationInFrames;
+        const overlap = idx > 0 && scene.transition === 'cross_dissolve' ? Math.min(scene.transitionOverlapInFrames, scene.durationInFrames - 1) : 0;
+        const actualFrom = Math.max(0, from - overlap);
+        offset += scene.durationInFrames - overlap;
         return (
-          <Sequence key={idx} from={from} durationInFrames={scene.durationInFrames}>
+          <Sequence key={idx} from={actualFrom} durationInFrames={scene.durationInFrames}>
             <SceneVisual scene={scene} sceneIndex={idx} />
           </Sequence>
         );
@@ -593,7 +598,7 @@ ${withAudio ? `      <Audio src={staticFile('${audioFile}')} />\n` : ''}      {S
   );
 };
 
-const totalFrames = SCENES.reduce((acc, s) => acc + s.durationInFrames, 0);
+const totalFrames = SCENES.reduce((acc, s, i) => acc + s.durationInFrames - (i > 0 && s.transition === 'cross_dissolve' ? Math.min(s.transitionOverlapInFrames, s.durationInFrames - 1) : 0), 0);
 
 // Configured for ${is4k ? '4K UHD' : '1080p Full HD'} (${width}x${height} @ ${fps}fps)
 export const RemotionRoot: React.FC = () => (

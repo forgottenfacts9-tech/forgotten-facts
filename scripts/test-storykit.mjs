@@ -46,3 +46,11 @@ const tableKeys = (tbl) => [...kitSfxSrc.match(new RegExp(`const ${tbl}[^=]*= \\
 for (const [tbl, pool] of [['GAIT_RATE', poseSet], ['HITS', poseSet], ['LOOP_POSES', poseSet], ['ONE_SHOT_POSES', poseSet], ['FX_SOUND', fxSet], ['FACE_SOUND', faceSet], ['SET_AMBIENCE', setSet], ['PROP_ONE_SHOT', propSet]]) {
   for (const key of tableKeys(tbl)) assert.ok(pool.has(key), `kitSfx.ts ${tbl} uses "${key}" which is not in the story kit`);
 }
+
+// Regression checks for JSON-to-video plausibility, audio fallbacks and JSON-driven clip timing.
+const guard = fs.readFileSync(path.join(root, 'src/engine/kitGuard.ts'), 'utf8');
+assert.ok(guard.includes("fx === 'rain' && !OUTDOOR_SETS.includes(set)"), 'indoor rain must be removed');
+assert.ok(guard.includes('SEATED_POSES.includes(pose) && !SEATED_SETS.includes(set)'), 'sitting poses must be location-appropriate');
+assert.ok(audioScript.includes('ambienceFallback'), 'missing recorded ambience must get a procedural fallback');
+assert.ok(audioScript.includes('mulberry32(seed)'), 'music variation must use a per-project seed');
+assert.ok(code.includes('transitionOverlapSec') && code.includes('actualFrom'), 'JSON cross-dissolve overlap must change clip start times');

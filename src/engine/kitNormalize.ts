@@ -76,6 +76,11 @@ function normalizeKit(kit: any, where: string, r: NormalizeResult, autofix: bool
   if (POOLS.set.has(kit.set) && POOLS.pose.has(kit.pose)) {
     // kitGuard decides what fits; only its pose/prop answers are used.
     const probe = guardKit(JSON.parse(JSON.stringify(kit)));
+    if (Array.isArray(kit.fx) && Array.isArray(probe.fx) && probe.fx.length !== kit.fx.length) {
+      const removed = kit.fx.filter((fx: string) => !probe.fx.includes(fx));
+      r.warnings.push(`${where}: incompatible FX ${removed.join(', ')} removed for set \"${kit.set}\"`);
+      kit.fx = probe.fx;
+    }
     if (probe.pose !== kit.pose) {
       r.warnings.push(`${where}: pose "${kit.pose}" does not fit set "${kit.set}" (or would spin the character) -> using "${probe.pose}"`);
       kit.pose = probe.pose;
