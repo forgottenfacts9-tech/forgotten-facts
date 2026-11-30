@@ -56,8 +56,9 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
   const scenes = project.scenes || [];
   scenes.forEach((scene, index) => {
     const d = directionFor(scene, index, scenes.length);
-    scene.cameraMove ||= d.cameraMove;
-    scene.cameraAngle ||= d.cameraAngle;
+    // Project-wide camera lock: keep framing stable; scene composition still varies.
+    scene.cameraMove = 'locked_off';
+    scene.cameraAngle = 'eye_level';
     scene.shotType ||= d.shotType;
     scene.lighting ||= d.lighting;
     scene.composition ||= d.composition;
@@ -65,11 +66,14 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
     scene.layout ||= d.layout as FilmScene['layout'];
     scene.musicMood ||= moodFor(scene, index, scenes.length);
     // Keep the user's existing zoom choice; only provide a gentle default if absent.
-    if (!scene.cameraZoom) scene.cameraZoom = d.shotType === 'wide_establishing' ? 'out' : 'in';
+    scene.cameraZoom = 'static';
     // Clip-level manual directions are preserved; missing directions inherit the scene.
     for (const clip of scene.clips || []) {
-      clip.cameraMove ||= scene.cameraMove;
-      clip.cameraAngle ||= scene.cameraAngle;
+      clip.cameraMove = 'locked_off';
+      clip.cameraAngle = 'eye_level';
+      clip.cameraZoom = 'static';
+      clip.transition ||= 'cross_dissolve';
+      clip.transitionOverlapSec = Math.max(0.45, Number(clip.transitionOverlapSec) || 0);
       clip.shotType ||= scene.shotType;
       clip.lighting ||= scene.lighting;
       clip.composition ||= scene.composition;
