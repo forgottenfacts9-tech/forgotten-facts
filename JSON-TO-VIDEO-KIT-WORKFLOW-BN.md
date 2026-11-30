@@ -44,3 +44,8 @@ npm run test:storykit
 npx tsx scripts/ci-kit-validate.ts films/my-film.json
 npx tsx scripts/ci-audio.ts --film films/my-film.json --public-dir .remotion-ci/public && cat out/sfx-plan.md
 ```
+
+
+## Cinematic Director Upgrade
+
+`short_film` JSON-এর জন্য Camera Move, Camera Angle, Shot Type, Lighting, Composition, Focus, Layout ও Scene-wise Music Mood অনুপস্থিত থাকলে স্বয়ংক্রিয়ভাবে পূরণ হবে। Manual JSON direction থাকলে সেটি অগ্রাধিকার পাবে। Scene-wise generated music-এর মধ্যে 1.35s crossfade থাকবে। বিস্তারিত ও সীমাবদ্ধতা: `CINEMATIC-DIRECTOR-UPGRADE-BN.md`।

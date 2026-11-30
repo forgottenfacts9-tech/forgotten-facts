@@ -92,6 +92,8 @@ export interface FilmScene {
    * storyKit.ts. The JSON just names the kit pieces; renderKit() animates them.
    */
   kit: KitSceneInput;
+  /** Optional per-scene soundtrack mood; auto-filled by cinematicDirector when omitted. */
+  musicMood?: MusicMood;
   /** Detailed Gemini director notes retained in the project JSON. */
   storyBeat?: string;
   visualDescription?: string;

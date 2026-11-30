@@ -509,13 +509,15 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
   // Explicit clip events and automatic kit cues may point at the same sound; collapse near-identical starts.
   const dedupe = (events: FxEvent[]) => events.filter((event, i, all) => !all.slice(0, i).some((prior) => prior.samples === event.samples && Math.abs(prior.atSec - event.atSec) < 0.12));
   if (kitFx.length) {
-    // A manual accent cue in the JSON (sfxCue: boom/chime...) is kept on top of the kit sounds.
+    // Kit-selected Foley/ambience is authoritative. Add a cue accent only when
+    // the plan did not already schedule a one-shot impact/transition sound.
     const cue = scene.sfxCue;
-    const accent = cue && cue !== 'none' ? sfxV2(cue) : null;
-    const gain = ({ boom: 0.7, whoosh: 0.45, tick: 0.5, chime: 0.6 } as Record<string, number>)[String(cue)] ?? 0.5;
+    const hasOneShot = planEvents.some((e) => !e.loop && /impact|thud|whoosh|chime|tick|clank|step/.test(e.sound));
+    const accent = !hasOneShot && cue && cue !== 'none' ? sfxV2(cue) : null;
+    const gain = ({ boom: 0.38, whoosh: 0.28, tick: 0.32, chime: 0.34 } as Record<string, number>)[String(cue)] ?? 0.3;
     const extra: FxEvent[] = accent ? [{ samples: accent, gain, atSec: 0.08 }] : [];
     sfxPlanLog.push({ scene: scene.id, mode: 'kit', events: planEvents });
-    return dedupe([...kitFx, ...fromRaw, ...extra]).map((event) => ({ ...event, gain: Math.min(event.gain, 0.62) }));
+    return dedupe([...kitFx, ...fromRaw, ...extra]).map((event) => ({ ...event, gain: Math.min(event.gain, 0.58) }));
   }
   if (fromRaw.length) {
     sfxPlanLog.push({ scene: scene.id, mode: explicitScene.length ? 'json-audioEvents' : 'clip-events', events: [] });
@@ -536,10 +538,34 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
 }
 
 function stableSeed(value: string): number { let h = 2166136261; for (const c of value) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function renderSceneMusic(project: FilmProject, starts: number[], totalSec: number): Float32Array {
+  const mix = new Float32Array(Math.floor(totalSec * SR));
+  const crossfadeSec = 1.35;
+  project.scenes.forEach((scene, i) => {
+    const duration = Math.max(0.25, Number(scene.durationSec) || 0.25);
+    const mood = scene.musicMood || project.musicMood || 'melancholic_am';
+    const seed = stableSeed(`${project.id || project.title}:${scene.id}:${mood}`);
+    const trackDuration = duration + (i > 0 ? crossfadeSec : 0);
+    const track = renderMusicV2(trackDuration, mood, seed);
+    const offsetSec = Math.max(0, starts[i] - (i > 0 ? crossfadeSec : 0));
+    const offset = Math.floor(offsetSec * SR);
+    const fadeIn = i > 0 ? Math.min(crossfadeSec, duration * 0.45) : 0;
+    const fadeOut = i < project.scenes.length - 1 ? Math.min(crossfadeSec, trackDuration * 0.45) : 0;
+    for (let j = 0; j < track.length && offset + j < mix.length; j++) {
+      const t = j / SR;
+      let env = 1;
+      if (fadeIn > 0 && t < fadeIn) env *= t / fadeIn;
+      if (fadeOut > 0 && t > trackDuration - fadeOut) env *= Math.max(0, (trackDuration - t) / fadeOut);
+      mix[offset + j] += track[j] * env;
+    }
+  });
+  return mix;
+}
+
 function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: number): Float32Array {
   const n = Math.floor(totalSec * SR);
   const mood = project.musicMood || 'melancholic_am';
-  const music = project.droneEnabled === false ? new Float32Array(n) : renderMusicV2(totalSec, mood, stableSeed(project.id || project.title));
+  const music = project.droneEnabled === false ? new Float32Array(n) : renderSceneMusic(project, starts, totalSec);
   const sfxBus = new Float32Array(n);
   const duck = new Float32Array(n).fill(1);
   const cutWhoosh = Number(process.env.SF_CUT_WHOOSH ?? '0.2'); // soft swish on plain hard cuts; 0 = off

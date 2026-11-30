@@ -13,8 +13,10 @@
  * Only pose, prop and cast poses are taken from kitGuard; the look (band, flip, scale) is left
  * exactly as the JSON says. Set KIT_AUTOFIX=off to turn every fix into an error instead.
  */
+import type { FilmProject } from '../types/film.ts';
 import { KIT_SETS, KIT_POSES, KIT_FACES, KIT_FX, KIT_PROPS, KIT_CHARACTERS } from './storyKit.ts';
 import { guardKit } from './kitGuard.ts';
+import { applyCinematicDirection } from './cinematicDirector.ts';
 
 export interface NormalizeResult { fixes: string[]; errors: string[]; warnings: string[] }
 
@@ -111,6 +113,7 @@ export function normalizeProject(project: any, opts: { autofix?: boolean } = {})
     normalizeKit(s?.kit, w, r, autofix);
     (Array.isArray(s?.clips) ? s.clips : []).forEach((c: any, ci: number) => { if (c?.kit) normalizeKit(c.kit, `${w} clip ${ci + 1}`, r, autofix); });
   });
+  if (!r.errors.length && project.style === 'short_film') applyCinematicDirection(project as FilmProject);
   return r;
 }
 

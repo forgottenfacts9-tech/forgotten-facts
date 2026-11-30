@@ -163,7 +163,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
       : scene.cameraZoom === 'out'
       ? interpolate(progress, [0, 1], [SHORT_FILM ? 1.035 : 1.07, 1])
       : 1;
-  const move = SHORT_FILM ? '' : (scene.cameraMove || '').toLowerCase();
+  const move = (scene.cameraMove || '').toLowerCase();
   const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
   const moveProgress = clamp01(progress);
   const panX = /pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move) ? interpolate(moveProgress, [0, 1], [width * 0.035, -width * 0.035])
@@ -174,26 +174,23 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
     : /pull[_ -]?out|dolly[_ -]?out/.test(move) ? interpolate(moveProgress, [0, 1], [1.09, 1]) : 1;
   const angle = (scene.cameraAngle || '').toLowerCase();
   const angleZoomRaw = /low[_ -]?angle/.test(angle) ? 1.025 : /high[_ -]?angle|overhead/.test(angle) ? 0.985 : 1;
-  const angleZoom = SHORT_FILM ? 1 : angleZoomRaw;
-  const dutchRotate = !SHORT_FILM && /dutch/.test(angle) ? 1.6 : 0;
+  const angleZoom = angleZoomRaw;
+  const dutchRotate = /dutch/.test(angle) ? 1.2 : 0;
 
   // Per-scene camera framing layout transform
   const layout = scene.layout || 'center_stage';
   // Short films: keep the whole set + caption in frame (no thirds shift, no closeup crop, no wide inset box).
-  const layoutShiftX = SHORT_FILM ? 0 :
-    layout === 'rule_of_thirds_left'
-      ? -width * (isVert ? 0.08 : 0.16)
-      : layout === 'rule_of_thirds_right'
-      ? width * (isVert ? 0.08 : 0.16)
-      : 0;
-  const layoutShiftY = SHORT_FILM ? 0 :
-    layout === 'cinematic_closeup'
-      ? height * 0.04
-      : layout === 'wide_establishing'
-      ? -height * 0.02
-      : 0;
-  const layoutZoom = SHORT_FILM ? 1 :
-    layout === 'cinematic_closeup' ? 1.28 : layout === 'wide_establishing' ? 0.82 : 1;
+  const layoutShiftX = layout === 'rule_of_thirds_left'
+    ? -width * (isVert ? 0.035 : (SHORT_FILM ? 0.055 : 0.16))
+    : layout === 'rule_of_thirds_right'
+    ? width * (isVert ? 0.035 : (SHORT_FILM ? 0.055 : 0.16))
+    : 0;
+  const layoutShiftY = layout === 'cinematic_closeup'
+    ? height * (SHORT_FILM ? 0.015 : 0.04)
+    : layout === 'wide_establishing' ? -height * 0.01 : 0;
+  const layoutZoom = layout === 'cinematic_closeup' ? (SHORT_FILM ? 1.055 : 1.28) : layout === 'wide_establishing' ? (SHORT_FILM ? 0.96 : 0.82) : 1;
+  const shot = (scene.shotType || '').toLowerCase();
+  const shotZoom = /extreme|close/.test(shot) ? (SHORT_FILM ? 1.035 : 1.08) : /wide|establish/.test(shot) ? 0.98 : 1;
 
   const slideY = spring({ frame, fps, config: { damping: 20 } });
   const words = scene.headline.split(' ').filter(Boolean);
@@ -307,7 +304,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
           alignItems: 'center',
           paddingTop: 0,
           opacity,
-          transform: \`translate(\${layoutShiftX + shakeX + panX}px, \${layoutShiftY + shakeY + panY}px) rotate(\${dutchRotate}deg) scale(\${camScale * moveZoom * layoutZoom * angleZoom})\`,
+          transform: \`translate(\${layoutShiftX + shakeX + panX}px, \${layoutShiftY + shakeY + panY}px) rotate(\${dutchRotate}deg) scale(\${camScale * moveZoom * layoutZoom * angleZoom * shotZoom})\`,
           pointerEvents: 'none',
         }}
       >

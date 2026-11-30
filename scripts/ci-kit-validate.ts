@@ -32,13 +32,23 @@ for (const [i, s] of (project?.scenes || []).entries()) {
 
 if (process.argv.includes('--write') && !r.errors.length) fs.writeFileSync(file, JSON.stringify(project, null, 2), 'utf8');
 
-const report = { file, scenes: project?.scenes?.length || 0, totalSec, scenesWithKitSound: soundScenes, ...r };
+const report = {
+  file,
+  scenes: project?.scenes?.length || 0,
+  totalSec,
+  scenesWithKitSound: soundScenes,
+  cinematicDirectedScenes: (project?.scenes || []).filter((s: any) => s.cameraMove && s.cameraAngle && s.shotType && s.lighting && s.composition && s.focus).length,
+  sceneMusicMoods: Object.fromEntries([...new Set((project?.scenes || []).map((s: any) => s.musicMood).filter(Boolean))].map((m: string) => [m, (project.scenes || []).filter((s: any) => s.musicMood === m).length])),
+  ...r
+};
 fs.mkdirSync(path.dirname(reportPath), { recursive: true });
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2), 'utf8');
 
 const lines = [
   '## Kit check', '',
-  `${report.scenes} scenes · ${totalSec}s · ${soundScenes} scenes get kit-driven sound`, '',
+  `${report.scenes} scenes · ${totalSec}s · ${soundScenes} scenes get kit-driven sound`,
+  `Cinematic direction: ${report.cinematicDirectedScenes}/${report.scenes} scenes · scene-wise music: ${Object.keys(report.sceneMusicMoods).join(', ') || 'global fallback'}`,
+  '',
   ...(r.errors.length ? ['**Errors (render stops)**', ...r.errors.map((e) => `- ❌ ${e}`)] : ['✅ every set / pose / face / prop / fx name exists in the kit']),
   ...(r.fixes.length ? ['', '**Auto-corrected typos**', ...r.fixes.map((f) => `- 🔧 ${f}`)] : []),
   ...(r.warnings.length ? ['', '**Adjusted (did not fit the set)**', ...r.warnings.map((w) => `- ⚠️ ${w}`)] : []),
