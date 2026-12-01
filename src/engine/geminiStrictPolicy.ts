@@ -216,7 +216,7 @@ export function validateStrictFilmJson(
   const arcParts = ['beginning', 'escalation', 'turningPoint', 'consequence', 'ending'].map((k) => txt(arc[k]));
   if (new Set(arcParts.map(norm)).size < arcParts.length) add('storyArc stages must all be different from each other.');
   if (!/^#[0-9A-Fa-f]{6}$/.test(txt(p.accentColor))) add('accentColor must be a 6-digit hex color like #F97316.');
-  if (!['melancholic_am', 'hopeful_c', 'tense_dm', 'zen_pentatonic'].includes(txt(p.musicMood))) add('musicMood must be one of the allowed values.');
+  if (!['melancholic_am', 'hopeful_c', 'tense_dm', 'zen_pentatonic', 'motivational_pulse', 'epic_orchestral', 'emotional_build', 'dark_ambient'].includes(txt(p.musicMood))) add('musicMood must be one of the 8 supported mood values.');
   if (!['outfit', 'serif', 'mono'].includes(txt(p.captionFont))) add('captionFont must be one of outfit, serif, mono.');
 
   /* ---- sources for factual formats ---- */

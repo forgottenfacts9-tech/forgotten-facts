@@ -57,6 +57,10 @@ on:
           - 'hopeful_c'
           - 'tense_dm'
           - 'zen_pentatonic'
+          - 'motivational_pulse'
+          - 'epic_orchestral'
+          - 'emotional_build'
+          - 'dark_ambient'
 
 jobs:
   json-to-video:
@@ -70,9 +74,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Install studio dependencies
-        run: npm install --no-audit --no-fund
 
       - name: Resolve film JSON (pasted or from repo) and apply overrides
         id: target
@@ -106,14 +107,36 @@ jobs:
               sys.exit(1)
           if mood != 'project-default':
               data['musicMood'] = mood
+              for scene in data.get('scenes', []):
+                  scene['musicMood'] = mood
           json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           PY
           ASPECT="$IN_ASPECT"
           if [ "$ASPECT" = "project-default" ]; then
             ASPECT=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('aspectRatio','16:9'))" "$FILM")
           fi
+          FILM_HASH=$(sha256sum "$FILM" | cut -d' ' -f1)
           echo "film=$FILM" >> "$GITHUB_OUTPUT"
           echo "aspect=$ASPECT" >> "$GITHUB_OUTPUT"
+          echo "film_hash=$FILM_HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Restore dependency, browser and soundtrack caches
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            .remotion-ci/node_modules
+            ~/.cache/remotion
+            public/audio/sfx
+            .remotion-ci/public/audio/soundtrack.wav
+          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'src/engine/kitSfx.ts') }}
+          restore-keys: |
+            ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-
+            ${{ runner.os }}-storykit-
+
+      - name: Install studio dependencies
+        run: npm install --no-audit --no-fund
 
       - name: Check every kit name in the JSON (set, pose, face, prop, fx)
         env:
@@ -130,6 +153,7 @@ jobs:
         run: python3 scripts/download-mixkit-sfx.py
 
       - name: Build soundtrack from the kit (music + kit sound effects)
+        if: ${{ !hashFiles('.remotion-ci/public/audio/soundtrack.wav') }}
         env:
           FILM: ${{ steps.target.outputs.film }}
           KIT_SFX: ${{ inputs.kit_sound == 'off' && 'off' || 'on' }}
@@ -157,9 +181,21 @@ jobs:
           npm install --no-audit --no-fund
           npx remotion browser ensure
 
+      - name: Save dependency, browser and soundtrack caches
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            .remotion-ci/node_modules
+            ~/.cache/remotion
+            public/audio/sfx
+            .remotion-ci/public/audio/soundtrack.wav
+          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'src/engine/kitSfx.ts') }}
+
       - name: Render MP4
         working-directory: .remotion-ci
-        run: npx remotion render src/index.ts DayOneFilm ../out/json-kit-video.mp4
+        run: npx remotion render src/index.ts DayOneFilm ../out/json-kit-video.mp4 --concurrency=2 --log=error
 
       - name: Validate final MP4
         run: python3 scripts/ci-media-qc.py "out/json-kit-video.mp4" "${{ steps.target.outputs.aspect }}" "${{ inputs.resolution }}"

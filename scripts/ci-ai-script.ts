@@ -154,7 +154,7 @@ ORIGINALITY & VIEWER-VALUE RULES (MANDATORY):
 10. Silent film only: meaning must be conveyed through action, staging, visual metaphor, and concise on-screen text; never spoken dialogue or narration.
 
 Global fields:
-- musicMood: one of ["melancholic_am", "hopeful_c", "tense_dm", "zen_pentatonic"]
+- musicMood: one of ["melancholic_am", "hopeful_c", "tense_dm", "zen_pentatonic", "motivational_pulse", "epic_orchestral", "emotional_build", "dark_ambient"]
 - captionFont: one of ["outfit", "serif", "mono"]
 - suggestedVisualTheme: one of ["cinema_noir", "warm_paper", "cyber_blueprint", "vintage_sepia"]
 
@@ -430,7 +430,7 @@ ${STRICT_PROMPT_BLOCK}${STORYBOARD_PROMPT_BLOCK}${extraPrompt}`,
       typeof parsed.accentColor === 'string' && /^#[0-9A-Fa-f]{6}$/.test(parsed.accentColor)
         ? parsed.accentColor
         : '#F97316',
-    musicMood: ['melancholic_am','hopeful_c','tense_dm','zen_pentatonic'].includes(process.env.MUSIC_MOOD || '') && process.env.MUSIC_MOOD !== 'auto' ? process.env.MUSIC_MOOD : String(parsed.musicMood || 'melancholic_am'),
+    musicMood: ['melancholic_am','hopeful_c','tense_dm','zen_pentatonic','motivational_pulse','epic_orchestral','emotional_build','dark_ambient'].includes(process.env.MUSIC_MOOD || '') && process.env.MUSIC_MOOD !== 'auto' ? process.env.MUSIC_MOOD : String(parsed.musicMood || 'melancholic_am'),
     visualTheme: resolvedTheme,
     storyFormat: allowedStoryFormats.has(storyFormatInput) ? storyFormatInput : 'story_parable',
     personalAngle: personalAngle || undefined,

@@ -32,6 +32,10 @@ const SCALES: Record<MusicMood, { bass1: number; bass2: number; motif: number[];
   hopeful_c: { bass1: 65.41, bass2: 98.0, motif: [261.63, 329.63, 392.0, 493.88, 349.23, 329.63, 293.66, 392.0], stepSec: 1.7 },
   tense_dm: { bass1: 73.42, bass2: 110.0, motif: [146.83, 174.61, 220.0, 233.08, 277.18, 220.0, 174.61, 164.81], stepSec: 1.5 },
   zen_pentatonic: { bass1: 87.31, bass2: 130.81, motif: [261.63, 293.66, 349.23, 392.0, 440.0, 392.0, 349.23, 293.66], stepSec: 2.1 },
+  motivational_pulse: { bass1: 65.41, bass2: 98.0, motif: [261.63, 293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66], stepSec: 1.15 },
+  epic_orchestral: { bass1: 49.0, bass2: 73.42, motif: [196.0, 246.94, 293.66, 392.0, 349.23, 293.66, 246.94, 392.0], stepSec: 1.35 },
+  emotional_build: { bass1: 55.0, bass2: 82.41, motif: [220.0, 261.63, 293.66, 329.63, 392.0, 329.63, 293.66, 261.63], stepSec: 1.55 },
+  dark_ambient: { bass1: 41.2, bass2: 61.74, motif: [164.81, 196.0, 207.65, 246.94, 207.65, 196.0, 174.61, 164.81], stepSec: 2.25 },
 };
 
 // Deterministic PRNG so re-renders sound identical.
@@ -234,6 +238,10 @@ const CHORDS: Record<MusicMood, { notes: number[][]; bass: number[] }> = {
     notes: [[261.63, 293.66, 392], [220, 261.63, 329.63], [174.61, 261.63, 349.23], [196, 293.66, 392]],
     bass: [130.81, 110, 87.31, 98],
   },
+  motivational_pulse: { notes: [[261.63, 329.63, 392], [293.66, 369.99, 440], [220, 293.66, 392], [246.94, 329.63, 392]], bass: [65.41, 73.42, 55, 61.74] },
+  epic_orchestral: { notes: [[196, 246.94, 293.66], [146.83, 196, 246.94], [174.61, 220, 261.63], [164.81, 220, 293.66]], bass: [49, 73.42, 55, 65.41] },
+  emotional_build: { notes: [[220, 261.63, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 261.63, 329.63]], bass: [55, 65.41, 73.42, 82.41] },
+  dark_ambient: { notes: [[164.81, 196, 246.94], [146.83, 174.61, 220], [155.56, 185, 233.08], [164.81, 196, 233.08]], bass: [41.2, 49, 46.25, 55] },
 };
 
 function lowPass(x: Float32Array, fc: number) {
@@ -481,20 +489,24 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
   const useKit = KIT_SFX_ON && explicitScene.length === 0; // sounds written by hand in the JSON always win
 
   if (clips.length) {
-    const weightTotal = clips.reduce((sum, clip) => sum + Math.max(0.1, Number(clip.durationSec) || 0.1), 0);
     let elapsed = 0;
-    for (const clip of clips) {
-      const clipDuration = scene.durationSec * Math.max(0.1, Number(clip.durationSec) || 0.1) / weightTotal;
-      for (const event of clip.audioEvents || []) rawEvents.push({ ...event, atSec: elapsed + (event.atSec || 0) });
+    clips.forEach((clip, clipIndex) => {
+      const clipDuration = Math.max(0.25, Number(clip.durationSec) || 0.25);
+      const requestedOverlap = Math.max(0, Number(clip.transitionOverlapSec ?? scene.transitionOverlapSec ?? 0.35));
+      const overlap = clipIndex > 0 && (clip.transition || 'cross_dissolve') === 'cross_dissolve'
+        ? Math.min(requestedOverlap, clipDuration * 0.45)
+        : 0;
+      const clipStart = Math.max(0, elapsed - overlap);
+      for (const event of clip.audioEvents || []) rawEvents.push({ ...event, atSec: clipStart + (event.atSec || 0) });
       if (useKit && !(clip.audioEvents || []).length) {
-        kitFx.push(...kitEventsToFx(kitSfxPlan(clip.kit || scene.kit, clipDuration), elapsed, planEvents));
+        kitFx.push(...kitEventsToFx(kitSfxPlan(clip.kit || scene.kit, clipDuration), clipStart, planEvents));
       } else if (!(clip.audioEvents || []).length && clip.sfxCue && clip.sfxCue !== 'none') {
         const fallbackId: Record<string, string> = { boom: 'cinematic_impact', whoosh: 'whoosh_transition', tick: 'clock_tick', chime: 'ending' };
         const fallback = SFX_LIBRARY.find((entry) => entry.id === fallbackId[clip.sfxCue!]);
-        if (fallback) rawEvents.push({ soundId: fallback.id, atSec: elapsed, gain: fallback.gain ?? 0.55 });
+        if (fallback) rawEvents.push({ soundId: fallback.id, atSec: clipStart, gain: fallback.gain ?? 0.55 });
       }
-      elapsed += clipDuration;
-    }
+      elapsed += clipDuration - overlap;
+    });
   } else if (useKit) {
     kitFx.push(...kitEventsToFx(kitSfxPlan(scene.kit, scene.durationSec), 0, planEvents));
   }
@@ -542,7 +554,12 @@ function renderSceneMusic(project: FilmProject, starts: number[], totalSec: numb
   const mix = new Float32Array(Math.floor(totalSec * SR));
   const crossfadeSec = 1.35;
   project.scenes.forEach((scene, i) => {
-    const duration = Math.max(0.25, Number(scene.durationSec) || 0.25);
+    const clipList = Array.isArray(scene.clips) ? scene.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
+    const duration = Math.max(0.25, clipList.length ? clipList.reduce((a, c, ci) => {
+      const d = Math.max(0.25, Number(c.durationSec) || 0.25);
+      const ov = ci > 0 && (c.transition || 'cross_dissolve') === 'cross_dissolve' ? Math.min(Math.max(0, Number(c.transitionOverlapSec ?? scene.transitionOverlapSec ?? 0.35)), d * 0.45) : 0;
+      return a + d - ov;
+    }, 0) : Number(scene.durationSec) || 0.25);
     const mood = scene.musicMood || project.musicMood || 'melancholic_am';
     const seed = stableSeed(`${project.id || project.title}:${scene.id}:${mood}`);
     const trackDuration = duration + (i > 0 ? crossfadeSec : 0);
@@ -649,10 +666,19 @@ async function main() {
 
   const starts: number[] = [];
   let acc = 0;
-  for (const s of project.scenes) {
-    starts.push(acc);
-    acc += s.durationSec;
-  }
+  project.scenes.forEach((s, sceneIndex) => {
+    const clips = Array.isArray(s.clips) ? s.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
+    const sceneDuration = clips.length ? clips.reduce((sum, c, clipIndex) => {
+      const d = Math.max(0.25, Number(c.durationSec) || 0.25);
+      const ov = clipIndex > 0 && (c.transition || 'cross_dissolve') === 'cross_dissolve' ? Math.min(Math.max(0, Number(c.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.35)), d * 0.45) : 0;
+      return sum + d - ov;
+    }, 0) : Math.max(0.25, Number(s.durationSec) || 0.25);
+    const sceneOverlap = sceneIndex > 0 && (s.transition || 'cross_dissolve') === 'cross_dissolve'
+      ? Math.min(Math.max(0, Number(s.transitionOverlapSec ?? 0.35)), sceneDuration * 0.45)
+      : 0;
+    starts.push(Math.max(0, acc - sceneOverlap));
+    acc += sceneDuration - sceneOverlap;
+  });
   const totalSec = acc;
 
   let mix: Float32Array;

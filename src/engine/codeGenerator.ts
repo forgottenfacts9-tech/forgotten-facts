@@ -26,41 +26,36 @@ export function generateRemotionCode(
   const fps = project.fps;
   const shortFilm = project.style === 'short_film';
 
-  // Expand each script scene into as many visual clips/shots as its JSON requests.
-  // Clip durations are proportionally fitted to the parent scene duration so the visual shot timeline and sound effects stay in sync.
+  // Use the exact duration of each requested clip. A scene may contain 1, 2, 3 or
+  // any number of shots; we never duplicate a shot to fill a fixed three-clip template.
+  // If clips are present, their durations define the scene duration (scene.durationSec
+  // remains a backwards-compatible fallback only when no clips are supplied).
   const renderShots = project.scenes.flatMap((s) => {
     const requested = Array.isArray(s.clips) ? s.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
     const clips = requested.length ? requested : [{ durationSec: s.durationSec, kit: s.kit, cameraZoom: s.cameraZoom, transition: s.transition }];
-    const rawTotal = clips.reduce((sum, c) => sum + Math.max(0.1, Number(c.durationSec) || 0.1), 0);
-    let framesLeft = Math.max(clips.length, Math.round(s.durationSec * fps));
-    return clips.map((clip, clipIndex) => {
-      const frames = clipIndex === clips.length - 1
-        ? framesLeft
-        : Math.max(1, Math.floor(Math.max(0.1, Number(clip.durationSec) || 0.1) / rawTotal * Math.max(clips.length, Math.round(s.durationSec * fps))));
-      framesLeft -= frames;
-      return {
-        kit: { ...(clip.kit || s.kit), character: (clip.kit || s.kit)?.character || project.character || 'hero' },
-        layout: clip.layout || s.layout || 'center_stage',
-        transition: clip.transition || (clipIndex === 0 ? (s.transition || 'cross_dissolve') : 'cross_dissolve'),
-        transitionOverlapInFrames: Math.round(Math.max(0, Math.min(2, Number(clip.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.5))) * fps),
-        accentOverride: clip.accentOverride || s.accentOverride || '',
-        headline: clipIndex === 0 ? s.headline : '',
-        highlightWord: clipIndex === 0 ? s.highlightWord : '',
-        subtext: clipIndex === 0 ? s.subtext : '',
-        durationInFrames: Math.max(1, frames),
-        cameraZoom: 'static',
-        cameraAngle: 'eye_level',
-        cameraMove: 'locked_off',
-        shotType: clip.shotType || 'medium_shot',
-        visualDescription: clip.visualDescription || s.visualDescription || '',
-        action: clip.action || '',
-        lighting: clip.lighting || s.lighting || '',
-        composition: clip.composition || '',
-        focus: clip.focus || '',
-        sfxCue: clipIndex === 0 ? s.sfxCue : 'none',
-        visualThemeOverride: clip.visualThemeOverride || s.visualThemeOverride || 'auto',
-      };
-    });
+    const durations = clips.map((c) => Math.max(0.25, Number(c.durationSec) || 0.25));
+    return clips.map((clip, clipIndex) => ({
+      kit: { ...(clip.kit || s.kit), character: (clip.kit || s.kit)?.character || project.character || 'hero' },
+      layout: clip.layout || s.layout || 'center_stage',
+      transition: clip.transition || (clipIndex === 0 ? (s.transition || 'cross_dissolve') : 'cross_dissolve'),
+      transitionOverlapInFrames: Math.round(Math.min(Math.max(0, Number(clip.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.35)), durations[clipIndex] * 0.45, 1.2) * fps),
+      accentOverride: clip.accentOverride || s.accentOverride || '',
+      headline: clipIndex === 0 ? s.headline : '',
+      highlightWord: clipIndex === 0 ? s.highlightWord : '',
+      subtext: clipIndex === 0 ? s.subtext : '',
+      durationInFrames: Math.max(1, Math.round(durations[clipIndex] * fps)),
+      cameraZoom: 'static',
+      cameraAngle: 'eye_level',
+      cameraMove: 'locked_off',
+      shotType: clip.shotType || 'medium_shot',
+      visualDescription: clip.visualDescription || s.visualDescription || '',
+      action: clip.action || '',
+      lighting: clip.lighting || s.lighting || '',
+      composition: clip.composition || '',
+      focus: clip.focus || '',
+      sfxCue: clip.sfxCue || (clipIndex === 0 ? s.sfxCue : 'none'),
+      visualThemeOverride: clip.visualThemeOverride || s.visualThemeOverride || 'auto',
+    }));
   });
   const scenesJson = JSON.stringify(renderShots, null, 2);
 

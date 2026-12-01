@@ -49,7 +49,11 @@ export type MusicMood =
   | 'melancholic_am'
   | 'hopeful_c'
   | 'tense_dm'
-  | 'zen_pentatonic';
+  | 'zen_pentatonic'
+  | 'motivational_pulse'
+  | 'epic_orchestral'
+  | 'emotional_build'
+  | 'dark_ambient';
 
 export interface SceneAudioEvent {
   soundId: string;

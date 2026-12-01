@@ -196,7 +196,7 @@ ORIGINALITY & VIEWER-VALUE RULES (MANDATORY):
 7. Silent storytelling only: action, staging, visual metaphor and concise on-screen text; never dialogue or voiceover.
 
 Global fields:
-- musicMood: choose the best musical scale from ["melancholic_am", "hopeful_c", "tense_dm", "zen_pentatonic"]
+- musicMood: choose the best musical scale from ["melancholic_am", "hopeful_c", "tense_dm", "zen_pentatonic", "motivational_pulse", "epic_orchestral", "emotional_build", "dark_ambient"]
 - captionFont: choose best editorial font ["outfit", "serif", "mono"] matching the mood
 - editorialPerspective: original analytical interpretation; not the creator's lived experience or spoken narration.
 - creatorPerspective: only the exact PERSONAL_ANGLE supplied; otherwise empty string.
@@ -415,6 +415,10 @@ ${STRICT_PROMPT_BLOCK}`,
         'hopeful_c',
         'tense_dm',
         'zen_pentatonic',
+        'motivational_pulse',
+        'epic_orchestral',
+        'emotional_build',
+        'dark_ambient',
       ]);
       const allowedStoryFormats = new Set([
         'story_parable',

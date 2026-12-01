@@ -29,6 +29,10 @@ const MUSIC_SCALES: Record<
     motif: [261.63, 293.66, 349.23, 392.0, 440.0, 392.0, 349.23, 293.66],
     baseStepMs: 2100,
   },
+  motivational_pulse: { bass1: 65.41, bass2: 98, motif: [261.63, 293.66, 329.63, 392, 440, 392, 329.63, 293.66], baseStepMs: 1150 },
+  epic_orchestral: { bass1: 49, bass2: 73.42, motif: [196, 246.94, 293.66, 392, 349.23, 293.66, 246.94, 392], baseStepMs: 1350 },
+  emotional_build: { bass1: 55, bass2: 82.41, motif: [220, 261.63, 293.66, 329.63, 392, 329.63, 293.66, 261.63], baseStepMs: 1550 },
+  dark_ambient: { bass1: 41.2, bass2: 61.74, motif: [164.81, 196, 207.65, 246.94, 207.65, 196, 174.61, 164.81], baseStepMs: 2250 },
 };
 
 export class CinemaAudioEngine {

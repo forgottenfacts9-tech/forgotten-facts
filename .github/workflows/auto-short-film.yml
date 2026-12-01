@@ -49,6 +49,10 @@ on:
           - 'hopeful_c'
           - 'tense_dm'
           - 'zen_pentatonic'
+          - 'motivational_pulse'
+          - 'epic_orchestral'
+          - 'emotional_build'
+          - 'dark_ambient'
       aspect_ratio:
         description: 'Video format (9:16 for Shorts)'
         required: true

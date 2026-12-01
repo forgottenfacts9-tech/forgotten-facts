@@ -49,3 +49,18 @@ npx tsx scripts/ci-audio.ts --film films/my-film.json --public-dir .remotion-ci/
 ## Cinematic Director Upgrade
 
 `short_film` JSON-এর জন্য Camera Move, Camera Angle, Shot Type, Lighting, Composition, Focus, Layout ও Scene-wise Music Mood অনুপস্থিত থাকলে স্বয়ংক্রিয়ভাবে পূরণ হবে। Manual JSON direction থাকলে সেটি অগ্রাধিকার পাবে। Scene-wise generated music-এর মধ্যে 1.35s crossfade থাকবে। বিস্তারিত ও সীমাবদ্ধতা: `CINEMATIC-DIRECTOR-UPGRADE-BN.md`।
+
+
+## আপডেট: গতি, ক্যাশ, মুড ও ক্লিপ টাইমলাইন
+
+- JSON-এর `clips` array-তে যতগুলো clip দেওয়া হবে, ঠিক ততগুলোই render হবে; ৩টি clip বাধ্যতামূলক নয়।
+- প্রতিটি clip-এর `durationSec` এখন সরাসরি timeline duration নির্ধারণ করে। ২.৪ সেকেন্ডের clip ২.৪ সেকেন্ডই থাকবে; parent scene duration দিয়ে আর proportional করে ছোট-বড় করা হবে না।
+- `transition: "cross_dissolve"` এবং `transitionOverlapSec` দিয়ে clip/scene-এর মধ্যে smooth overlap নিয়ন্ত্রণ করা যায়। 0.25–0.45s সাধারণত ভালো; দ্রুত action-এ কম overlap ব্যবহার করুন।
+- প্রতিটি scene-এ আলাদা `musicMood` দেওয়া যায়। Mood options: `melancholic_am`, `hopeful_c`, `tense_dm`, `zen_pentatonic`, `motivational_pulse`, `epic_orchestral`, `emotional_build`, `dark_ambient`।
+- GitHub Actions-এ npm packages, Remotion browser, downloaded SFX এবং deterministic soundtrack cache করা হয়। একই film JSON ও audio engine অপরিবর্তিত থাকলে soundtrack পুনরায় generate হবে না।
+- Remotion render concurrency 2 করা হয়েছে; GitHub-hosted 2-core runner-এ এটি memory/speed-এর ভারসাম্য রাখে।
+
+উদাহরণ clip:
+```json
+{"durationSec":4.2,"transition":"cross_dissolve","transitionOverlapSec":0.35,"kit":{"set":"desk","pose":"writing"},"action":"Writes one line, pauses, then continues."}
+```
