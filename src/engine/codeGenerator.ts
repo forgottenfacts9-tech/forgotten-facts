@@ -25,6 +25,9 @@ export function generateRemotionCode(
   const height = isVertical ? (is4k ? 3840 : 1920) : is4k ? 2160 : 1080;
   const fps = project.fps;
   const shortFilm = project.style === 'short_film';
+  // Film look (grain + vignette) is on by default, also for short films. Set "filmLook": false to turn it off.
+  const filmLook = project.filmLook !== false;
+  const grainLevel = filmLook ? Math.max(Number(project.grainIntensity) || 0, shortFilm ? 0.35 : 0) : Number(project.grainIntensity) || 0;
 
   // Use the exact duration of each requested clip. A scene may contain 1, 2, 3 or
   // any number of shots; we never duplicate a shot to fill a fixed three-clip template.
@@ -38,15 +41,15 @@ export function generateRemotionCode(
       kit: { ...(clip.kit || s.kit), character: (clip.kit || s.kit)?.character || project.character || 'hero' },
       layout: clip.layout || s.layout || 'center_stage',
       transition: clip.transition || (clipIndex === 0 ? (s.transition || 'cross_dissolve') : 'cross_dissolve'),
-      transitionOverlapInFrames: Math.round(Math.min(Math.max(0, Number(clip.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.35)), durations[clipIndex] * 0.45, 1.2) * fps),
+      transitionOverlapInFrames: Math.round(Math.min(Math.max(0, Number(clip.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.7)), durations[clipIndex] * 0.45, 1.2) * fps),
       accentOverride: clip.accentOverride || s.accentOverride || '',
       headline: clipIndex === 0 ? s.headline : '',
       highlightWord: clipIndex === 0 ? s.highlightWord : '',
       subtext: clipIndex === 0 ? s.subtext : '',
       durationInFrames: Math.max(1, Math.round(durations[clipIndex] * fps)),
-      cameraZoom: 'static',
+      cameraZoom: clip.cameraZoom || s.cameraZoom || 'static',
       cameraAngle: 'eye_level',
-      cameraMove: 'locked_off',
+      cameraMove: clip.cameraMove || s.cameraMove || 'locked_off',
       shotType: clip.shotType || 'medium_shot',
       visualDescription: clip.visualDescription || s.visualDescription || '',
       action: clip.action || '',
@@ -118,7 +121,7 @@ const FILM_FONT = "'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive";
 const CINEMA_BARS = ${!shortFilm && project.cinemaBars !== false};
 const SHOW_PROGRESS_BAR = ${!shortFilm && project.showProgressBar !== false};
 const WATERMARK_TEXT = ${JSON.stringify(shortFilm ? '' : project.watermarkText?.trim() || '')};
-const GRAIN_OPACITY = ${(project.grainIntensity * 0.14).toFixed(2)};
+const GRAIN_OPACITY = ${(grainLevel * 0.14).toFixed(2)};
 const SCENES: SceneData[] = ${scenesJson};
 function resolveFontFamily(font: string): string {
   if (font === 'serif') return '"Playfair Display", Georgia, serif';
@@ -480,7 +483,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
         />
       )}
 
-      {!SHORT_FILM && (<>
+      {(<>
       {/* 35mm SVG Film Grain + Radial Vignette */}
       <svg
         style={{

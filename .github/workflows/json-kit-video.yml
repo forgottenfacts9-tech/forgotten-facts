@@ -22,7 +22,7 @@ on:
         default: ''
         type: string
       kit_sound:
-        description: 'Sound effects: kit = chosen from kit pieces (default), off = music only + JSON audioEvents'
+        description: 'Sound effects: kit = Foley/ambience from kit plus JSON cues (default), off = only JSON audioEvents/sfxCue'
         required: true
         default: 'kit'
         type: choice
@@ -38,6 +38,15 @@ on:
           - 'project-default'
           - '9:16'
           - '16:9'
+      fps:
+        description: 'Frame rate (project-default = whatever the JSON says; 60 = smoother, renders about 2x longer)'
+        required: true
+        default: 'project-default'
+        type: choice
+        options:
+          - 'project-default'
+          - '24'
+          - '60'
       resolution:
         description: 'Output resolution'
         required: true
@@ -47,11 +56,12 @@ on:
           - '1080p'
           - '4k'
       music_mood:
-        description: 'Background music mood (project-default = whatever the JSON says)'
+        description: 'Background music: auto-by-scene = each scene gets its own mood (JSON scene.musicMood wins, missing ones are chosen from the scene); any other mood forces that one track on every scene'
         required: true
-        default: 'project-default'
+        default: 'auto-by-scene'
         type: choice
         options:
+          - 'auto-by-scene'
           - 'project-default'
           - 'melancholic_am'
           - 'hopeful_c'
@@ -82,6 +92,7 @@ jobs:
           IN_FILE: ${{ inputs.film_file }}
           IN_JSON: ${{ inputs.film_json }}
           IN_ASPECT: ${{ inputs.aspect_ratio }}
+          IN_FPS: ${{ inputs.fps }}
           IN_MOOD: ${{ inputs.music_mood }}
         run: |
           set -euo pipefail
@@ -97,18 +108,21 @@ jobs:
             cp "$FILM" out/film.json
             FILM="out/film.json"
           fi
-          python3 - "$FILM" "$IN_MOOD" <<'PY'
+          python3 - "$FILM" "$IN_MOOD" "$IN_FPS" <<'PY'
           import json, sys
-          path, mood = sys.argv[1], sys.argv[2]
+          path, mood, fps = sys.argv[1], sys.argv[2], sys.argv[3]
           try:
               data = json.load(open(path, encoding='utf-8'))
           except Exception as e:
               print(f"::error::Film JSON is not valid JSON: {e}")
               sys.exit(1)
-          if mood != 'project-default':
+          # auto-by-scene / project-default: keep each scene's own musicMood (missing ones are chosen in ci-audio.ts)
+          if mood not in ('project-default', 'auto-by-scene'):
               data['musicMood'] = mood
               for scene in data.get('scenes', []):
                   scene['musicMood'] = mood
+          if fps != 'project-default':
+              data['fps'] = int(fps)
           json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           PY
           ASPECT="$IN_ASPECT"
@@ -117,23 +131,31 @@ jobs:
           fi
           FILM_HASH=$(sha256sum "$FILM" | cut -d' ' -f1)
           echo "film=$FILM" >> "$GITHUB_OUTPUT"
+          FPS="$IN_FPS"
+          if [ "$FPS" = "project-default" ]; then
+            FPS=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('fps',24))" "$FILM")
+          fi
           echo "aspect=$ASPECT" >> "$GITHUB_OUTPUT"
+          echo "fps=$FPS" >> "$GITHUB_OUTPUT"
           echo "film_hash=$FILM_HASH" >> "$GITHUB_OUTPUT"
 
-      - name: Restore dependency, browser and soundtrack caches
-        uses: actions/cache/restore@v4
+      - name: Cache npm packages, Remotion and Chromium
+        uses: actions/cache@v4
         with:
           path: |
             ~/.npm
             node_modules
             .remotion-ci/node_modules
             ~/.cache/remotion
-            public/audio/sfx
-            .remotion-ci/public/audio/soundtrack.wav
-          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'src/engine/kitSfx.ts') }}
+          key: ${{ runner.os }}-deps-${{ hashFiles('package-lock.json', 'scripts/ci-render.ts') }}
           restore-keys: |
-            ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-
-            ${{ runner.os }}-storykit-
+            ${{ runner.os }}-deps-
+
+      - name: Cache recorded sound effects
+        uses: actions/cache@v4
+        with:
+          path: public/audio/sfx
+          key: ${{ runner.os }}-sfx-${{ hashFiles('scripts/download-mixkit-sfx.py', 'public/audio/sfx/library.json') }}
 
       - name: Install studio dependencies
         run: npm install --no-audit --no-fund
@@ -143,14 +165,24 @@ jobs:
           FILM: ${{ steps.target.outputs.film }}
         run: npx tsx scripts/ci-kit-validate.ts "$FILM" --report out/kit-validation.json --write
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg (only if the runner lacks it)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          if command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -version | head -1
+          else
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
 
       - name: Fetch recorded sound effects for the kit (rain, birds, crickets, footstep ambience, machine hum)
         continue-on-error: true
         run: python3 scripts/download-mixkit-sfx.py
+
+      - name: Cache the built soundtrack (exact film + sound setting only)
+        uses: actions/cache@v4
+        with:
+          path: .remotion-ci/public/audio/soundtrack.wav
+          key: ${{ runner.os }}-soundtrack-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'scripts/kit-foley.ts', 'src/engine/kitSfx.ts', 'src/engine/sfxSelector.ts', 'src/engine/cinematicDirector.ts', 'src/engine/kitNormalize.ts', 'public/audio/sfx/library.json') }}
 
       - name: Build soundtrack from the kit (music + kit sound effects)
         if: ${{ !hashFiles('.remotion-ci/public/audio/soundtrack.wav') }}
@@ -181,24 +213,12 @@ jobs:
           npm install --no-audit --no-fund
           npx remotion browser ensure
 
-      - name: Save dependency, browser and soundtrack caches
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            ~/.npm
-            node_modules
-            .remotion-ci/node_modules
-            ~/.cache/remotion
-            public/audio/sfx
-            .remotion-ci/public/audio/soundtrack.wav
-          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'src/engine/kitSfx.ts') }}
-
       - name: Render MP4
         working-directory: .remotion-ci
         run: npx remotion render src/index.ts DayOneFilm ../out/json-kit-video.mp4 --concurrency=2 --log=error
 
       - name: Validate final MP4
-        run: python3 scripts/ci-media-qc.py "out/json-kit-video.mp4" "${{ steps.target.outputs.aspect }}" "${{ inputs.resolution }}"
+        run: python3 scripts/ci-media-qc.py "out/json-kit-video.mp4" "${{ steps.target.outputs.aspect }}" "${{ inputs.resolution }}" "${{ steps.target.outputs.fps }}"
 
       - name: Upload video and sound plan
         uses: actions/upload-artifact@v4

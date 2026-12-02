@@ -7,7 +7,7 @@ import type { FilmProject, FilmScene, MusicMood } from '../types/film';
  */
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-function moodFor(scene: FilmScene, index: number, count: number): MusicMood {
+export function moodFor(scene: FilmScene, index: number, count: number): MusicMood {
   const face = String(scene.kit?.face || '').toLowerCase();
   const pose = String(scene.kit?.pose || '').toLowerCase();
   const set = String(scene.kit?.set || '').toLowerCase();
@@ -56,8 +56,9 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
   const scenes = project.scenes || [];
   scenes.forEach((scene, index) => {
     const d = directionFor(scene, index, scenes.length);
-    // Project-wide camera lock: keep framing stable; scene composition still varies.
-    scene.cameraMove = 'locked_off';
+    // Camera moves give the film its life: a slow push, track, pan or crane, chosen per scene.
+    // A move already written in the JSON wins ("locked_off" is still allowed for a static shot).
+    scene.cameraMove ||= d.cameraMove;
     scene.cameraAngle = 'eye_level';
     scene.shotType ||= d.shotType;
     scene.lighting ||= d.lighting;
@@ -66,12 +67,12 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
     scene.layout ||= d.layout as FilmScene['layout'];
     scene.musicMood ||= moodFor(scene, index, scenes.length);
     // Keep the user's existing zoom choice; only provide a gentle default if absent.
-    scene.cameraZoom = 'static';
+    scene.cameraZoom ||= 'static';
     // Clip-level manual directions are preserved; missing directions inherit the scene.
     for (const clip of scene.clips || []) {
-      clip.cameraMove = 'locked_off';
+      clip.cameraMove ||= scene.cameraMove;
       clip.cameraAngle = 'eye_level';
-      clip.cameraZoom = 'static';
+      clip.cameraZoom ||= scene.cameraZoom;
       clip.transition ||= 'cross_dissolve';
       clip.transitionOverlapSec = Math.max(0.45, Number(clip.transitionOverlapSec) || 0);
       clip.shotType ||= scene.shotType;

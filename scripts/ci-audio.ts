@@ -16,6 +16,7 @@ import { SFX_LIBRARY, selectSceneSfx } from '../src/engine/sfxSelector.ts';
 import { kitSfxPlan, type KitSfxEvent } from '../src/engine/kitSfx.ts';
 import { bankSound } from './kit-foley.ts';
 import { normalizeProject, printNormalize } from '../src/engine/kitNormalize.ts';
+import { moodFor } from '../src/engine/cinematicDirector.ts';
 
 const SR = 44100;
 
@@ -451,14 +452,6 @@ const KIT_SFX_ON = (process.env.KIT_SFX ?? 'on').toLowerCase() !== 'off';
 /** What was scheduled per scene; written to out/sfx-plan.json and out/sfx-plan.md for review. */
 const sfxPlanLog: { scene: string; mode: string; events: { sound: string; at: number; gain: number; loop: boolean; why: string; played: boolean }[] }[] = [];
 
-function ambienceFallback(seconds: number, seed: number): Float32Array {
-  const count = Math.max(1, Math.floor(Math.min(120, seconds) * SR));
-  let state = seed >>> 0;
-  const out = new Float32Array(count);
-  let low = 0;
-  for (let i = 0; i < count; i++) { state = (state * 1664525 + 1013904223) >>> 0; const noise = (state / 0xffffffff) * 2 - 1; low += 0.025 * (noise - low); out[i] = low * 0.11; }
-  return out;
-}
 function kitEventsToFx(plan: KitSfxEvent[], offsetSec: number, log: (typeof sfxPlanLog)[number]['events']): FxEvent[] {
   const out: FxEvent[] = [];
   for (const ev of plan) {
@@ -466,12 +459,8 @@ function kitEventsToFx(plan: KitSfxEvent[], offsetSec: number, log: (typeof sfxP
     if (ev.source === 'bank') samples = bankSound(ev.soundId);
     else {
       samples = loadLibrarySfx(ev.soundId);
-      const recordedOnly = (ev as KitSfxEvent & { recordedOnly?: boolean }).recordedOnly;
-      if (!samples && recordedOnly) samples = ambienceFallback(ev.durationSec || 4, ev.soundId.split('').reduce((a, c) => a + c.charCodeAt(0), 17));
-      if (!samples && !recordedOnly) {
-        const entry = SFX_LIBRARY.find((item) => item.id === ev.soundId);
-        samples = entry ? sfxV2(entry.cue) : null;
-      }
+      const entry = SFX_LIBRARY.find((item) => item.id === ev.soundId);
+      if (!samples && entry && !entry.file) samples = sfxV2(entry.cue);
     }
     log.push({ sound: `${ev.source}:${ev.soundId}`, at: Math.round((offsetSec + ev.atSec) * 100) / 100, gain: ev.gain, loop: !!ev.loop, why: ev.why, played: !!samples });
     const repeating = !!ev.loop || (ev.source === 'bank' && ['step', 'keytap', 'pencil', 'heartbeat'].includes(ev.soundId));
@@ -482,7 +471,8 @@ function kitEventsToFx(plan: KitSfxEvent[], offsetSec: number, log: (typeof sfxP
 
 function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
   const explicitScene: { soundId: string; atSec?: number; gain?: number; durationSec?: number; loop?: boolean }[] = [...(scene.audioEvents || [])];
-  const rawEvents = [...explicitScene];
+  const rawEvents: (typeof explicitScene[number] & { why?: string })[] = explicitScene.map((event) => ({ ...event, why: 'scene audioEvents' }));
+  const rawPlanEvents: (typeof sfxPlanLog)[number]['events'] = [];
   const kitFx: FxEvent[] = [];
   const planEvents: (typeof sfxPlanLog)[number]['events'] = [];
   const clips = Array.isArray(scene.clips) ? scene.clips.filter((clip) => clip && Number(clip.durationSec) > 0) : [];
@@ -492,18 +482,22 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
     let elapsed = 0;
     clips.forEach((clip, clipIndex) => {
       const clipDuration = Math.max(0.25, Number(clip.durationSec) || 0.25);
-      const requestedOverlap = Math.max(0, Number(clip.transitionOverlapSec ?? scene.transitionOverlapSec ?? 0.35));
+      const requestedOverlap = Math.max(0, Number(clip.transitionOverlapSec ?? scene.transitionOverlapSec ?? 0.7));
       const overlap = clipIndex > 0 && (clip.transition || 'cross_dissolve') === 'cross_dissolve'
-        ? Math.min(requestedOverlap, clipDuration * 0.45)
+        ? Math.min(requestedOverlap, clipDuration * 0.45, 1.2)
         : 0;
       const clipStart = Math.max(0, elapsed - overlap);
-      for (const event of clip.audioEvents || []) rawEvents.push({ ...event, atSec: clipStart + (event.atSec || 0) });
-      if (useKit && !(clip.audioEvents || []).length) {
-        kitFx.push(...kitEventsToFx(kitSfxPlan(clip.kit || scene.kit, clipDuration), clipStart, planEvents));
-      } else if (!(clip.audioEvents || []).length && clip.sfxCue && clip.sfxCue !== 'none') {
-        const fallbackId: Record<string, string> = { boom: 'cinematic_impact', whoosh: 'whoosh_transition', tick: 'clock_tick', chime: 'ending' };
-        const fallback = SFX_LIBRARY.find((entry) => entry.id === fallbackId[clip.sfxCue!]);
-        if (fallback) rawEvents.push({ soundId: fallback.id, atSec: clipStart, gain: fallback.gain ?? 0.55 });
+      const clipEvents = clip.audioEvents || [];
+      if (clipEvents.length) {
+        for (const event of clipEvents) rawEvents.push({ ...event, atSec: clipStart + (event.atSec || 0), why: 'clip audioEvents' });
+      } else {
+        if (useKit) kitFx.push(...kitEventsToFx(kitSfxPlan(clip.kit || scene.kit, clipDuration), clipStart, planEvents));
+        // A clip cue is authored direction: keep it even when kit Foley is enabled.
+        if (clip.sfxCue && clip.sfxCue !== 'none') {
+          const fallbackId: Record<string, string> = { boom: 'cinematic_impact', whoosh: 'whoosh_transition', tick: 'clock_tick', chime: 'ending' };
+          const fallback = SFX_LIBRARY.find((entry) => entry.id === fallbackId[clip.sfxCue!]);
+          if (fallback) rawEvents.push({ soundId: fallback.id, atSec: clipStart + 0.08, gain: fallback.gain ?? 0.55, why: `clip sfxCue:${clip.sfxCue}` });
+        }
       }
       elapsed += clipDuration - overlap;
     });
@@ -514,56 +508,80 @@ function resolveSceneFx(scene: FilmProject['scenes'][number]): FxEvent[] {
   const fromRaw: FxEvent[] = rawEvents.flatMap((event) => {
     const entry = SFX_LIBRARY.find((item) => item.id === event.soundId);
     if (!entry) return [];
-    const samples = loadLibrarySfx(entry.id) ?? sfxV2(entry.cue);
-    return samples ? [{ samples, gain: event.gain ?? entry.gain ?? 0.55, atSec: event.atSec ?? 0.08, durationSec: event.durationSec, loop: event.loop }] : [];
+    const samples = loadLibrarySfx(entry.id) ?? (entry.file ? null : sfxV2(entry.cue));
+    const gain = event.gain ?? entry.gain ?? 0.55;
+    const atSec = event.atSec ?? 0.08;
+    rawPlanEvents.push({ sound: `library:${entry.id}`, at: Math.round(atSec * 100) / 100, gain, loop: !!event.loop, why: event.why || 'JSON audioEvents', played: !!samples });
+    return samples ? [{ samples, gain, atSec, durationSec: event.durationSec, loop: event.loop }] : [];
   });
 
   // Explicit clip events and automatic kit cues may point at the same sound; collapse near-identical starts.
   const dedupe = (events: FxEvent[]) => events.filter((event, i, all) => !all.slice(0, i).some((prior) => prior.samples === event.samples && Math.abs(prior.atSec - event.atSec) < 0.12));
   if (kitFx.length) {
     // Kit-selected Foley/ambience is authoritative. Add a cue accent only when
-    // the plan did not already schedule a one-shot impact/transition sound.
+    // the plan did not already schedule an equivalent effect; unrelated Foley
+    // (e.g. footsteps) must not suppress an authored impact or chime cue.
     const cue = scene.sfxCue;
-    const hasOneShot = planEvents.some((e) => !e.loop && /impact|thud|whoosh|chime|tick|clank|step/.test(e.sound));
-    const accent = !hasOneShot && cue && cue !== 'none' ? sfxV2(cue) : null;
+    const equivalent: Record<string, RegExp> = {
+      boom: /impact|thud|punch|clank|shockwave/,
+      whoosh: /whoosh|speed|flash|throw/,
+      tick: /tick|heartbeat|step|keytap/,
+      chime: /success|notification|magic|chime/,
+    };
+    const alreadyCovered = !!cue && planEvents.some((event) => !event.loop && (equivalent[cue]?.test(event.sound) ?? false));
+    const accent = !alreadyCovered && cue && cue !== 'none' ? sfxV2(cue) : null;
     const gain = ({ boom: 0.38, whoosh: 0.28, tick: 0.32, chime: 0.34 } as Record<string, number>)[String(cue)] ?? 0.3;
     const extra: FxEvent[] = accent ? [{ samples: accent, gain, atSec: 0.08 }] : [];
-    sfxPlanLog.push({ scene: scene.id, mode: 'kit', events: planEvents });
+    const cueLog = accent ? [{ sound: `cue:${cue}`, at: 0.08, gain, loop: false, why: 'scene sfxCue accent', played: true }] : [];
+    sfxPlanLog.push({ scene: scene.id, mode: 'kit', events: [...planEvents, ...rawPlanEvents, ...cueLog] });
     return dedupe([...kitFx, ...fromRaw, ...extra]).map((event) => ({ ...event, gain: Math.min(event.gain, 0.58) }));
   }
   if (fromRaw.length) {
-    sfxPlanLog.push({ scene: scene.id, mode: explicitScene.length ? 'json-audioEvents' : 'clip-events', events: [] });
+    sfxPlanLog.push({ scene: scene.id, mode: explicitScene.length ? 'json-audioEvents' : 'clip-events', events: rawPlanEvents });
     return dedupe(fromRaw).map((event) => ({ ...event, gain: Math.min(event.gain, 0.72) }));
+  }
+  const cue = scene.sfxCue;
+  if (cue && cue !== 'none') {
+    const samples = sfxV2(cue);
+    const gain = ({ boom: 0.9, whoosh: 0.6, tick: 0.75, chime: 0.85 } as Record<string, number>)[cue] ?? 0.7;
+    sfxPlanLog.push({ scene: scene.id, mode: samples ? 'sfxCue' : 'silent', events: samples ? [{ sound: `cue:${cue}`, at: 0.08, gain, loop: false, why: 'scene sfxCue', played: true }] : [] });
+    return samples ? [{ samples, gain, atSec: 0.08 }] : [];
+  }
+  if (planEvents.length || rawPlanEvents.length) {
+    sfxPlanLog.push({ scene: scene.id, mode: explicitScene.length ? 'json-audioEvents' : 'kit', events: [...planEvents, ...rawPlanEvents] });
+    return [];
   }
   const selected = selectSceneSfx(scene);
   if (selected) {
-    const samples = loadLibrarySfx(selected.id) ?? sfxV2(selected.cue);
+    const samples = loadLibrarySfx(selected.id) ?? (selected.file ? null : sfxV2(selected.cue));
     if (samples) {
       sfxPlanLog.push({ scene: scene.id, mode: 'text-match', events: [{ sound: `library:${selected.id}`, at: 0.08, gain: selected.gain ?? 0.55, loop: false, why: 'scene text', played: true }] });
       return [{ samples, gain: selected.gain ?? 0.55, atSec: 0.08 }];
     }
+    if (selected.file) {
+      sfxPlanLog.push({ scene: scene.id, mode: 'text-match', events: [{ sound: `library:${selected.id}`, at: 0.08, gain: selected.gain ?? 0.55, loop: false, why: 'scene text; recorded asset unavailable', played: false }] });
+      return [];
+    }
   }
-  const cue = scene.sfxCue;
-  const samples = sfxV2(cue);
-  sfxPlanLog.push({ scene: scene.id, mode: samples ? 'sfxCue' : 'silent', events: [] });
-  return samples ? [{ samples, gain: ({ boom: 0.9, whoosh: 0.6, tick: 0.75, chime: 0.85 } as Record<string, number>)[cue] ?? 0.7, atSec: 0.08 }] : [];
+  sfxPlanLog.push({ scene: scene.id, mode: 'silent', events: [] });
+  return [];
 }
 
 function stableSeed(value: string): number { let h = 2166136261; for (const c of value) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
-function renderSceneMusic(project: FilmProject, starts: number[], totalSec: number): Float32Array {
+function renderSceneMusic(project: FilmProject, starts: number[], totalSec: number, render: (len: number, mood: MusicMood, seed: number) => Float32Array = renderMusicV2): Float32Array {
   const mix = new Float32Array(Math.floor(totalSec * SR));
   const crossfadeSec = 1.35;
   project.scenes.forEach((scene, i) => {
     const clipList = Array.isArray(scene.clips) ? scene.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
     const duration = Math.max(0.25, clipList.length ? clipList.reduce((a, c, ci) => {
       const d = Math.max(0.25, Number(c.durationSec) || 0.25);
-      const ov = ci > 0 && (c.transition || 'cross_dissolve') === 'cross_dissolve' ? Math.min(Math.max(0, Number(c.transitionOverlapSec ?? scene.transitionOverlapSec ?? 0.35)), d * 0.45) : 0;
+      const ov = ci > 0 && (c.transition || 'cross_dissolve') === 'cross_dissolve' ? Math.min(Math.max(0, Number(c.transitionOverlapSec ?? scene.transitionOverlapSec ?? 0.7)), d * 0.45) : 0;
       return a + d - ov;
     }, 0) : Number(scene.durationSec) || 0.25);
     const mood = scene.musicMood || project.musicMood || 'melancholic_am';
     const seed = stableSeed(`${project.id || project.title}:${scene.id}:${mood}`);
     const trackDuration = duration + (i > 0 ? crossfadeSec : 0);
-    const track = renderMusicV2(trackDuration, mood, seed);
+    const track = render(trackDuration, mood, seed);
     const offsetSec = Math.max(0, starts[i] - (i > 0 ? crossfadeSec : 0));
     const offset = Math.floor(offsetSec * SR);
     const fadeIn = i > 0 ? Math.min(crossfadeSec, duration * 0.45) : 0;
@@ -664,17 +682,25 @@ async function main() {
   // StoryKit is intentionally silent: only background music, ambience and SFX are mixed.
   console.log('Silent StoryKit audio mode: speech, dialogue, narration, voiceover and TTS are disabled. Music + ambience + SFX only.');
 
+  // Music changes with the story: a mood written in the JSON for a scene always wins; a scene without one
+  // gets its own mood from its set, pose, face and place in the story (any film style, not only short_film).
+  project.scenes.forEach((scene, index) => {
+    if (!scene.musicMood) scene.musicMood = moodFor(scene, index, project.scenes.length);
+  });
+  const moodPlan = project.scenes.map((scene) => ({ scene: scene.id, mood: (scene.musicMood || project.musicMood || 'melancholic_am') as MusicMood }));
+  console.log('Music per scene: ' + moodPlan.map((m) => `${m.scene}=${m.mood}`).join(', '));
+
   const starts: number[] = [];
   let acc = 0;
   project.scenes.forEach((s, sceneIndex) => {
     const clips = Array.isArray(s.clips) ? s.clips.filter((c) => c && Number(c.durationSec) > 0) : [];
     const sceneDuration = clips.length ? clips.reduce((sum, c, clipIndex) => {
       const d = Math.max(0.25, Number(c.durationSec) || 0.25);
-      const ov = clipIndex > 0 && (c.transition || 'cross_dissolve') === 'cross_dissolve' ? Math.min(Math.max(0, Number(c.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.35)), d * 0.45) : 0;
+      const ov = clipIndex > 0 && (c.transition || 'cross_dissolve') === 'cross_dissolve' ? Math.min(Math.max(0, Number(c.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.7)), d * 0.45, 1.2) : 0;
       return sum + d - ov;
     }, 0) : Math.max(0.25, Number(s.durationSec) || 0.25);
     const sceneOverlap = sceneIndex > 0 && (s.transition || 'cross_dissolve') === 'cross_dissolve'
-      ? Math.min(Math.max(0, Number(s.transitionOverlapSec ?? 0.35)), sceneDuration * 0.45)
+      ? Math.min(Math.max(0, Number(s.transitionOverlapSec ?? 0.7)), sceneDuration * 0.45, 1.2)
       : 0;
     starts.push(Math.max(0, acc - sceneOverlap));
     acc += sceneDuration - sceneOverlap;
@@ -685,8 +711,10 @@ async function main() {
   if (project.style === 'short_film') {
     mix = buildShortFilmMix(project, starts, totalSec);
   } else {
-    mix = renderMusic(totalSec, project.musicMood || 'melancholic_am');
-    if (project.droneEnabled === false) mix.fill(0);
+    // One drone per scene, in that scene's mood (crossfaded), instead of a single track for the whole film.
+    mix = project.droneEnabled === false
+      ? new Float32Array(Math.floor(totalSec * SR))
+      : renderSceneMusic(project, starts, totalSec, (len, mood) => renderMusic(len, mood));
 
     const mixRef = mix;
     project.scenes.forEach((scene, i) => {
@@ -720,6 +748,8 @@ async function main() {
     const text = [...groups.entries()].map(([k, n]) => (n > 1 ? `${k} ×${n}` : k)).join('<br>') || '—';
     md.push(`| ${row.scene} | ${row.mode} | ${text} |`);
   }
+  md.push('', '## Background music per scene', '', '| Scene | Mood |', '|---|---|');
+  for (const m of moodPlan) md.push(`| ${m.scene} | ${m.mood} |`);
   fs.writeFileSync(planOut.replace(/\.json$/, '.md'), md.join('\n') + '\n', 'utf8');
   console.log(`Soundtrack written: ${outFile} (${totalSec}s, speech disabled; music + ambience + SFX only).`);
 }

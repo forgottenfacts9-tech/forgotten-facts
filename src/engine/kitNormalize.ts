@@ -102,6 +102,87 @@ function normalizeKit(kit: any, where: string, r: NormalizeResult, autofix: bool
   }
 }
 
+
+/**
+ * Auto clip length: every clip (or scene without clips) lasts as long as its on-screen text needs
+ * to be read, instead of a fixed number typed in the JSON. Only text the viewer reads counts:
+ * headline / subtext / highlightWord (first clip only, as the renderer shows them there),
+ * kit.caption and kit.villain. Turn off with "autoClipDuration": false in the film JSON.
+ */
+const CLIP_MIN_SEC = 3;
+const CLIP_MAX_SEC = 12;
+const CLIP_BASE_SEC = 2.5;
+const READ_WORDS_PER_SEC = 2.5;
+
+function wordCount(...parts: unknown[]): number {
+  return parts
+    .map((p) => String(p ?? '').replace(/\|/g, ' ').trim())
+    .filter(Boolean)
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+export function neededClipSec(words: number): number {
+  const sec = CLIP_BASE_SEC + words / READ_WORDS_PER_SEC;
+  return Math.round(Math.min(CLIP_MAX_SEC, Math.max(CLIP_MIN_SEC, sec)) * 10) / 10;
+}
+
+export function fitClipDurations(project: any, r: NormalizeResult): void {
+  if (project?.autoClipDuration === false) return;
+  project.scenes.forEach((s: any, i: number) => {
+    const w = `scene ${i + 1}${s?.id ? ` (${s.id})` : ''}`;
+    const clips: any[] = (Array.isArray(s?.clips) ? s.clips : []).filter((c: any) => c);
+    if (!clips.length) {
+      const before = Number(s.durationSec);
+      const sec = neededClipSec(wordCount(s.headline, s.subtext, s.highlightWord, s.kit?.caption, s.kit?.villain));
+      s.durationSec = sec;
+      if (before !== sec) r.fixes.push(`${w}: duration ${before || '?'}s -> ${sec}s (fits its text)`);
+      return;
+    }
+    clips.forEach((c: any, ci: number) => {
+      const before = Number(c.durationSec);
+      const text = wordCount(
+        ci === 0 ? s.headline : '', ci === 0 ? s.subtext : '', ci === 0 ? s.highlightWord : '',
+        c.kit?.caption ?? (ci === 0 ? s.kit?.caption : ''), c.kit?.villain ?? (ci === 0 ? s.kit?.villain : ''),
+      );
+      const sec = neededClipSec(text);
+      c.durationSec = sec;
+      if (before !== sec) r.fixes.push(`${w} clip ${ci + 1}: duration ${before || '?'}s -> ${sec}s (fits its text)`);
+    });
+    // Scene length = its clips, so the timeline matches what is actually shown.
+    s.durationSec = Math.round(clips.reduce((sum: number, c: any) => sum + Number(c.durationSec), 0) * 10) / 10;
+  });
+}
+
+
+/**
+ * Smooth clip changes: inside a scene, every clip after the first melts into the previous one with a
+ * cross-dissolve of about 0.6-0.9 s (never longer than 40% of either clip). Hard cuts and dips to black
+ * between shots are what look jarring, so they are replaced. Turn off with "smoothClipTransitions": false.
+ * The first clip keeps the scene's own transition (scene-to-scene).
+ */
+export function smoothClipTransitions(project: any, r: NormalizeResult): void {
+  if (project?.smoothClipTransitions === false) return;
+  project.scenes.forEach((s: any, i: number) => {
+    const clips: any[] = (Array.isArray(s?.clips) ? s.clips : []).filter((c: any) => c && Number(c.durationSec) > 0);
+    if (clips.length < 2) return;
+    const w = `scene ${i + 1}${s?.id ? ` (${s.id})` : ''}`;
+    clips.forEach((c: any, ci: number) => {
+      if (ci === 0) return;
+      const prev = clips[ci - 1];
+      const before = c.transition || 'cross_dissolve';
+      if (before !== 'cross_dissolve') {
+        c.transition = 'cross_dissolve';
+        r.fixes.push(`${w} clip ${ci + 1}: ${before} -> cross_dissolve (smooth change)`);
+      }
+      const cap = Math.min(Number(prev.durationSec), Number(c.durationSec)) * 0.4;
+      const wanted = Math.min(0.9, Math.max(0.6, Number(c.transitionOverlapSec) || 0.7));
+      c.transitionOverlapSec = Math.round(Math.min(wanted, cap) * 100) / 100;
+    });
+  });
+}
+
 /** Mutates `project` (fixes applied). Caller must stop the render when `errors` is not empty. */
 export function normalizeProject(project: any, opts: { autofix?: boolean } = {}): NormalizeResult {
   const autofix = opts.autofix ?? (process.env.KIT_AUTOFIX ?? 'on').toLowerCase() !== 'off';
@@ -113,6 +194,8 @@ export function normalizeProject(project: any, opts: { autofix?: boolean } = {})
     normalizeKit(s?.kit, w, r, autofix);
     (Array.isArray(s?.clips) ? s.clips : []).forEach((c: any, ci: number) => { if (c?.kit) normalizeKit(c.kit, `${w} clip ${ci + 1}`, r, autofix); });
   });
+  if (!r.errors.length) fitClipDurations(project, r);
+  if (!r.errors.length) smoothClipTransitions(project, r);
   if (!r.errors.length && project.style === 'short_film') applyCinematicDirection(project as FilmProject);
   return r;
 }
