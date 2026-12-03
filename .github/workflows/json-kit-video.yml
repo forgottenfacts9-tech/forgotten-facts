@@ -3,6 +3,8 @@ name: DayOne Studio - JSON to Video (Kit + Kit Sound)
 # Film JSON in -> every visual comes from storyKit.ts (set, character, pose, face, prop, fx)
 # -> every sound effect is chosen from the same kit data (src/engine/kitSfx.ts)
 # -> one finished MP4. No Gemini, no TTS, no Kaggle: only the JSON you give it.
+# -> in the same run: 3 thumbnails, title, description, hashtags and tags (publish pack).
+#    Text comes from the optional "publish" block of the film JSON; missing parts are built from the film.
 #
 # Two ways to give the JSON:
 #   1) film_file : path of a JSON already in the repo (default films/short-film-sample.json)
@@ -55,6 +57,11 @@ on:
         options:
           - '1080p'
           - '4k'
+      publish_pack:
+        description: 'Also make thumbnails (3), title, description, hashtags and tags in the same run'
+        required: true
+        default: true
+        type: boolean
       music_mood:
         description: 'Background music: auto-by-scene = each scene gets its own mood (JSON scene.musicMood wins, missing ones are chosen from the scene); any other mood forces that one track on every scene'
         required: true
@@ -220,6 +227,15 @@ jobs:
       - name: Validate final MP4
         run: python3 scripts/ci-media-qc.py "out/json-kit-video.mp4" "${{ steps.target.outputs.aspect }}" "${{ inputs.resolution }}" "${{ steps.target.outputs.fps }}"
 
+      - name: Make thumbnails, title, description, hashtags and tags (publish pack)
+        if: ${{ inputs.publish_pack }}
+        env:
+          FILM: ${{ steps.target.outputs.film }}
+          ASPECT: ${{ steps.target.outputs.aspect }}
+        run: |
+          fc-list | grep -qi dejavu || sudo apt-get install -y fonts-dejavu-core
+          npx tsx scripts/ci-publish-pack.ts --film "$FILM" --video out/json-kit-video.mp4 --aspect "$ASPECT" --out out/publish
+
       - name: Upload video and sound plan
         uses: actions/upload-artifact@v4
         with:
@@ -229,6 +245,7 @@ jobs:
             out/sfx-plan.json
             out/sfx-plan.md
             out/kit-validation.json
+            out/publish/
             public/audio/sfx/download-manifest.json
           if-no-files-found: warn
           retention-days: 14

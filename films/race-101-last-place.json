@@ -1,0 +1,701 @@
+{
+  "id": "race-101-last-place",
+  "title": "HE FINISHED LAST 100 TIMES. THEN RACE 101 HAPPENED.",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ffb020",
+  "musicMood": "motivational_pulse",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "m01-hook",
+      "kit": {
+        "set": "finish_line",
+        "pose": "sprint",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "speedlines",
+          "spotlight"
+        ],
+        "caption": "He finished LAST 100 times in a row.|This is race number 101.",
+        "captionPos": "top"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m02-start",
+      "kit": {
+        "set": "field",
+        "pose": "ready_run",
+        "face": "focused",
+        "pos": "left",
+        "day": "RACE 1",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Another start line. Another crowd.|Same result: last."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "m03-last",
+      "kit": {
+        "set": "finish_line",
+        "pose": "pant",
+        "face": "sad",
+        "pos": "left",
+        "villain": "last.",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "victory",
+            "face": "excited",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette",
+          "blue_tint"
+        ],
+        "caption": "The winner celebrated.|He crossed the line alone."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m04-why",
+      "kit": {
+        "set": "park",
+        "pose": "sit",
+        "face": "tired",
+        "pos": "center",
+        "villain": "why?",
+        "fx": [
+          "vignette",
+          "warm_tint"
+        ],
+        "caption": "\"Why do you keep running?\" they asked.|He had no answer. Only habit."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "m05-coach",
+      "kit": {
+        "set": "field",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "coach",
+            "pose": "crossed_arms",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "\"Your legs aren't slow.\"|\"Your mind quits at 300 meters.\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m06-wall",
+      "kit": {
+        "set": "finish_line",
+        "pose": "think",
+        "face": "surprised",
+        "pos": "center",
+        "fx": [
+          "spotlight",
+          "dust"
+        ],
+        "caption": "Every race, at the same spot,|he slowed down. Afraid to fail."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m07-rule",
+      "kit": {
+        "set": "field",
+        "pose": "jog",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 1",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "New rule: beat yesterday by one meter.|Only one."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m08-5am",
+      "kit": {
+        "set": "street",
+        "pose": "jog",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 30",
+        "fx": [
+          "golden_hour",
+          "fog"
+        ],
+        "caption": "5 a.m. One more meter.|Nobody was watching."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m09-rain",
+      "kit": {
+        "set": "street",
+        "pose": "run",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 60",
+        "fx": [
+          "rain",
+          "wind_lines",
+          "vignette"
+        ],
+        "caption": "Rain. Blisters. Doubt.|One more meter."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m10-hills",
+      "kit": {
+        "set": "hill",
+        "pose": "climb",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 90",
+        "fx": [
+          "dust",
+          "godrays"
+        ],
+        "caption": "He ran hills while others rested.|Pain was the price. He paid it."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m11-gym",
+      "kit": {
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 120",
+        "fx": [
+          "spotlight",
+          "dust"
+        ],
+        "caption": "He built strength nobody saw.|Applause comes later."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m12-nine",
+      "kit": {
+        "set": "field",
+        "pose": "jog",
+        "face": "smile",
+        "pos": "left",
+        "day": "RACE 40",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "cheer",
+            "face": "excited",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "Still last. But 9 seconds faster.|He smiled. Nobody understood."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m13-twenty",
+      "kit": {
+        "set": "field",
+        "pose": "jog",
+        "face": "determined",
+        "pos": "center",
+        "day": "RACE 70",
+        "fx": [
+          "golden_hour",
+          "speed"
+        ],
+        "caption": "Still last. But 20 seconds faster.|Last place. Better man."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m14-viral",
+      "kit": {
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "sad",
+        "pos": "center",
+        "villain": "loser.",
+        "fx": [
+          "blue_tint",
+          "scanlines"
+        ],
+        "caption": "A video of his last-place finish went viral.|Millions laughed."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m15-laces",
+      "kit": {
+        "set": "bedroom",
+        "pose": "crouch",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "night",
+          "spotlight"
+        ],
+        "caption": "He read every cruel comment.|Then he closed the phone and laced his shoes."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m16-fuel",
+      "kit": {
+        "set": "field",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "coach",
+            "pose": "point",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "embers"
+        ],
+        "caption": "\"Anger is fuel. Burn it.\"|\"Don't let it burn you.\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "m17-night",
+      "kit": {
+        "set": "street",
+        "pose": "sprint",
+        "face": "focused",
+        "pos": "center",
+        "day": "DAY 300",
+        "fx": [
+          "night",
+          "speedlines"
+        ],
+        "caption": "He trained while the world slept.|Comments couldn't catch him."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m18-moves",
+      "kit": {
+        "set": "highway",
+        "pose": "run",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 340",
+        "fx": [
+          "golden_hour",
+          "wind_lines"
+        ],
+        "caption": "Month by month, the wall moved back.|300 meters. 350. 400."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m19-race101",
+      "kit": {
+        "set": "field",
+        "pose": "ready_run",
+        "face": "focused",
+        "pos": "left",
+        "day": "RACE 101",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "Race 101. Same start line. Same rival.|Different man."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m20-gun",
+      "kit": {
+        "set": "field",
+        "pose": "sprint",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "speedlines",
+          "shake"
+        ],
+        "caption": "The gun fired.|He didn't slow down at 300 meters."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m21-past",
+      "kit": {
+        "set": "finish_line",
+        "pose": "sprint",
+        "face": "determined",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "run",
+            "face": "worried",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "speedlines",
+          "godrays"
+        ],
+        "caption": "400 meters. Past his old wall.|His lungs screamed. He kept going."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "m22-first",
+      "kit": {
+        "set": "finish_line",
+        "pose": "victory",
+        "prop": "none",
+        "face": "excited",
+        "pos": "center",
+        "fx": [
+          "flash",
+          "golden_hour",
+          "shockwave"
+        ],
+        "caption": "He crossed the line first.|After 100 times last."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m23-podium",
+      "kit": {
+        "set": "podium",
+        "pose": "victory",
+        "face": "excited",
+        "pos": "center",
+        "cast": [
+          {
+            "character": "coach",
+            "pose": "cheer",
+            "face": "excited",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "confetti",
+          "sparkles",
+          "golden_hour"
+        ],
+        "caption": "The crowd that laughed|now screamed his name."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m24-lesson",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "Last place isn't failure.|Stopping is."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "m25-cta",
+      "kit": {
+        "set": "field",
+        "pose": "ready_run",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "Where is your 300-meter wall?|Break through it today."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "He Finished Last 100 Times. Then Race 101 Happened. | Motivational Story",
+    "description": "He finished dead last 100 races in a row. His coach told him: \"Your legs aren't slow. Your mind quits at 300 meters.\"\n\nWatch what one more meter a day can do, and what happens when a viral video tries to break you.\n\nWhere is your 300-meter wall? Tell us below.",
+    "hashtags": [
+      "motivation",
+      "nevergiveup",
+      "runner",
+      "discipline",
+      "mindset",
+      "inspiration",
+      "success"
+    ],
+    "tags": [
+      "motivational story",
+      "never give up",
+      "last place",
+      "running motivation",
+      "discipline",
+      "mindset",
+      "animated story",
+      "inspirational video"
+    ],
+    "thumbnailText": "LAST PLACE\n100 TIMES\nRACE 101",
+    "thumbnailScenes": [
+      "m01-hook",
+      "m21-past",
+      "m22-first"
+    ]
+  }
+}

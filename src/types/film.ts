@@ -171,6 +171,17 @@ export interface FilmProject {
   cinemaBars?: boolean;
   showProgressBar?: boolean;
   watermarkText?: string;
+  /** Upload text for scripts/ci-publish-pack.ts. Every field is optional; missing ones are built from the film. */
+  publish?: {
+    title?: string;
+    description?: string;
+    hashtags?: string[];
+    tags?: string[];
+    /** Up to 3 lines, split with \n. */
+    thumbnailText?: string;
+    /** Scene ids (or 1-based numbers) whose frames become thumbnail-1/2/3. */
+    thumbnailScenes?: (string | number)[];
+  };
   scenes: FilmScene[];
 }
 

@@ -1,0 +1,755 @@
+{
+  "id": "one-stair-a-day",
+  "title": "THEY LAUGHED AT HIM. 365 DAYS LATER... (One Stair a Day)",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "motivational_pulse",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "set": "mountain",
+        "pose": "victory",
+        "prop": "flag",
+        "face": "smile",
+        "pos": "center",
+        "day": "DAY 365",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "365 days ago, nobody believed in him.|",
+        "captionPos": "top",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s02-day1",
+      "kit": {
+        "set": "bedroom",
+        "pose": "hug_knees",
+        "face": "sad",
+        "day": "DAY 1",
+        "villain": "too late.",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Broke. Tired. Laughed at.|This was Day 1.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s03-scroll",
+      "kit": {
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "tired",
+        "day": "DAY 9",
+        "villain": "tomorrow.",
+        "fx": [
+          "blue_tint",
+          "scanlines"
+        ],
+        "caption": "Every night he promised: tomorrow.|Tomorrow never came.",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s04-left-behind",
+      "kit": {
+        "set": "street",
+        "pose": "trudge",
+        "face": "worried",
+        "pos": "left",
+        "day": "DAY 14",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "rain",
+          "vignette"
+        ],
+        "caption": "His friends moved forward.|He stayed exactly where he was.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-mirror",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "tired",
+        "day": "DAY 15",
+        "villain": "who is that?",
+        "fx": [
+          "vignette",
+          "spotlight"
+        ],
+        "caption": "One night he stared into the mirror.|He barely knew the man.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s06-oldman",
+      "kit": {
+        "set": "park",
+        "pose": "sit",
+        "face": "sad",
+        "pos": "left",
+        "day": "DAY 16",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "An old man sat beside him and asked:|\"What are you waiting for?\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s07-perfect",
+      "kit": {
+        "set": "park",
+        "pose": "sit",
+        "face": "surprised",
+        "pos": "left",
+        "day": "DAY 16",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "point",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "\"Perfect doesn't exist.\"|\"Only the next step does.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s08-rule",
+      "kit": {
+        "set": "stairs",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "left",
+        "day": "DAY 17",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "point_up",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "godrays",
+          "dust"
+        ],
+        "caption": "\"One stair a day.\"|\"Never skip. Never explain.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s09-first-stair",
+      "kit": {
+        "set": "stairs",
+        "pose": "climb",
+        "face": "focused",
+        "pos": "center",
+        "day": "DAY 17",
+        "fx": [
+          "dust"
+        ],
+        "caption": "The first stair felt like nothing.|That was the point.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s10-5am",
+      "kit": {
+        "set": "bedroom",
+        "pose": "wake_slap",
+        "face": "determined",
+        "day": "DAY 30",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "5 a.m. Nobody was watching.|He got up anyway.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s11-rain",
+      "kit": {
+        "set": "street",
+        "pose": "jog",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 45",
+        "fx": [
+          "rain",
+          "wind_lines",
+          "vignette"
+        ],
+        "caption": "Rain. Cold. Doubt.|He moved anyway.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s12-laugh",
+      "kit": {
+        "set": "cafe",
+        "pose": "sit",
+        "prop": "coffee",
+        "face": "worried",
+        "pos": "left",
+        "day": "DAY 60",
+        "villain": "quit.",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "point",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette",
+          "red_tint"
+        ],
+        "caption": "\"Still doing that?\" they laughed.|\"You'll quit by Friday.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s13-just-climbed",
+      "kit": {
+        "set": "stairs",
+        "pose": "climb",
+        "face": "determined",
+        "pos": "left",
+        "day": "DAY 61",
+        "fx": [
+          "push_in",
+          "dust"
+        ],
+        "caption": "He didn't argue.|He just climbed.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s14-low",
+      "kit": {
+        "set": "bedroom",
+        "pose": "slump",
+        "face": "cry",
+        "day": "DAY 100",
+        "villain": "I give up.",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ],
+        "caption": "He missed one day.|Then another.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s15-elder-returns",
+      "kit": {
+        "set": "stairs",
+        "pose": "sigh",
+        "face": "sad",
+        "pos": "left",
+        "day": "DAY 101",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "night",
+          "fireflies"
+        ],
+        "caption": "\"Missing a day isn't failing.\"|\"Quitting is.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s16-comeback",
+      "kit": {
+        "set": "stairs",
+        "pose": "climb",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 102",
+        "fx": [
+          "aura",
+          "sparkles"
+        ],
+        "caption": "He climbed the next morning.|And the next.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s17-learn",
+      "kit": {
+        "set": "library",
+        "pose": "reading",
+        "prop": "book",
+        "face": "focused",
+        "day": "DAY 150",
+        "fx": [
+          "dust",
+          "godrays"
+        ],
+        "caption": "He read. He practiced. He failed.|He repeated.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s18-build",
+      "kit": {
+        "set": "desk",
+        "pose": "typing",
+        "prop": "laptop",
+        "face": "focused",
+        "day": "DAY 220",
+        "fx": [
+          "blue_tint",
+          "zoom_pulse"
+        ],
+        "caption": "Small steps became skills.|Skills became doors.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s19-rival-returns",
+      "kit": {
+        "set": "street",
+        "pose": "walk",
+        "face": "smile",
+        "pos": "left",
+        "day": "DAY 300",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "surprised",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "The ones who laughed|started asking for his secret.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s20-no-secret",
+      "kit": {
+        "set": "street",
+        "pose": "shrug",
+        "face": "smile",
+        "pos": "left",
+        "day": "DAY 301",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "surprised",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "\"There is no secret.\"|\"Just a stair a day.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s21-last-stretch",
+      "kit": {
+        "set": "mountain",
+        "pose": "climb",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 360",
+        "fx": [
+          "godrays",
+          "wind_lines"
+        ],
+        "caption": "The last stretch was the hardest.|He climbed it anyway.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s22-summit",
+      "kit": {
+        "set": "mountain",
+        "pose": "arms_wide",
+        "face": "excited",
+        "pos": "center",
+        "day": "DAY 365",
+        "fx": [
+          "golden_hour",
+          "lens_flare",
+          "sparkles"
+        ],
+        "caption": "He didn't change overnight.|He changed one day at a time.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s23-lost-boy",
+      "kit": {
+        "set": "stairs",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "left",
+        "day": "DAY 380",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "sigh",
+            "face": "sad",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "fireflies"
+        ],
+        "caption": "A year later, he found a lost boy at the same stairs.|He knew exactly what to say.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s24-pass-it-on",
+      "kit": {
+        "set": "stairs",
+        "pose": "point",
+        "face": "smile",
+        "pos": "left",
+        "day": "DAY 380",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "stand",
+            "face": "surprised",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "godrays",
+          "golden_hour"
+        ],
+        "caption": "\"One stair a day.\"|\"Never skip. Never explain.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s25-your-turn",
+      "kit": {
+        "set": "stairs",
+        "character": "kid",
+        "pose": "climb",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 1",
+        "fx": [
+          "godrays",
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "Your first stair is waiting.|Which one will you climb today?",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "They Laughed at Him. 365 Days Later... (One Stair a Day) | Motivational Story",
+    "description": "Everyone said he was too late. An old man gave him one rule: \"One stair a day. Never skip. Never explain.\"\n\nThis is the story of 365 days, one missed day, and the moment that changed everything. Watch to the end.\n\nWhat is the first stair you will climb today? Tell us in the comments.",
+    "hashtags": [
+      "motivation",
+      "motivationalstory",
+      "nevergiveup",
+      "discipline",
+      "habits",
+      "mindset",
+      "inspiration",
+      "success"
+    ],
+    "tags": [
+      "motivational story",
+      "one stair a day",
+      "never give up",
+      "discipline",
+      "daily habits",
+      "self improvement",
+      "animated story",
+      "inspirational video"
+    ],
+    "thumbnailText": "THEY SAID\nTOO LATE\n365 DAYS LATER",
+    "thumbnailScenes": [
+      "s01-hook",
+      "s14-low",
+      "s22-summit"
+    ]
+  }
+}

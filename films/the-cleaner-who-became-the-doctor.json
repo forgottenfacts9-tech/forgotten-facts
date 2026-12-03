@@ -1,0 +1,755 @@
+{
+  "id": "the-cleaner-who-became-the-doctor",
+  "title": "SHE MOPPED THE FLOOR FOR 9 YEARS. THEN SHE WALKED IN AS THE DOCTOR.",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#4cc3ff",
+  "musicMood": "emotional_build",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "girl",
+  "scenes": [
+    {
+      "id": "d01-hook",
+      "kit": {
+        "set": "hospital",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "day": "TODAY",
+        "fx": [
+          "golden_hour",
+          "spotlight"
+        ],
+        "caption": "She mopped this hospital floor for 9 years.|Today she walked in as the doctor.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "d02-night-shift",
+      "kit": {
+        "set": "hospital",
+        "pose": "push",
+        "face": "tired",
+        "pos": "center",
+        "day": "NIGHT SHIFT",
+        "villain": "invisible.",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Mop. Bucket. Silence.|Nobody learned her name."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d03-home",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "tired",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "sit",
+            "face": "sad",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "A single mom. A son who needed new shoes.|And a dream she was ashamed to say."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d04-doctors",
+      "kit": {
+        "set": "corridor",
+        "pose": "stand",
+        "face": "sad",
+        "pos": "left",
+        "villain": "not for me.",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "walk",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette",
+          "blue_tint"
+        ],
+        "caption": "She watched the doctors walk past.|Nobody looked at her."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d05-boy",
+      "kit": {
+        "set": "hospital",
+        "pose": "kneel",
+        "face": "calm",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "lie",
+            "face": "scared",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "night",
+          "warm_tint"
+        ],
+        "caption": "One night, a frightened boy couldn't sleep.|She sat with him until dawn."
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d06-noticed",
+      "kit": {
+        "set": "hospital",
+        "pose": "shrug",
+        "face": "surprised",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "point",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "An old doctor noticed.|\"You have the gift. Ever thought of studying?\""
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d07-fear",
+      "kit": {
+        "set": "hospital",
+        "pose": "sigh",
+        "face": "worried",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "\"I'm 34. I'm a cleaner.\"|\"That's not a reason. That's a fear.\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d08-piggy",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "cry",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "point",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "sparkles"
+        ],
+        "caption": "Her son slid his piggy bank across the table.|\"For your books, Mom.\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d09-library",
+      "kit": {
+        "set": "library",
+        "pose": "reading",
+        "prop": "book",
+        "face": "focused",
+        "pos": "center",
+        "day": "YEAR 1",
+        "fx": [
+          "dust",
+          "godrays"
+        ],
+        "caption": "Night shift until 6 a.m.|Library from 7. Sleep? When possible."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d10-whisper",
+      "kit": {
+        "set": "classroom",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "left",
+        "villain": "the cleaner?",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "point",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette"
+        ],
+        "caption": "She was the oldest in the room.|Students whispered, \"Isn't that the cleaner?\""
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d11-study",
+      "kit": {
+        "set": "bedroom",
+        "pose": "writing",
+        "prop": "pencil",
+        "face": "determined",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "sleep",
+            "face": "sleep",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "night",
+          "warm_tint"
+        ],
+        "caption": "She studied late into the night.|Her son slept beside the books."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d12-fail",
+      "kit": {
+        "set": "classroom",
+        "pose": "facepalm",
+        "face": "cry",
+        "pos": "center",
+        "day": "YEAR 2",
+        "villain": "not smart enough.",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ],
+        "caption": "She failed her first big exam.|Failed. Not finished."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d13-stubborn",
+      "kit": {
+        "set": "library",
+        "pose": "sit",
+        "face": "sad",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "\"Doctors aren't born smart.\"|\"They're born stubborn.\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d14-years",
+      "kit": {
+        "set": "lab",
+        "pose": "writing",
+        "prop": "pencil",
+        "face": "focused",
+        "pos": "center",
+        "day": "YEAR 5",
+        "fx": [
+          "blue_tint",
+          "zoom_pulse"
+        ],
+        "caption": "Exams. Debt. Doubt.|She kept showing up."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d15-graduation",
+      "kit": {
+        "set": "stage",
+        "pose": "victory",
+        "prop": "none",
+        "face": "excited",
+        "pos": "left",
+        "day": "YEAR 7",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "cheer",
+            "face": "excited",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "spotlight",
+          "confetti",
+          "golden_hour"
+        ],
+        "caption": "Graduation day. She was 41.|Her son clapped the loudest."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "d16-first-day",
+      "kit": {
+        "set": "hospital",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "First day. Same building.|Different badge."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d17-cleaners",
+      "kit": {
+        "set": "corridor",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "clap",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "The night cleaners saw her white coat.|One by one, they smiled."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d18-emergency",
+      "kit": {
+        "set": "hospital",
+        "pose": "point",
+        "face": "focused",
+        "pos": "center",
+        "fx": [
+          "red_tint",
+          "heartbeat",
+          "vignette"
+        ],
+        "caption": "An emergency. Everyone froze.|She didn't."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d19-saved",
+      "kit": {
+        "set": "hospital",
+        "pose": "kneel",
+        "face": "calm",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "lie",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "The boy opened his eyes.|The whole room exhaled."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d20-same-boy",
+      "kit": {
+        "set": "hospital",
+        "pose": "hands_together",
+        "face": "cry",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "lie",
+            "face": "love",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "fireflies"
+        ],
+        "caption": "It was the same boy she once sat with all night.|He remembered her kindness."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d21-son",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "hands_up",
+            "face": "love",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "sparkles"
+        ],
+        "caption": "At home, her son hugged her tight.|\"Mom, you did it.\""
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d22-who",
+      "kit": {
+        "set": "rooftop",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "wind_lines"
+        ],
+        "caption": "She never became someone else.|She became who she'd always been."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "d23-lesson",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "Don't ask if you're too old.|Ask what you'll regret."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "d24-teach",
+      "kit": {
+        "set": "hospital",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "wave",
+            "face": "excited",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "Now she mentors night cleaners.|\"You can study too,\" she says."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "d25-cta",
+      "kit": {
+        "set": "bedroom",
+        "pose": "reading",
+        "prop": "book",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "Who believed in you first?|Tell them tonight."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "She Mopped the Floor for 9 Years. Then She Walked In as the Doctor. | Motivational Story",
+    "description": "A single mom, a night-shift mop and a dream she was ashamed to say out loud.\n\nThis is her journey from cleaning hospital floors to treating patients in the same building, and the twist at the end.\n\nIf this moved you, share it with someone who needs to hear it today.",
+    "hashtags": [
+      "motivation",
+      "inspiration",
+      "motivationalstory",
+      "nevergiveup",
+      "singlemom",
+      "doctor",
+      "success"
+    ],
+    "tags": [
+      "motivational story",
+      "cleaner to doctor",
+      "single mom",
+      "never give up",
+      "inspirational video",
+      "hospital story",
+      "animated story",
+      "life changing story"
+    ],
+    "thumbnailText": "CLEANER\nTO DOCTOR\nAT 41",
+    "thumbnailScenes": [
+      "d01-hook",
+      "d15-graduation",
+      "d20-same-boy"
+    ]
+  }
+}

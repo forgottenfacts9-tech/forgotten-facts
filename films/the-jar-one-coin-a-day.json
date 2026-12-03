@@ -1,0 +1,703 @@
+{
+  "id": "the-jar-one-coin-a-day",
+  "title": "HE EARNED $9 A DAY. 5 YEARS LATER HE OWNED THE BUILDING.",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#3ddc84",
+  "musicMood": "motivational_pulse",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "j01-hook",
+      "kit": {
+        "set": "skyline",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "day": "YEAR 5",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "He earned $9 a day.|Five years later, he owned this building.",
+        "captionPos": "top"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "j02-socks",
+      "kit": {
+        "set": "market",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "center",
+        "day": "YEAR 0",
+        "villain": "broke.",
+        "fx": [
+          "vignette",
+          "dust"
+        ],
+        "caption": "He sold socks at a street market.|Rent was due. Again."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j03-nothing",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "$9 a day. $9 gone by night.|Nothing left. Nothing saved."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "j04-yolo",
+      "kit": {
+        "set": "street",
+        "pose": "trudge",
+        "face": "sad",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "grain",
+          "vignette"
+        ],
+        "caption": "His friend bought new shoes every month.|\"You only live once,\" he laughed."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "j05-shopkeeper",
+      "kit": {
+        "set": "market",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "An old shopkeeper watched him count coins.|\"Rich people pay themselves first.\""
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j06-rule",
+      "kit": {
+        "set": "market",
+        "pose": "shrug",
+        "face": "surprised",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "point",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "\"Save before you spend.\"|\"Even if it's one coin.\""
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j07-jar",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 1",
+        "fx": [
+          "warm_tint",
+          "spotlight"
+        ],
+        "caption": "That night he found an old jar.|One coin went in."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j08-every-day",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "center",
+        "day": "DAY 90",
+        "fx": [
+          "warm_tint",
+          "sparkles"
+        ],
+        "caption": "Rain or hunger, every single day.|One coin. Before anything else."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j09-mock",
+      "kit": {
+        "set": "street",
+        "pose": "stand",
+        "face": "worried",
+        "pos": "left",
+        "villain": "nothing.",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "point",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette",
+          "red_tint"
+        ],
+        "caption": "\"That's nothing,\" they laughed.|\"One coin won't make you rich.\""
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "j10-phone",
+      "kit": {
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "worried",
+        "pos": "center",
+        "day": "MONTH 6",
+        "villain": "buy it.",
+        "fx": [
+          "blue_tint",
+          "scanlines"
+        ],
+        "caption": "Month 6. A shiny new phone on sale.|The jar was calling."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j11-discipline",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "warm_tint",
+          "spotlight"
+        ],
+        "caption": "He put the phone down.|Discipline is a muscle."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j12-learn",
+      "kit": {
+        "set": "library",
+        "pose": "reading",
+        "prop": "book",
+        "face": "focused",
+        "pos": "center",
+        "day": "MONTH 8",
+        "fx": [
+          "dust",
+          "godrays"
+        ],
+        "caption": "He spent free hours learning.|Skills earn. The jar saves."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j13-cart",
+      "kit": {
+        "set": "market",
+        "pose": "point",
+        "face": "excited",
+        "pos": "center",
+        "day": "YEAR 1",
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "After a year, he bought a small cart.|Not shoes. A cart."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "j14-storm",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "hug_knees",
+        "face": "cry",
+        "pos": "center",
+        "villain": "again?",
+        "fx": [
+          "rain",
+          "blue_tint",
+          "vignette"
+        ],
+        "caption": "A storm destroyed the cart.|Everything he built, gone."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j15-safety",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "surprised",
+        "pos": "center",
+        "fx": [
+          "warm_tint",
+          "sparkles"
+        ],
+        "caption": "Then he remembered the jar.|Two years of coins. His safety net."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j16-rebuild",
+      "kit": {
+        "set": "market",
+        "pose": "push",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "He rebuilt the cart. Bigger.|Fear couldn't touch him now."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "j17-friend",
+      "kit": {
+        "set": "street",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "sad",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "His friend lost his job.|\"Can you lend me some money?\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "j18-gift",
+      "kit": {
+        "set": "street",
+        "pose": "hands_together",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "surprised",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "He lent the money.|And he gave his friend a jar."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j19-grow",
+      "kit": {
+        "set": "market",
+        "pose": "point",
+        "face": "excited",
+        "pos": "center",
+        "day": "YEAR 3",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "Three carts became ten.|Ten became a shop."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "j20-reinvest",
+      "kit": {
+        "set": "office",
+        "pose": "typing",
+        "prop": "laptop",
+        "face": "focused",
+        "pos": "center",
+        "day": "YEAR 4",
+        "fx": [
+          "blue_tint",
+          "zoom_pulse"
+        ],
+        "caption": "Profit went back into the business.|Not into showing off."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j21-elder",
+      "kit": {
+        "set": "market",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "point",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "The old shopkeeper smiled:|\"What was your secret?\""
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j22-secret",
+      "kit": {
+        "set": "market",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "clap",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "\"No secret,\" he said.|\"Just one coin. Every day.\""
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "j23-building",
+      "kit": {
+        "set": "skyline",
+        "pose": "arms_wide",
+        "face": "excited",
+        "pos": "center",
+        "day": "YEAR 5",
+        "fx": [
+          "golden_hour",
+          "lens_flare",
+          "sparkles"
+        ],
+        "caption": "Year 5. He bought the very building|where he once sold socks."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 10,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "j24-lesson",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "Rich isn't what you show.|Rich is what you keep."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "j25-cta",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "warm_tint",
+          "fade_out"
+        ],
+        "caption": "Start your jar today. One coin.|Comment JAR if you're in."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "He Earned $9 a Day. 5 Years Later He Owned the Building. | Money Motivation Story",
+    "description": "He sold socks at a street market and spent every coin he earned. Then an old shopkeeper told him one rule about money.\n\nA story about paying yourself first, saving small and staying disciplined. It is a motivational story, not financial advice.\n\nStart your jar today. Comment JAR if you are in.",
+    "hashtags": [
+      "motivation",
+      "money",
+      "financialfreedom",
+      "saving",
+      "mindset",
+      "success",
+      "inspiration"
+    ],
+    "tags": [
+      "money motivation",
+      "motivational story",
+      "saving money",
+      "pay yourself first",
+      "financial freedom",
+      "discipline",
+      "animated story",
+      "inspirational video"
+    ],
+    "thumbnailText": "$9 A DAY\nOWNED THE\nBUILDING",
+    "thumbnailScenes": [
+      "j01-hook",
+      "j15-safety",
+      "j23-building"
+    ]
+  }
+}

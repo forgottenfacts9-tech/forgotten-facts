@@ -12,13 +12,29 @@ Film JSON দিলে music + sound effect সহ MP4 তৈরি হয়।
 - `fps`: project-default / 24 / 60
 - `resolution`: 1080p / 4k
 - `music_mood`: auto-by-scene (default) / project-default / নির্দিষ্ট একটি mood
+- `publish_pack`: চালু (default) থাকলে ভিডিওর সঙ্গে একই run-এ thumbnail, title, description, hashtag, tag তৈরি হয়
 
 ## Output
 Artifact `json-kit-video`: `json-kit-video.mp4`, `sfx-plan.md/json`, `kit-validation.json`
+এবং `out/publish/`: `thumbnail-1/2/3.jpg` (1280x720), `title.txt`, `description.txt`, `hashtags.txt`, `tags.txt`, `publish-package.md/json`
+(run-এর Summary পাতাতেও একই লেখা copy করার মতো দেখা যায়)
+
+## Publish block (ঐচ্ছিক)
+Film JSON-এ `publish` দিলে সেই লেখাই ব্যবহার হয়; না দিলে film-এর title ও scene caption থেকে বানানো হয়:
+```json
+"publish": {
+  "title": "...",
+  "description": "...",
+  "hashtags": ["motivation", "nevergiveup"],
+  "tags": ["motivational story"],
+  "thumbnailText": "LAST PLACE\n100 TIMES\nRACE 101",
+  "thumbnailScenes": ["m01-hook", "m21-past", "m22-first"]
+}
+```
 
 ## ফাইল কাঠামো
 - `.github/workflows/json-kit-video.yml` — workflow
-- `scripts/` — validate, audio, render, QC, SFX download
+- `scripts/` — validate, audio, render, QC, publish pack (thumbnail + title + description + hashtag), SFX download
 - `src/engine/` — storyKit (v5: 79 sets), kitSfx, sfxSelector, cinematicDirector, kitNormalize, kitGuard, codeGenerator
 - `src/types/film.ts` — JSON-এর type
 - `films/` — film JSON

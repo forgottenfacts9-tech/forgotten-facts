@@ -1,0 +1,737 @@
+{
+  "id": "the-man-who-learned-to-read",
+  "title": "HE COULDN'T READ. HIS DAUGHTER ASKED ONE QUESTION.",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#f5a65b",
+  "musicMood": "emotional_build",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "p01-hook",
+      "kit": {
+        "set": "bedroom",
+        "pose": "reading",
+        "prop": "book",
+        "face": "smile",
+        "pos": "left",
+        "day": "AGE 41",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "sit",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "He was 41 when he read his first book.|It was for her.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "p02-secret",
+      "kit": {
+        "set": "warehouse",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "center",
+        "day": "AGE 40",
+        "villain": "can't read.",
+        "fx": [
+          "vignette",
+          "dust"
+        ],
+        "caption": "He lifted boxes for twenty years.|He hid one secret."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p03-menus",
+      "kit": {
+        "set": "cafe",
+        "pose": "sit",
+        "prop": "coffee",
+        "face": "worried",
+        "pos": "left",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "He memorized menus. Faked bad eyesight.|\"I forgot my glasses.\""
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p04-book",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "prop": "book",
+        "face": "scared",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "point",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "One night, his daughter held up a book.|\"Daddy, will you read this?\""
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p05-lie",
+      "kit": {
+        "set": "bedroom",
+        "pose": "sit",
+        "face": "sad",
+        "pos": "left",
+        "villain": "tomorrow.",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "stand",
+            "face": "sad",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "\"Daddy's too tired, sweetheart.\"|She nodded. She always did."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p06-shame",
+      "kit": {
+        "set": "kitchen",
+        "pose": "hug_knees",
+        "face": "cry",
+        "pos": "center",
+        "fx": [
+          "night",
+          "blue_tint",
+          "vignette"
+        ],
+        "caption": "That night he cried in the dark.|Not from tiredness. From shame."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p07-flyer",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "look_up",
+        "face": "surprised",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "A flyer on the bus stop wall:|\"Learn to read. Free. Tuesdays.\""
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p08-door",
+      "kit": {
+        "set": "street",
+        "pose": "trudge",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "night",
+          "fog"
+        ],
+        "caption": "He walked past it three times.|The fourth time, he went in."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p09-class",
+      "kit": {
+        "set": "classroom",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "The teacher smiled.|\"Everyone starts with one letter.\""
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p10-name",
+      "kit": {
+        "set": "classroom",
+        "pose": "writing",
+        "prop": "pencil",
+        "face": "focused",
+        "pos": "center",
+        "fx": [
+          "spotlight",
+          "dust"
+        ],
+        "caption": "At 41, he wrote his own name.|His hand shook the whole time."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p11-practice",
+      "kit": {
+        "set": "kitchen",
+        "pose": "reading",
+        "prop": "book",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "warm_tint",
+          "night"
+        ],
+        "caption": "After every shift, he practiced.|Children's books. Word by word."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p12-mock",
+      "kit": {
+        "set": "warehouse",
+        "pose": "stand",
+        "face": "worried",
+        "pos": "left",
+        "villain": "slow.",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "point",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette",
+          "red_tint"
+        ],
+        "caption": "\"Reading kid books?\" they laughed.|He read on his lunch break anyway."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p13-low",
+      "kit": {
+        "set": "kitchen",
+        "pose": "facepalm",
+        "face": "cry",
+        "pos": "center",
+        "day": "MONTH 6",
+        "villain": "I can't.",
+        "fx": [
+          "night",
+          "blue_tint"
+        ],
+        "caption": "The words still blurred together.|He almost quit."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p14-teacher",
+      "kit": {
+        "set": "library",
+        "pose": "sit",
+        "face": "sad",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "\"You're not slow.\"|\"You're brave. Keep going.\""
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p15-words",
+      "kit": {
+        "set": "library",
+        "pose": "reading",
+        "prop": "book",
+        "face": "smile",
+        "pos": "center",
+        "day": "MONTH 9",
+        "fx": [
+          "godrays",
+          "dust"
+        ],
+        "caption": "Letters became words.|Words became sentences."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p16-world",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "reading",
+        "prop": "book",
+        "face": "excited",
+        "pos": "center",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "He read signs. Menus. Letters.|The whole world opened up."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "p17-menu",
+      "kit": {
+        "set": "cafe",
+        "pose": "sit",
+        "prop": "coffee",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "He ordered from a menu.|Without lying, for the first time."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p18-doorway",
+      "kit": {
+        "set": "kitchen",
+        "pose": "reading",
+        "prop": "book",
+        "face": "focused",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "peek",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "night"
+        ],
+        "caption": "His daughter watched from the doorway.|She never said a word."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p19-birthday",
+      "kit": {
+        "set": "bedroom",
+        "pose": "sit",
+        "face": "surprised",
+        "pos": "left",
+        "day": "ONE YEAR LATER",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "lie",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "sparkles"
+        ],
+        "caption": "Her birthday. A year later.|She handed him the same book."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p20-read",
+      "kit": {
+        "set": "bedroom",
+        "pose": "reading",
+        "prop": "book",
+        "face": "smile",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "lie",
+            "face": "sleepy",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "fireflies"
+        ],
+        "caption": "His voice shook on the first page.|By the last, it didn't."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p21-knew",
+      "kit": {
+        "set": "bedroom",
+        "pose": "hands_together",
+        "face": "cry",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "stand",
+            "face": "love",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "She whispered:|\"I knew you'd learn, Daddy.\""
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "p22-waited",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "surprised",
+        "pos": "left",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "hands_together",
+            "face": "love",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "godrays"
+        ],
+        "caption": "She had known since she was six.|She waited. She never shamed him."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "p23-stage",
+      "kit": {
+        "set": "stage",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "left",
+        "day": "YEARS LATER",
+        "cast": [
+          {
+            "character": "girl",
+            "pose": "cheer",
+            "face": "excited",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "spotlight",
+          "lens_flare"
+        ],
+        "caption": "Years later, he stood on a stage.|He read his own story aloud."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "p24-lesson",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "It's never too late to begin.|It's only too late to keep hiding."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "p25-cta",
+      "kit": {
+        "set": "bedroom",
+        "pose": "reading",
+        "prop": "book",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "What are you afraid to start?|Start it tonight."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "He Couldn't Read. His Daughter Asked One Question. | Emotional Motivational Story",
+    "description": "For twenty years he hid one secret. Then his little girl held up a book and asked, \"Daddy, will you read this?\"\n\nA story about shame, courage and learning something new at 41. The ending will stay with you.\n\nWho believed in you first? Tell them tonight.",
+    "hashtags": [
+      "motivation",
+      "emotionalstory",
+      "neverlate",
+      "education",
+      "fatherdaughter",
+      "inspiration",
+      "mindset"
+    ],
+    "tags": [
+      "motivational story",
+      "learning to read",
+      "never too late",
+      "father and daughter",
+      "emotional story",
+      "inspirational video",
+      "animated story",
+      "adult education"
+    ],
+    "thumbnailText": "HE COULDN'T\nREAD AT 41",
+    "thumbnailScenes": [
+      "p04-book",
+      "p21-knew",
+      "p01-hook"
+    ]
+  }
+}
