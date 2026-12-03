@@ -19,7 +19,7 @@ Artifact `json-kit-video`: `json-kit-video.mp4`, `sfx-plan.md/json`, `kit-valida
 ## ফাইল কাঠামো
 - `.github/workflows/json-kit-video.yml` — workflow
 - `scripts/` — validate, audio, render, QC, SFX download
-- `src/engine/` — storyKit, kitSfx, sfxSelector, cinematicDirector, kitNormalize, kitGuard, codeGenerator
+- `src/engine/` — storyKit (v5: 79 sets), kitSfx, sfxSelector, cinematicDirector, kitNormalize, kitGuard, codeGenerator
 - `src/types/film.ts` — JSON-এর type
 - `films/` — film JSON
 - `public/audio/sfx/library.json` — SFX তালিকা ও license (raw audio runner-এ download হয়)

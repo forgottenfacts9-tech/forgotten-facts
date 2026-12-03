@@ -27,8 +27,8 @@ function directionFor(scene: FilmScene, index: number, count: number) {
   const action = `${scene.action || ''} ${scene.storyBeat || ''} ${scene.visualDescription || ''}`.toLowerCase();
   const isAction = /run|jog|sprint|climb|lift|punch|fight|jump|walk/.test(`${pose} ${action}`);
   const isEmotional = /cry|sad|worried|sleepy|tired|regret|realiz|lonely/.test(`${face} ${action}`);
-  const isWide = ['hill', 'mountain', 'rooftop', 'skyline', 'beach', 'field', 'forest'].includes(set);
-  const isClose = ['mirror_room', 'bedroom', 'sofa', 'desk', 'clock_room'].includes(set) && !isWide;
+  const isWide = ['hill', 'mountain', 'rooftop', 'skyline', 'beach', 'field', 'forest', 'canyon', 'savanna', 'rice_terrace', 'harbor', 'pier', 'moon_surface', 'volcano'].includes(set);
+  const isClose = ['mirror_room', 'bedroom', 'sofa', 'desk', 'clock_room', 'rainy_window', 'bookshop'].includes(set) && !isWide;
   const late = index / Math.max(1, count - 1) > 0.78;
 
   const cameraMove = isAction

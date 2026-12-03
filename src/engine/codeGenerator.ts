@@ -83,7 +83,7 @@ loadDMSans();
 loadPlayfair();
 loadJetBrainsMono();
 ${shortFilm ? 'loadComicNeue(); // handwritten look for kit text (day label, inner voice, captions)\n' : ''}` : ''}
-import { renderKit, type KitSceneInput } from './storyKit';
+import { renderKit, formatKitDay, type KitSceneInput } from './storyKit';
 
 // Root-relative assets (/assets/...) live in Remotion's public/ folder.
 const asset = (u: string): string =>
@@ -315,7 +315,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
       {vertFilm && (
         <div style={{ position: 'absolute', inset: 0, opacity, pointerEvents: 'none', fontFamily: FILM_FONT }}>
           {scene.kit?.day ? (
-            <div style={{ position: 'absolute', left: 64, top: 150, color: '#bdbab0', fontSize: 36, letterSpacing: 7 }}>{scene.kit.day}</div>
+            <div style={{ position: 'absolute', left: 64, top: 150, color: '#bdbab0', fontSize: 36, letterSpacing: 7 }}>{formatKitDay(scene.kit.day, scene.kit.dayUnit)}</div>
           ) : null}
           {scene.kit?.villain ? (
             <div

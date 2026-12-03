@@ -6,6 +6,8 @@
  * v3: 49 sets, 68 poses, 55 fx (+100 over v2: +30 sets, +35 poses, +35 fx).
  * v4: 61 sets, 84 poses, 19 faces, 8 characters (+12 sets, +16 poses, +4 faces, +7 characters).
  *      `character` picks who the main figure is; `cast` adds more characters to the same scene.
+ * v5: 79 sets (+18 original night/dusk backgrounds).
+ *      Night scenes re-styled (new sky, crescent moon, twinkle stars, curtained window); headband removed.
  */
 export const KIT_SETS = [
   'bedroom', 'sofa', 'stairs', 'street', 'desk', 'hill', 'gym', 'library', 'rooftop', 'forest',
@@ -14,6 +16,8 @@ export const KIT_SETS = [
   'skyline', 'subway', 'train', 'bus_stop', 'classroom', 'hospital', 'park', 'bridge', 'desert', 'mountain', 'cave', 'space', 'underwater', 'temple', 'stage', 'boxing_ring', 'bathroom', 'garage', 'attic', 'market', 'highway', 'field', 'castle', 'lab', 'server_room', 'graveyard', 'lighthouse', 'finish_line', 'balcony', 'podium',
   // v4 (+12)
   'airport', 'elevator', 'alley', 'dojo', 'campfire', 'farm', 'arcade', 'waterfall', 'playground', 'warehouse', 'courtroom', 'festival',
+  // v5 (+18)
+  'harbor', 'observatory', 'treehouse', 'rainy_window', 'noodle_stall', 'platform', 'greenhouse', 'canyon', 'bamboo', 'rice_terrace', 'ruins', 'pier', 'snow_cabin', 'bookshop', 'volcano', 'savanna', 'moon_surface', 'rooftop_garden',
 ] as const;
 export const KIT_POSES = [
   'stand', 'walk', 'run', 'climb', 'trudge', 'punch', 'sit', 'sit_phone', 'hug_knees', 'look_up',
@@ -118,19 +122,34 @@ export interface KitCastMember {
   scale?: number;
 }
 
+/** Unit shown for the corner day label. 'auto' = DAY up to 14, WEEK up to 90, then MONTH. */
+export type KitDayUnit = 'day' | 'week' | 'month' | 'auto';
+/** "DAY 47" -> "WEEK 7" / "MONTH 2" (rounded up). Labels that are not "DAY n" are returned unchanged. */
+export function formatKitDay(day: string | undefined, unit: KitDayUnit = 'auto'): string {
+  if (!day) return '';
+  const m = /^\s*day\s*[:#-]?\s*(\d+)\s*$/i.exec(day);
+  if (!m) return day;
+  const n = parseInt(m[1], 10);
+  const u: KitDayUnit = unit === 'auto' ? (n <= 14 ? 'day' : n <= 90 ? 'week' : 'month') : unit;
+  if (u === 'week') return `WEEK ${Math.max(1, Math.ceil(n / 7))}`;
+  if (u === 'month') return `MONTH ${Math.max(1, Math.ceil(n / 30))}`;
+  return `DAY ${n}`;
+}
+
 export interface KitSceneInput {
   set: KitSet;
   pose: KitPose;
   character?: KitCharacter; // main figure, default 'hero'
   cast?: KitCastMember[]; // extra characters drawn in the same scene
   face?: KitFace;
-  band?: boolean; // red headband = "committed" look
+  band?: boolean; // (no-op) headband removed
   fx?: KitFx[];
   prop?: KitProp; // omit = pose default, 'none' = no prop
   pos?: 'left' | 'center' | 'right';
   flip?: boolean; // face left
   scale?: number; // character size, 1 = normal
-  day?: string; // "DAY 47"
+  day?: string; // "DAY 47" (shown as WEEK 7 / MONTH 2 per dayUnit)
+  dayUnit?: KitDayUnit; // default 'auto'
   villain?: string; // optional silent on-screen thought caption
   caption?: string; // short; "|" bolds the second part
   captionPos?: 'top' | 'bottom';
@@ -174,7 +193,7 @@ const DEFS = `<defs>
 <radialGradient id="kr"><stop offset=".55" stop-color="#ff2020" stop-opacity="0"/><stop offset="1" stop-color="#ff2020" stop-opacity=".6"/></radialGradient>
 <radialGradient id="kv" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
 <linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b3d"/><stop offset=".6" stop-color="#c2562f"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
-<linearGradient id="kd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14183a"/><stop offset="1" stop-color="#6b3b5a"/></linearGradient>
+<linearGradient id="kd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06222b"/><stop offset=".55" stop-color="#23366b"/><stop offset="1" stop-color="#8a5a74"/></linearGradient>
 <linearGradient id="ksp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
 <linearGradient id="kau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b46fff" stop-opacity="0"/><stop offset=".5" stop-color="#6bffb0" stop-opacity=".45"/><stop offset="1" stop-color="#6bffb0" stop-opacity=".9"/></linearGradient>
 <pattern id="ksl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="#000" opacity=".25"/></pattern>
@@ -267,9 +286,8 @@ function head(x: number, y: number, face: KitFace, rot: number, band: boolean, t
     case 'dizzy': f = L(x - 14, y - 6, x - 6, y + 2, 3, K) + L(x - 14, y + 2, x - 6, y - 6, 3, K) + L(x + 6, y - 6, x + 14, y + 2, 3, K) + L(x + 6, y + 2, x + 14, y - 6, 3, K) + arc(`M${x - 8} ${y + 14} Q${x - 3} ${y + 10} ${x} ${y + 14} Q${x + 3} ${y + 18} ${x + 8} ${y + 14}`); break;
     default: f = dot(x - 10, y) + dot(x + 10, y) + L(x - 7, y + 14, x + 7, y + 14, 3, K); // calm
   }
-  const hb = band
-    ? `<path d="M${x - 28} ${y - 12} Q${x} ${y - 24} ${x + 28} ${y - 12}" stroke="${R}" stroke-width="8" fill="none"/>` + L(x - 26, y - 14, x - 50, y - 6 + S(t * 14) * 7, 5, R)
-    : '';
+  // red headband removed: the `band` option is now a no-op
+  const hb = '';
   const shape = ch.box
     ? `<rect x="${f1(x - 28)}" y="${f1(y - 26)}" width="56" height="54" rx="10" fill="${ch.skin}" stroke="${K}" stroke-width="2"/>`
     : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="${ch.skin}" stroke="${K}" stroke-width="2"/>`;
@@ -480,8 +498,16 @@ const flat = () => 430;
 const stairY = (x: number) => (x < 230 ? 430 : x < 260 ? 430 - (32 * (x - 230)) / 30 : 398 - (x - 260) * 0.533);
 const hillQ = (x: number) => { const s = cl((x - 220) / 520, 0, 1); return 540 - 840 * s * (1 - s); };
 const floor = L(0, 430, 960, 430, 3, '#2a2a33');
-const win = (x: number, y: number, w: number, h: number) => rect(x, y, w, h, '#0e0f18', '#46485c', 3, 4) + L(x + w / 2, y, x + w / 2, y + h, 3, '#46485c') + L(x, y + h / 2, x + w, y + h / 2, 3, '#46485c');
-const moon = (x: number, y: number, r = 16) => circ(x, y, r, '#e8ecff');
+const win = (x: number, y: number, w: number, h: number) =>
+  rect(x, y, w, h, '#0c2230', '#7a5a3a', 4, 10) + L(x + w / 2, y, x + w / 2, y + h, 3, '#7a5a3a') +
+  poly([[x - 6, y - 4], [x + w * 0.26, y - 4], [x + w * 0.12, y + h + 6], [x - 6, y + h + 6]], '#5a2a3a', 0.85) +
+  poly([[x + w + 6, y - 4], [x + w * 0.74, y - 4], [x + w * 0.88, y + h + 6], [x + w + 6, y + h + 6]], '#5a2a3a', 0.85) + L(x - 10, y - 6, x + w + 10, y - 6, 4, '#7a5a3a');
+const moon = (x: number, y: number, r = 16) =>
+  circ(x, y, r * 2.6, '#fff1c9', 0.10) + circ(x, y, r, '#fff1c9') + circ(x + r * 0.42, y - r * 0.18, r * 0.86, '#1a2a52', 0.92) +
+  circ(x - r * 0.35, y + r * 0.3, r * 0.14, '#e6d3a0', 0.8);
+// 4-point twinkle star (replaces plain dots in night skies)
+const star = (x: number, y: number, r: number, op: number) =>
+  `<path d="M${f1(x)} ${f1(y - r)} L${f1(x + r * 0.28)} ${f1(y - r * 0.28)} L${f1(x + r)} ${f1(y)} L${f1(x + r * 0.28)} ${f1(y + r * 0.28)} L${f1(x)} ${f1(y + r)} L${f1(x - r * 0.28)} ${f1(y + r * 0.28)} L${f1(x - r)} ${f1(y)} L${f1(x - r * 0.28)} ${f1(y - r * 0.28)}Z" fill="#fff6d8" opacity="${op.toFixed(2)}"/>`;
 const pine = (x: number, base: number, h: number, col: string) => `<polygon points="${x},${base - h} ${x - h * 0.28},${base} ${x + h * 0.28},${base}" fill="${col}"/>`;
 
 const SETS: Record<KitSet, SetDef> = {
@@ -494,7 +520,7 @@ const SETS: Record<KitSet, SetDef> = {
       return `<polygon points="740,200 850,200 640,420 420,420" fill="#9fb2ff" opacity=".05"/>` + win(740, 70, 110, 130) + moon(820, 105) + floor +
         rect(225, 290, 14, 140, '#23232c', '#4a4a5a') + rect(239, 348, 470, 26, '#1c1f33', '#4a4a5a', 2, 8) + L(250, 374, 250, 430, 8, '#23232c') + L(690, 374, 690, 430, 8, '#23232c') + rect(250, 332, 84, 22, '#2b2f47', 'none', 2, 11) +
         rect(110, 330, 95, 100, '#15151b', '#4a4a5a', 3, 6) +
-        `<g transform="translate(${f1(shake)} 0)">${rect(122, hit ? 316 : 296, 72, hit ? 14 : 34, '#101014', '#6a6a78', 3, 7)}<text x="158" y="${hit ? 327 : 320}" fill="${R}" font-family="monospace" font-size="22" text-anchor="middle" opacity="${blink ? 0.25 : 1}">5:00</text></g>`;
+        `<g transform="translate(${f1(shake)} 0)">${rect(122, hit ? 316 : 296, 72, hit ? 14 : 34, '#101014', '#6a6a78', 3, 7)}<text x="158" y="${hit ? 327 : 320}" fill="${R}" font-family="monospace" font-size="22" text-anchor="middle" opacity="${blink ? 0.25 : 1}">4:30</text></g>`;
     },
   },
   sofa: {
@@ -555,9 +581,17 @@ const SETS: Record<KitSet, SetDef> = {
     ground: flat, x0: 480, x1: 480, vx: 150, vy: 430, spread: false,
     bg: ({ t }) => {
       let s = `<rect width="960" height="430" fill="url(#kd)"/>`;
-      for (let i = 0; i < 60; i++) s += circ(rnd(i) * 960, rnd(i, 2) * 230, 1 + rnd(i, 3) * 1.4, '#fff', 0.3 + 0.5 * A(S(t * 2 + i)));
+      for (let i = 0; i < 38; i++) s += star(rnd(i) * 960, rnd(i, 2) * 230, 2.5 + rnd(i, 3) * 3.5, 0.3 + 0.6 * A(S(t * 1.6 + i)));
       s += moon(800, 90, 28);
-      for (let i = 0; i < 14; i++) { const h = 40 + rnd(i, 5) * 110, x = i * 70 - 10; s += rect(x, 420 - h, 62, h + 20, '#0b0b14'); for (let w = 0; w < 6; w++) if (rnd(i * 9 + w, 7) > 0.55) s += rect(x + 8 + (w % 3) * 18, 430 - h + Math.floor(w / 3) * 22 - 12, 8, 10, '#ffd9a0', 'none', 0, 0); }
+      for (let i = 0; i < 9; i++) { const h = 120 + rnd(i, 11) * 90, x = i * 118 - 30; s += rect(x, 420 - h, 100, h + 20, '#16264a'); }
+      for (let i = 0; i < 11; i++) {
+        const h = 50 + rnd(i, 5) * 120, x = i * 90 - 20, w = 74 + rnd(i, 6) * 20;
+        s += rect(x, 420 - h, w, h + 20, '#0a1620');
+        if (i % 3 === 0) s += rect(x + 6, 420 - h - 14, w - 12, 14, '#0a1620');
+        if (i % 4 === 1) s += L(x + w / 2, 420 - h, x + w / 2, 420 - h - 34, 3, '#0a1620') + circ(x + w / 2, 420 - h - 36, 3, R, A(S(t * 3 + i)));
+        if (i % 4 === 2) s += rect(x + 12, 420 - h - 26, 26, 22, '#0a1620') + poly([[x + 8, 420 - h - 26], [x + 25, 420 - h - 38], [x + 42, 420 - h - 26]], '#0a1620');
+        for (let w2 = 0; w2 < 8; w2++) if (rnd(i * 9 + w2, 7) > 0.5) s += rect(x + 8 + (w2 % 4) * 16, 430 - h + Math.floor(w2 / 4) * 24 - 12, 9, 12, rnd(i * 9 + w2, 8) > 0.6 ? '#8fe3d6' : '#ffc27a');
+      }
       s += rect(0, 430, 960, 110, '#16161d') + L(0, 430, 960, 430, 5, '#34343e') + rect(740, 300, 100, 130, '#101018', '#2a2a36', 2) + L(900, 430, 900, 290, 3, '#444') + circ(900, 288, 4, R, A(S(t * 3)));
       return s;
     },
@@ -565,10 +599,10 @@ const SETS: Record<KitSet, SetDef> = {
   forest: {
     ground: flat, x0: 120, x1: 800, vx: 840, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="#070a0d"/>` + moon(180, 90, 30) + circ(180, 90, 100, 'url(#kb)', 0.25);
-      for (let i = 0; i < 14; i++) s += pine(i * 74, 410, 190 + rnd(i) * 60, '#0b1116');
-      for (let i = 0; i < 9; i++) s += pine(i * 120 + 30, 440, 250 + rnd(i, 4) * 70, '#05080b');
-      s += rect(0, 430, 960, 110, '#05090a') + floor;
+      let s = `<rect width="960" height="540" fill="#0a1a20"/>` + moon(800, 110, 30) + circ(800, 110, 100, 'url(#kb)', 0.25);
+      for (let i = 0; i < 12; i++) { const bx = i * 86 + 20, bh = 150 + rnd(i) * 70; s += L(bx, 410, bx, 410 - bh, 8, '#10272c') + circ(bx, 410 - bh, 44 + rnd(i, 3) * 20, '#12302f') + circ(bx + 24, 410 - bh + 26, 32, '#0f2a2a'); }
+      for (let i = 0; i < 6; i++) s += pine(i * 190 + 60, 440, 240 + rnd(i, 4) * 60, '#071418');
+      s += ell(480, 420, 520, 26, '#9fe0d0', 0.06) + rect(0, 430, 960, 110, '#08171a') + floor;
       for (let i = 0; i < 16; i++) s += circ(rnd(i) * 960 + S(t + i) * 20, 250 + rnd(i, 2) * 180 + S(t * 1.3 + i) * 12, 2.4, '#d6ff7a', 0.4 + 0.5 * A(S(t * 2 + i)));
       return s;
     },
@@ -576,8 +610,8 @@ const SETS: Record<KitSet, SetDef> = {
   beach: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="300" fill="url(#kd)"/>` + circ(480, 300, 90, '#ffd9a0', 0.9) + rect(0, 300, 960, 130, '#16254a');
-      for (let i = 0; i < 9; i++) { const y = 310 + i * 13; s += `<path d="M0 ${y} Q120 ${f1(y - 6 + S(t * 1.5 + i) * 4)} 240 ${y} T480 ${y} T720 ${y} T960 ${y}" stroke="#2f4a86" stroke-width="2" fill="none" opacity="${(0.8 - i * 0.07).toFixed(2)}"/>`; }
+      let s = `<rect width="960" height="300" fill="url(#kd)"/>` + circ(480, 300, 90, '#ffd9a0', 0.9) + rect(0, 300, 960, 130, '#123040');
+      for (let i = 0; i < 9; i++) { const y = 310 + i * 13; s += `<path d="M0 ${y} Q120 ${f1(y - 6 + S(t * 1.5 + i) * 4)} 240 ${y} T480 ${y} T720 ${y} T960 ${y}" stroke="#2f7a86" stroke-width="2" fill="none" opacity="${(0.8 - i * 0.07).toFixed(2)}"/>`; }
       s += rect(0, 430, 960, 110, '#2e2820') + floor;
       return s;
     },
@@ -629,7 +663,7 @@ const SETS: Record<KitSet, SetDef> = {
   snow: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="#10162a"/>` + moon(780, 90, 26);
+      let s = `<rect width="960" height="430" fill="#0d2530"/>` + moon(220, 100, 26);
       s += `<path d="M0 400 Q200 340 400 390 T800 380 T960 400 L960 540 L0 540Z" fill="#1e2740"/>`;
       for (const tx of [120, 330, 640, 860]) { s += L(tx, 430, tx, 300, 6, '#0b0f1c'); s += L(tx, 340, tx - 40, 300, 4, '#0b0f1c') + L(tx, 330, tx + 36, 292, 4, '#0b0f1c') + L(tx, 370, tx + 30, 340, 4, '#0b0f1c'); }
       s += rect(0, 430, 960, 110, '#2a3550') + floor;
@@ -651,11 +685,11 @@ const SETS: Record<KitSet, SetDef> = {
   skyline: {
     ground: flat, x0: 120, x1: 800, vx: 820, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(150, 90, 24);
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(820, 90, 24);
       for (let ly = 0; ly < 2; ly++) for (let i = 0; i < 12; i++) {
         const h = (ly ? 90 : 150) + rnd(i, ly + 9) * (ly ? 60 : 130), x = i * 84 - 20 + ly * 40;
-        s += rect(x, 430 - h, 70, h, ly ? '#1a1630' : '#0c0b18');
-        for (let w = 0; w < 8; w++) if (rnd(i * 8 + w, ly + 3) > 0.45) s += ro(x + 8 + (w % 4) * 15, 430 - h + 10 + Math.floor(w / 4) * 18, 7, 9, '#ffd9a0', 0.4 + 0.5 * A(S(t * 1.5 + i + w)));
+        s += rect(x, 430 - h, 70, h, ly ? '#1d3040' : '#0a1822') + (i % 3 === 0 ? poly([[x, 430 - h], [x + 35, 430 - h - 22], [x + 70, 430 - h]], ly ? '#1d3040' : '#0a1822') : '');
+        for (let w = 0; w < 8; w++) if (rnd(i * 8 + w, ly + 3) > 0.45) s += ro(x + 8 + (w % 4) * 15, 430 - h + 10 + Math.floor(w / 4) * 18, 7, 9, (i + w) % 3 ? '#ffc27a' : '#8fe3d6', 0.4 + 0.5 * A(S(t * 1.5 + i + w)));
       }
       return s + rect(0, 430, 960, 110, '#0d0d14') + floor;
     },
@@ -701,7 +735,7 @@ const SETS: Record<KitSet, SetDef> = {
   classroom: {
     ground: flat, x0: 420, x1: 420, seat: { x: 420, y: 378 }, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0d1015') + rect(60, 60, 460, 170, '#0f2a22', '#6b5a3a', 6, 4) + L(70, 238, 510, 238, 6, '#6b5a3a');
+      let s = rect(0, 0, 960, 430, '#12201f') + rect(60, 60, 460, 170, '#0f2a22', '#6b5a3a', 6, 4) + L(70, 238, 510, 238, 6, '#6b5a3a');
       s += arc('M100 130 q40 -30 80 0 t80 0 t80 0', '#cfe8dc', 3) + arc('M100 175 h200 M100 200 h140', '#cfe8dc', 3);
       s += win(700, 70, 170, 140) + moon(790, 110, 14) + circ(620, 50, 28, '#12182a') + `<circle cx="620" cy="50" r="28" fill="none" stroke="#6a7a9a" stroke-width="3"/>` + L(620, 50, 620 + S(t * 0.5) * 18, 50 - C(t * 0.5) * 18, 3, '#ccd') + L(620, 50, 632, 56, 3, '#ccd') + floor;
       for (let i = 0; i < 3; i++) s += rect(60 + i * 90, 370, 70, 8, '#241c16') + L(70 + i * 90, 378, 70 + i * 90, 430, 5, '#1c1612') + L(120 + i * 90, 378, 120 + i * 90, 430, 5, '#1c1612');
@@ -712,7 +746,7 @@ const SETS: Record<KitSet, SetDef> = {
   hospital: {
     ground: flat, x0: 300, x1: 300, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0c1416') + rect(0, 300, 960, 130, '#101c1f') + win(90, 70, 150, 130) + moon(190, 105, 12) + floor;
+      let s = rect(0, 0, 960, 430, '#101a1c') + rect(0, 300, 960, 130, '#142428') + win(90, 70, 150, 130) + moon(190, 105, 12) + floor;
       s += rect(560, 330, 320, 30, '#c9d4d6', '#6a7a7e', 2, 8) + rect(560, 300, 24, 70, '#6a7a7e') + rect(860, 320, 14, 110, '#6a7a7e') + L(580, 360, 580, 430, 6, '#6a7a7e') + L(860, 360, 860, 430, 6, '#6a7a7e');
       s += L(520, 430, 520, 190, 4, '#9aa') + rect(500, 160, 40, 36, '#8fd0ff', '#6a7a7e', 2, 8) + L(520, 196, 540, 300, 2, '#9aa');
       s += rect(680, 110, 150, 100, '#050a0c', '#6a7a7e', 4, 4);
@@ -724,7 +758,7 @@ const SETS: Record<KitSet, SetDef> = {
   park: {
     ground: flat, x0: 120, x1: 800, seat: { x: 470, y: 372 }, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#12182e') + moon(800, 90, 24);
+      let s = rect(0, 0, 960, 430, '#10262e') + moon(180, 90, 24);
       for (let i = 0; i < 7; i++) { const x = i * 150 - 20; s += L(x, 430, x, 250, 12, '#0b0d12') + circ(x, 230, 64 + rnd(i) * 22, '#0e1a18') + circ(x + 30, 260, 44, '#0c1614'); }
       s += rect(0, 430, 960, 110, '#0c120f') + floor + L(850, 430, 850, 230, 6, '#2c2c36') + circ(850, 226, 9, '#ffd9a0') + circ(850, 230, 110, 'url(#kw)', 0.75 + 0.1 * S(t * 3));
       return s + rect(370, 352, 220, 12, '#3a2f26', '#6a5040', 2, 3) + rect(370, 316, 220, 10, '#3a2f26', '#6a5040', 2, 3) + L(386, 364, 386, 430, 8, '#2a1f18') + L(574, 364, 574, 430, 8, '#2a1f18');
@@ -733,8 +767,8 @@ const SETS: Record<KitSet, SetDef> = {
   bridge: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(780, 90, 26);
-      for (let i = 0; i < 40; i++) s += circ(rnd(i) * 960, rnd(i, 2) * 200, 1.2, '#fff', 0.3 + 0.5 * A(S(t * 2 + i)));
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(170, 100, 26);
+      for (let i = 0; i < 26; i++) s += star(rnd(i) * 960, rnd(i, 2) * 200, 2.5 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
       s += L(160, 430, 160, 80, 14, '#0b0b14') + L(800, 430, 800, 80, 14, '#0b0b14') + `<path d="M0 300 Q160 80 160 80 Q480 330 800 80 Q960 200 960 260" fill="none" stroke="#1a1a28" stroke-width="5"/>`;
       for (let i = 0; i < 12; i++) { const x = 200 + i * 50, y = 80 + 250 * (1 - Math.pow((x - 480) / 320, 2)) * 0.62 + 20; s += L(x, y, x, 430, 2, '#1a1a28'); }
       s += L(0, 380, 960, 380, 5, '#2a2a36');
@@ -757,7 +791,7 @@ const SETS: Record<KitSet, SetDef> = {
   mountain: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(760, 80, 22);
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(140, 80, 22);
       s += poly([[0, 430], [180, 170], [330, 430]], '#1a1c2e') + poly([[180, 170], [150, 215], [180, 205], [205, 222]], '#e6ecff', 0.9);
       s += poly([[220, 430], [480, 90], [740, 430]], '#10111e') + poly([[480, 90], [430, 160], [465, 148], [490, 170], [520, 150], [535, 160]], '#e6ecff', 0.92);
       s += poly([[600, 430], [800, 200], [960, 430]], '#1a1c2e') + poly([[800, 200], [770, 240], [800, 232], [830, 248]], '#e6ecff', 0.9);
@@ -802,7 +836,7 @@ const SETS: Record<KitSet, SetDef> = {
   temple: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#120c0c') + moon(780, 90, 24);
+      let s = rect(0, 0, 960, 430, '#0f1a22') + moon(150, 90, 24);
       s += rect(200, 170, 22, 260, R) + rect(738, 170, 22, 260, R) + rect(170, 140, 620, 24, R) + rect(190, 190, 580, 14, '#a82020');
       for (let i = 0; i < 6; i++) { const lx = 130 + i * 140; s += L(lx, 0, lx, 60, 2, '#555') + circ(lx, 78, 20, '#ffb85c', 0.85 + 0.1 * S(t * 3 + i)) + circ(lx, 78, 80, 'url(#kw)', 0.35); }
       s += rect(0, 430, 960, 110, '#14100e') + floor;
@@ -917,7 +951,7 @@ const SETS: Record<KitSet, SetDef> = {
   castle: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0b0a10');
+      let s = rect(0, 0, 960, 430, '#12101c');
       for (let i = 0; i < 4; i++) { const x = 60 + i * 240; s += rect(x, 60, 80, 370, '#15141c', '#2a2934', 2) + `<path d="M${x + 80} 430 L${x + 80} 200 Q${x + 160} 120 ${x + 240} 200 L${x + 240} 430" fill="#0a090f" stroke="#2a2934" stroke-width="3"/>`; const fl = S(t * 12 + i) * 2; s += L(x + 40, 190, x + 40, 214, 4, '#555') + `<ellipse cx="${x + 40}" cy="${f1(182 + fl)}" rx="6" ry="13" fill="#ffb85c"/>` + circ(x + 40, 182, 80, 'url(#kw)', 0.5 + 0.1 * S(t * 11 + i)); }
       s += poly([[460, 0], [500, 0], [500, 120], [480, 100], [460, 120]], R, 0.8);
       s += poly([[300, 430], [660, 430], [740, 540], [220, 540]], '#5a0f1a', 0.9);
@@ -954,7 +988,7 @@ const SETS: Record<KitSet, SetDef> = {
   graveyard: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0a0c14') + moon(720, 100, 44) + circ(720, 100, 120, 'url(#kb)', 0.25);
+      let s = rect(0, 0, 960, 430, '#0c1a1c') + moon(240, 110, 44) + circ(240, 110, 120, 'url(#kw)', 0.22);
       s += L(110, 430, 110, 250, 10, '#06070b') + L(110, 300, 60, 250, 6, '#06070b') + L(110, 280, 160, 220, 5, '#06070b') + L(110, 330, 160, 300, 5, '#06070b');
       for (let i = 0; i < 8; i++) { const x = 220 + i * 90, h = 50 + rnd(i) * 30; s += `<path d="M${x - 24} 430 L${x - 24} ${430 - h} Q${x} ${430 - h - 30} ${x + 24} ${430 - h} L${x + 24} 430Z" fill="#14161e" stroke="#262a36" stroke-width="2"/>` + L(x, 430 - h - 6, x, 430 - h + 18, 3, '#262a36') + L(x - 8, 430 - h + 4, x + 8, 430 - h + 4, 3, '#262a36'); }
       for (let i = 0; i < 3; i++) { const bx = mod(t * (70 + i * 20) + i * 300, 1100) - 70, by = 120 + i * 50 + S(t * 6 + i) * 10, wf = S(t * 14 + i) * 8; s += `<path d="M${f1(bx - 16)} ${f1(by - wf)} Q${f1(bx - 6)} ${f1(by + 4)} ${f1(bx)} ${f1(by)} Q${f1(bx + 6)} ${f1(by + 4)} ${f1(bx + 16)} ${f1(by - wf)} Q${f1(bx + 6)} ${f1(by - 4)} ${f1(bx)} ${f1(by + 6)} Q${f1(bx - 6)} ${f1(by - 4)} ${f1(bx - 16)} ${f1(by - wf)}Z" fill="#050508"/>`; }
@@ -965,7 +999,7 @@ const SETS: Record<KitSet, SetDef> = {
     ground: flat, x0: 120, x1: 560, vx: 400, vy: 430, spread: false,
     bg: ({ t }) => {
       let s = `<rect width="960" height="430" fill="url(#kd)"/>`;
-      for (let i = 0; i < 50; i++) s += circ(rnd(i) * 960, rnd(i, 2) * 220, 1.2, '#fff', 0.3 + 0.5 * A(S(t * 2 + i)));
+      for (let i = 0; i < 30; i++) s += star(rnd(i) * 960, rnd(i, 2) * 220, 2.5 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
       const sw = S(t * 0.8);
       s += poly([[790, 100], [790 - 820, 100 - 90 * sw - 80], [790 - 820, 100 - 90 * sw + 120]], '#fff3c0', 0.12 * (0.4 + 0.6 * A(sw)));
       s += rect(0, 340, 960, 90, '#0a1226');
@@ -1158,6 +1192,226 @@ const SETS: Record<KitSet, SetDef> = {
       return s + rect(0, 430, 960, 110, '#10101c') + floor;
     },
   },
+  // ---- v5 sets (+18, original night/dusk palette)
+  harbor: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(780, 80, 22);
+      for (let i = 0; i < 22; i++) s += star(rnd(i) * 960, rnd(i, 2) * 170, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      s += rect(0, 300, 960, 130, '#0d2a36');
+      for (const cx of [120, 330]) s += L(cx, 300, cx, 140, 8, '#07141a') + L(cx - 60, 140, cx + 130, 140, 6, '#07141a') + L(cx + 110, 140, cx + 110, 210 + S(t * 1.5 + cx) * 6, 2, '#07141a') + circ(cx, 134, 4, R, A(S(t * 3 + cx)));
+      for (let i = 0; i < 3; i++) { const bx = 480 + i * 150, bob = S(t * 1.2 + i) * 3; s += `<g transform="translate(0 ${f1(bob)})">` + poly([[bx - 60, 296], [bx + 70, 296], [bx + 50, 322], [bx - 44, 322]], '#10222c') + L(bx, 296, bx, 236, 4, '#10222c') + poly([[bx, 240], [bx + 40, 292], [bx, 292]], '#1d3a48') + circ(bx - 30, 306, 3, '#ffc27a') + `</g>`; }
+      for (let i = 0; i < 8; i++) s += `<path d="M0 ${312 + i * 14} q60 ${f1(S(t * 1.5 + i) * 4 - 4)} 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#2f7a86" stroke-width="2" fill="none" opacity="${(0.6 - i * 0.05).toFixed(2)}"/>`;
+      s += rect(0, 430, 960, 110, '#1c2a2e') + floor;
+      for (let i = 0; i < 6; i++) s += rect(60 + i * 160, 412, 14, 18, '#0d1a1e') + circ(67 + i * 160, 410, 6, '#ffc27a', 0.8);
+      return s;
+    },
+  },
+  observatory: {
+    ground: flat, x0: 120, x1: 520, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 430, '#08121f');
+      s += `<ellipse cx="400" cy="140" rx="420" ry="40" fill="#8fb0ff" opacity=".08" transform="rotate(-24 400 140)"/>`;
+      for (let i = 0; i < 60; i++) s += star(rnd(i) * 960, rnd(i, 2) * 330, 1.5 + rnd(i, 3) * 3.5, 0.25 + 0.7 * A(S(t * 1.3 + i)));
+      s += `<path d="M560 430 L560 300 A140 140 0 0 1 840 300 L840 430Z" fill="#17283a" stroke="#2f4a62" stroke-width="3"/>` + poly([[680, 160], [720, 160], [730, 300], [670, 300]], '#08121f') + poly([[690, 160], [710, 160], [716, 300], [684, 300]], '#2a4a7a', 0.5);
+      const a = -0.6 + S(t * 0.4) * 0.12;
+      s += L(700, 330, 700 + S(a) * 150, 330 - C(a) * 150, 14, '#3a5a78') + L(700, 330, 700 + S(a) * 150, 330 - C(a) * 150, 5, '#8fb8d8');
+      s += rect(0, 430, 960, 110, '#101c28') + floor + rect(580, 360, 60, 70, '#0e1824', '#2f4a62', 2) + circ(610, 372, 5, '#ffc27a', 0.6 + 0.4 * A(S(t * 2)));
+      return s;
+    },
+  },
+  treehouse: {
+    ground: flat, x0: 120, x1: 800, seat: undefined, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="540" fill="#0b2127"/>` + moon(130, 80, 24);
+      s += rect(560, 0, 120, 540, '#1b2a22') + L(580, 0, 580, 540, 3, '#2c4034') + L(640, 0, 640, 540, 3, '#2c4034');
+      for (let i = 0; i < 9; i++) s += circ(i * 120 + 20, 20 + rnd(i, 4) * 50, 70 + rnd(i) * 30, '#10372f', 0.95);
+      s += rect(420, 330, 420, 14, '#6a4a2a', '#3a2a16', 2) + rect(440, 190, 380, 140, '#241a14', '#6a4a2a', 3) + poly([[430, 190], [630, 130], [830, 190]], '#3a2a1c', 1, '#6a4a2a', 3);
+      s += rect(490, 230, 70, 60, '#ffc27a', 'none', 0, 4).replace('<rect', `<rect opacity="${(0.75 + 0.15 * S(t * 3)).toFixed(2)}"`) + circ(525, 260, 120, 'url(#kw)', 0.5);
+      for (let i = 0; i < 7; i++) s += L(430 + i * 62, 344, 430 + i * 62, 380, 4, '#6a4a2a');
+      for (let k = 0; k < 8; k++) s += L(420, 346 + k * 24, 460, 346 + k * 24, 4, '#a88a5a');
+      s += L(420, 346, 420, 540, 3, '#a88a5a') + L(460, 346, 460, 540, 3, '#a88a5a');
+      s += rect(0, 430, 960, 110, '#0a1c16') + floor;
+      for (let i = 0; i < 14; i++) s += circ(rnd(i) * 960 + S(t + i) * 20, 120 + rnd(i, 2) * 300, 2.2, '#d6ff7a', 0.35 + 0.5 * A(S(t * 2 + i)));
+      return s;
+    },
+  },
+  rainy_window: {
+    ground: flat, x0: 480, x1: 480, vx: 160, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 430, '#1b1620') + `<clipPath id="krw"><rect x="520" y="60" width="360" height="260" rx="10"/></clipPath>` + rect(520, 60, 360, 260, '#0a1a2a', '#7a5a3a', 6, 10);
+      s += `<g clip-path="url(#krw)">`;
+      for (let i = 0; i < 16; i++) s += circ(540 + rnd(i) * 320, 120 + rnd(i, 2) * 180, 14 + rnd(i, 3) * 20, ['#ff6fa5', '#ffc27a', '#6fe0ff', '#9f8bff'][i % 4], 0.35);
+      for (let i = 0; i < 22; i++) { const x = 530 + rnd(i, 5) * 340, y = mod(t * (160 + rnd(i, 6) * 120) + rnd(i, 7) * 300, 300) + 40; s += L(x, y, x - 2, y + 22, 2, '#cfe8ff').replace('stroke-linecap', 'opacity=".5" stroke-linecap'); }
+      s += `</g>` + L(700, 60, 700, 320, 4, '#7a5a3a') + rect(500, 320, 400, 14, '#4a3626') + circ(850, 300, 18, '#1a3a24') + L(850, 320, 850, 330, 6, '#4a3626');
+      s += rect(120, 120, 10, 310, '#2a2230') + circ(125, 110, 50, 'url(#kw)', 0.8 + 0.1 * S(t * 2)) + poly([[95, 120], [155, 120], [140, 90], [110, 90]], '#ffc27a', 0.9);
+      return s + rect(0, 430, 960, 110, '#120e16') + floor;
+    },
+  },
+  noodle_stall: {
+    ground: flat, x0: 120, x1: 460, vx: 880, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="#0d1a2a"/>`;
+      for (let i = 0; i < 6; i++) { const h = 120 + rnd(i, 8) * 140, x = i * 170 - 20; s += rect(x, 430 - h, 150, h, '#0a1420') + ro(x + 20, 430 - h + 20, 30, 18, '#ffc27a', 0.5); }
+      s += rect(520, 190, 400, 240, '#2a1a14', '#5a3a26', 3);
+      for (let i = 0; i < 8; i++) s += poly([[520 + i * 50, 190], [570 + i * 50, 190], [580 + i * 50, 230], [530 + i * 50, 230]], i % 2 ? '#e8e0cf' : '#c4372f');
+      s += rect(520, 330, 400, 18, '#6a4a2a') + rect(640, 290, 70, 40, '#9a9a9a', '#555', 2, 6);
+      for (let i = 0; i < 3; i++) s += arc(`M${665 + i * 14} 286 q-8 -14 0 -26 q8 -12 0 -24`, '#e8e8e8', 3).replace('<path', `<path opacity="${(0.7 - ((t * 24 + i * 9) % 36) / 55).toFixed(2)}"`);
+      for (let i = 0; i < 4; i++) { const lx = 560 + i * 110; s += L(lx, 190, lx, 236, 2, '#555') + `<ellipse cx="${lx}" cy="248" rx="14" ry="18" fill="#e63b3b" opacity="${(0.8 + 0.2 * S(t * 3 + i)).toFixed(2)}"/>` + circ(lx, 248, 46, 'url(#kw)', 0.5); }
+      for (let i = 0; i < 3; i++) s += rect(560 + i * 110, 380, 40, 10, '#3a2a1c') + L(580 + i * 110, 390, 580 + i * 110, 430, 6, '#3a2a1c');
+      return s + rect(0, 430, 960, 110, '#101420') + floor;
+    },
+  },
+  platform: {
+    ground: flat, x0: 120, x1: 800, vx: 880, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 430, '#0c1420') + rect(0, 120, 960, 220, '#050a12');
+      for (let c = 0; c < 4; c++) { const x = mod(t * 220 + c * 330, 1500) - 340; s += rect(x, 150, 300, 150, '#26384a', '#4a6078', 2, 10); for (let w = 0; w < 5; w++) s += rect(x + 14 + w * 56, 176, 40, 44, '#ffe9b0', 'none', 0, 4).replace('<rect', '<rect opacity=".85"'); }
+      for (const px of [160, 560, 900]) s += rect(px - 14, 0, 28, 430, '#1a2430') + L(px, 40, px, 0, 2, '#555');
+      s += rect(300, 30, 140, 50, '#101820', '#4a6078', 3, 4) + txt(370, 63, 'PLATFORM 4', 18, '#ffe9b0', 'middle', 'monospace') + circ(700, 60, 28, '#e8e8e8') + L(700, 60, 700 + S(t * 0.5) * 16, 60 - C(t * 0.5) * 16, 3, K) + L(700, 60, 710, 66, 3, K);
+      s += rect(0, 430, 960, 110, '#1e2a34') + floor + rect(0, 486, 960, 8, '#d9b31a') + rect(0, 494, 960, 46, '#0a1016');
+      return s;
+    },
+  },
+  greenhouse: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 430, '#0c2420') + poly([[0, 430], [0, 100], [480, 20], [960, 100], [960, 430]], '#0f2e2a', 1, '#3a6a5a', 3);
+      for (let i = 1; i < 8; i++) s += L(i * 120, 430, 480 + (i * 120 - 480) * 0.25, 22 + Math.abs(i - 4) * 14, 2, '#3a6a5a');
+      for (let i = 0; i < 4; i++) s += poly([[300 + i * 90, 20], [330 + i * 90, 20], [160 + i * 130, 430], [90 + i * 130, 430]], '#cfffe8', 0.04 + 0.03 * S(t + i));
+      for (let i = 0; i < 6; i++) { const x = 70 + i * 150; s += poly([[x - 26, 400], [x + 26, 400], [x + 18, 430], [x - 18, 430]], '#7a4a2a') + `<path d="M${x} 400 Q${x - 30} 350 ${x - 46} ${f1(320 + S(t + i) * 3)} M${x} 400 Q${x + 4} 340 ${x + 6} ${f1(300 + S(t * 1.2 + i) * 3)} M${x} 400 Q${x + 30} 350 ${x + 48} ${f1(324 + S(t + i) * 3)}" stroke="#4fc98a" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+      for (let i = 0; i < 12; i++) s += L(i * 84 + 20, 30, i * 84 + 20 + S(i) * 6, 90 + rnd(i) * 60, 3, '#2f8a5a');
+      return s + rect(0, 430, 960, 110, '#0a1a16') + floor;
+    },
+  },
+  canyon: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#ks)"/>` + circ(700, 220 - cl(t / 5, 0, 1) * 10, 54, '#ffd9a0', 0.9);
+      s += poly([[0, 430], [0, 150], [80, 160], [120, 100], [210, 110], [260, 190], [330, 430]], '#5a2a30') + poly([[960, 430], [960, 130], [880, 150], [830, 80], [740, 100], [700, 200], [640, 430]], '#5a2a30');
+      s += poly([[0, 430], [0, 260], [100, 250], [160, 300], [230, 430]], '#3a1c26') + poly([[960, 430], [960, 240], [860, 260], [800, 310], [730, 430]], '#3a1c26');
+      for (let i = 0; i < 5; i++) s += L(0, 190 + i * 40, 300 - i * 20, 200 + i * 40, 2, '#7a3a3a').replace('stroke-linecap', 'opacity=".4" stroke-linecap') + L(960, 170 + i * 40, 660 + i * 20, 180 + i * 40, 2, '#7a3a3a').replace('stroke-linecap', 'opacity=".4" stroke-linecap');
+      s += poly([[300, 430], [360, 330], [420, 430]], '#2a1420') + poly([[500, 430], [540, 360], [600, 430]], '#2a1420');
+      const bx = mod(t * 30, 1100) - 80; s += `<path d="M${f1(bx - 12)} 80 Q${f1(bx - 4)} 74 ${f1(bx)} 82 Q${f1(bx + 4)} 74 ${f1(bx + 12)} 80" stroke="#1a0f14" stroke-width="3" fill="none"/>`;
+      return s + rect(0, 430, 960, 110, '#2a1a1c') + floor;
+    },
+  },
+  bamboo: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="540" fill="#0a1e1a"/>` + moon(780, 80, 26);
+      for (let i = 0; i < 3; i++) s += poly([[120 + i * 280, 0], [180 + i * 280, 0], [90 + i * 280, 430], [10 + i * 280, 430]], '#cfffe8', 0.05);
+      for (let i = 0; i < 22; i++) { const x = i * 46 + rnd(i) * 14, far = i % 2, w = far ? 8 : 14, col = far ? '#12362c' : '#0c2a22'; s += L(x, 0, x + S(t * 0.6 + i) * 2, 430, w, col); for (let k = 1; k < 8; k++) s += L(x - w / 2, k * 56, x + w / 2, k * 56, 2, '#071612'); }
+      for (let i = 0; i < 3; i++) s += ell(mod(i * 330 + t * 14, 1200) - 120, 340 + i * 30, 240, 30, '#cfffe8', 0.07);
+      return s + rect(0, 430, 960, 110, '#08160f') + floor;
+    },
+  },
+  rice_terrace: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#ks)"/>` + circ(200, 210, 50, '#ffd9a0', 0.9);
+      const cols = ['#123a36', '#0f322e', '#0c2a28', '#0a2222'];
+      for (let i = 0; i < 4; i++) { const y = 230 + i * 44; s += `<path d="M0 ${y} Q240 ${y - 40} 480 ${y - 10} T960 ${y - 20} L960 540 L0 540Z" fill="${cols[i]}" stroke="#2f7a76" stroke-width="2"/>` + `<path d="M0 ${y + 14} Q240 ${y - 20} 480 ${y + 4} T960 ${y - 4}" stroke="#ffc27a" stroke-width="2" fill="none" opacity="${(0.25 + 0.15 * S(t * 1.5 + i)).toFixed(2)}"/>`; }
+      s += poly([[0, 230], [140, 150], [320, 230]], '#1a2a3a') + poly([[620, 220], [800, 120], [960, 210]], '#1a2a3a');
+      return s + rect(0, 430, 960, 110, '#0a1c1c') + floor;
+    },
+  },
+  ruins: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(180, 90, 30);
+      for (let i = 0; i < 18; i++) s += star(rnd(i) * 960, rnd(i, 2) * 200, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      for (let i = 0; i < 5; i++) { const x = 90 + i * 190, h = 120 + rnd(i, 4) * 160, broken = i % 2; s += rect(x, 430 - h, 46, h, '#2a2f3a', '#4a5260', 2) + (broken ? poly([[x, 430 - h], [x + 14, 430 - h - 14], [x + 24, 430 - h + 6], [x + 46, 430 - h - 10], [x + 46, 430 - h]], '#2a2f3a') : rect(x - 8, 430 - h - 16, 62, 16, '#343a46')); for (let k = 1; k < 4; k++) s += L(x + 12 * k, 430 - h + 10, x + 12 * k, 430, 1.5, '#4a5260').replace('stroke-linecap', 'opacity=".5" stroke-linecap'); }
+      s += `<path d="M280 300 Q380 200 480 300" stroke="#343a46" stroke-width="16" fill="none"/>`;
+      s += rect(0, 430, 960, 110, '#14181e') + floor;
+      for (let i = 0; i < 8; i++) s += poly([[30 + i * 120, 430], [50 + i * 120, 410], [72 + i * 120, 430]], '#252a34');
+      return s;
+    },
+  },
+  pier: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="300" fill="url(#kd)"/>` + moon(640, 90, 34);
+      for (let i = 0; i < 24; i++) s += star(rnd(i) * 960, rnd(i, 2) * 160, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      s += rect(0, 300, 960, 130, '#0d2a36');
+      for (let i = 0; i < 9; i++) s += L(640 + S(t * 2 + i) * 14, 312 + i * 13, 640 + 20 + S(t * 2 + i) * 14 + (i % 2) * 14, 312 + i * 13, 4, '#fff1c9').replace('stroke-linecap', `opacity="${(0.5 - i * 0.04).toFixed(2)}" stroke-linecap`);
+      s += rect(0, 430, 960, 110, '#2a2018') + floor;
+      for (let i = 0; i < 14; i++) s += L(i * 70, 430, i * 70 - 30, 540, 2, '#14100c');
+      for (const lx of [150, 560]) s += L(lx, 430, lx, 280, 6, '#14100c') + circ(lx, 276, 9, '#ffc27a') + circ(lx, 280, 90, 'url(#kw)', 0.6 + 0.1 * S(t * 3 + lx));
+      return s;
+    },
+  },
+  snow_cabin: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(150, 80, 24);
+      for (let i = 0; i < 26; i++) s += star(rnd(i) * 960, rnd(i, 2) * 190, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      s += `<path d="M0 380 Q200 330 420 370 T960 360 L960 540 L0 540Z" fill="#26364a"/>`;
+      for (const px of [60, 220, 860]) s += pine(px, 400, 200, '#0a1a24') + poly([[px - 20, 340], [px, 290], [px + 20, 340]], '#e6ecff', 0.8);
+      s += rect(520, 270, 220, 150, '#3a2418', '#6a4428', 3) + poly([[500, 270], [630, 200], [760, 270]], '#e6ecff', 1, '#9fb0c8', 3) + rect(690, 200, 24, 50, '#4a3022');
+      for (let i = 0; i < 3; i++) s += circ(702 + S(t + i) * 8, mod(210 - t * 20 - i * 24, 72) + 130, 8 + i * 3, '#cfd6e6', 0.4 - i * 0.08);
+      s += rect(550, 310, 56, 50, '#ffc27a', 'none', 0, 4).replace('<rect', `<rect opacity="${(0.8 + 0.15 * S(t * 3)).toFixed(2)}"`) + circ(578, 336, 100, 'url(#kw)', 0.55) + rect(650, 330, 50, 90, '#2a1a10');
+      return s + rect(0, 430, 960, 110, '#2a3a52') + floor;
+    },
+  },
+  bookshop: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 430, '#1e1410') + floor;
+      const bc = ['#8a3a3a', '#3a6a7a', '#7a8a3a', '#8a6a3a', '#5a3a8a', '#3a7a5a'];
+      for (const bx of [30, 330, 650]) { s += rect(bx, 60, 280, 370, '#2a1c14', '#5a3a26', 3); for (let r = 0; r < 4; r++) { let x = bx + 8; for (let i = 0; i < 14; i++) { const w = 12 + rnd(i + r * 14 + bx) * 10, h = 50 + rnd(i * 5 + r + bx, 2) * 24; s += rect(x, 60 + r * 90 + 82 - h, w, h, bc[Math.floor(rnd(i + r * 9 + bx, 3) * 6)]); x += w + 2; if (x > bx + 266) break; } s += rect(bx, 60 + r * 90 + 82, 280, 6, '#5a3a26'); } }
+      s += L(300, 60, 300, 430, 5, '#a88a5a') + L(345, 60, 345, 430, 5, '#a88a5a'); for (let k = 0; k < 8; k++) s += L(300, 90 + k * 40, 345, 90 + k * 40, 3, '#a88a5a');
+      s += `<path d="M0 30 Q480 ${f1(80 + S(t) * 5)} 960 30" stroke="#555" stroke-width="2" fill="none"/>`;
+      for (let i = 0; i < 14; i++) { const px = 30 + i * 68, py = 32 + 40 * Math.sin((px / 960) * Math.PI); s += circ(px, py, 6, '#ffc27a', 0.5 + 0.45 * A(S(t * 2 + i))) + circ(px, py, 22, 'url(#kw)', 0.3); }
+      return s;
+    },
+  },
+  volcano: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 430, '#1a0f16') + circ(480, 130, 260, '#ff5a2a', 0.18 + 0.05 * S(t * 2));
+      s += poly([[120, 430], [400, 140], [560, 140], [860, 430]], '#120a10') + poly([[400, 140], [440, 120], [520, 120], [560, 140]], '#ff7a2a');
+      s += `<path d="M470 140 Q440 260 380 430 M500 140 Q510 280 520 430" stroke="#ff6a2a" stroke-width="5" fill="none" opacity="${(0.7 + 0.2 * S(t * 3)).toFixed(2)}"/>`;
+      for (let i = 0; i < 22; i++) { const k = mod(t * 0.4 + rnd(i) * 3, 2.4); s += circ(480 + (rnd(i, 2) - 0.5) * 240 * k + S(t + i) * 6, 130 - k * 110 + k * k * 40, 2.4 * (1 - k / 2.4) + 0.6, '#ffb85c', 0.9 * (1 - k / 2.4)); }
+      s += rect(0, 430, 960, 110, '#1a1214') + floor + ell(480, 470, 400, 12, '#ff6a2a', 0.5 + 0.2 * S(t * 3));
+      return s;
+    },
+  },
+  savanna: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#ks)"/>` + circ(480, 320 - cl(t / 5, 0, 1) * 30, 90, '#ffd9a0', 0.92);
+      s += `<path d="M0 400 Q240 370 480 392 T960 384 L960 540 L0 540Z" fill="#2a1a18"/>`;
+      for (const [tx, sc] of [[180, 1], [520, 0.7], [800, 1.1]] as Array<[number, number]>) s += L(tx, 420, tx - 4 * sc, 330 - 20 * sc, 8 * sc, '#120a0e') + `<path d="M${tx - 110 * sc} ${300 - 20 * sc} Q${tx} ${250 - 40 * sc} ${tx + 110 * sc} ${300 - 20 * sc} Q${tx} ${280 - 20 * sc} ${tx - 110 * sc} ${300 - 20 * sc}Z" fill="#120a0e"/>`;
+      for (let i = 0; i < 3; i++) { const bx = mod(t * 40 + i * 330, 1100) - 70, by = 90 + i * 40; s += `<path d="M${f1(bx - 12)} ${by} Q${f1(bx - 4)} ${f1(by - 8 + S(t * 8 + i) * 4)} ${f1(bx)} ${by} Q${f1(bx + 4)} ${f1(by - 8 + S(t * 8 + i) * 4)} ${f1(bx + 12)} ${by}" stroke="#120a0e" stroke-width="3" fill="none"/>`; }
+      s += rect(0, 430, 960, 110, '#1a120c') + floor;
+      for (let i = 0; i < 70; i++) s += L(i * 14 + rnd(i) * 6, 440, i * 14 + S(t * 2 + i * 0.5) * 5, 418 - rnd(i, 2) * 14, 2, '#6a4a22');
+      return s;
+    },
+  },
+  moon_surface: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = rect(0, 0, 960, 540, '#04060c');
+      for (let i = 0; i < 60; i++) s += star(rnd(i) * 960, rnd(i, 2) * 400, 1.5 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.3 + i)));
+      s += circ(700, 140, 70, '#2a6ab0') + circ(680, 130, 22, '#3a8a5a', 0.9) + circ(720, 170, 16, '#3a8a5a', 0.9) + circ(700, 140, 70, '#fff', 0.06) + circ(700, 140, 96, 'url(#kb)', 0.3);
+      s += `<path d="M0 400 Q300 370 560 396 T960 380 L960 540 L0 540Z" fill="#2b2c33"/>`;
+      for (const [cx, cy, rx] of [[200, 470, 120], [560, 500, 90], [860, 460, 100]] as Array<[number, number, number]>) s += ell(cx, cy, rx, rx * 0.16, '#1c1d24') + ell(cx, cy - 2, rx * 0.9, rx * 0.1, '#3a3b44', 0.6);
+      return s + floor;
+    },
+  },
+  rooftop_garden: {
+    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
+    bg: ({ t }) => {
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(800, 80, 24);
+      for (let i = 0; i < 24; i++) s += star(rnd(i) * 960, rnd(i, 2) * 190, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      for (let i = 0; i < 10; i++) { const h = 50 + rnd(i, 5) * 90, x = i * 100 - 10; s += rect(x, 420 - h, 84, h + 20, '#0a1620') + ro(x + 12, 430 - h, 8, 10, '#ffc27a', 0.7); }
+      s += rect(150, 190, 12, 240, '#2a2018') + rect(520, 190, 12, 240, '#2a2018') + rect(140, 180, 400, 12, '#3a2c20');
+      for (let i = 0; i < 16; i++) { const px = 150 + i * 25, py = 196 + 14 * Math.sin(i * 1.3); s += circ(px, py + 8, 5, ['#ffc27a', '#ff9fc0', '#8fe3d6'][i % 3], 0.6 + 0.4 * A(S(t * 2 + i))) + circ(px, py + 8, 20, 'url(#kw)', 0.25); }
+      for (const [px, w] of [[60, 80], [620, 110], [800, 90]] as Array<[number, number]>) { s += rect(px, 380, w, 50, '#3a2418', '#5a3a26', 2, 4); for (let k = 0; k < 5; k++) s += L(px + 10 + k * (w - 20) / 4, 380, px + 6 + k * (w - 10) / 4 + S(t + k) * 3, 330 - rnd(k + px) * 30, 5, '#3fa86a'); }
+      return s + rect(0, 430, 960, 110, '#16161d') + floor;
+    },
+  },
 };
 
 // ---------------------------------------------------------------- villain
@@ -1187,7 +1441,7 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number): string {
   const gy = set.ground(x);
 
   let w = `<rect width="960" height="540" fill="#0a0a0d"/>` + set.bg({ t, dur, pose });
-  if (has('stars') && sc.set !== 'rooftop') for (let i = 0; i < 50; i++) w += circ(rnd(i) * 960, rnd(i, 2) * 260, 1 + rnd(i, 3) * 1.3, '#fff', 0.25 + 0.5 * A(S(t * 2 + i)));
+  if (has('stars') && sc.set !== 'rooftop') for (let i = 0; i < 32; i++) w += star(rnd(i) * 960, rnd(i, 2) * 260, 2.5 + rnd(i, 3) * 3.5, 0.25 + 0.6 * A(S(t * 1.6 + i)));
   if (has('villain')) w += vill(set.vx, set.vy, cl((t - dur * 0.15) / 0.8, 0, 1) * 0.95, set.spread);
   if (has('spotlight')) w += `<polygon points="${f1(x - 30)},0 ${f1(x + 30)},0 ${f1(x + 170)},${f1(gy)} ${f1(x - 170)},${f1(gy)}" fill="url(#ksp)"/>`;
   if (has('speed') && (moving || pose === 'punch')) for (let i = 0; i < 6; i++) w += L(x - 50 - i * 14, gy - 120 + i * 17, x - 120 - i * 30, gy - 120 + i * 17, 3, '#ffd23f');
@@ -1266,6 +1520,6 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number): string {
     const pos = sc.captionPos || (sc.villain ? 'bottom' : 'top');
     top += `<text x="480" y="${pos === 'top' ? 66 : b ? 466 : 500}" text-anchor="middle" fill="#f1efe6" font-size="26" font-family="${SF}" opacity="${cl(t / 0.5, 0, 1).toFixed(2)}">${esc(a)}${b ? `<tspan font-weight="700" x="480" dy="34">${esc(b)}</tspan>` : ''}</text>`;
   }
-  if (sc.day) top += `<text x="26" y="${has('letterbox') ? 76 : 36}" fill="#bdbab0" font-size="14" letter-spacing="2" font-family="${SF}">${esc(sc.day)}</text>`;
+  if (sc.day) top += `<text x="26" y="${has('letterbox') ? 76 : 36}" fill="#bdbab0" font-size="14" letter-spacing="2" font-family="${SF}">${esc(formatKitDay(sc.day, sc.dayUnit))}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">${DEFS}<g transform="${cam}">${w}</g>${top}</svg>`;
 }

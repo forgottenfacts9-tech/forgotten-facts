@@ -101,6 +101,12 @@ const SET_AMBIENCE: Record<string, { id: string; gain: number }> = {
   server_room: { id: 'tech_ambience', gain: 0.3 }, lab: { id: 'tech_ambience', gain: 0.28 },
   space: { id: 'tech_ambience', gain: 0.22 }, arcade: { id: 'tech_ambience', gain: 0.22 },
   warehouse: { id: 'tech_ambience', gain: 0.2 }, garage: { id: 'tech_ambience', gain: 0.18 },
+  // v5 sets
+  treehouse: { id: 'forest_birds', gain: 0.28 }, bamboo: { id: 'forest_birds', gain: 0.25 }, rice_terrace: { id: 'forest_birds', gain: 0.25 },
+  savanna: { id: 'forest_birds', gain: 0.22 }, greenhouse: { id: 'forest_birds', gain: 0.2 }, canyon: { id: 'night_crickets', gain: 0.12 },
+  pier: { id: 'night_crickets', gain: 0.18 }, harbor: { id: 'night_crickets', gain: 0.15 }, snow_cabin: { id: 'night_crickets', gain: 0.12 },
+  rooftop_garden: { id: 'night_crickets', gain: 0.18 }, observatory: { id: 'night_crickets', gain: 0.15 }, ruins: { id: 'night_crickets', gain: 0.2 },
+  moon_surface: { id: 'tech_ambience', gain: 0.15 },
 };
 
 const FX_SOUND: Record<string, { id: string; source: KitSoundSource; gain: number; at?: number; loop?: boolean; recordedOnly?: boolean }> = {
