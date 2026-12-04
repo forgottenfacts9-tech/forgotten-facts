@@ -38,7 +38,12 @@ export function generateRemotionCode(
     const clips = requested.length ? requested : [{ durationSec: s.durationSec, kit: s.kit, cameraZoom: s.cameraZoom, transition: s.transition }];
     const durations = clips.map((c) => Math.max(0.25, Number(c.durationSec) || 0.25));
     return clips.map((clip, clipIndex) => ({
-      kit: { ...(clip.kit || s.kit), character: (clip.kit || s.kit)?.character || project.character || 'hero' },
+      kit: {
+        ...(clip.kit || s.kit),
+        character: (clip.kit || s.kit)?.character || project.character || 'hero',
+        ...(!(clip.kit || s.kit)?.shot && /close|tight|intimate/.test(`${clip.layout || s.layout || ''} ${clip.shotType || s.shotType || ''}`) ? { shot: 'closeup' as const } : {}),
+        ...((clip.kit || s.kit)?.blurBg === undefined && /close|tight|intimate|shallow|subject/.test(`${clip.layout || s.layout || ''} ${clip.shotType || s.shotType || ''} ${clip.focus || s.focus || ''}`) ? { blurBg: true } : {}),
+      },
       layout: clip.layout || s.layout || 'center_stage',
       transition: clip.transition || (clipIndex === 0 ? (s.transition || 'cross_dissolve') : 'cross_dissolve'),
       transitionOverlapInFrames: Math.round(Math.min(Math.max(0, Number(clip.transitionOverlapSec ?? s.transitionOverlapSec ?? 0.7)), durations[clipIndex] * 0.45, 1.2) * fps),
@@ -48,7 +53,7 @@ export function generateRemotionCode(
       subtext: clipIndex === 0 ? s.subtext : '',
       durationInFrames: Math.max(1, Math.round(durations[clipIndex] * fps)),
       cameraZoom: clip.cameraZoom || s.cameraZoom || 'static',
-      cameraAngle: 'eye_level',
+      cameraAngle: clip.cameraAngle || s.cameraAngle || 'eye_level',
       cameraMove: clip.cameraMove || s.cameraMove || 'locked_off',
       shotType: clip.shotType || 'medium_shot',
       visualDescription: clip.visualDescription || s.visualDescription || '',
@@ -117,8 +122,8 @@ const ACCENT_COLOR = '${project.accentColor}';
 const VISUAL_THEME = '${project.visualTheme || 'cinema_noir'}';
 const CAPTION_FONT = '${project.captionFont || 'outfit'}';
 const SHORT_FILM = ${shortFilm};
-const FILM_FONT = "'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive";
-const CINEMA_BARS = ${!shortFilm && project.cinemaBars !== false};
+const FILM_FONT = "Outfit, 'DM Sans', sans-serif";
+const CINEMA_BARS = ${shortFilm ? project.cinemaBars === true : project.cinemaBars !== false};
 const SHOW_PROGRESS_BAR = ${!shortFilm && project.showProgressBar !== false};
 const WATERMARK_TEXT = ${JSON.stringify(shortFilm ? '' : project.watermarkText?.trim() || '')};
 const GRAIN_OPACITY = ${(grainLevel * 0.14).toFixed(2)};
@@ -186,9 +191,10 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
   const layoutShiftY = layout === 'cinematic_closeup'
     ? height * (SHORT_FILM ? 0.015 : 0.04)
     : layout === 'wide_establishing' ? -height * 0.01 : 0;
-  const layoutZoom = layout === 'cinematic_closeup' ? (SHORT_FILM ? 1.055 : 1.28) : layout === 'wide_establishing' ? (SHORT_FILM ? 0.96 : 0.82) : 1;
+  const kitHasShot = scene.kit?.shot === 'closeup' || scene.kit?.shot === 'medium';
+  const layoutZoom = kitHasShot ? 1 : layout === 'cinematic_closeup' ? 1.22 : layout === 'wide_establishing' ? 0.86 : 1;
   const shot = (scene.shotType || '').toLowerCase();
-  const shotZoom = /extreme|close/.test(shot) ? (SHORT_FILM ? 1.035 : 1.08) : /wide|establish/.test(shot) ? 0.98 : 1;
+  const shotZoom = kitHasShot ? 1 : /extreme|close/.test(shot) ? 1.08 : /wide|establish/.test(shot) ? 0.96 : 1;
 
   const slideY = spring({ frame, fps, config: { damping: 20 } });
   const words = scene.headline.split(' ').filter(Boolean);

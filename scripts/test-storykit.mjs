@@ -21,8 +21,8 @@ assert.ok(server.includes('compareApprovedArchiveProject'), 'interactive generat
 assert.ok(!server.includes('writeFileSync(path.join(archiveDir'), 'Gemini drafts must not auto-enter the approved archive');
 const director = fs.readFileSync(path.join(root, 'src/components/AiDirectorModal.tsx'), 'utf8');
 assert.ok(!director.includes('rotateStyles') && !director.includes('defaultCharacter'), 'UI must keep character/art identity locked');
-assert.ok(fs.existsSync(path.join(root, 'YOUTUBE-MONETIZATION-FULL-GUIDE-BN.md')), 'complete monetization guideline must ship with the project');
-assert.ok(fs.existsSync(path.join(root, 'YOUTUBE-PREUPLOAD-CHECKLIST-BN.md')), 'pre-upload compliance checklist must ship with the project');
+assert.ok(fs.existsSync(path.join(root, 'docs/youtube/YOUTUBE-MONETIZATION-FULL-GUIDE-BN.md')), 'complete monetization guideline must ship with the project');
+assert.ok(fs.existsSync(path.join(root, 'docs/youtube/YOUTUBE-PREUPLOAD-CHECKLIST-BN.md')), 'pre-upload compliance checklist must ship with the project');
 const audio = fs.readFileSync(path.join(root, 'scripts/ci-audio.ts'), 'utf8');
 assert.ok(audio.includes('event.loop && event.durationSec'), 'audio renderer must support ambience loops');
 const auditSrc = fs.readFileSync(path.join(root, 'scripts/ci-policy-audit.mjs'), 'utf8');
@@ -31,7 +31,7 @@ const ytWorkflow = fs.readFileSync(path.join(root, '.github/workflows/youtube-re
 assert.ok(ytWorkflow.includes('human_review_confirmed'), 'YouTube-ready workflow must require human review');
 assert.ok(ytWorkflow.includes('ci-policy-audit.mjs "$FILM" --strict'), 'YouTube-ready workflow must run the strict audit');
 assert.ok(!server.includes('@gradio/client') && !pkg.dependencies['@gradio/client'], 'unused voice-capable gradio client must stay removed');
-assert.ok(fs.existsSync(path.join(root, 'docs/YPP-COMPLIANCE-MATRIX-BN.md')), 'compliance matrix must ship with the project');
+assert.ok(fs.existsSync(path.join(root, 'docs/youtube/YPP-COMPLIANCE-MATRIX-BN.md')), 'compliance matrix must ship with the project');
 console.log('StoryKit structural tests passed.');
 
 // JSON -> kit -> kit sound -> video workflow

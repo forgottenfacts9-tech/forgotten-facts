@@ -3,7 +3,7 @@ import {
   type FilmScene,
   type VisualTheme,
 } from '../types/film';
-import { renderKit, type KitSceneInput } from './storyKit';
+import { renderKit, KIT_VERTICAL_W, type KitAspect, type KitSceneInput } from './storyKit';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -350,7 +350,7 @@ function drawFilmOverlays(
 
   const shortFilm = project.style === 'short_film';
   // Optional 2.39:1 Cinema Letterbox Bars
-  const showBars = !shortFilm && project.cinemaBars !== false;
+  const showBars = shortFilm ? project.cinemaBars === true : project.cinemaBars !== false;
   const barH = showBars && w > h ? Math.round(h * 0.055) : 0;
   if (barH > 0) {
     ctx.fillStyle = isWarmPaper ? '#1C1917' : '#040507';
@@ -372,10 +372,8 @@ function drawFilmOverlays(
     1,
     isWarmPaper ? 'rgba(120, 95, 65, 0.26)' : isSepia ? 'rgba(24, 14, 6, 0.76)' : 'rgba(0,0,0,0.72)'
   );
-  if (!shortFilm) {
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, w, h);
-  }
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, w, h);
 
   // 35mm Film Grain
   if (!shortFilm && project.grainIntensity > 0.02) {
@@ -417,8 +415,8 @@ function drawFilmOverlays(
 // renderKit() returns an SVG string for time t. Canvas can only draw SVG through an
 // <img>, which decodes asynchronously, so frames are decoded in the background and the
 // newest decoded frame of the scene is drawn until the exact one is ready.
-const KIT_W = 960;
 const KIT_H = 540;
+const kitWidth = (aspect: KitAspect) => (aspect === '9:16' ? KIT_VERTICAL_W : 960);
 const kitFrameCache = new Map<string, HTMLImageElement>();
 const lastKitFrame = new Map<string, HTMLImageElement>();
 
@@ -426,19 +424,22 @@ export const KIT_FRAME_READY_EVENT = 'kit-frame-ready';
 
 // Cache key includes the kit content, so editing a scene never shows stale frames.
 function kitSceneKey(project: FilmProject, index: number, kit: KitSceneInput, dur: number): string {
-  return `${project.id}:${index}:${dur}:${JSON.stringify(kit)}`;
+  return `${project.id}:${project.aspectRatio}:${index}:${dur}:${JSON.stringify(kit)}`;
 }
 
 export function resolveSceneKit(scene: FilmScene, project: FilmProject): KitSceneInput {
   const kit: KitSceneInput = scene.kit || { set: 'bedroom', pose: 'stand' };
-  return { ...kit, character: kit.character || project.character || 'hero' };
+  const shotHint = `${scene.layout || ''} ${scene.shotType || ''}`.toLowerCase();
+  const derivedShot = kit.shot || (/close|tight|intimate/.test(shotHint) ? 'closeup' : /medium_close/.test(shotHint) ? 'medium' : undefined);
+  const derivedBlur = kit.blurBg ?? (derivedShot === 'closeup' || /shallow|subject/.test(scene.focus || ''));
+  return { ...kit, character: kit.character || project.character || 'hero', ...(derivedShot ? { shot: derivedShot } : {}), ...(derivedBlur ? { blurBg: true } : {}) };
 }
 
-function requestKitFrame(sceneKey: string, kit: KitSceneInput, frameIdx: number, dur: number, fps: number): HTMLImageElement {
+function requestKitFrame(sceneKey: string, kit: KitSceneInput, frameIdx: number, dur: number, fps: number, aspect: KitAspect): HTMLImageElement {
   const key = `${sceneKey}|${frameIdx}`;
   const existing = kitFrameCache.get(key);
   if (existing) return existing;
-  const svg = renderKit(kit, frameIdx / fps, dur).replace('width="100%" height="100%"', `width="${KIT_W}" height="${KIT_H}"`);
+  const svg = renderKit(kit, frameIdx / fps, dur, aspect).replace('width="100%" height="100%"', `width="${kitWidth(aspect)}" height="${KIT_H}"`);
   const img = new Image();
   img.onload = () => {
     if (typeof window !== 'undefined') window.dispatchEvent(new Event(KIT_FRAME_READY_EVENT));
@@ -454,12 +455,12 @@ function requestKitFrame(sceneKey: string, kit: KitSceneInput, frameIdx: number,
 
 let lastAnyKitFrame: HTMLImageElement | null = null;
 
-function getKitFrame(sceneKey: string, kit: KitSceneInput, t: number, dur: number, fps: number): HTMLImageElement | null {
+function getKitFrame(sceneKey: string, kit: KitSceneInput, t: number, dur: number, fps: number, aspect: KitAspect): HTMLImageElement | null {
   const frameIdx = Math.round(t * fps);
-  const img = requestKitFrame(sceneKey, kit, frameIdx, dur, fps);
+  const img = requestKitFrame(sceneKey, kit, frameIdx, dur, fps, aspect);
   // decode a couple of frames ahead so playback/export never waits on the exact frame
   const lastIdx = Math.floor(dur * fps);
-  for (let k = 1; k <= 2; k++) if (frameIdx + k <= lastIdx) requestKitFrame(sceneKey, kit, frameIdx + k, dur, fps);
+  for (let k = 1; k <= 2; k++) if (frameIdx + k <= lastIdx) requestKitFrame(sceneKey, kit, frameIdx + k, dur, fps, aspect);
   if (img.complete && img.naturalWidth > 0) {
     lastKitFrame.set(sceneKey, img);
     lastAnyKitFrame = img;
@@ -477,7 +478,9 @@ function drawKitScene(
   sceneKey: string,
   localTime: number
 ) {
-  const img = getKitFrame(sceneKey, resolveSceneKit(scene, project), localTime, scene.durationSec, project.fps);
+  const aspect: KitAspect = project.aspectRatio === '9:16' ? '9:16' : '16:9';
+  const KIT_W = kitWidth(aspect);
+  const img = getKitFrame(sceneKey, resolveSceneKit(scene, project), localTime, scene.durationSec, project.fps, aspect);
   if (!img) return;
   // Use cover framing in portrait so the actual artwork fills the complete
   // 9:16 frame (no empty top/bottom bands). Landscape remains contain/fit.
@@ -516,31 +519,29 @@ export function renderFilmFrame(
   ctx.fillStyle = '#0a0a0d';
   ctx.fillRect(0, 0, w, h);
 
-  let zoom = 1;
-  // Locked-off camera: no zoom, pan, tracking, tilt or dutch rotation.
-  zoom = 1;
-
+  const camEase = easeInOutSine(progress);
+  let zoom = scene.cameraZoom === 'in' ? 1 + 0.06 * camEase : scene.cameraZoom === 'out' ? 1.06 - 0.06 * camEase : 1;
   const isVertical = h > w;
   let layoutShiftX = 0;
   let layoutShiftY = 0;
   let layoutZoom = 1;
-  const move = 'locked_off';
-  const panProgress = clamp(progress, 0, 1);
-  if (/pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move)) layoutShiftX += (0.5 - panProgress) * w * 0.07;
-  else if (/pan[_ -]?right|track[_ -]?right|truck[_ -]?right/.test(move)) layoutShiftX += (panProgress - 0.5) * w * 0.07;
-  if (/tilt[_ -]?up|crane[_ -]?up/.test(move)) layoutShiftY += (0.5 - panProgress) * h * 0.05;
-  else if (/tilt[_ -]?down|crane[_ -]?down/.test(move)) layoutShiftY += (panProgress - 0.5) * h * 0.05;
-  if (/push[_ -]?in|dolly[_ -]?in/.test(move)) zoom *= 1 + 0.09 * panProgress;
-  else if (/pull[_ -]?out|dolly[_ -]?out/.test(move)) zoom *= 1.09 - 0.09 * panProgress;
-  const angle = 'eye_level';
+  const move = (scene.cameraMove || 'locked_off').toLowerCase();
+  const panProgress = camEase;
+  if (/pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move)) layoutShiftX += (0.5 - panProgress) * w * 0.055;
+  else if (/pan[_ -]?right|track[_ -]?right|truck[_ -]?right/.test(move)) layoutShiftX += (panProgress - 0.5) * w * 0.055;
+  if (/tilt[_ -]?up|crane[_ -]?up/.test(move)) layoutShiftY += (0.5 - panProgress) * h * 0.04;
+  else if (/tilt[_ -]?down|crane[_ -]?down/.test(move)) layoutShiftY += (panProgress - 0.5) * h * 0.04;
+  if (/push[_ -]?in|dolly[_ -]?in/.test(move)) zoom *= 1 + 0.08 * panProgress;
+  else if (/pull[_ -]?out|dolly[_ -]?out/.test(move)) zoom *= 1.08 - 0.08 * panProgress;
+  const angle = (scene.cameraAngle || 'eye_level').toLowerCase();
   let angleRotation = 0;
   if (/low[_ -]?angle/.test(angle)) { zoom *= 1.025; layoutShiftY += h * 0.018; }
   else if (/high[_ -]?angle|overhead/.test(angle)) { zoom *= 0.985; layoutShiftY -= h * 0.018; }
   if (/dutch/.test(angle)) angleRotation = 1.6 * Math.PI / 180;
   if (scene.layout === 'rule_of_thirds_left') layoutShiftX += -w * (isVertical ? 0.08 : 0.16);
   else if (scene.layout === 'rule_of_thirds_right') layoutShiftX += w * (isVertical ? 0.08 : 0.16);
-  else if (scene.layout === 'cinematic_closeup') {
-    layoutZoom = 1.28;
+  else if (scene.layout === 'cinematic_closeup' && !resolveSceneKit(scene, project).shot) {
+    layoutZoom = 1.22;
     layoutShiftY += h * 0.04;
   }
 
@@ -578,7 +579,7 @@ export async function prepareKitFrame(project: FilmProject, timeSec: number): Pr
   const { scene, index, localTime } = getSceneAtTime(project, quantized);
   const kit = resolveSceneKit(scene, project);
   const sceneKey = kitSceneKey(project, index, kit, scene.durationSec);
-  getKitFrame(sceneKey, kit, localTime, scene.durationSec, project.fps);
+  getKitFrame(sceneKey, kit, localTime, scene.durationSec, project.fps, project.aspectRatio === '9:16' ? '9:16' : '16:9');
   const img = kitFrameCache.get(`${sceneKey}|${Math.round(localTime * project.fps)}`);
   if (img && !img.complete) {
     await new Promise<void>((resolve) => {

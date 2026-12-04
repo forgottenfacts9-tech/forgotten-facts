@@ -1,0 +1,373 @@
+{
+  "id": "my-film",
+  "title": "DISCIPLINE",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "melancholic_am",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "sf-1",
+      "kit": {
+        "set": "bedroom",
+        "pose": "sleep",
+        "day": "DAY 1",
+        "caption": "The alarm rings.|You negotiate with it.",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "sf-2",
+      "kit": {
+        "set": "bedroom",
+        "pose": "wake_slap",
+        "face": "tired",
+        "day": "DAY 1",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-3",
+      "kit": {
+        "set": "bedroom",
+        "pose": "stand",
+        "face": "angry",
+        "day": "DAY 1",
+        "caption": "Today is different.|Maybe.",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-4",
+      "kit": {
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "bored",
+        "day": "DAY 18",
+        "villain": "later.",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-5",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "tired",
+        "day": "DAY 40",
+        "villain": "same as yesterday.",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-6",
+      "kit": {
+        "set": "clock_room",
+        "pose": "hug_knees",
+        "face": "sad",
+        "day": "DAY 47",
+        "villain": "you can't do this.",
+        "fx": [
+          "red_tint",
+          "vignette",
+          "shadow"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-7",
+      "kit": {
+        "set": "bedroom",
+        "pose": "stand",
+        "face": "determined",
+        "band": true,
+        "day": "DAY 51",
+        "caption": "Nobody claps at 5 a.m.|Do it anyway.",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-8",
+      "kit": {
+        "set": "street",
+        "pose": "jog",
+        "face": "focused",
+        "band": true,
+        "day": "DAY 55",
+        "fx": [
+          "night",
+          "rain",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-9",
+      "kit": {
+        "set": "desk",
+        "pose": "typing",
+        "face": "focused",
+        "band": true,
+        "day": "DAY 60",
+        "villain": "you're not good enough.",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-10",
+      "kit": {
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "band": true,
+        "day": "DAY 64",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-11",
+      "kit": {
+        "set": "boxing_ring",
+        "pose": "punch",
+        "face": "angry",
+        "band": true,
+        "day": "DAY 90",
+        "fx": [
+          "spotlight",
+          "speed",
+          "shake"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-12",
+      "kit": {
+        "set": "rooftop",
+        "pose": "meditate",
+        "face": "calm",
+        "band": true,
+        "day": "DAY 120",
+        "caption": "Silence is also training.",
+        "captionPos": "top",
+        "fx": [
+          "stars",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-13",
+      "kit": {
+        "set": "stairs",
+        "pose": "trudge",
+        "face": "tired",
+        "band": true,
+        "day": "DAY 200",
+        "fx": [
+          "vignette",
+          "wind_lines"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-14",
+      "kit": {
+        "set": "stairs",
+        "pose": "climb",
+        "face": "determined",
+        "band": true,
+        "day": "DAY 270",
+        "caption": "Motivation starts it.|Habit finishes it.",
+        "captionPos": "top",
+        "fx": [
+          "vignette",
+          "fog"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 10,
+      "sfxCue": "whoosh",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "sf-15",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "face": "calm",
+        "band": true,
+        "day": "DAY 365",
+        "caption": "So save yourself.",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 11,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "sf-16",
+      "kit": {
+        "set": "void_spot",
+        "pose": "stand",
+        "face": "calm",
+        "band": true,
+        "caption": "DISCIPLINE|Day one, or one day.",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "static"
+    }
+  ]
+}

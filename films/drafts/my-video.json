@@ -1,0 +1,284 @@
+{
+  "id": "ci-1795447466182",
+  "title": "The Quiet Architect: A Story of Discipline",
+  "aspectRatio": "16:9",
+  "accentColor": "#6D28D9",
+  "musicMood": "zen_pentatonic",
+  "visualTheme": "warm_paper",
+  "storyFormat": "story_parable",
+  "fps": 24,
+  "grainIntensity": 0.25,
+  "droneEnabled": true,
+  "captionFont": "outfit",
+  "cinemaBars": false,
+  "showProgressBar": true,
+  "watermarkText": "",
+  "scenes": [
+    {
+      "id": "ci-scene-0",
+      "kit": {
+        "set": "rooftop",
+        "pose": "stand",
+        "face": "focused",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "layout": "wide_establishing",
+      "transition": "hard_cut",
+      "accentOverride": "#38BDF8",
+      "visualThemeOverride": "warm_paper",
+      "headline": "Elara dreamt of building, a miniature city, vast and intricate",
+      "highlightWord": "building",
+      "subtext": "But the city's hum, a constant chorus, blurred her focus.",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "ci-scene-1",
+      "kit": {
+        "set": "bedroom",
+        "pose": "sit_phone",
+        "face": "sad",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "layout": "cinematic_closeup",
+      "transition": "cross_dissolve",
+      "accentOverride": "#FACC15",
+      "visualThemeOverride": "warm_paper",
+      "headline": "Notifications pulsed, opinions echoed, deadlines loomed loudly",
+      "highlightWord": "loomed loudly",
+      "subtext": "Every buzz, every comment, pulled her further from her design.",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "ci-scene-2",
+      "kit": {
+        "set": "desk",
+        "pose": "think",
+        "face": "focused",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
+      "layout": "rule_of_thirds_left",
+      "transition": "dip_black",
+      "accentOverride": "#EF4444",
+      "visualThemeOverride": "cyber_blueprint",
+      "headline": "A thousand ideas spun, yet no single step felt solid",
+      "highlightWord": "no single step",
+      "subtext": "Her mind became a busy marketplace, too loud to create.",
+      "durationSec": 10,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "ci-scene-3",
+      "kit": {
+        "set": "forest",
+        "pose": "crossed_arms",
+        "face": "determined",
+        "fx": [
+          "fog",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "accentOverride": "#9CA3AF",
+      "visualThemeOverride": "vintage_sepia",
+      "headline": "Enough. She sought an empty room, a silent sanctuary",
+      "highlightWord": "silent sanctuary",
+      "subtext": "To build anything true, she first needed to hear herself.",
+      "durationSec": 11,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "ci-scene-4",
+      "kit": {
+        "set": "underwater",
+        "pose": "sit_think",
+        "face": "sad",
+        "fx": [
+          "vignette"
+        ],
+        "flip": true
+      },
+      "layout": "rule_of_thirds_right",
+      "transition": "dip_black",
+      "accentOverride": "#1D4ED8",
+      "visualThemeOverride": "auto",
+      "headline": "The initial quiet felt deafening, almost oppressive",
+      "highlightWord": "deafening",
+      "subtext": "No distractions, only the echo of her own racing thoughts.",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "ci-scene-5",
+      "kit": {
+        "set": "mountain",
+        "pose": "stand",
+        "face": "calm",
+        "fx": [
+          "aurora",
+          "vignette"
+        ]
+      },
+      "layout": "wide_establishing",
+      "transition": "cross_dissolve",
+      "accentOverride": "#818CF8",
+      "visualThemeOverride": "warm_paper",
+      "headline": "Slowly, the internal chatter began to fade, like distant waves",
+      "highlightWord": "fade",
+      "subtext": "A space opened, still and vast, within her own mind.",
+      "durationSec": 10,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "ci-scene-6",
+      "kit": {
+        "set": "temple",
+        "pose": "meditate",
+        "face": "determined",
+        "fx": [
+          "fog",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "accentOverride": "#10B981",
+      "visualThemeOverride": "cyber_blueprint",
+      "headline": "Discipline wasn't forced; it simply appeared, a quiet guide",
+      "highlightWord": "quiet guide",
+      "subtext": "In the stillness, her path forward became undeniably clear.",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "ci-scene-7",
+      "kit": {
+        "set": "library",
+        "pose": "point",
+        "face": "determined",
+        "fx": [
+          "dust",
+          "vignette"
+        ]
+      },
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "accentOverride": "#F97316",
+      "visualThemeOverride": "cyber_blueprint",
+      "headline": "Hours melted away, fueled by focus, not external pressure",
+      "highlightWord": "fueled by focus",
+      "subtext": "Each tiny piece of her city found its perfect, deliberate place.",
+      "durationSec": 12,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "ci-scene-8",
+      "kit": {
+        "set": "hill",
+        "pose": "look_up",
+        "face": "smile",
+        "fx": [
+          "golden_hour",
+          "vignette"
+        ]
+      },
+      "layout": "wide_establishing",
+      "transition": "light_flash",
+      "accentOverride": "#FBBF24",
+      "visualThemeOverride": "vintage_sepia",
+      "headline": "A quiet triumph, a world crafted purely from within",
+      "highlightWord": "world crafted",
+      "subtext": "No applause, no likes, just the deep satisfaction of creation.",
+      "durationSec": 10,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "ci-scene-9",
+      "kit": {
+        "set": "street",
+        "pose": "think",
+        "face": "focused",
+        "fx": [
+          "rain",
+          "night",
+          "vignette"
+        ]
+      },
+      "layout": "cinematic_closeup",
+      "transition": "dip_black",
+      "accentOverride": "#6B7280",
+      "visualThemeOverride": "cyber_blueprint",
+      "headline": "The outside world was never truly silent, only her inside",
+      "highlightWord": "only her inside",
+      "subtext": "The discipline wasn't found in silence, but *revealed* by it.",
+      "durationSec": 11,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "ci-scene-10",
+      "kit": {
+        "set": "street",
+        "pose": "point",
+        "face": "calm",
+        "fx": [
+          "rain",
+          "vignette"
+        ]
+      },
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "accentOverride": "#A78BFA",
+      "visualThemeOverride": "warm_paper",
+      "headline": "Discipline was simply attention, undistracted, unwavering",
+      "highlightWord": "undistracted",
+      "subtext": "Silence cleared the path for her own voice, her true intention.",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "ci-scene-11",
+      "kit": {
+        "set": "space",
+        "pose": "stand",
+        "face": "smile",
+        "fx": [
+          "stars",
+          "vignette"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "accentOverride": "#D946EF",
+      "visualThemeOverride": "vintage_sepia",
+      "headline": "In the quiet chambers of self, true creation blossoms",
+      "highlightWord": "true creation blossoms",
+      "subtext": "The greatest works aren't shouted; they are whispered into being.",
+      "durationSec": 12,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "character": "hero"
+}

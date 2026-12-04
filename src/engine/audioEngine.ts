@@ -41,6 +41,7 @@ export class CinemaAudioEngine {
   private mediaDest: MediaStreamAudioDestinationNode | null = null;
   private droneOsc1: OscillatorNode | null = null;
   private droneOsc2: OscillatorNode | null = null;
+  private padOscs: OscillatorNode[] = [];
   private droneGain: GainNode | null = null;
   private noiseSource: AudioBufferSourceNode | null = null;
   private noiseGain: GainNode | null = null;
@@ -124,6 +125,34 @@ export class CinemaAudioEngine {
     overtone.stop(now + 3.3);
   }
 
+  /** ব্রাউজার প্রিভিউ-এর জন্য মৃদু স্টেরিও/ডিটিউনড কর্ড প্যাড */
+  private startPadLayer(freqs: number[], ctx: AudioContext, dest: AudioNode): OscillatorNode[] {
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 540;
+    filter.Q.value = 0.7;
+
+    const padGain = ctx.createGain();
+    padGain.gain.setValueAtTime(0.001, ctx.currentTime);
+    padGain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 2.0);
+    filter.connect(padGain);
+    padGain.connect(dest);
+
+    const oscs: OscillatorNode[] = [];
+    for (const f of freqs) {
+      for (const detune of [-6, 6]) {
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.value = f;
+        osc.detune.value = detune;
+        osc.connect(filter);
+        osc.start();
+        oscs.push(osc);
+      }
+    }
+    return oscs;
+  }
+
   public startPlayback(
     droneEnabled: boolean,
     offsetSec = 0,
@@ -160,6 +189,9 @@ export class CinemaAudioEngine {
 
       this.droneOsc1.start();
       this.droneOsc2.start();
+
+      // Soft detuned chord pad (browser preview only; the MP4 mix is rendered by scripts/ci-audio.ts)
+      this.padOscs = this.startPadLayer([scale.motif[0] / 2, scale.motif[2] / 2, scale.motif[4] / 2], ctx, this.masterGain);
 
       // Soft nocturnal rain / room atmosphere texture
       const bufferSize = ctx.sampleRate * 2;
@@ -201,6 +233,11 @@ export class CinemaAudioEngine {
   }
 
   public stopPlayback(): void {
+    for (const osc of this.padOscs) {
+      try { osc.stop(); } catch { /* already stopped */ }
+      osc.disconnect();
+    }
+    this.padOscs = [];
     if (this.pianoTimer !== null) {
       clearTimeout(this.pianoTimer);
       this.pianoTimer = null;

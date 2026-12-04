@@ -4,11 +4,11 @@ const WORK = ['desk', 'office', 'library', 'classroom', 'server_room', 'lab', 'c
 const FIT = ['gym', 'boxing_ring', 'dojo'];
 
 const POSE_SETS: Record<string, string[] | '*'> = {
-  lie: g(HOME, ['hospital']), sleep: g(HOME, ['hospital']), nod_off: g(HOME, WORK, ['sofa', 'train', 'bus_stop', 'subway', 'airport']),
+  lie: g(HOME, ['hospital', 'gaming_room', 'hourglass_chamber', 'hallway_whisper', 'mirror_fight', 'self_worth_void']), sleep: g(HOME, ['hospital']), nod_off: g(HOME, WORK, ['sofa', 'train', 'bus_stop', 'subway', 'airport']),
   wake_slap: HOME, yawn: g(HOME, WORK, ['train', 'bus_stop', 'cafe']),
   levitate: ['space', 'underwater', 'temple', 'moon_surface', 'observatory'], swim: ['underwater', 'beach'], crawl: ['cave', 'desert'],
   climb: ['stairs', 'hill', 'mountain', 'cave', 'waterfall', 'lighthouse', 'castle', 'canyon', 'volcano', 'ruins', 'treehouse', 'rice_terrace'],
-  run: ['street', 'park', 'field', 'forest', 'beach', 'highway', 'hill', 'mountain', 'finish_line', 'stairs', 'alley', 'bridge', 'desert', 'snow', 'farm', 'corridor', 'airport', 'playground', 'market', 'skyline', 'rooftop', 'graveyard', 'subway', 'gym', 'pier', 'harbor', 'savanna', 'canyon', 'rice_terrace', 'ruins', 'platform', 'rooftop_garden', 'moon_surface', 'bamboo'],
+  run: ['street', 'park', 'field', 'forest', 'beach', 'highway', 'hill', 'mountain', 'finish_line', 'roots_soil', 'winter_track', 'stairs', 'alley', 'bridge', 'desert', 'snow', 'farm', 'corridor', 'airport', 'playground', 'market', 'skyline', 'rooftop', 'graveyard', 'subway', 'gym', 'pier', 'harbor', 'savanna', 'canyon', 'rice_terrace', 'ruins', 'platform', 'rooftop_garden', 'moon_surface', 'bamboo'],
   sprint: ['street', 'park', 'field', 'beach', 'highway', 'finish_line', 'alley', 'bridge', 'airport', 'playground', 'gym', 'pier', 'harbor', 'savanna', 'platform'],
   jog: ['street', 'park', 'field', 'beach', 'highway', 'finish_line', 'bridge', 'forest', 'gym', 'hill', 'pier', 'harbor', 'savanna', 'rice_terrace', 'bamboo'],
   ready_run: ['street', 'park', 'field', 'finish_line', 'highway', 'gym', 'beach'],
@@ -22,10 +22,10 @@ const POSE_SETS: Record<string, string[] | '*'> = {
   drink: g(HOME, WORK, ['rainy_window', 'noodle_stall', 'bookshop', 'rooftop_garden', 'pier', 'platform', 'cafe', 'bus_stop', 'train', 'airport', 'park', 'market', 'balcony']),
 };
 const BANNED = ['handstand', 'cartwheel', 'flip', 'spin', 'fall'];
-const SEATED_SETS = [...HOME, ...WORK, 'train', 'bus_stop', 'subway', 'airport', 'park', 'cafe', 'stage', 'podium', 'classroom', 'hospital'];
-const OUTDOOR_SETS = ['harbor', 'pier', 'canyon', 'savanna', 'rice_terrace', 'ruins', 'platform', 'snow_cabin', 'rooftop_garden', 'noodle_stall', 'bamboo', 'street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline', 'beach', 'hill', 'mountain', 'forest', 'snow', 'desert', 'rooftop', 'playground', 'finish_line'];
+const SEATED_SETS = [...HOME, ...WORK, 'train', 'bus_stop', 'subway', 'airport', 'park', 'cafe', 'stage', 'podium', 'classroom', 'hospital', 'thought_spiral', 'dopamine_glow', 'crowd_void', 'draft_floor', 'comparison_stairs'];
+const OUTDOOR_SETS = ['abyss_edge', 'harbor', 'pier', 'canyon', 'savanna', 'rice_terrace', 'ruins', 'platform', 'snow_cabin', 'rooftop_garden', 'noodle_stall', 'bamboo', 'street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline', 'beach', 'hill', 'mountain', 'forest', 'snow', 'desert', 'rooftop', 'playground', 'finish_line'];
 const SEATED_POSES = ['sit', 'sit_phone', 'sit_think', 'hug_knees', 'slump'];
-const POSE_PROP: Record<string, string> = { sit_phone: 'phone', phone_call: 'phone', reading: 'book', typing: 'laptop', lift: 'dumbbell', victory: 'trophy', drink: 'coffee', writing: 'pencil' };
+const POSE_PROP: Record<string, string> = { sit_phone: 'phone', phone_call: 'phone', reading: 'book', typing: 'laptop', lift: 'dumbbell', victory: 'trophy', drink: 'coffee', writing: 'pencil', scroll_hypnosis: 'phone', tear_paper: 'sketchpad', mask_hold: 'mask' };
 const PROP_SETS: Record<string, string[] | { not: string[] }> = {
   phone: { not: ['underwater', 'space', 'boxing_ring', 'dojo', 'waterfall', 'cave'] },
   book: g(WORK, HOME, ['cafe', 'park', 'bus_stop', 'train', 'subway', 'airport', 'hospital', 'bookshop', 'rainy_window', 'treehouse', 'observatory', 'greenhouse']),

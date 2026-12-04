@@ -59,7 +59,7 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
     // Camera moves give the film its life: a slow push, track, pan or crane, chosen per scene.
     // A move already written in the JSON wins ("locked_off" is still allowed for a static shot).
     scene.cameraMove ||= d.cameraMove;
-    scene.cameraAngle = 'eye_level';
+    scene.cameraAngle ||= d.cameraAngle;
     scene.shotType ||= d.shotType;
     scene.lighting ||= d.lighting;
     scene.composition ||= d.composition;
@@ -67,11 +67,11 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
     scene.layout ||= d.layout as FilmScene['layout'];
     scene.musicMood ||= moodFor(scene, index, scenes.length);
     // Keep the user's existing zoom choice; only provide a gentle default if absent.
-    scene.cameraZoom ||= 'static';
+    scene.cameraZoom ||= (d.shotType === 'wide_establishing' ? 'out' : d.shotType === 'close_up' || d.shotType === 'medium_close_up' ? 'in' : 'static');
     // Clip-level manual directions are preserved; missing directions inherit the scene.
     for (const clip of scene.clips || []) {
       clip.cameraMove ||= scene.cameraMove;
-      clip.cameraAngle = 'eye_level';
+      clip.cameraAngle ||= scene.cameraAngle;
       clip.cameraZoom ||= scene.cameraZoom;
       clip.transition ||= 'cross_dissolve';
       clip.transitionOverlapSec = Math.max(0.45, Number(clip.transitionOverlapSec) || 0);

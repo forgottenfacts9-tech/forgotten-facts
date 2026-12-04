@@ -17,6 +17,7 @@ import { kitSfxPlan, type KitSfxEvent } from '../src/engine/kitSfx.ts';
 import { bankSound } from './kit-foley.ts';
 import { normalizeProject, printNormalize } from '../src/engine/kitNormalize.ts';
 import { moodFor } from '../src/engine/cinematicDirector.ts';
+import { pickAmbienceForScene, renderAmbienceBed } from './ci-ambience.ts';
 
 const SR = 44100;
 
@@ -308,6 +309,64 @@ function addPluck(out: Float32Array, freq: number, atSec: number, gain: number, 
   }
 }
 
+/** উষ্ণ Felt Piano (হ্যামার অ্যাটাক + নরম ওভারটোন—সিনেম্যাটিক স্যাড ভিডিওর জন্য সেরা) */
+function addFeltPiano(out: Float32Array, freq: number, atSec: number, gain: number, lenSec = 3.8) {
+  const start = Math.floor(atSec * SR);
+  const len = Math.floor(lenSec * SR);
+  for (let i = 0; i < len && start + i < out.length; i++) {
+    const t = i / SR;
+    const att = Math.min(1, t / 0.008);
+    // মৃদু হ্যামার থাম্প (felt cover feel)
+    const hammer = Math.sin(2 * Math.PI * (freq * 0.5) * t) * Math.exp(-t * 42) * 0.22;
+    const body =
+      Math.sin(2 * Math.PI * freq * t) * Math.exp(-t * 1.15) +
+      0.24 * Math.sin(2 * Math.PI * freq * 2.001 * t) * Math.exp(-t * 2.6) +
+      0.07 * Math.sin(2 * Math.PI * freq * 3.003 * t) * Math.exp(-t * 4.8);
+    out[start + i] += (body + hammer) * att * gain;
+  }
+}
+
+/** আবেগময় Warm Strings Swell (ক্লাইম্যাক্স বা হোপফুল সিনে ভায়োলিন/চেলোর মতো ফুলে ওঠা) */
+function addStringsSwell(out: Float32Array, chord: number[], t0: number, lenSec: number, gain: number) {
+  const start = Math.floor(t0 * SR);
+  const len = Math.floor(lenSec * SR);
+  let lp = 0;
+  for (let i = 0; i < len; i++) {
+    const j = start + i;
+    if (j < 0 || j >= out.length) continue;
+    const t = i / SR;
+    const env = Math.sin(Math.PI * Math.min(1, t / lenSec)); // ধীরে ফুলে উঠে আবার মিলিয়ে যাবে
+    let raw = 0;
+    for (const f of chord) {
+      // তিনটি ডিটিউনড ভয়েস স্ট্রিংস কোরাস তৈরি করে
+      const p1 = ((t * f * 0.996) % 1) * 2 - 1;
+      const p2 = ((t * f * 1.004) % 1) * 2 - 1;
+      const p3 = Math.sin(2 * Math.PI * f * 2 * t) * 0.25;
+      raw += p1 * 0.35 + p2 * 0.35 + p3;
+    }
+    const fc = 450 + 950 * env;
+    const alpha = 1 - Math.exp((-2 * Math.PI * fc) / SR);
+    lp += alpha * (raw - lp);
+    out[j] += lp * env * gain;
+  }
+}
+
+/** টেনশন বা মোটিভেশনের জন্য মৃদু সাব-পালস / হার্টবিট বিট */
+function addCinematicPulse(out: Float32Array, totalSec: number, bpm: number, gain: number) {
+  const stepSec = 60 / bpm;
+  for (let at = 0.5; at < totalSec - 0.5; at += stepSec) {
+    const s0 = Math.floor(at * SR);
+    const len = Math.floor(SR * 0.28);
+    let ph = 0;
+    for (let i = 0; i < len && s0 + i < out.length; i++) {
+      const t = i / SR;
+      const f = 74 - 32 * Math.min(1, t / 0.14);
+      ph += (2 * Math.PI * f) / SR;
+      out[s0 + i] += Math.sin(ph) * Math.exp(-t * 14) * Math.min(1, t / 0.005) * gain;
+    }
+  }
+}
+
 function renderMusicV2(totalSec: number, mood: MusicMood, seed = 11): Float32Array {
   const set = CHORDS[mood] ?? CHORDS.melancholic_am;
   const scale = SCALES[mood] ?? SCALES.melancholic_am;
@@ -351,6 +410,32 @@ function renderMusicV2(totalSec: number, mood: MusicMood, seed = 11): Float32Arr
     idx = (idx + (rnd() > 0.75 ? 2 : 1)) % scale.motif.length;
     t += scale.stepSec * 0.9 + (rnd() - 0.5) * 0.5;
   }
+
+  // Felt Piano মেলোডি লেয়ার (অধিক স্বাভাবিক আবেগের জন্য)
+  let pIdx = 0;
+  let pt = 1.4;
+  while (pt < totalSec - 1.2) {
+    const f = scale.motif[(pIdx + 2) % scale.motif.length];
+    const vel = 0.55 + rnd() * 0.35;
+    if (mood === 'melancholic_am' || mood === 'emotional_build' || mood === 'hopeful_c') {
+      addFeltPiano(out, f, pt, vel * 0.14, 3.6);
+      if (rnd() > 0.65) addFeltPiano(out, f * 0.5, pt + 0.03, vel * 0.07, 4.2); // বেস নোট
+    }
+    pIdx++;
+    pt += scale.stepSec * 1.25;
+  }
+
+  // Strings Swell (আবেগময় ও এপিক সিনে)
+  if (mood === 'epic_orchestral' || mood === 'emotional_build' || mood === 'hopeful_c') {
+    for (let c = 0; c < nChords; c++) {
+      const chord = set.notes[c % set.notes.length];
+      addStringsSwell(out, chord, c * chordSec, chordSec + 1.5, mood === 'epic_orchestral' ? 0.055 : 0.035);
+    }
+  }
+
+  // Rhythmic Pulse (সাসপেন্স ও মোটিভেশনের জন্য)
+  if (mood === 'tense_dm') addCinematicPulse(out, totalSec, 68, 0.14);
+  if (mood === 'motivational_pulse') addCinematicPulse(out, totalSec, 92, 0.13);
 
   // Dynamics: quiet start, builds towards ~60% of the film, eases off for the ending.
   for (let i = 0; i < n; i++) {
@@ -603,9 +688,17 @@ function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: num
   const music = project.droneEnabled === false ? new Float32Array(n) : renderSceneMusic(project, starts, totalSec);
   const sfxBus = new Float32Array(n);
   const duck = new Float32Array(n).fill(1);
+  const ambienceGain = Number(process.env.SF_AMBIENCE ?? '0.42');
   const cutWhoosh = Number(process.env.SF_CUT_WHOOSH ?? '0.2'); // soft swish on plain hard cuts; 0 = off
 
   project.scenes.forEach((scene, i) => {
+    // Procedural ambience bed per scene (set/fx based); set SF_AMBIENCE=0 to turn it off.
+    if (ambienceGain > 0) {
+      const sceneDur = Math.max(0.5, Number(scene.durationSec) || 5);
+      const ambKind = pickAmbienceForScene(scene.kit?.set || 'bedroom', scene.kit?.fx || []);
+      const ambSamples = renderAmbienceBed(ambKind, sceneDur + 0.8, 700 + i * 31);
+      addAt(sfxBus, ambSamples, Math.floor(starts[i] * SR), ambienceGain);
+    }
     let events = resolveSceneFx(scene);
     if (!events.length && (!scene.sfxCue || scene.sfxCue === 'none') && i > 0 && scene.transition === 'hard_cut' && cutWhoosh > 0) {
       const fx = sfxV2('whoosh');

@@ -205,6 +205,10 @@ export const MUSIC_MOOD_LABELS: Record<MusicMood, string> = {
   hopeful_c: 'Hopeful Warm C Major',
   tense_dm: 'Suspense D Minor Pulse',
   zen_pentatonic: 'Calm Zen Pentatonic',
+  motivational_pulse: 'Motivational Drive Pulse',
+  epic_orchestral: 'Epic Orchestral Swell',
+  emotional_build: 'Emotional Piano & Strings',
+  dark_ambient: 'Dark Psychological Void',
 };
 
 export const VISUAL_THEME_LABELS: Record<VisualTheme, string> = {

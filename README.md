@@ -33,12 +33,19 @@ Film JSON-এ `publish` দিলে সেই লেখাই ব্যবহ�
 ```
 
 ## ফাইল কাঠামো
-- `.github/workflows/json-kit-video.yml` — workflow
-- `scripts/` — validate, audio, render, QC, publish pack (thumbnail + title + description + hashtag), SFX download
-- `src/engine/` — storyKit (v5: 79 sets), kitSfx, sfxSelector, cinematicDirector, kitNormalize, kitGuard, codeGenerator
-- `src/types/film.ts` — JSON-এর type
-- `films/` — film JSON
-- `public/audio/sfx/library.json` — SFX তালিকা ও license (raw audio runner-এ download হয়)
+```
+.github/workflows/   GitHub Actions (মূল: json-kit-video.yml)
+docs/
+  CHANGELOG-BN.md    সব আপডেট-নোট এক জায়গায়
+  storykit/          StoryKit / workflow / JSON / template গাইড
+  youtube/           YouTube মনিটাইজেশন, checklist, YPP compliance
+films/               film JSON (drafts/ = অসম্পূর্ণ খসড়া, archive/ = approved গল্প)
+public/audio/sfx/    SFX তালিকা ও license (raw audio runner-এ download হয়)
+scripts/             validate, audio, render, QC, publish pack, SFX download
+src/engine/          storyKit (v7: 92 sets, 100 poses), kitSfx, sfxSelector, cinematicDirector, kitNormalize, kitGuard, codeGenerator
+src/types/film.ts    JSON-এর type
+voice-samples/       F5-TTS reference voice
+```
 
 ## Local-এ চেক
 ```bash
