@@ -370,7 +370,7 @@ const gait = (ph: number, amp: number, bend: number, arm: number, lean: number, 
   return { lean, legs: [leg(ph + Math.PI), leg(ph)], arms: [[a0, a0 + fore], [a1, a1 + fore]], head: hd, mode: 'stand' };
 };
 const relax = (t: number): [[number, number], [number, number]] => [[-8 + S(t * 1.6) * 2, -3], [8, 3]];
-const stand = (t: number, over: Partial<Rig> = {}): Rig => ({ lean: S(t * 1.4) * 0.8, legs: [[-4, -2], [4, 2]], arms: relax(t), head: S(t * 1.4) * 0.6, mode: 'stand', ...over });
+const stand = (t: number, over: Partial<Rig> = {}): Rig => ({ lean: 0, legs: [[-4, -2], [4, 2]], arms: relax(t), head: 0, mode: 'stand', ...over });
 
 const POSES: Record<KitPose, PoseDef> = {
   stand: { rig: (t) => stand(t) },
