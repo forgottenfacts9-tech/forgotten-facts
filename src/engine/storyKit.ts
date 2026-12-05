@@ -49,6 +49,7 @@ export const KIT_FACES = [
 export const KIT_CHARACTERS = [
   'hero', // original chalk figure
   'girl', 'kid', 'elder', 'rival', 'robot', 'cat', 'coach',
+  'flat', // flat-vector hero (bean body, dot eyes), used by the Day One style
 ] as const;
 export const KIT_FX = [
   'villain', 'speed', 'red_tint', 'blue_tint', 'warm_tint', 'shake', 'flash', 'rain', 'snow', 'stars',
@@ -245,6 +246,7 @@ const DEFS = `<defs>
 // ---------------------------------------------------------------- faces
 // ---------------------------------------------------------------- characters (v4)
 interface CharDef {
+  flat?: boolean; // draw with the flat-vector rig instead of the chalk rig
   body: string; far: string; skin: string; // torso+near limbs, far limbs, head fill
   thick: number; // limb/torso width multiplier
   scale: number; // overall height multiplier
@@ -294,6 +296,7 @@ const CHARS: Record<KitCharacter, CharDef> = {
     front: (x, y) => L(x - 28, y + 6, x - 44, y + 2, 2, K) + L(x - 28, y + 12, x - 44, y + 14, 2, K) + L(x + 28, y + 6, x + 44, y + 2, 2, K) + L(x + 28, y + 12, x + 44, y + 14, 2, K) + `<path d="M${x - 4} ${y + 6} L${x + 4} ${y + 6} L${x} ${y + 11}Z" fill="#ff7b9c"/>` + L(x - 10, y - 24, x - 8, y - 14, 3, '#c68a44') + L(x + 10, y - 24, x + 8, y - 14, 3, '#c68a44'),
     torso: (hip, sh) => L(sh[0], (sh[1] + hip[1]) / 2 + 2, hip[0], hip[1] - 2, 8, '#fff3dc'),
   },
+  flat: { body: '#f5a623', far: '#c98a1c', skin: '#e9e5d6', thick: 1, scale: 1, flat: true },
   coach: {
     body: '#3b6cff', far: '#2a4cb8', skin: E, thick: 1.18, scale: 1.04,
     front: (x, y) => `<path d="M${x - 28} ${y - 8} Q${x - 28} ${y - 34} ${x} ${y - 34} Q${x + 28} ${y - 34} ${x + 28} ${y - 8}Z" fill="#e63b3b"/>` + rect(x + 2, y - 12, 36, 7, '#e63b3b', 'none', 0, 3) + circ(x, y - 34, 4, '#fff'),
@@ -534,7 +537,46 @@ const LRim = (a: number, b: number, c: number, d: number, w: number, col: string
   `<line x1="${f1(a - 2.2)}" y1="${f1(b - 1.2)}" x2="${f1(c - 2.2)}" y2="${f1(d - 1.2)}" stroke="${rim}" stroke-width="${w}" stroke-linecap="round" opacity="${rimOp}"/>` +
   L(a, b, c, d, w, col);
 
+
+/* ---- Flat-vector hero (Day One style). Geometry matches scripts/flat-character/gen.py (viewBox 200x400, feet at y=350). ---- */
+const FLAT_INK = '#17171b';
+const FLAT_RIG: Record<'stand' | 'walk' | 'run' | 'sit' | 'punch' | 'climb', { arms: Pt[][]; legs: Pt[][] }> = {
+  stand: { arms: [[[72, 142], [60, 210]], [[128, 142], [140, 210]]], legs: [[[88, 252], [84, 350]], [[112, 252], [116, 350]]] },
+  walk: { arms: [[[72, 142], [52, 200]], [[128, 142], [150, 190]]], legs: [[[88, 252], [70, 346]], [[112, 252], [132, 350]]] },
+  run: { arms: [[[72, 142], [56, 168], [74, 128]], [[128, 142], [150, 120], [136, 96]]], legs: [[[88, 252], [64, 300], [56, 340]], [[112, 252], [140, 284], [158, 276]]] },
+  sit: { arms: [[[72, 142], [64, 210]], [[128, 142], [136, 210]]], legs: [[[88, 252], [150, 256], [150, 340]], [[112, 252], [160, 262], [160, 340]]] },
+  punch: { arms: [[[72, 142], [92, 150], [160, 146]], [[128, 142], [116, 166], [104, 140]]], legs: [[[88, 252], [78, 340]], [[112, 252], [124, 340]]] },
+  climb: { arms: [[[72, 142], [80, 96], [92, 60]], [[128, 142], [144, 104], [124, 70]]], legs: [[[88, 252], [72, 306], [60, 340]], [[112, 252], [140, 300], [150, 262]]] },
+};
+function flatPoseKey(pose: KitPose): keyof typeof FLAT_RIG {
+  if (['walk', 'burden_walk', 'trudge', 'heavy_bag_trudge', 'limp', 'sneak', 'tiptoe'].includes(pose)) return 'walk';
+  if (['run', 'jog', 'sprint', 'ready_run', 'skip', 'drag'].includes(pose)) return 'run';
+  if (['sit', 'sit_phone', 'hug_knees', 'drop_knees', 'reading', 'typing', 'kneel', 'crouch'].includes(pose)) return 'sit';
+  if (['punch', 'push', 'lunge'].includes(pose)) return 'punch';
+  if (['climb', 'climb_exhausted'].includes(pose)) return 'climb';
+  return 'stand';
+}
+function flatFigure(pose: KitPose, face: KitFace, x: number, gy: number): string {
+  const rig = FLAT_RIG[flatPoseKey(pose)];
+  const k = 0.78; // scene scale: figure ~ 270 px tall on a 960x540 canvas
+  const limb = (pts: Pt[], col: string, w: number) =>
+    `<path d="M${pts.map((p) => p.join(' ')).join(' L')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const limbs = [...rig.arms, ...rig.legs].map((pts) => limb(pts, FLAT_INK, 26) + limb(pts, '#e9e5d6', 16)).join('');
+  const torso = `<path d="M62 132 Q100 118 138 132 Q150 200 136 252 Q100 266 64 252 Q50 200 62 132Z" fill="#f5a623" stroke="${FLAT_INK}" stroke-width="6"/>`;
+  const head = `<circle cx="100" cy="80" r="40" fill="#e9e5d6" stroke="${FLAT_INK}" stroke-width="6"/>`;
+  const eyes = `<circle cx="88" cy="78" r="5" fill="${FLAT_INK}"/><circle cx="112" cy="78" r="5" fill="${FLAT_INK}"/>`;
+  const sad = face === 'sad' || face === 'cry' || face === 'worried';
+  const brows = face === 'determined' ? `<path d="M80 62 L96 68 M120 62 L104 68" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>` : '';
+  const mouth = sad
+    ? `<path d="M88 100 Q100 92 112 100" fill="none" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>`
+    : face === 'tired' || face === 'sleepy'
+      ? `<path d="M90 96 L110 96" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>`
+      : `<path d="M88 92 Q100 102 112 92" fill="none" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>`;
+  return `<g transform="translate(${(x - 100 * k).toFixed(1)} ${(gy - 350 * k).toFixed(1)}) scale(${k})">${limbs}${torso}${head}${eyes}${brows}${mouth}</g>`;
+}
+
 function figure(sc: KitSceneInput, pose: KitPose, t: number, x: number, gy: number, set: SetDef, face: KitFace, band: boolean, ch: CharDef = CHARS.hero): string {
+  if (ch.flat) return flatFigure(pose, face, x, gy);
   const def = POSES[pose];
   const rig = def.rig(t, !!set.seat);
   if (ch.lean) rig.lean += ch.lean;

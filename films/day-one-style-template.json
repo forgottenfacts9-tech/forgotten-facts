@@ -1,0 +1,771 @@
+{
+  "id": "one-more-scroll",
+  "title": "ONE MORE SCROLL. | Discipline Short Film",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#f5a623",
+  "musicMood": "melancholic_am",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "flat",
+  "scenes": [
+    {
+      "id": "h01-hook",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit_phone",
+        "face": "tired",
+        "pos": "center",
+        "fx": [
+          "vignette",
+          "warm_tint"
+        ],
+        "caption": "It's 2 AM.|The phone is still in his hand.",
+        "captionPos": "top"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "notification",
+          "atSec": 1.0,
+          "gain": 0.6
+        },
+        {
+          "soundId": "clock_tick",
+          "atSec": 3.0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "h02-scroll",
+      "kit": {
+        "set": "kitchen",
+        "pose": "scroll_hypnosis",
+        "face": "sleepy",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "One more video.|Then one more.",
+        "captionPos": "top"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "typing",
+          "atSec": 1.5,
+          "gain": 0.45
+        },
+        {
+          "soundId": "notification",
+          "atSec": 4.5,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "h03-snooze",
+      "kit": {
+        "set": "kitchen",
+        "pose": "snooze_hit",
+        "face": "sleepy",
+        "pos": "center",
+        "fx": [
+          "dust"
+        ],
+        "caption": "He hits snooze. Again.",
+        "captionPos": "top",
+        "day": "ALARM 5:00"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "clock_tick",
+          "atSec": 0.5,
+          "gain": 0.5
+        },
+        {
+          "soundId": "clock_tick",
+          "atSec": 2.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h04-walk",
+      "kit": {
+        "set": "street",
+        "pose": "walk",
+        "face": "tired",
+        "pos": "left",
+        "fx": [
+          "dust"
+        ],
+        "caption": "He walks to work.|Eyes on the screen, not the road.",
+        "captionPos": "top"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.5,
+          "gain": 0.5
+        },
+        {
+          "soundId": "footsteps",
+          "atSec": 2.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h05-lunch",
+      "kit": {
+        "set": "market",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Lunch break.|Three hours gone without a word.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "typing",
+          "atSec": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "h06-promise",
+      "kit": {
+        "set": "market",
+        "pose": "sit_phone",
+        "face": "sad",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Every app promised 5 minutes.|None of them kept it.",
+        "captionPos": "top"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "notification",
+          "atSec": 2.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "h07-plan",
+      "kit": {
+        "set": "kitchen",
+        "pose": "head_shake_no",
+        "face": "angry",
+        "pos": "center",
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "He wanted to stop.|Every night, the same plan.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "heartbeat",
+          "atSec": 0.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h08-bus",
+      "kit": {
+        "set": "street",
+        "pose": "trudge",
+        "face": "sad",
+        "pos": "left",
+        "fx": [
+          "rain"
+        ],
+        "caption": "Missed the bus.|Missed the call from home.",
+        "captionPos": "top"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "rule_of_thirds_left",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "vehicle_pass",
+          "atSec": 0.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h09-note",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "A note on the fridge:|Keep it in the other room.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "paper_reveal",
+          "atSec": 1.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h10-night1",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "The phone went in the drawer.",
+        "captionPos": "top",
+        "day": "NIGHT 1"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "door_slam",
+          "atSec": 1.0,
+          "gain": 0.6
+        },
+        {
+          "soundId": "heartbeat",
+          "atSec": 3.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h11-itch",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "center",
+        "fx": [
+          "dust"
+        ],
+        "caption": "The itch came back.|His hands looked for something to hold.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "heartbeat",
+          "atSec": 1.0,
+          "gain": 0.5
+        },
+        {
+          "soundId": "clock_tick",
+          "atSec": 4.0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "h12-walk7",
+      "kit": {
+        "set": "street",
+        "pose": "walk",
+        "face": "determined",
+        "pos": "left",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "He started walking instead.",
+        "captionPos": "top",
+        "day": "DAY 7"
+      },
+      "musicMood": "emotional_build",
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.5,
+          "gain": 0.5
+        },
+        {
+          "soundId": "footsteps",
+          "atSec": 2.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h13-bored",
+      "kit": {
+        "set": "market",
+        "pose": "hug_knees",
+        "face": "sad",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Boredom was loud.|He let it be loud.",
+        "captionPos": "top"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "night_insects",
+          "atSec": 1.0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "h14-day14",
+      "kit": {
+        "set": "skyline",
+        "pose": "look_up",
+        "face": "focused",
+        "pos": "center",
+        "fx": [
+          "godrays"
+        ],
+        "caption": "He read for 20 minutes.|Then 30.",
+        "captionPos": "top",
+        "day": "DAY 14"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "paper_reveal",
+          "atSec": 1.0,
+          "gain": 0.5
+        },
+        {
+          "soundId": "success",
+          "atSec": 5.5,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": "h15-dinner",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "He cooked dinner.|Only the sound of the pan.",
+        "captionPos": "top"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "fire",
+          "atSec": 1.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "h16-day30",
+      "kit": {
+        "set": "street",
+        "pose": "run",
+        "face": "determined",
+        "pos": "left",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "The rush started to feel less urgent.",
+        "captionPos": "top",
+        "day": "DAY 30"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "rule_of_thirds_left",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.3,
+          "gain": 0.5
+        },
+        {
+          "soundId": "whoosh_transition",
+          "atSec": 5.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h17-mirror",
+      "kit": {
+        "set": "kitchen",
+        "pose": "mirror_stare",
+        "face": "focused",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "He looked at himself.|Really looked, for the first time in months.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "cinematic_closeup",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "heartbeat",
+          "atSec": 2.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "h18-relapse",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "vignette",
+          "warm_tint"
+        ],
+        "caption": "One bad night.|Not the end of the story.",
+        "captionPos": "top",
+        "day": "DAY 41"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "notification",
+          "atSec": 1.0,
+          "gain": 0.55
+        },
+        {
+          "soundId": "heartbeat",
+          "atSec": 2.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "h19-rise",
+      "kit": {
+        "set": "kitchen",
+        "pose": "fall_and_rise",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "dust"
+        ],
+        "caption": "He got up the next morning.|The phone charged in the hallway.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "success",
+          "atSec": 3.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "h20-day100",
+      "kit": {
+        "set": "skyline",
+        "pose": "step_into_light",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "godrays"
+        ],
+        "caption": "The phone became a tool again.",
+        "captionPos": "top",
+        "day": "DAY 100"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "cinematic_closeup",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "success",
+          "atSec": 0.5,
+          "gain": 0.6
+        },
+        {
+          "soundId": "magic",
+          "atSec": 4.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "h21-world",
+      "kit": {
+        "set": "street",
+        "pose": "walk",
+        "face": "calm",
+        "pos": "left",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "The world was never waiting on a screen.|It was waiting outside.",
+        "captionPos": "top"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "wide_establishing",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "rain_ambience",
+          "atSec": 0.0,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "id": "h22-end",
+      "kit": {
+        "set": "skyline",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "Put it down.|Then pick up your life.",
+        "captionPos": "top"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "wide_establishing",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "chime",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "success",
+          "atSec": 0.5,
+          "gain": 0.6
+        },
+        {
+          "soundId": "ending",
+          "atSec": 6.0,
+          "gain": 0.7
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "One More Scroll. | 2 AM Phone Addiction Story",
+    "description": "It's 2 AM. One more video turns into three hours.\n\nA short animated film about phone addiction, self-discipline and getting your life back, one day at a time.\n\nWhat day are you on? Comment below.",
+    "hashtags": [
+      "discipline",
+      "phoneaddiction",
+      "selfcontrol",
+      "mindset",
+      "animation"
+    ],
+    "tags": [
+      "discipline story",
+      "phone addiction",
+      "animated short film",
+      "self control",
+      "motivational story"
+    ],
+    "thumbnailText": "2 AM\nONE MORE\nSCROLL",
+    "thumbnailScenes": [
+      "h01-hook",
+      "h10-night1",
+      "h20-day100"
+    ]
+  }
+}

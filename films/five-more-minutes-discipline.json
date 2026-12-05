@@ -1,0 +1,728 @@
+{
+  "id": "five-more-minutes",
+  "title": "FIVE MORE MINUTES. | Discipline Short Film",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#f5a623",
+  "musicMood": "motivational_pulse",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "flat",
+  "scenes": [
+    {
+      "id": "d01-alarm",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "tired",
+        "pos": "center",
+        "fx": [
+          "dust"
+        ],
+        "caption": "Alarm. 5:00 AM.",
+        "captionPos": "top",
+        "day": "ALARM 5:00"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "clock_tick",
+          "atSec": 0.5,
+          "gain": 0.5
+        },
+        {
+          "soundId": "clock_tick",
+          "atSec": 3.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d02-snooze",
+      "kit": {
+        "set": "kitchen",
+        "pose": "snooze_hit",
+        "face": "angry",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Snooze. Snooze. Snooze.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "clock_tick",
+          "atSec": 0.5,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "d03-phone",
+      "kit": {
+        "set": "kitchen",
+        "pose": "scroll_hypnosis",
+        "face": "sleepy",
+        "pos": "center",
+        "fx": [
+          "vignette",
+          "warm_tint"
+        ],
+        "caption": "Just five more minutes.",
+        "captionPos": "top"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "notification",
+          "atSec": 1.5,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "d04-mirror",
+      "kit": {
+        "set": "kitchen",
+        "pose": "mirror_stare",
+        "face": "sad",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "He knew what he was avoiding.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "cinematic_closeup",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "heartbeat",
+          "atSec": 0.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d05-excuses",
+      "kit": {
+        "set": "market",
+        "pose": "head_shake_no",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "dust"
+        ],
+        "caption": "Excuses ready. Every time.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "typing",
+          "atSec": 2.0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "d06-outside",
+      "kit": {
+        "set": "street",
+        "pose": "walk",
+        "face": "determined",
+        "pos": "left",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "Cold air. Shoes on. Door open.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.5,
+          "gain": 0.5
+        },
+        {
+          "soundId": "footsteps",
+          "atSec": 2.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d07-day1",
+      "kit": {
+        "set": "street",
+        "pose": "run",
+        "face": "determined",
+        "pos": "left",
+        "fx": [
+          "dust"
+        ],
+        "caption": "Half a mile. Then stop.",
+        "captionPos": "top",
+        "day": "DAY 1"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "rule_of_thirds_left",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.3,
+          "gain": 0.55
+        },
+        {
+          "soundId": "footsteps",
+          "atSec": 2.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "d08-burn",
+      "kit": {
+        "set": "market",
+        "pose": "trudge",
+        "face": "tired",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Legs burn. Lungs burn.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "heartbeat",
+          "atSec": 1.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d09-punch",
+      "kit": {
+        "set": "kitchen",
+        "pose": "punch",
+        "face": "angry",
+        "pos": "center",
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "Hit the bag. Let the anger out.",
+        "captionPos": "top"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "punch",
+          "atSec": 1.0,
+          "gain": 0.6
+        },
+        {
+          "soundId": "punch",
+          "atSec": 3.5,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": "d10-stairs",
+      "kit": {
+        "set": "street",
+        "pose": "climb",
+        "face": "determined",
+        "pos": "left",
+        "fx": [
+          "dust"
+        ],
+        "caption": "Stairs. No shortcut.",
+        "captionPos": "top"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.5,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "d11-climb",
+      "kit": {
+        "set": "skyline",
+        "pose": "climb",
+        "face": "focused",
+        "pos": "center",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "The first flight is always the hardest.",
+        "captionPos": "top"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "wide_establishing",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "heartbeat",
+          "atSec": 1.0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d12-day14",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "tired",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Nothing feels different yet.",
+        "captionPos": "top",
+        "day": "DAY 14"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "clock_tick",
+          "atSec": 2.0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "d13-fall",
+      "kit": {
+        "set": "street",
+        "pose": "fall_and_rise",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "rain"
+        ],
+        "caption": "Some mornings he falls.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "thunder",
+          "atSec": 1.0,
+          "gain": 0.5
+        },
+        {
+          "soundId": "rain_ambience",
+          "atSec": 0.0,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "id": "d14-rise",
+      "kit": {
+        "set": "street",
+        "pose": "fall_and_rise",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "rain"
+        ],
+        "caption": "He gets up. Same time.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "success",
+          "atSec": 4.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "d15-day30",
+      "kit": {
+        "set": "skyline",
+        "pose": "run",
+        "face": "determined",
+        "pos": "left",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "The mornings start to belong to him.",
+        "captionPos": "top",
+        "day": "DAY 30"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "rule_of_thirds_left",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "footsteps",
+          "atSec": 0.5,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d16-day50",
+      "kit": {
+        "set": "skyline",
+        "pose": "look_up",
+        "face": "focused",
+        "pos": "center",
+        "fx": [
+          "godrays"
+        ],
+        "caption": "Long walks. Quiet thinking.",
+        "captionPos": "top",
+        "day": "DAY 50"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "forest_birds",
+          "atSec": 1.0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "d17-summit",
+      "kit": {
+        "set": "skyline",
+        "pose": "step_into_light",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "godrays",
+          "golden_hour"
+        ],
+        "caption": "A mountain top at dawn.",
+        "captionPos": "top"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "wide_establishing",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "success",
+          "atSec": 2.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "d18-disc",
+      "kit": {
+        "set": "skyline",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "Discipline is not punishment.",
+        "captionPos": "top"
+      },
+      "musicMood": "emotional_build",
+      "layout": "cinematic_closeup",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "d19-miss",
+      "kit": {
+        "set": "kitchen",
+        "pose": "sit",
+        "face": "worried",
+        "pos": "center",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "One missed day. Then another.",
+        "captionPos": "top"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "audioEvents": [
+        {
+          "soundId": "clock_tick",
+          "atSec": 1.0,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "d20-second",
+      "kit": {
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "He does not quit on the second day.",
+        "captionPos": "top",
+        "day": "DAY 21"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in",
+      "audioEvents": [
+        {
+          "soundId": "success",
+          "atSec": 3.0,
+          "gain": 0.55
+        }
+      ]
+    },
+    {
+      "id": "d21-climb2",
+      "kit": {
+        "set": "skyline",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "fx": [
+          "godrays"
+        ],
+        "caption": "The climb was never the enemy.",
+        "captionPos": "top"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "wide_establishing",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "ending",
+          "atSec": 5.0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": "d22-start",
+      "kit": {
+        "set": "skyline",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "center",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "Now you start.",
+        "captionPos": "top"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "wide_establishing",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "out",
+      "audioEvents": [
+        {
+          "soundId": "ending",
+          "atSec": 1.0,
+          "gain": 0.6
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "Five More Minutes. | 30 Days of Discipline Story",
+    "description": "Five more minutes turned into the whole morning. So he started again.\n\nA short animated story about snoozing, falling down, getting up and building discipline one day at a time.\n\nWhat is your 'five more minutes'? Comment below.",
+    "hashtags": [
+      "discipline",
+      "mindset",
+      "motivation",
+      "animation",
+      "selfcontrol"
+    ],
+    "tags": [
+      "discipline story",
+      "animated short film",
+      "morning routine",
+      "never give up",
+      "motivational story"
+    ],
+    "thumbnailText": "5 MORE\nMINUTES\nDAY 30",
+    "thumbnailScenes": [
+      "d01-alarm",
+      "d09-punch",
+      "d17-summit"
+    ]
+  }
+}

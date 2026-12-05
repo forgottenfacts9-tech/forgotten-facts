@@ -1,0 +1,68 @@
+{
+  "stand": {
+    "file": "characters/flat/hero_stand.svg",
+    "viewBox": [
+      200,
+      400
+    ],
+    "anchor": {
+      "x": 100,
+      "yFeet": 350
+    }
+  },
+  "walk": {
+    "file": "characters/flat/hero_walk.svg",
+    "viewBox": [
+      200,
+      400
+    ],
+    "anchor": {
+      "x": 100,
+      "yFeet": 350
+    }
+  },
+  "run": {
+    "file": "characters/flat/hero_run.svg",
+    "viewBox": [
+      200,
+      400
+    ],
+    "anchor": {
+      "x": 100,
+      "yFeet": 350
+    }
+  },
+  "sit": {
+    "file": "characters/flat/hero_sit.svg",
+    "viewBox": [
+      200,
+      400
+    ],
+    "anchor": {
+      "x": 100,
+      "yFeet": 350
+    }
+  },
+  "punch": {
+    "file": "characters/flat/hero_punch.svg",
+    "viewBox": [
+      200,
+      400
+    ],
+    "anchor": {
+      "x": 100,
+      "yFeet": 350
+    }
+  },
+  "climb": {
+    "file": "characters/flat/hero_climb.svg",
+    "viewBox": [
+      200,
+      400
+    ],
+    "anchor": {
+      "x": 100,
+      "yFeet": 350
+    }
+  }
+}
