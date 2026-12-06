@@ -1,0 +1,743 @@
+{
+  "id": "broke-an-animated-short-film",
+  "title": "BROKE | An Animated Short Film",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "nostalgic_gm",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "character": "hero",
+        "set": "market",
+        "pose": "stand",
+        "face": "smile",
+        "prop": "phone",
+        "day": "PAYDAY",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "villain": "you deserve it.",
+        "caption": "Every month started the same."
+      },
+      "musicMood": "market_buzz_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s02-cafe",
+      "kit": {
+        "character": "hero",
+        "set": "cafe",
+        "pose": "stand",
+        "face": "smile",
+        "prop": "coffee",
+        "day": "DAY 3",
+        "fx": [
+          "villain",
+          "warm_tint",
+          "vignette"
+        ],
+        "villain": "treat yourself."
+      },
+      "musicMood": "lofi_chill_f",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s03-shop",
+      "kit": {
+        "character": "hero",
+        "set": "market",
+        "pose": "stand",
+        "face": "smile",
+        "prop": "phone",
+        "day": "DAY 9",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "just this once."
+      },
+      "musicMood": "mystery_wt",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3.5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s04-sofa",
+      "kit": {
+        "character": "hero",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "tired",
+        "day": "DAY 24",
+        "fx": [
+          "villain",
+          "blue_tint",
+          "vignette"
+        ],
+        "villain": "it's small."
+      },
+      "musicMood": "night_loneliness_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-empty",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "cower",
+        "face": "worried",
+        "day": "DAY 29",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Balance: ₹143.|Again."
+      },
+      "musicMood": "sorrow_fsm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s06-m1",
+      "kit": {
+        "character": "hero",
+        "set": "market",
+        "pose": "stand",
+        "face": "smile",
+        "day": "MONTH 2",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "nostalgic_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s07-m2",
+      "kit": {
+        "character": "hero",
+        "set": "cafe",
+        "pose": "stand",
+        "face": "smile",
+        "prop": "coffee",
+        "day": "MONTH 5",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "bittersweet_g",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s08-m3",
+      "kit": {
+        "character": "hero",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "tired",
+        "day": "MONTH 8",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "tick_clock_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-m4",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "cower",
+        "face": "worried",
+        "day": "MONTH 11",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "musicMood": "cold_dread_bm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s10-m5",
+      "kit": {
+        "character": "hero",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "tired",
+        "day": "MONTH 12",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "sorrow_fsm",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s11-call",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "phone_call",
+        "face": "worried",
+        "prop": "phone",
+        "fx": [
+          "night",
+          "heartbeat",
+          "vignette"
+        ],
+        "caption": "The call came at 2 AM.|Mom was in the hospital."
+      },
+      "musicMood": "suspense_cm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s12-bill",
+      "kit": {
+        "character": "hero",
+        "set": "hospital",
+        "pose": "cower",
+        "face": "worried",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "you can't.",
+        "caption": "₹40,000. By morning."
+      },
+      "musicMood": "hospital_hush_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s13-balance",
+      "kit": {
+        "character": "hero",
+        "set": "hospital",
+        "pose": "kneel",
+        "face": "cry",
+        "prop": "phone",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "Balance: ₹143."
+      },
+      "musicMood": "sorrow_fsm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s14-shame",
+      "kit": {
+        "character": "hero",
+        "set": "void_spot",
+        "pose": "cower",
+        "face": "cry",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "A friend paid.|He never forgot the shame."
+      },
+      "musicMood": "piano_ambient_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s15-truth",
+      "kit": {
+        "character": "hero",
+        "set": "void_spot",
+        "pose": "stand",
+        "face": "calm",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "Money isn't lost in emergencies.|It's lost in \"just this once.\""
+      },
+      "musicMood": "quiet_resolve_a",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s16-rule",
+      "kit": {
+        "character": "hero",
+        "set": "desk",
+        "pose": "throw",
+        "face": "angry",
+        "band": true,
+        "day": "MONTH 1",
+        "fx": [
+          "aura",
+          "vignette"
+        ],
+        "caption": "One rule.|Pay yourself first."
+      },
+      "musicMood": "heroic_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "whoosh",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s17-temp1",
+      "kit": {
+        "character": "hero",
+        "set": "market",
+        "pose": "hands_on_hips",
+        "face": "determined",
+        "band": true,
+        "day": "MONTH 2",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "you deserve it."
+      },
+      "musicMood": "heroic_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s18-temp2",
+      "kit": {
+        "character": "hero",
+        "set": "cafe",
+        "pose": "hands_on_hips",
+        "face": "determined",
+        "band": true,
+        "prop": "coffee",
+        "day": "MONTH 4",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "just this once."
+      },
+      "musicMood": "urgent_run_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3.5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s19-laugh",
+      "kit": {
+        "character": "hero",
+        "set": "street",
+        "pose": "stand",
+        "face": "calm",
+        "band": true,
+        "pos": "left",
+        "day": "MONTH 6",
+        "fx": [
+          "vignette"
+        ],
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "laugh",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "villain": "you're boring.",
+        "caption": "They laughed.|He kept saving."
+      },
+      "musicMood": "bittersweet_g",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s20-quit",
+      "kit": {
+        "character": "hero",
+        "set": "desk",
+        "pose": "writing",
+        "face": "angry",
+        "band": true,
+        "day": "MONTH 8",
+        "fx": [
+          "villain",
+          "shake",
+          "red_tint"
+        ],
+        "villain": "it's pointless."
+      },
+      "musicMood": "cold_dread_bm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s21-grow",
+      "kit": {
+        "character": "hero",
+        "set": "desk",
+        "pose": "hands_on_hips",
+        "face": "smile",
+        "band": true,
+        "prop": "phone",
+        "day": "MONTH 12",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "The number grew.|Quietly."
+      },
+      "musicMood": "dawn_hope_a",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s22-stairs",
+      "kit": {
+        "character": "hero",
+        "set": "stairs",
+        "pose": "climb",
+        "face": "tired",
+        "band": true,
+        "day": "MONTH 18",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "you can't.",
+        "caption": "Income gets you started.|Habit keeps you safe."
+      },
+      "musicMood": "triumphant_bb",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s23-call2",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "phone_call",
+        "face": "worried",
+        "band": true,
+        "prop": "phone",
+        "fx": [
+          "night",
+          "heartbeat",
+          "vignette"
+        ],
+        "caption": "The call came again.|2 AM."
+      },
+      "musicMood": "suspense_cm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s24-pay",
+      "kit": {
+        "character": "hero",
+        "set": "hospital",
+        "pose": "hands_on_hips",
+        "face": "calm",
+        "band": true,
+        "fx": [
+          "golden_hour",
+          "vignette"
+        ],
+        "caption": "This time he didn't panic.|He paid."
+      },
+      "musicMood": "golden_hour_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s25-end",
+      "kit": {
+        "character": "hero",
+        "set": "desk",
+        "pose": "hands_on_hips",
+        "face": "determined",
+        "band": true,
+        "fx": [
+          "golden_hour",
+          "vignette"
+        ],
+        "villain": "...fine.",
+        "caption": "Your future self sends no reminders.|Pay him first."
+      },
+      "musicMood": "dawn_hope_a",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 10,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s26-title",
+      "kit": {
+        "character": "hero",
+        "set": "void_spot",
+        "pose": "stand",
+        "face": "calm",
+        "day": "BROKE",
+        "fx": [
+          "vignette",
+          "fade_out"
+        ],
+        "caption": "Rich is a number.|Safe is a habit.",
+        "captionPos": "bottom"
+      },
+      "musicMood": "final_credits_f",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    }
+  ],
+  "publish": {
+    "title": "BROKE | An Animated Short Film",
+    "description": "Every payday felt like freedom. Every month ended at zero. Then the phone rang at 2 AM. An animated short film about money, habits and the one rule that changes everything.\n\nWhat is your \"just this once\"? Tell us in the comments.",
+    "hashtags": [
+      "moneymindset",
+      "saving",
+      "discipline",
+      "financialfreedom",
+      "animatedshortfilm",
+      "motivation"
+    ],
+    "tags": [
+      "money habits",
+      "save money",
+      "just this once",
+      "financial discipline",
+      "animated short film"
+    ],
+    "thumbnailText": "EVERY MONTH:\n₹143.",
+    "thumbnailScenes": [
+      "s01-hook",
+      "s13-balance",
+      "s24-pay"
+    ]
+  }
+}

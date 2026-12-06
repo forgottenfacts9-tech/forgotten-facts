@@ -53,7 +53,27 @@ export type MusicMood =
   | 'motivational_pulse'
   | 'epic_orchestral'
   | 'emotional_build'
-  | 'dark_ambient';
+  | 'dark_ambient'
+  | 'nostalgic_gm'
+  | 'lofi_chill_f'
+  | 'heroic_d'
+  | 'suspense_cm'
+  | 'tender_eb'
+  | 'sorrow_fsm'
+  | 'triumphant_bb'
+  | 'mystery_wt'
+  | 'quiet_resolve_a'
+  | 'dawn_hope_a'
+  | 'market_buzz_c'
+  | 'night_loneliness_em'
+  | 'bittersweet_g'
+  | 'tick_clock_gm'
+  | 'cold_dread_bm'
+  | 'hospital_hush_dm'
+  | 'piano_ambient_c'
+  | 'urgent_run_em'
+  | 'golden_hour_d'
+  | 'final_credits_f';
 
 export interface SceneAudioEvent {
   soundId: string;
@@ -167,6 +187,8 @@ export interface FilmProject {
   originalityReport?: { checkedAgainst?: number; nearestPreviousFilms?: { file: string; similarity: number }[]; note?: string };
   /** Default main character for every scene (a scene's kit.character overrides it). */
   character?: KitCharacter;
+  /** short_film only. false = keep every durationSec exactly; true = always re-time; omitted = re-time only flat pacing. */
+  autoRhythm?: boolean;
   captionFont?: CaptionFont;
   cinemaBars?: boolean;
   showProgressBar?: boolean;
@@ -194,6 +216,30 @@ export const MUSIC_MOOD_LABELS: Record<MusicMood, string> = {
   hopeful_c: 'Hopeful Warm C Major',
   tense_dm: 'Suspense D Minor Pulse',
   zen_pentatonic: 'Calm Zen Pentatonic',
+  motivational_pulse: 'Motivational Pulse',
+  epic_orchestral: 'Epic Orchestral',
+  emotional_build: 'Emotional Build',
+  dark_ambient: 'Dark Ambient',
+  nostalgic_gm: 'Nostalgic G Minor (Warm Memory)',
+  lofi_chill_f: 'Lo-fi Chill F Major (Easy Mornings)',
+  heroic_d: 'Heroic D Major (Resolve Rising)',
+  suspense_cm: 'Suspense C Minor (Heartbeat Pressure)',
+  tender_eb: 'Tender E-flat Major (Gentle Hope)',
+  sorrow_fsm: 'Sorrow F-sharp Minor (Deep Regret)',
+  triumphant_bb: 'Triumphant B-flat Major (Earned Victory)',
+  mystery_wt: 'Mystery Whole-Tone (Temptation)',
+  quiet_resolve_a: 'Quiet Resolve A Dorian (Steady Will)',
+  dawn_hope_a: 'Dawn Hope A Major (Quiet Growth)',
+  market_buzz_c: 'Market Buzz C Major (Payday Spark)',
+  night_loneliness_em: 'Night Loneliness E Phrygian (Sleepless)',
+  bittersweet_g: 'Bittersweet G Major (Smile Through Tears)',
+  tick_clock_gm: 'Ticking Clock G Minor (Minimal Tension)',
+  cold_dread_bm: 'Cold Dread B Minor (Creeping Fear)',
+  hospital_hush_dm: 'Hospital Hush D Minor (Waiting Room)',
+  piano_ambient_c: 'Soft Piano Ambient C Major (Reflection)',
+  urgent_run_em: 'Urgent Drive E Minor (Racing Against Time)',
+  golden_hour_d: 'Golden Hour D Major (Peaceful Payoff)',
+  final_credits_f: 'Closing Credits F Major (Soft Goodbye)',
 };
 
 export const VISUAL_THEME_LABELS: Record<VisualTheme, string> = {

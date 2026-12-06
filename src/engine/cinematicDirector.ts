@@ -52,8 +52,51 @@ function directionFor(scene: FilmScene, index: number, count: number) {
   return { cameraMove, cameraAngle, shotType, lighting, composition, focus, layout };
 }
 
+
+/**
+ * Scene rhythm: when every scene has almost the same length (flat pacing), re-time them so the film
+ * breathes: quick cuts for montage/no-text beats, longer holds for captions, emotional and closing beats.
+ * - Runs only for short_film projects, deterministically (render + audio always agree).
+ * - Skipped when project.autoRhythm === false, or when the JSON already has varied lengths
+ *   (coefficient of variation >= 0.35), so hand-tuned timings are never overwritten. autoRhythm: true forces it.
+ * - Keeps the total runtime (within rounding), scenes snap to 0.5 s, each stays within 2-10 s.
+ * - Scenes with multi-clip timelines are left untouched.
+ */
+export function applySceneRhythm(project: FilmProject): string | null {
+  const scenes = project.scenes || [];
+  const flag = (project as any).autoRhythm as boolean | undefined;
+  if (flag === false || scenes.length < 4) return null;
+  const free = scenes.filter((s) => !(Array.isArray(s.clips) && s.clips.length));
+  const durs = free.map((s) => Number(s.durationSec) || 0);
+  if (durs.length < 4 || durs.some((d) => d <= 0)) return null;
+  const mean = durs.reduce((a, b) => a + b, 0) / durs.length;
+  const sd = Math.sqrt(durs.reduce((a, b) => a + (b - mean) ** 2, 0) / durs.length);
+  if (flag !== true && sd / mean >= 0.35) return null;
+
+  const raw = free.map((s) => {
+    const kit: any = s.kit || {};
+    const lines = String(kit.caption || '').split('|').join(' ').trim();
+    const words = lines ? lines.split(/\s+/).length : 0;
+    const fx: string[] = Array.isArray(kit.fx) ? kit.fx : [];
+    let r = words ? 2.4 + 0.45 * words : kit.villain ? 3.4 : 2.2;
+    if (/cry|sad|worried|scared|tired/.test(String(kit.face || ''))) r += 0.8;
+    if (fx.includes('spotlight') || fx.includes('golden_hour')) r += 0.6;
+    if (s.sfxCue === 'boom') r += 0.5;
+    const i = scenes.indexOf(s);
+    if (i === 0) r += 1;
+    if (i === scenes.length - 1) r += 1.5;
+    return r;
+  });
+  const total = durs.reduce((a, b) => a + b, 0);
+  const k = total / raw.reduce((a, b) => a + b, 0);
+  free.forEach((s, i) => { s.durationSec = Math.min(10, Math.max(2, Math.round(raw[i] * k * 2) / 2)); });
+  const after = free.reduce((a, s) => a + s.durationSec, 0);
+  return `scene rhythm: flat pacing (${Math.min(...durs)}-${Math.max(...durs)}s) re-timed to ${Math.min(...free.map((s) => s.durationSec))}-${Math.max(...free.map((s) => s.durationSec))}s, total ${total}s -> ${after}s`;
+}
+
 export function applyCinematicDirection(project: FilmProject): FilmProject {
   const scenes = project.scenes || [];
+  (project as any).__rhythmNote = applySceneRhythm(project);
   scenes.forEach((scene, index) => {
     const d = directionFor(scene, index, scenes.length);
     // Project-wide camera lock: keep framing stable; scene composition still varies.

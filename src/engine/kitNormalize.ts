@@ -113,7 +113,7 @@ export function normalizeProject(project: any, opts: { autofix?: boolean } = {})
     normalizeKit(s?.kit, w, r, autofix);
     (Array.isArray(s?.clips) ? s.clips : []).forEach((c: any, ci: number) => { if (c?.kit) normalizeKit(c.kit, `${w} clip ${ci + 1}`, r, autofix); });
   });
-  if (!r.errors.length && project.style === 'short_film') applyCinematicDirection(project as FilmProject);
+  if (!r.errors.length && project.style === 'short_film') { applyCinematicDirection(project as FilmProject); if (project.__rhythmNote) { r.fixes.push(project.__rhythmNote); } delete project.__rhythmNote; }
   return r;
 }
 
