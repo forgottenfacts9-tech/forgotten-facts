@@ -4,40 +4,40 @@ const WORK = ['desk', 'office', 'library', 'classroom', 'server_room', 'lab', 'c
 const FIT = ['gym', 'boxing_ring', 'dojo'];
 
 const POSE_SETS: Record<string, string[] | '*'> = {
-  lie: g(HOME, ['hospital', 'gaming_room', 'hourglass_chamber', 'hallway_whisper', 'mirror_fight', 'self_worth_void']), sleep: g(HOME, ['hospital']), nod_off: g(HOME, WORK, ['sofa', 'train', 'bus_stop', 'subway', 'airport']),
+  lie: g(HOME, ['hospital']), sleep: g(HOME, ['hospital']), nod_off: g(HOME, WORK, ['sofa', 'train', 'bus_stop', 'subway', 'airport']),
   wake_slap: HOME, yawn: g(HOME, WORK, ['train', 'bus_stop', 'cafe']),
-  levitate: ['space', 'underwater', 'temple', 'moon_surface', 'observatory'], swim: ['underwater', 'beach'], crawl: ['cave', 'desert'],
-  climb: ['stairs', 'hill', 'mountain', 'cave', 'waterfall', 'lighthouse', 'castle', 'canyon', 'volcano', 'ruins', 'treehouse', 'rice_terrace'],
-  run: ['street', 'park', 'field', 'forest', 'beach', 'highway', 'hill', 'mountain', 'finish_line', 'roots_soil', 'winter_track', 'stairs', 'alley', 'bridge', 'desert', 'snow', 'farm', 'corridor', 'airport', 'playground', 'market', 'skyline', 'rooftop', 'graveyard', 'subway', 'gym', 'pier', 'harbor', 'savanna', 'canyon', 'rice_terrace', 'ruins', 'platform', 'rooftop_garden', 'moon_surface', 'bamboo'],
-  sprint: ['street', 'park', 'field', 'beach', 'highway', 'finish_line', 'alley', 'bridge', 'airport', 'playground', 'gym', 'pier', 'harbor', 'savanna', 'platform'],
-  jog: ['street', 'park', 'field', 'beach', 'highway', 'finish_line', 'bridge', 'forest', 'gym', 'hill', 'pier', 'harbor', 'savanna', 'rice_terrace', 'bamboo'],
+  levitate: ['space', 'underwater', 'temple'], swim: ['underwater', 'beach'], crawl: ['cave', 'desert'],
+  climb: ['stairs', 'hill', 'mountain', 'cave', 'waterfall', 'lighthouse', 'castle'],
+  run: ['street', 'park', 'field', 'forest', 'beach', 'highway', 'hill', 'mountain', 'finish_line', 'stairs', 'alley', 'bridge', 'desert', 'snow', 'farm', 'corridor', 'airport', 'playground', 'market', 'skyline', 'rooftop', 'graveyard', 'subway', 'gym'],
+  sprint: ['street', 'park', 'field', 'beach', 'highway', 'finish_line', 'alley', 'bridge', 'airport', 'playground', 'gym'],
+  jog: ['street', 'park', 'field', 'beach', 'highway', 'finish_line', 'bridge', 'forest', 'gym', 'hill'],
   ready_run: ['street', 'park', 'field', 'finish_line', 'highway', 'gym', 'beach'],
   lift: ['gym'], punch: FIT, kick: FIT, guard: FIT, squat: FIT, lunge: FIT,
   typing: g(WORK, ['cafe', 'bedroom', 'sofa', 'airport', 'train']),
   writing: g(WORK, ['cafe', 'bedroom', 'sofa']),
-  reading: g(WORK, HOME, ['cafe', 'park', 'bus_stop', 'train', 'subway', 'airport', 'hospital', 'bookshop', 'rainy_window', 'treehouse', 'observatory', 'greenhouse']),
-  victory: ['canyon', 'savanna', 'rice_terrace', 'pier', 'moon_surface', 'rooftop_garden', 'volcano', 'finish_line', 'podium', 'stage', 'hill', 'mountain', 'stairs', 'rooftop', 'field', 'festival', 'gym', 'boxing_ring', 'dojo', 'arcade', 'park', 'balcony', 'beach', 'lighthouse', 'skyline', 'castle', 'bridge'],
-  cheer: ['savanna', 'pier', 'rooftop_garden', 'finish_line', 'podium', 'stage', 'hill', 'mountain', 'field', 'festival', 'gym', 'arcade', 'park', 'balcony', 'beach', 'playground', 'rooftop', 'skyline', 'stairs'],
-  meditate: g(HOME, ['bamboo', 'observatory', 'rooftop_garden', 'rice_terrace', 'canyon', 'treehouse', 'pier', 'snow_cabin', 'greenhouse', 'temple', 'hill', 'beach', 'forest', 'mountain', 'campfire', 'waterfall', 'park', 'field', 'dojo']),
-  drink: g(HOME, WORK, ['rainy_window', 'noodle_stall', 'bookshop', 'rooftop_garden', 'pier', 'platform', 'cafe', 'bus_stop', 'train', 'airport', 'park', 'market', 'balcony']),
+  reading: g(WORK, HOME, ['cafe', 'park', 'bus_stop', 'train', 'subway', 'airport', 'hospital']),
+  victory: ['finish_line', 'podium', 'stage', 'hill', 'mountain', 'stairs', 'rooftop', 'field', 'festival', 'gym', 'boxing_ring', 'dojo', 'arcade', 'park', 'balcony', 'beach', 'lighthouse', 'skyline', 'castle', 'bridge'],
+  cheer: ['finish_line', 'podium', 'stage', 'hill', 'mountain', 'field', 'festival', 'gym', 'arcade', 'park', 'balcony', 'beach', 'playground', 'rooftop', 'skyline', 'stairs'],
+  meditate: g(HOME, ['temple', 'hill', 'beach', 'forest', 'mountain', 'campfire', 'waterfall', 'park', 'field', 'dojo']),
+  drink: g(HOME, WORK, ['cafe', 'bus_stop', 'train', 'airport', 'park', 'market', 'balcony']),
 };
 const BANNED = ['handstand', 'cartwheel', 'flip', 'spin', 'fall'];
-const SEATED_SETS = [...HOME, ...WORK, 'train', 'bus_stop', 'subway', 'airport', 'park', 'cafe', 'stage', 'podium', 'classroom', 'hospital', 'thought_spiral', 'dopamine_glow', 'crowd_void', 'draft_floor', 'comparison_stairs'];
-const OUTDOOR_SETS = ['abyss_edge', 'harbor', 'pier', 'canyon', 'savanna', 'rice_terrace', 'ruins', 'platform', 'snow_cabin', 'rooftop_garden', 'noodle_stall', 'bamboo', 'street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline', 'beach', 'hill', 'mountain', 'forest', 'snow', 'desert', 'rooftop', 'playground', 'finish_line'];
+const SEATED_SETS = [...HOME, ...WORK, 'train', 'bus_stop', 'subway', 'airport', 'park', 'cafe', 'stage', 'podium', 'classroom', 'hospital'];
+const OUTDOOR_SETS = ['street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline', 'beach', 'hill', 'mountain', 'forest', 'snow', 'desert', 'rooftop', 'playground', 'finish_line'];
 const SEATED_POSES = ['sit', 'sit_phone', 'sit_think', 'hug_knees', 'slump'];
-const POSE_PROP: Record<string, string> = { sit_phone: 'phone', phone_call: 'phone', reading: 'book', typing: 'laptop', lift: 'dumbbell', victory: 'trophy', drink: 'coffee', writing: 'pencil', scroll_hypnosis: 'phone', tear_paper: 'sketchpad', mask_hold: 'mask' };
+const POSE_PROP: Record<string, string> = { sit_phone: 'phone', phone_call: 'phone', reading: 'book', typing: 'laptop', lift: 'dumbbell', victory: 'trophy', drink: 'coffee', writing: 'pencil' };
 const PROP_SETS: Record<string, string[] | { not: string[] }> = {
   phone: { not: ['underwater', 'space', 'boxing_ring', 'dojo', 'waterfall', 'cave'] },
-  book: g(WORK, HOME, ['cafe', 'park', 'bus_stop', 'train', 'subway', 'airport', 'hospital', 'bookshop', 'rainy_window', 'treehouse', 'observatory', 'greenhouse']),
-  laptop: g(WORK, ['observatory', 'rainy_window', 'bookshop', 'cafe', 'bedroom', 'sofa', 'attic', 'kitchen', 'airport', 'train']),
+  book: g(WORK, HOME, ['cafe', 'park', 'bus_stop', 'train', 'subway', 'airport', 'hospital']),
+  laptop: g(WORK, ['cafe', 'bedroom', 'sofa', 'attic', 'kitchen', 'airport', 'train']),
   dumbbell: ['gym'],
-  coffee: g(HOME, WORK, ['rainy_window', 'bookshop', 'rooftop_garden', 'platform', 'noodle_stall', 'observatory', 'cafe', 'bus_stop', 'train', 'airport', 'market', 'subway', 'park']),
-  trophy: ['canyon', 'savanna', 'moon_surface', 'podium', 'stage', 'finish_line', 'gym', 'boxing_ring', 'dojo', 'festival', 'arcade', 'hill', 'mountain', 'stairs', 'balcony'],
-  lantern: ['bamboo', 'ruins', 'treehouse', 'harbor', 'pier', 'snow_cabin', 'observatory', 'canyon', 'rice_terrace', 'cave', 'forest', 'attic', 'graveyard', 'campfire', 'alley', 'lighthouse', 'temple', 'warehouse', 'corridor', 'castle', 'field', 'farm', 'snow', 'desert'],
-  umbrella: ['harbor', 'pier', 'platform', 'noodle_stall', 'rooftop_garden', 'rice_terrace', 'street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline'],
-  flag: ['canyon', 'volcano', 'moon_surface', 'ruins', 'savanna', 'rice_terrace', 'harbor', 'pier', 'finish_line', 'hill', 'mountain', 'podium', 'stage', 'stairs', 'field', 'rooftop', 'castle', 'lighthouse', 'festival', 'beach', 'desert', 'snow'],
-  pencil: g(WORK, ['bookshop', 'observatory', 'cafe', 'bedroom', 'sofa', 'attic']),
-  key: ['ruins', 'bookshop', 'bedroom', 'attic', 'garage', 'corridor', 'elevator', 'castle', 'warehouse', 'office', 'desk', 'lab', 'server_room', 'alley'],
+  coffee: g(HOME, WORK, ['cafe', 'bus_stop', 'train', 'airport', 'market', 'subway', 'park']),
+  trophy: ['podium', 'stage', 'finish_line', 'gym', 'boxing_ring', 'dojo', 'festival', 'arcade', 'hill', 'mountain', 'stairs', 'balcony'],
+  lantern: ['cave', 'forest', 'attic', 'graveyard', 'campfire', 'alley', 'lighthouse', 'temple', 'warehouse', 'corridor', 'castle', 'field', 'farm', 'snow', 'desert'],
+  umbrella: ['street', 'bus_stop', 'park', 'bridge', 'alley', 'market', 'highway', 'field', 'farm', 'balcony', 'skyline'],
+  flag: ['finish_line', 'hill', 'mountain', 'podium', 'stage', 'stairs', 'field', 'rooftop', 'castle', 'lighthouse', 'festival', 'beach', 'desert', 'snow'],
+  pencil: g(WORK, ['cafe', 'bedroom', 'sofa', 'attic']),
+  key: ['bedroom', 'attic', 'garage', 'corridor', 'elevator', 'castle', 'warehouse', 'office', 'desk', 'lab', 'server_room', 'alley'],
 };
 
 const poseOk = (pose: string, set: string) => {

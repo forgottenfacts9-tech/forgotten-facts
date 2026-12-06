@@ -47,8 +47,8 @@ const GAIT_RATE: Record<string, { rate: number; gain: number }> = {
 
 /** Looping body motion: [period of one cycle in s, first hit offset in s, library/bank id, gain, every Nth cycle]. */
 const HITS: Record<string, { period: number; first: number; id: string; source: KitSoundSource; gain: number; every?: number }> = {
-  punch: { period: PI / 8, first: PI / 16, id: 'punch', source: 'library', gain: 0.55, every: 3 },
-  kick: { period: PI / 5, first: PI / 10, id: 'punch', source: 'library', gain: 0.5, every: 2 },
+  punch: { period: PI / 8, first: PI / 16, id: 'punch', source: 'bank', gain: 0.6, every: 3 },
+  kick: { period: PI / 5, first: PI / 10, id: 'punch', source: 'bank', gain: 0.55, every: 2 },
   stomp: { period: PI / 4, first: PI / 8, id: 'thud', source: 'bank', gain: 0.7 },
   throw: { period: PI / 3.2, first: PI / 6.4, id: 'whoosh_transition', source: 'library', gain: 0.4 },
   lift: { period: PI / 3, first: PI / 3, id: 'clank', source: 'bank', gain: 0.5 },
@@ -62,11 +62,15 @@ const FOOT_POSES = Object.keys(GAIT_RATE);
 const LOOP_POSES: Record<string, { id: string; source: KitSoundSource; gain: number }> = {
   typing: { id: 'keytap', source: 'bank', gain: 0.4 },
   writing: { id: 'pencil', source: 'bank', gain: 0.3 },
+  sigh: { id: 'breath', source: 'bank', gain: 0.35 },
+  hug_knees: { id: 'breath', source: 'bank', gain: 0.3 },
+  lie: { id: 'breath', source: 'bank', gain: 0.25 },
+  lean_back: { id: 'breath', source: 'bank', gain: 0.3 },
 };
 
 /** Poses with a single mood sound near the start. */
 const ONE_SHOT_POSES: Record<string, { id: string; source: KitSoundSource; gain: number; at: number }> = {
-  wake_slap: { id: 'punch', source: 'library', gain: 0.35, at: 0.5 },
+  wake_slap: { id: 'punch', source: 'bank', gain: 0.45, at: 1.0 },
   victory: { id: 'success', source: 'library', gain: 0.5, at: 0.4 },
   cheer: { id: 'success', source: 'library', gain: 0.45, at: 0.3 },
   thumbs_up: { id: 'notification', source: 'library', gain: 0.35, at: 0.3 },
@@ -101,17 +105,11 @@ const SET_AMBIENCE: Record<string, { id: string; gain: number }> = {
   server_room: { id: 'tech_ambience', gain: 0.3 }, lab: { id: 'tech_ambience', gain: 0.28 },
   space: { id: 'tech_ambience', gain: 0.22 }, arcade: { id: 'tech_ambience', gain: 0.22 },
   warehouse: { id: 'tech_ambience', gain: 0.2 }, garage: { id: 'tech_ambience', gain: 0.18 },
-  // v5 sets
-  treehouse: { id: 'forest_birds', gain: 0.28 }, bamboo: { id: 'forest_birds', gain: 0.25 }, rice_terrace: { id: 'forest_birds', gain: 0.25 },
-  savanna: { id: 'forest_birds', gain: 0.22 }, greenhouse: { id: 'forest_birds', gain: 0.2 }, canyon: { id: 'night_crickets', gain: 0.12 },
-  pier: { id: 'night_crickets', gain: 0.18 }, harbor: { id: 'night_crickets', gain: 0.15 }, snow_cabin: { id: 'night_crickets', gain: 0.12 },
-  rooftop_garden: { id: 'night_crickets', gain: 0.18 }, observatory: { id: 'night_crickets', gain: 0.15 }, ruins: { id: 'night_crickets', gain: 0.2 },
-  moon_surface: { id: 'tech_ambience', gain: 0.15 },
 };
 
 const FX_SOUND: Record<string, { id: string; source: KitSoundSource; gain: number; at?: number; loop?: boolean; recordedOnly?: boolean }> = {
   rain: { id: 'rain', source: 'library', gain: 0.4, loop: true, recordedOnly: true },
-  lightning: { id: 'thunder', source: 'library', gain: 0.6, at: 0.8 },
+  lightning: { id: 'thunder', source: 'bank', gain: 0.65, at: 0.8 },
   shockwave: { id: 'cinematic_impact', source: 'library', gain: 0.6, at: 0.3 },
   shake: { id: 'cinematic_impact', source: 'library', gain: 0.4, at: 0.1 },
   flash: { id: 'whoosh_transition', source: 'library', gain: 0.35, at: 0.1 },
@@ -175,6 +173,12 @@ export function kitSfxPlan(kit: KitSceneInput | undefined, durationSec: number):
     for (let k = 0, t = h.first; t < durationSec - 0.1 && ev.length < MAX_EVENTS_PER_KIND; k++, t = h.first + k * h.period * every) {
       ev.push({ soundId: h.id, source: h.source, atSec: r2(t), gain: h.gain, why: `pose:${pose}` });
     }
+    add('pose', ev);
+  } else if (pose === 'wake_slap') {
+    // alarm clock buzzes, then he slaps it off
+    const buzz = Math.min(0.95, durationSec - 0.1);
+    const ev: KitSfxEvent[] = [{ soundId: 'alarm', source: 'bank', atSec: 0.05, gain: 0.5, durationSec: buzz, loop: true, why: 'pose:wake_slap' }];
+    if (1.0 < durationSec) ev.push({ soundId: 'punch', source: 'bank', atSec: 1.0, gain: 0.45, why: 'pose:wake_slap' });
     add('pose', ev);
   } else if (LOOP_POSES[pose]) {
     const l = LOOP_POSES[pose];

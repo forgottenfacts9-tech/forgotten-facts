@@ -177,8 +177,8 @@ Each scene needs:
 - subtext: concise 6-12 word supporting line
 - durationSec: organic integer between ${sceneCount >= 30 ? '10 and 15' : isLongForm ? '6 and 12' : '4 and 9'}
 - sfxCue: one of ["boom", "whoosh", "tick", "chime", "none"]
-- cameraZoom: choose purposefully from ["in", "out", "static"] (use "in" for emotional tension/realization, "out" for release/establishing, "static" for quiet stillness).
-- storyBeat, visualDescription, locationDetail, atmosphere, lighting, cameraAngle, cameraMove, continuityNotes: fully detail the scene direction. Use expressive cameraAngle (eye_level, low_angle, high_angle) and cameraMove (slow_push_in, pull_back, pan_left, pan_right, tracking, locked_off) motivated by the emotion.
+- cameraZoom: always "static". The camera is locked-off for every scene and clip; never request zoom, pan, tracking, tilt, crane, dolly or shake.
+- storyBeat, visualDescription, locationDetail, atmosphere, lighting, cameraAngle, cameraMove, continuityNotes: fully detail the scene direction. Camera must remain fixed: cameraAngle=eye_level, cameraMove=locked_off, cameraZoom=static for every scene and clip.
 - DAY LABELS: use kitDay values to show real chronological progression. Advance the day whenever the story jumps to a new day/time period; do not repeat the same day for unrelated events. Use meaningful jumps (e.g. DAY 1, DAY 3, DAY 8, DAY 21) when the story supports them. Clips in the same continuous moment may share a day label.
 - clips: create as many DISTINCT visual shots as the story needs (normally 2-5; may be more for fast montages). Never pad with filler. Each clip is a separate cut with its own shotType, visualDescription, action, cameraAngle, cameraMove, lighting, composition, focus, durationSec, cameraZoom, transition, sfxCue, audioEvents, and complete StoryKit selections. All clip durations are relative weights fitted to the parent scene timeline. Clip durations must add up approximately to scene durationSec. Do not return an empty clips array.
 - audioEvents: array of {soundId, atSec, gain, durationSec?, loop?}; use loop:true and durationSec for continuous ambience only; discrete effects must use loop:false; soundId MUST be an exact id from this library: ${SFX_LIBRARY.filter((entry) => !['footstep','machine','animal_roar','night_insects','rain_ambience','thunder','water','vehicle_pass','fire','gunshot'].includes(entry.id)).map((entry) => entry.id).join(', ')}. Use [] if none.
@@ -374,19 +374,19 @@ ${STRICT_PROMPT_BLOCK}${STORYBOARD_PROMPT_BLOCK}${extraPrompt}`,
         subtext: String(s.subtext || ''),
         durationSec: Math.max(4, Math.min(16, Number(s.durationSec) || 6)),
         sfxCue: ['none','boom','whoosh','tick','chime'].includes(String(s.sfxCue)) ? String(s.sfxCue) : 'none',
-        cameraZoom: (['in', 'out', 'static'].includes(String(s.cameraZoom)) ? String(s.cameraZoom) : 'static') as 'in' | 'out' | 'static',
+        cameraZoom: 'static' as const,
         storyBeat: String(s.storyBeat || ''),
         visualDescription: String(s.visualDescription || ''),
         locationDetail: String(s.locationDetail || ''),
         atmosphere: String(s.atmosphere || ''),
         lighting: String(s.lighting || ''),
         cameraAngle: String(s.cameraAngle || 'eye_level'),
-        cameraMove: String(s.cameraMove || 'slow_push_in'),
+        cameraMove: 'locked_off',
         continuityNotes: String(s.continuityNotes || ''),
         audioEvents: collectGeminiAudioEvents(s, Math.max(4, Math.min(16, Number(s.durationSec) || 6))),
         clips: Array.isArray(s.clips) ? (s.clips as Record<string, unknown>[]).slice(0, 100).map((clip, clipIdx) => ({
           durationSec: Math.max(0.5, Number(clip.durationSec) || 1),
-          cameraZoom: (['in', 'out', 'static'].includes(String(clip.cameraZoom)) ? String(clip.cameraZoom) : 'static') as 'in' | 'out' | 'static',
+          cameraZoom: 'static' as const,
           layout: ['center_stage','rule_of_thirds_left','rule_of_thirds_right','cinematic_closeup','wide_establishing'].includes(String(clip.layout)) ? String(clip.layout) as any : /close|tight|macro/i.test(`${clip.shotType || ''} ${clip.composition || ''}`) ? 'cinematic_closeup' : /wide|establishing/i.test(`${clip.shotType || ''} ${clip.composition || ''}`) ? 'wide_establishing' : /left third|left side/i.test(String(clip.composition || '')) ? 'rule_of_thirds_left' : /right third|right side/i.test(String(clip.composition || '')) ? 'rule_of_thirds_right' : undefined,
           accentOverride: typeof clip.accentOverride === 'string' && /^#[0-9A-Fa-f]{6}$/.test(clip.accentOverride) ? clip.accentOverride : undefined,
           visualThemeOverride: undefined,
@@ -395,8 +395,8 @@ ${STRICT_PROMPT_BLOCK}${STORYBOARD_PROMPT_BLOCK}${extraPrompt}`,
           shotType: String(clip.shotType || 'medium_shot'),
           visualDescription: String(clip.visualDescription || ''),
           action: String(clip.action || ''),
-          cameraAngle: String(clip.cameraAngle || s.cameraAngle || 'eye_level'),
-          cameraMove: String(clip.cameraMove || s.cameraMove || 'locked_off'),
+          cameraAngle: 'eye_level',
+          cameraMove: 'locked_off',
           lighting: String(clip.lighting || s.lighting || ''),
           composition: String(clip.composition || ''),
           focus: String(clip.focus || ''),

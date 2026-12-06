@@ -113,7 +113,70 @@ function heartbeat(): Float32Array {
   return out;
 }
 
-const BANK: Record<string, () => Float32Array> = { step, thud, keytap, pencil, clank, heartbeat };
+/** Loopable alarm-clock buzz: four harsh beeps then a pause, exactly 1.0 s. */
+function alarm(): Float32Array {
+  const out = new Float32Array(SR);
+  for (let b = 0; b < 4; b++) {
+    const s0 = Math.floor((b * 0.16) * SR);
+    for (let i = 0; i < SR * 0.09 && s0 + i < out.length; i++) {
+      const t = i / SR;
+      const sq = Math.sign(Math.sin(2 * Math.PI * 2100 * t)) * 0.5 + Math.sin(2 * Math.PI * 4200 * t) * 0.15;
+      out[s0 + i] += sq * Math.min(1, t / 0.003) * Math.min(1, (0.09 - t) / 0.006) * 0.45;
+    }
+  }
+  return out;
+}
+
+/** Loopable heavy breathing (inhale + exhale), 3.2 s. */
+function breath(): Float32Array {
+  const rnd = mulberry32(26);
+  const n = Math.floor(SR * 3.2);
+  const out = new Float32Array(n);
+  let lp = 0, bp = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    const ph = (t % 3.2) / 3.2;
+    const env = ph < 0.4 ? Math.pow(Math.sin((Math.PI * ph) / 0.4), 2) * 0.8 : ph < 0.55 ? 0 : ph < 0.95 ? Math.pow(Math.sin((Math.PI * (ph - 0.55)) / 0.4), 2) : 0;
+    lp += 0.12 * ((rnd() * 2 - 1) - lp);
+    bp += 0.5 * (lp - bp);
+    out[i] = (lp - bp * 0.3) * env * 0.55;
+  }
+  return out;
+}
+
+/** Hard punch / slap impact: noise burst + low thump. */
+function punch(): Float32Array {
+  const rnd = mulberry32(27);
+  const n = Math.floor(SR * 0.4);
+  const out = new Float32Array(n);
+  let lp = 0, ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    ph += (2 * Math.PI * (120 - 70 * Math.min(1, t / 0.12))) / SR;
+    lp += 0.3 * ((rnd() * 2 - 1) - lp);
+    out[i] = Math.tanh((Math.sin(ph) * Math.exp(-t * 16) * 1.1 + lp * Math.exp(-t * 55) * 0.9) * 1.5) * 0.8;
+  }
+  return out;
+}
+
+/** Distant thunder: dark rumbling noise with a crack at the start, 3.5 s. */
+function thunder(): Float32Array {
+  const rnd = mulberry32(28);
+  const n = Math.floor(SR * 3.5);
+  const out = new Float32Array(n);
+  let lp = 0, lp2 = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    const x = rnd() * 2 - 1;
+    lp += 0.02 * (x - lp);
+    lp2 += 0.2 * (x - lp2);
+    const roll = 0.6 + 0.4 * Math.sin(2 * Math.PI * 3.3 * t + 2 * Math.sin(2 * Math.PI * 0.7 * t));
+    out[i] = (lp * 5.5 * Math.exp(-t * 0.9) * roll + lp2 * Math.exp(-t * 14) * 0.8) * Math.min(1, t / 0.01);
+  }
+  return out;
+}
+
+const BANK: Record<string, () => Float32Array> = { step, thud, keytap, pencil, clank, heartbeat, alarm, breath, punch, thunder };
 const cache = new Map<string, Float32Array>();
 
 export function bankSound(id: string): Float32Array | null {

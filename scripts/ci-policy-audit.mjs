@@ -78,7 +78,7 @@ const maxDuration = Number(process.env.MAX_DURATION_SEC || 0);
 if (maxDuration > 0) check(totalDuration <= maxDuration + 0.25, `Total film duration ${totalDuration.toFixed(2)}s exceeds configured maximum ${maxDuration}s.`, strict ? 'fail' : 'warning');
 
 
-// ---- YPP rule checks added from docs/youtube/YOUTUBE-MONETIZATION-FULL-GUIDE-BN.md ----
+// ---- YPP rule checks added from YOUTUBE-MONETIZATION-FULL-GUIDE-BN.md ----
 // 1) Title limit (YouTube allows max 100 characters).
 check(!isText(project.title) || project.title.length <= 100, `Title is ${String(project.title).length} characters; YouTube titles must be 100 characters or fewer.`);
 

@@ -1,18 +1,20 @@
 {
-  "name": "forgotten-facts",
+  "name": "dayone-code-studio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "start": "node server.ts",
     "build": "vite build",
-    "start": "NODE_ENV=production tsx server.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:storykit": "node scripts/test-storykit.mjs",
     "audit:film": "node scripts/ci-policy-audit.mjs",
+    "test:storykit": "node scripts/test-storykit.mjs",
+    "sfx:download": "python3 scripts/download-mixkit-sfx.py",
     "kit:validate": "tsx scripts/ci-kit-validate.ts",
-    "kit:sound": "tsx scripts/ci-audio.ts --public-dir .remotion-ci/public --film",
-    "sfx:download": "python3 scripts/download-mixkit-sfx.py"
+    "kit:sound": "tsx scripts/ci-audio.ts --public-dir .remotion-ci/public --film"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -27,7 +29,6 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
-    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -35,6 +36,7 @@
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
   }
 }

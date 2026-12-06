@@ -1,14 +1,11 @@
 /**
- * storyKit.ts (v7 — Day One Films Cinematic Edition) — reusable hand-drawn scene kit.
+ * storyKit.ts (v2) — reusable hand-drawn scene kit.
  * Framework-free: renderKit(scene, t, dur) returns an <svg> string for time t (seconds).
  * Characters are skeleton-driven (angles), so a new pose is ~3 lines of data.
  * Variety = set x pose x face x prop x fx x position, usable by any story.
- * Current: 92 sets, 100 poses, 20 faces, 8 characters, 61 fx, 17 props, 44 templates.
- *
- * History: v3 +30 sets/+35 poses/+35 fx; v4 multi-character cast; v5 night/dusk sets;
- *          v6 psychological sets/props/fx + cinematic text; v7 Day One pack (roots_soil,
- *          gaming_room, winter_track, ... + 10 animation poses); Cinematic 2D lighting & camera shots.
- *          renderKit(..., aspect) — '9:16' renders a 304x540 vertical window that follows the character.
+ * v3: 49 sets, 68 poses, 55 fx (+100 over v2: +30 sets, +35 poses, +35 fx).
+ * v4: 61 sets, 84 poses, 19 faces, 8 characters (+12 sets, +16 poses, +4 faces, +7 characters).
+ *      `character` picks who the main figure is; `cast` adds more characters to the same scene.
  */
 export const KIT_SETS = [
   'bedroom', 'sofa', 'stairs', 'street', 'desk', 'hill', 'gym', 'library', 'rooftop', 'forest',
@@ -17,12 +14,6 @@ export const KIT_SETS = [
   'skyline', 'subway', 'train', 'bus_stop', 'classroom', 'hospital', 'park', 'bridge', 'desert', 'mountain', 'cave', 'space', 'underwater', 'temple', 'stage', 'boxing_ring', 'bathroom', 'garage', 'attic', 'market', 'highway', 'field', 'castle', 'lab', 'server_room', 'graveyard', 'lighthouse', 'finish_line', 'balcony', 'podium',
   // v4 (+12)
   'airport', 'elevator', 'alley', 'dojo', 'campfire', 'farm', 'arcade', 'waterfall', 'playground', 'warehouse', 'courtroom', 'festival',
-  // v5 (+18)
-  'harbor', 'observatory', 'treehouse', 'rainy_window', 'noodle_stall', 'platform', 'greenhouse', 'canyon', 'bamboo', 'rice_terrace', 'ruins', 'pier', 'snow_cabin', 'bookshop', 'volcano', 'savanna', 'moon_surface', 'rooftop_garden',
-  // v6 Day One (+6)
-  'crowd_void', 'abyss_edge', 'thought_spiral', 'dopamine_glow', 'comparison_stairs', 'draft_floor',
-  // v7 Day One Complete Pack (+7)
-  'roots_soil', 'gaming_room', 'winter_track', 'hallway_whisper', 'mirror_fight', 'self_worth_void', 'hourglass_chamber',
 ] as const;
 export const KIT_POSES = [
   'stand', 'walk', 'run', 'climb', 'trudge', 'punch', 'sit', 'sit_phone', 'hug_knees', 'look_up',
@@ -33,18 +24,12 @@ export const KIT_POSES = [
   'salute', 'sneak', 'jog', 'skip', 'limp', 'crawl', 'handstand', 'cartwheel', 'flip', 'bow', 'clap', 'cheer', 'hands_on_hips', 'phone_call', 'drink', 'yawn', 'scratch_head', 'cower', 'shiver', 'lean_wall', 'kick', 'throw', 'swim', 'levitate', 'balance', 'stagger', 'pray', 'pant', 'guard', 'slump', 'sit_think', 'writing', 'hands_up', 'laugh', 'stomp',
   // v4 (+16)
   'shout', 'thumbs_up', 'arms_wide', 'squat', 'lunge', 'sprint', 'peek', 'lean_back', 'wave_both', 'hands_together', 'point_up', 'drag', 'ready_run', 'tiptoe', 'sigh', 'spin',
-  // v6 Day One (+6)
-  'burden_walk', 'reach_out', 'break_free', 'drop_knees', 'stand_firm', 'mask_hold',
-  // v7 Day One Animations (+10)
-  'snooze_hit', 'heavy_bag_trudge', 'fall_and_rise', 'head_shake_no', 'shadow_clash', 'scroll_hypnosis', 'tear_paper', 'step_into_light', 'mirror_stare', 'climb_exhausted',
 ] as const;
 export const KIT_FACES = [
   'calm', 'tired', 'angry', 'sad', 'smile', 'determined', 'sleep', 'surprised', 'scared', 'cry',
   'smirk', 'worried', 'focused', 'sleepy', 'dizzy',
   // v4 (+4)
   'blush', 'excited', 'bored', 'love',
-  // v6 Day One (+1)
-  'hollow',
 ] as const;
 export const KIT_CHARACTERS = [
   'hero', // original chalk figure
@@ -55,13 +40,9 @@ export const KIT_FX = [
   'fog', 'vignette', 'spotlight', 'lightning', 'push_in', 'glitch', 'grain', 'dust', 'heartbeat', 'letterbox',
   // v3 (+35)
   'embers', 'fireflies', 'confetti', 'petals', 'leaves', 'sparkles', 'smoke', 'meteor', 'aurora', 'godrays', 'lens_flare', 'wind_lines', 'sepia', 'bw', 'green_tint', 'purple_tint', 'golden_hour', 'night', 'zoom_out', 'pan_left', 'pan_right', 'dutch', 'zoom_pulse', 'blur_in', 'chroma', 'vhs', 'scanlines', 'fade_in', 'fade_out', 'iris', 'shockwave', 'speedlines', 'aura', 'shadow', 'strobe',
-  // v6 Day One (+6)
-  'rim_glow', 'inner_shadow', 'thought_web', 'red_pulse', 'cracks', 'crimson_dust',
 ] as const;
 export const KIT_PROPS = [
   'none', 'phone', 'book', 'laptop', 'dumbbell', 'coffee', 'trophy', 'lantern', 'umbrella', 'flag', 'pencil', 'key',
-  // v6 Day One (+5)
-  'mask', 'hourglass', 'chain', 'mirror_shard', 'sketchpad',
 ] as const;
 
 export type KitSet = (typeof KIT_SETS)[number];
@@ -119,18 +100,6 @@ export const KIT_TEMPLATES: readonly KitTemplate[] = [
   { id: 'heroic_reveal', label: 'Heroic Reveal', description: 'A confident character reveal.', set: 'stage', pose: 'arms_wide', face: 'determined', fx: ['spotlight', 'lens_flare', 'embers'], cameraZoom: 'in' },
   { id: 'final_lesson', label: 'Final Lesson', description: 'A clear concluding message or takeaway.', set: 'hill', pose: 'point', face: 'smile', fx: ['golden_hour', 'godrays'], cameraZoom: 'in' },
   { id: 'ending_silhouette', label: 'Ending Silhouette', description: 'A calm cinematic closing shot.', set: 'beach', pose: 'stand', face: 'calm', fx: ['golden_hour', 'letterbox', 'vignette'], cameraZoom: 'out' },
-  { id: 'overthinking_spiral', label: 'Overthinking Spiral', description: 'Caught inside a spinning loop of red thoughts.', set: 'thought_spiral', pose: 'hug_knees', face: 'hollow', fx: ['thought_web', 'red_pulse', 'vignette'], pos: 'center', cameraZoom: 'in' },
-  { id: 'loneliness_crowd', label: 'Alone in a Crowd', description: 'Surrounded by shadows yet completely unseen.', set: 'crowd_void', pose: 'mask_hold', face: 'sad', fx: ['rim_glow', 'spotlight', 'vignette'], prop: 'mask', pos: 'center', cameraZoom: 'static' },
-  { id: 'comparison_trap', label: 'Comparison Trap', description: 'Watching others on pedestals from the dark floor.', set: 'comparison_stairs', pose: 'burden_walk', face: 'tired', fx: ['inner_shadow', 'vignette'], pos: 'center', cameraZoom: 'static' },
-  { id: 'dopamine_prison', label: 'Dopamine / Phone Trap', description: 'Consumed by the cold blue glow late at night.', set: 'dopamine_glow', pose: 'sit_phone', face: 'hollow', fx: ['blue_tint', 'scanlines', 'vignette'], prop: 'chain', pos: 'left', cameraZoom: 'in' },
-  { id: 'perfectionism_drafts', label: 'Perfectionism Paralysis', description: 'Surrounded by discarded pages in the dark.', set: 'draft_floor', pose: 'drop_knees', face: 'worried', fx: ['cracks', 'rim_glow', 'vignette'], prop: 'sketchpad', pos: 'center', cameraZoom: 'in' },
-  { id: 'self_respect_stand', label: 'Self-Respect Breakthrough', description: 'Breaking free and standing firm against inner doubt.', set: 'abyss_edge', pose: 'break_free', face: 'determined', fx: ['inner_shadow', 'cracks', 'crimson_dust', 'rim_glow'], pos: 'center', cameraZoom: 'out' },
-  { id: 'roots_underground', label: 'Roots Underground', description: 'Slow unseen growth beneath the surface.', set: 'roots_soil', pose: 'stand_firm', face: 'determined', fx: ['dust', 'vignette'], pos: 'center', cameraZoom: 'out' },
-  { id: 'heavy_later_bag', label: 'Stop Saying Later', description: 'Carrying the heavy weight of procrastination.', set: 'street', pose: 'heavy_bag_trudge', face: 'tired', fx: ['night', 'rain', 'vignette'], pos: 'left', cameraZoom: 'in' },
-  { id: 'winter_arc_grind', label: 'Winter Arc', description: 'Falling and rising alone in the freezing cold.', set: 'winter_track', pose: 'fall_and_rise', face: 'determined', fx: ['snow', 'wind_lines', 'vignette'], pos: 'center', cameraZoom: 'in' },
-  { id: 'gaming_dopamine', label: 'Gaming / Brain Fried', description: 'Trapped in glowing neon screen hours.', set: 'gaming_room', pose: 'scroll_hypnosis', face: 'hollow', fx: ['scanlines', 'blue_tint', 'vignette'], pos: 'left', cameraZoom: 'in' },
-  { id: 'final_shadow_fight', label: 'Final Fight', description: 'Confronting the inner red-eyed shadow.', set: 'mirror_fight', pose: 'shadow_clash', face: 'angry', fx: ['villain', 'cracks', 'shake', 'red_pulse'], pos: 'left', cameraZoom: 'in' },
-  { id: 'time_running_out', label: 'Hourglass Time', description: 'Facing the relentless sand of lost time.', set: 'hourglass_chamber', pose: 'look_up', face: 'worried', fx: ['spotlight', 'vignette'], pos: 'left', cameraZoom: 'in' },
 ] as const;
 
 export function getKitTemplate(id: string): KitTemplate | undefined {
@@ -149,43 +118,19 @@ export interface KitCastMember {
   scale?: number;
 }
 
-/** Unit shown for the corner day label. 'auto' = DAY up to 14, WEEK up to 90, then MONTH. */
-export type KitDayUnit = 'day' | 'week' | 'month' | 'auto';
-/** 16:9 = full widescreen frame (960x540). 9:16 = vertical Shorts window (304x540) that follows the character. */
-export type KitAspect = '16:9' | '9:16';
-export const KIT_VERTICAL_W = 304;
-/** "DAY 47" -> "WEEK 7" / "MONTH 2" (rounded up). Labels that are not "DAY n" are returned unchanged. */
-export function formatKitDay(day: string | undefined, unit: KitDayUnit = 'auto'): string {
-  if (!day) return '';
-  const m = /^\s*day\s*[:#-]?\s*(\d+)\s*$/i.exec(day);
-  if (!m) return day;
-  const n = parseInt(m[1], 10);
-  const u: KitDayUnit = unit === 'auto' ? (n <= 14 ? 'day' : n <= 90 ? 'week' : 'month') : unit;
-  if (u === 'week') return `WEEK ${Math.max(1, Math.ceil(n / 7))}`;
-  if (u === 'month') return `MONTH ${Math.max(1, Math.ceil(n / 30))}`;
-  return `DAY ${n}`;
-}
-
-export type KitShot = 'wide' | 'medium' | 'closeup' | 'dramatic';
-
 export interface KitSceneInput {
   set: KitSet;
-  shot?: KitShot;
-  blurBg?: boolean;
   pose: KitPose;
   character?: KitCharacter; // main figure, default 'hero'
   cast?: KitCastMember[]; // extra characters drawn in the same scene
   face?: KitFace;
-  band?: boolean; // red headband = committed look
-  noChar?: boolean; // title / outro card: no character on screen
-  title?: string; // big title with red underline (outro card); caption lines are shown beneath it
+  band?: boolean; // red headband = "committed" look
   fx?: KitFx[];
   prop?: KitProp; // omit = pose default, 'none' = no prop
   pos?: 'left' | 'center' | 'right';
   flip?: boolean; // face left
   scale?: number; // character size, 1 = normal
-  day?: string; // "DAY 47" (shown as WEEK 7 / MONTH 2 per dayUnit)
-  dayUnit?: KitDayUnit; // default 'auto'
+  day?: string; // "DAY 47"
   villain?: string; // optional silent on-screen thought caption
   caption?: string; // short; "|" bolds the second part
   captionPos?: 'top' | 'bottom';
@@ -195,7 +140,6 @@ type Pt = [number, number];
 const E = '#e9e5d6', FAR = '#bdb8a6', R = '#ff3b3b', K = '#17171b';
 const CF = "'Comic Sans MS','Chalkboard SE','Comic Neue',cursive";
 const SF = "system-ui,-apple-system,'Segoe UI',sans-serif";
-const CF2 = "'Fredoka','Baloo 2','Nunito','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif";
 const S = Math.sin, C = Math.cos, A = Math.abs;
 const cl = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const rnd = (i: number, k = 1) => { const x = S(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -223,10 +167,6 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 const sitLegs = (seat: boolean): [[number, number], [number, number]] => (seat ? [[88, 4], [90, 6]] : [[86, 88], [82, 84]]);
 
 const DEFS = `<defs>
-<filter id="kredglow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#ff2b2b" flood-opacity="0.72"/></filter>
-<filter id="ktextshadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.9"/></filter>
-<linearGradient id="kchar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14161e"/><stop offset=".6" stop-color="#0a0b10"/><stop offset="1" stop-color="#040406"/></linearGradient>
-<radialGradient id="krim"><stop offset="0" stop-color="#e9e5d6" stop-opacity=".28"/><stop offset=".55" stop-color="#8fb4ff" stop-opacity=".09"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <filter id="kg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
 <filter id="kf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
 <radialGradient id="kb"><stop offset="0" stop-color="#6fa0ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fa0ff" stop-opacity="0"/></radialGradient>
@@ -234,17 +174,13 @@ const DEFS = `<defs>
 <radialGradient id="kr"><stop offset=".55" stop-color="#ff2020" stop-opacity="0"/><stop offset="1" stop-color="#ff2020" stop-opacity=".6"/></radialGradient>
 <radialGradient id="kv" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
 <linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b3d"/><stop offset=".6" stop-color="#c2562f"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
-<linearGradient id="kd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06222b"/><stop offset=".55" stop-color="#23366b"/><stop offset="1" stop-color="#8a5a74"/></linearGradient>
+<linearGradient id="kd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14183a"/><stop offset="1" stop-color="#6b3b5a"/></linearGradient>
 <linearGradient id="ksp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
 <linearGradient id="kau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b46fff" stop-opacity="0"/><stop offset=".5" stop-color="#6bffb0" stop-opacity=".45"/><stop offset="1" stop-color="#6bffb0" stop-opacity=".9"/></linearGradient>
 <pattern id="ksl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="#000" opacity=".25"/></pattern>
 <filter id="kbw"><feColorMatrix type="saturate" values="0"/></filter>
 <filter id="ksep" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".393 .769 .189 0 0 .349 .686 .168 0 0 .272 .534 .131 0 0 0 0 0 1 0"/></filter>
 <filter id="kca" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-4" result="ro"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb"/><feOffset in="gb" dx="4" result="go"/><feBlend in="ro" in2="go" mode="screen"/></filter>
-<filter id="kout" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d"/><feFlood flood-color="#0a0a10"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<radialGradient id="kheadshade" cx="32%" cy="28%" r="85%"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#8d8670" stop-opacity=".16"/></radialGradient>
-<filter id="kbgblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.8"/></filter>
-<radialGradient id="kheadlight" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="55%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity="0.38"/></radialGradient>
 </defs>`;
 
 // ---------------------------------------------------------------- faces
@@ -261,7 +197,7 @@ interface CharDef {
 }
 const HAIR = '#3a2a22';
 const CHARS: Record<KitCharacter, CharDef> = {
-  hero: { body: E, far: FAR, skin: E, thick: 1.28, scale: 1 },
+  hero: { body: E, far: FAR, skin: E, thick: 1, scale: 1 },
   girl: {
     body: '#f1d3dc', far: '#c9a9b4', skin: E, thick: 0.92, scale: 0.96,
     back: (x, y, t) => `<path d="M${x - 24} ${y - 14} Q${x - 52} ${y + 8 + S(t * 4) * 3} ${x - 40} ${y + 44 + S(t * 4) * 5} Q${x - 30} ${y + 20} ${x - 20} ${y + 6}Z" fill="${HAIR}"/><circle cx="${x - 30}" cy="${y - 4}" r="8" fill="#ff6fa5"/>`,
@@ -310,7 +246,6 @@ function head(x: number, y: number, face: KitFace, rot: number, band: boolean, t
   const brow = (a: number, b: number, c: number, d: number) => L(x + a, y + b, x + c, y + d, 3.5, K);
   let f = '';
   switch (face) {
-    case 'hollow': f = ell(x - 10, y - 1, 4.2, 5.2, K, 0.9) + ell(x + 10, y - 1, 4.2, 5.2, K, 0.9) + arc(`M${x - 15} ${y + 6} Q${x - 10} ${y + 9} ${x - 5} ${y + 6}`, '#777', 1.8) + arc(`M${x + 5} ${y + 6} Q${x + 10} ${y + 9} ${x + 15} ${y + 6}`, '#777', 1.8) + L(x - 6, y + 14, x + 6, y + 14, 2.8, K); break;
     case 'blush': f = dot(x - 10, y - 1) + dot(x + 10, y - 1) + ell(x - 16, y + 8, 6, 3.5, '#ff6f8f', 0.8) + ell(x + 16, y + 8, 6, 3.5, '#ff6f8f', 0.8) + arc(`M${x - 6} ${y + 12} Q${x} ${y + 17} ${x + 6} ${y + 12}`); break;
     case 'excited': f = `<circle cx="${x - 10}" cy="${y - 2}" r="6" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${x + 10}" cy="${y - 2}" r="6" fill="#fff" stroke="${K}" stroke-width="2"/>` + dot(x - 10, y - 2, 3) + dot(x + 10, y - 2, 3) + `<path d="M${x - 11} ${y + 8} Q${x} ${y + 26} ${x + 11} ${y + 8}Z" fill="${K}"/>` + brow(-18, -13, -5, -15) + brow(18, -13, 5, -15); break;
     case 'bored': f = L(x - 15, y - 1, x - 5, y - 1, 3, K) + L(x + 5, y - 1, x + 15, y - 1, 3, K) + dot(x - 10, y + 2, 2) + dot(x + 10, y + 2, 2) + L(x - 6, y + 14, x + 6, y + 14, 3, K); break;
@@ -332,16 +267,6 @@ function head(x: number, y: number, face: KitFace, rot: number, band: boolean, t
     case 'dizzy': f = L(x - 14, y - 6, x - 6, y + 2, 3, K) + L(x - 14, y + 2, x - 6, y - 6, 3, K) + L(x + 6, y - 6, x + 14, y + 2, 3, K) + L(x + 6, y + 2, x + 14, y - 6, 3, K) + arc(`M${x - 8} ${y + 14} Q${x - 3} ${y + 10} ${x} ${y + 14} Q${x + 3} ${y + 18} ${x + 8} ${y + 14}`); break;
     default: f = dot(x - 10, y) + dot(x + 10, y) + L(x - 7, y + 14, x + 7, y + 14, 3, K); // calm
   }
-  // Channel look: big white eyes, heavy dark eye-bags and a sweat drop on strained faces.
-  const SCLERA: KitFace[] = ['angry', 'determined', 'sad', 'cry', 'worried', 'calm', 'tired', 'smirk', 'focused', 'smile'] as KitFace[];
-  const BAGS: KitFace[] = ['angry', 'sad', 'cry', 'worried', 'tired', 'hollow', 'sleepy'] as KitFace[];
-  const SWEAT: KitFace[] = ['angry', 'worried', 'tired', 'determined'] as KitFace[];
-  if (!ch.box) {
-    if (SCLERA.includes(face)) f = `<ellipse cx="${f1(x - 10)}" cy="${f1(y - 0.5)}" rx="8.6" ry="9.6" fill="#fff" stroke="${K}" stroke-width="1.8"/><ellipse cx="${f1(x + 10)}" cy="${f1(y - 0.5)}" rx="8.6" ry="9.6" fill="#fff" stroke="${K}" stroke-width="1.8"/>` + f;
-    if (BAGS.includes(face)) f = `<path d="M${f1(x - 18)} ${f1(y + 8)} Q${f1(x - 10)} ${f1(y + 15)} ${f1(x - 2)} ${f1(y + 8)}" stroke="#6b4f7a" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".85"/><path d="M${f1(x + 2)} ${f1(y + 8)} Q${f1(x + 10)} ${f1(y + 15)} ${f1(x + 18)} ${f1(y + 8)}" stroke="#6b4f7a" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".85"/>` + f;
-    if (SWEAT.includes(face)) f += `<path d="M${f1(x + 22)} ${f1(y - 20 + (t * 6) % 4)} q-4 7 0 10 q4 -3 0 -10Z" fill="#9fd4ff" stroke="#5aa0d6" stroke-width="1"/>`;
-  }
-  // red headband = the "committed" look (Day One Films: appears in the second half of the story)
   const hb = band
     ? `<path d="M${x - 28} ${y - 12} Q${x} ${y - 24} ${x + 28} ${y - 12}" stroke="${R}" stroke-width="8" fill="none"/>` + L(x - 26, y - 14, x - 50, y - 6 + S(t * 14) * 7, 5, R)
     : '';
@@ -349,20 +274,8 @@ function head(x: number, y: number, face: KitFace, rot: number, band: boolean, t
     ? `<rect x="${f1(x - 28)}" y="${f1(y - 26)}" width="56" height="54" rx="10" fill="${ch.skin}" stroke="${K}" stroke-width="2"/>`
     : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="${ch.skin}" stroke="${K}" stroke-width="2"/>`;
   // robot faces are drawn on a dark visor, so facial marks switch to light colour
-  const headShade = ch.box
-    ? `<rect x="${f1(x - 28)}" y="${f1(y - 26)}" width="56" height="54" rx="10" fill="url(#kheadlight)"/>`
-    : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="url(#kheadlight)"/>`;
-  const blinkPhase = mod(t + x * 0.013, 3.8);
-  const blinking = false; // character stays still like main2: no idle blink
-  const blinkCol = ch.box ? '#0e1420' : ch.skin;
-  const blinkLineCol = ch.box ? '#5fe3ff' : K;
-  const blinkSvg = blinking
-    ? rect(x - 17, y - 8, 14, 15, blinkCol) + rect(x + 3, y - 8, 14, 15, blinkCol) + L(x - 15, y, x - 5, y, 2.8, blinkLineCol) + L(x + 5, y, x + 15, y, 2.8, blinkLineCol)
-    : '';
-  const face2 = (ch.box ? f.split(K).join('#5fe3ff') : f) + blinkSvg;
-  const bigHead = ch.box ? '' : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="url(#kheadshade)"/>`;
-  const HS = ch.box ? 1 : 1.34; // big round cartoon head
-  return `<g transform="translate(${f1(x)} ${f1(y - (HS - 1) * 12)}) scale(${HS}) translate(${f1(-x)} ${f1(-y)}) rotate(${f1(rot)} ${f1(x)} ${f1(y)})">${ch.back ? ch.back(x, y, t) : ''}${shape}${headShade}${bigHead}${ch.front ? ch.front(x, y, t) : ''}${face2}${hb}</g>`;
+  const face2 = ch.box ? f.split(K).join('#5fe3ff') : f;
+  return `<g transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})">${ch.back ? ch.back(x, y, t) : ''}${shape}${ch.front ? ch.front(x, y, t) : ''}${face2}${hb}</g>`;
 }
 
 // ---------------------------------------------------------------- skeleton + poses
@@ -388,7 +301,7 @@ const gait = (ph: number, amp: number, bend: number, arm: number, lean: number, 
   return { lean, legs: [leg(ph + Math.PI), leg(ph)], arms: [[a0, a0 + fore], [a1, a1 + fore]], head: hd, mode: 'stand' };
 };
 const relax = (t: number): [[number, number], [number, number]] => [[-8 + S(t * 1.6) * 2, -3], [8, 3]];
-const stand = (t: number, over: Partial<Rig> = {}): Rig => ({ lean: S(t * 1.4) * 0.8, legs: [[-4, -2], [4, 2]], arms: relax(t), head: S(t * 1.4) * 0.6, mode: 'stand', ...over });
+const stand = (t: number, over: Partial<Rig> = {}): Rig => ({ lean: 0, legs: [[-4, -2], [4, 2]], arms: relax(t), head: 0, mode: 'stand', ...over });
 
 const POSES: Record<KitPose, PoseDef> = {
   stand: { rig: (t) => stand(t) },
@@ -480,29 +393,6 @@ const POSES: Record<KitPose, PoseDef> = {
   tiptoe: { face: 'worried', move: true, rig: (t) => gait(t * 3, 12, 20, 6, 4, 10, 4) },
   sigh: { face: 'tired', rig: (t) => { const b = 0.5 - 0.5 * C(t * 1.3); return stand(t, { lean: 2 + 8 * b, head: 6 + 14 * b, arms: [[-6 + 4 * b, -2], [6 - 4 * b, 2]] }); } },
   spin: { face: 'excited', rig: (t) => ({ lean: 0, legs: [[-14, -22], [16, -18]], arms: [[-96, -98], [96, 98]], head: 0, mode: 'air', rot: (t * 380) % 360, lift: 14 }) },
-  burden_walk: { face: 'tired', move: true, rig: (t) => gait(t * 4.5, 18, 12, 8, 28, 14, 24) },
-  reach_out: { face: 'worried', rig: (t) => stand(t, { lean: 14, legs: [[-14, -4], [18, 6]], arms: [[18, 22], [104 + S(t * 2.2) * 4, 112]], head: -8 }) },
-  break_free: { face: 'determined', rig: (t) => { const o = 0.5 + 0.5 * S(t * 3.2); return stand(t, { lean: -8, legs: [[-20, -6], [20, 6]], arms: [[-95 - 35 * o, -110 - 30 * o], [95 + 35 * o, 110 + 30 * o]], head: -16 }); } },
-  drop_knees: { face: 'cry', rig: (t) => ({ lean: -6, legs: [[0, -90], [6, -90]], arms: [[-24, -12], [24, 12]], head: -22 + S(t * 2) * 3, mode: 'stand' }) },
-  stand_firm: { face: 'determined', rig: (t) => stand(t, { lean: -2, legs: [[-14, -3], [14, 3]], arms: [[-18, -6], [18, 6]], head: -4 }) },
-  mask_hold: { prop: 'mask', face: 'sad', rig: (t) => stand(t, { lean: 3, arms: [[-10, -4], [64, 152 + S(t * 2) * 3]], head: 6 }) },
-  snooze_hit: { face: 'sleepy', rig: (t) => { const hit = Math.pow(A(S(t * 3.5)), 6); return { lean: 14, legs: [[78, 86], [82, 88]], arms: [[12, 16], [62 + 48 * hit, 118 + 38 * hit]], head: 22 - 6 * hit, mode: 'sit' }; } },
-  heavy_bag_trudge: { face: 'tired', move: true, rig: (t) => gait(t * 3.8, 16, 12, 6, 32, 12, 26) },
-  fall_and_rise: {
-    face: 'determined',
-    rig: (t) => {
-      if (t < 1.6) { const p = cl(t / 1.6, 0, 1); return { lean: 10 + 36 * p, legs: [[84 * p, -84 * p], [86 * p, -86 * p]], arms: [[20 * p, 40 * p], [24 * p, 50 * p]], head: 10 + 22 * p, mode: 'stand' }; }
-      if (t < 2.6) return { lean: 46, legs: [[84, -84], [86, -86]], arms: [[20, 40], [24, 50]], head: 32 + S(t * 6) * 2, mode: 'stand' };
-      const r = cl((t - 2.6) / 1.8, 0, 1); return { lean: 46 * (1 - r) - 4 * r, legs: [[84 * (1 - r) - 12 * r, -84 * (1 - r) - 3 * r], [86 * (1 - r) + 12 * r, -86 * (1 - r) + 3 * r]], arms: [[20 * (1 - r) - 14 * r, 40 * (1 - r) - 4 * r], [24 * (1 - r) + 14 * r, 50 * (1 - r) + 4 * r]], head: 32 * (1 - r) - 8 * r, mode: 'stand' };
-    },
-  },
-  head_shake_no: { face: 'determined', rig: (t) => stand(t, { lean: -2, legs: [[-12, -3], [12, 3]], arms: [[-24, -40], [24, 40]], head: S(t * 5) * 6 }) },
-  shadow_clash: { face: 'angry', rig: (t) => { const p = t * 9; return { lean: 14, legs: [[-28, -16], [34, -8]], arms: [[38 + 52 * Math.max(0, S(p)), 150 - 50 * Math.max(0, S(p))], [38 + 52 * Math.max(0, -S(p)), 150 - 50 * Math.max(0, -S(p))]], head: -4, mode: 'stand' }; } },
-  scroll_hypnosis: { prop: 'phone', face: 'tired', rig: (t, seat) => ({ lean: 12 + S(t * 2) * 2, legs: sitLegs(seat), arms: [[20, 68], [62, 174 + S(t * 4) * 3]], head: 20 + S(t * 1.5) * 4, mode: 'sit' }) },
-  tear_paper: { face: 'angry', rig: (t) => { const rip = A(S(t * 4.5)); return stand(t, { lean: 8, arms: [[48 - 26 * rip, 130 - 30 * rip], [52 + 26 * rip, 135 + 30 * rip]], head: 14 }); } },
-  step_into_light: { face: 'determined', move: true, rig: (t) => { const u = cl(t / 3.5, 0, 1); return gait(t * 7.5, 28, 22, 22, 14 - 16 * u, 18, 16 - 22 * u); } },
-  mirror_stare: { face: 'tired', rig: (t) => stand(t, { lean: 4 + S(t * 1.4) * 1.5, arms: [[-10, -4], [78 + S(t * 1.6) * 4, 118]], head: 4 }) },
-  climb_exhausted: { face: 'tired', move: true, rig: (t) => gait(t * 4.2, 28, 34, 12, 20, 22, 18 + S(t * 4.2) * 4) },
 };
 
 function solve(r: Rig) {
@@ -531,11 +421,6 @@ function propSvg(p: KitProp, hx: number, hy: number, hx2: number, hy2: number, h
     case 'flag': return L(hx, hy + 20, hx, hy - 90, 4, '#aaa') + `<path d="M${f1(hx)} ${f1(hy - 90)} L${f1(hx + 50 + S(t * 5) * 4)} ${f1(hy - 74)} L${f1(hx)} ${f1(hy - 56)}Z" fill="${R}"/>`;
     case 'pencil': return L(hx - 6, hy + 6, hx + 14, hy - 14, 5, '#ffd23f') + L(hx - 8, hy + 8, hx - 3, hy + 3, 5, '#333');
     case 'key': return `<circle cx="${f1(hx)}" cy="${f1(hy - 8)}" r="7" fill="none" stroke="#ffd23f" stroke-width="3"/>` + L(hx, hy - 1, hx, hy + 18, 3, '#ffd23f') + L(hx, hy + 14, hx + 6, hy + 14, 3, '#ffd23f');
-    case 'mask': { const mx = hx + 14, my = hy - 10; return `<g transform="rotate(14 ${f1(mx)} ${f1(my)})"><ellipse cx="${f1(mx)}" cy="${f1(my)}" rx="15" ry="20" fill="#f7f5ee" stroke="#444" stroke-width="2"/>` + dot(mx - 5, my - 3, 2) + dot(mx + 5, my - 3, 2) + arc(`M${f1(mx - 6)} ${f1(my + 6)} Q${f1(mx)} ${f1(my + 12)} ${f1(mx + 6)} ${f1(my + 6)}`, K, 2.2) + `</g>`; }
-    case 'hourglass': { const gx = hx + 8, gy2 = hy - 14, drop = mod(t * 22, 16); return rect(gx - 12, gy2 - 18, 24, 4, '#b89448') + rect(gx - 12, gy2 + 16, 24, 4, '#b89448') + `<path d="M${f1(gx - 10)} ${f1(gy2 - 14)} L${f1(gx + 10)} ${f1(gy2 - 14)} L${f1(gx + 2)} ${f1(gy2)} L${f1(gx + 10)} ${f1(gy2 + 16)} L${f1(gx - 10)} ${f1(gy2 + 16)} L${f1(gx - 2)} ${f1(gy2)}Z" fill="#182236" stroke="#9fc0e6" stroke-width="1.8"/>` + poly([[gx - 6, gy2 - 10], [gx + 6, gy2 - 10], [gx, gy2 - 2]], '#f2c36b', 0.9) + poly([[gx - 8, gy2 + 16], [gx + 8, gy2 + 16], [gx, gy2 + 7]], '#f2c36b', 0.9) + circ(gx, gy2 + drop * 0.6, 1.5, '#f2c36b', 0.9); }
-    case 'chain': { let s = ''; for (let i = 0; i < 6; i++) s += `<ellipse cx="${f1(hx + S(t * 2 + i) * 2)}" cy="${f1(hy + i * 11)}" rx="5" ry="7" fill="none" stroke="${i === 0 ? R : '#7e8392'}" stroke-width="3"/>`; return s; }
-    case 'mirror_shard': { const mx = hx + 6, my = hy - 14; return poly([[mx - 10, my + 12], [mx - 4, my - 18], [mx + 12, my - 8], [mx + 4, my + 16]], '#9fc8ff', 0.85, '#e8f2ff', 2) + L(mx - 4, my - 8, mx + 6, my - 10, 2, '#fff'); }
-    case 'sketchpad': { const px = hx - 4, py = hy - 10; return rect(px - 18, py - 14, 36, 28, '#e8e4d8', '#444', 2, 2) + L(px - 10, py - 6, px + 10, py + 6, 2.5, R) + L(px + 10, py - 6, px - 10, py + 6, 2.5, R); }
     default: return '';
   }
 }
@@ -547,10 +432,6 @@ interface SetDef {
   seat?: { x: number; y: number };
   vx: number; vy: number; spread: boolean;
 }
-
-const LRim = (a: number, b: number, c: number, d: number, w: number, col: string, rim = '#ffffff', rimOp = 0.28) =>
-  `<line x1="${f1(a - 2.2)}" y1="${f1(b - 1.2)}" x2="${f1(c - 2.2)}" y2="${f1(d - 1.2)}" stroke="${rim}" stroke-width="${w}" stroke-linecap="round" opacity="${rimOp}"/>` +
-  L(a, b, c, d, w, col);
 
 function figure(sc: KitSceneInput, pose: KitPose, t: number, x: number, gy: number, set: SetDef, face: KitFace, band: boolean, ch: CharDef = CHARS.hero): string {
   const def = POSES[pose];
@@ -565,20 +446,13 @@ function figure(sc: KitSceneInput, pose: KitPose, t: number, x: number, gy: numb
   const q = (p: Pt): Pt => [p[0] + ox, p[1] + oy];
   const hip = q(P.hip), sh = q(P.sh), hd = q(P.hd), kn = P.kn.map(q), ft = P.ft.map(q), el = P.el.map(q), hn = P.hn.map(q);
   let s = '';
-  if (pose === 'heavy_bag_trudge') {
-    const bx = sh[0] - 26, by = sh[1] - 4;
-    s += rect(bx - 16, by, 34, 46, '#1a1518', R, 2.5, 10) + L(bx - 6, by + 10, bx + 10, by + 34, 3, R) + L(bx + 10, by + 10, bx - 6, by + 34, 3, R);
-  }
   s += L(hip[0], hip[1], kn[0][0], kn[0][1], 15 * k, ch.far) + L(kn[0][0], kn[0][1], ft[0][0], ft[0][1], 15 * k, ch.far);
   s += L(sh[0], sh[1], el[0][0], el[0][1], 12 * k, ch.far) + L(el[0][0], el[0][1], hn[0][0], hn[0][1], 12 * k, ch.far);
-  const hasRedRim = !!(sc.fx && (sc.fx.includes('rim_glow') || sc.fx.includes('red_pulse') || sc.fx.includes('red_tint') || sc.fx.includes('villain')));
-  const rimCol = hasRedRim ? R : '#ffffff';
-  const rimOp = hasRedRim ? 0.48 : 0.25;
-  s += LRim(hip[0], hip[1], sh[0], sh[1], 30 * k, ch.body, rimCol, rimOp);
-  s += LRim(hip[0], hip[1], kn[1][0], kn[1][1], 15 * k, ch.body, rimCol, rimOp) + LRim(kn[1][0], kn[1][1], ft[1][0], ft[1][1], 15 * k, ch.body, rimCol, rimOp);
+  s += L(hip[0], hip[1], sh[0], sh[1], 30 * k, ch.body);
+  s += L(hip[0], hip[1], kn[1][0], kn[1][1], 15 * k, ch.body) + L(kn[1][0], kn[1][1], ft[1][0], ft[1][1], 15 * k, ch.body);
   if (ch.torso) s += ch.torso(hip, sh, t);
   s += head(hd[0], hd[1], face, P.ang, band, t, ch);
-  s += LRim(sh[0], sh[1], el[1][0], el[1][1], 12 * k, ch.body, rimCol, rimOp) + LRim(el[1][0], el[1][1], hn[1][0], hn[1][1], 12 * k, ch.body, rimCol, rimOp);
+  s += L(sh[0], sh[1], el[1][0], el[1][1], 12 * k, ch.body) + L(el[1][0], el[1][1], hn[1][0], hn[1][1], 12 * k, ch.body);
   const prop = sc.prop === undefined ? def.prop || 'none' : sc.prop;
   if (prop !== 'none') s += propSvg(prop, hn[1][0], hn[1][1], hn[0][0], hn[0][1], hd, t);
   const sx = (sc.scale && sc.scale !== 1 ? sc.scale : 1) * ch.scale;
@@ -606,16 +480,8 @@ const flat = () => 430;
 const stairY = (x: number) => (x < 230 ? 430 : x < 260 ? 430 - (32 * (x - 230)) / 30 : 398 - (x - 260) * 0.533);
 const hillQ = (x: number) => { const s = cl((x - 220) / 520, 0, 1); return 540 - 840 * s * (1 - s); };
 const floor = L(0, 430, 960, 430, 3, '#2a2a33');
-const win = (x: number, y: number, w: number, h: number) =>
-  rect(x, y, w, h, '#0c2230', '#7a5a3a', 4, 10) + L(x + w / 2, y, x + w / 2, y + h, 3, '#7a5a3a') +
-  poly([[x - 6, y - 4], [x + w * 0.26, y - 4], [x + w * 0.12, y + h + 6], [x - 6, y + h + 6]], '#5a2a3a', 0.85) +
-  poly([[x + w + 6, y - 4], [x + w * 0.74, y - 4], [x + w * 0.88, y + h + 6], [x + w + 6, y + h + 6]], '#5a2a3a', 0.85) + L(x - 10, y - 6, x + w + 10, y - 6, 4, '#7a5a3a');
-const moon = (x: number, y: number, r = 16) =>
-  circ(x, y, r * 2.6, '#fff1c9', 0.10) + circ(x, y, r, '#fff1c9') + circ(x + r * 0.42, y - r * 0.18, r * 0.86, '#1a2a52', 0.92) +
-  circ(x - r * 0.35, y + r * 0.3, r * 0.14, '#e6d3a0', 0.8);
-// 4-point twinkle star (replaces plain dots in night skies)
-const star = (x: number, y: number, r: number, op: number) =>
-  `<path d="M${f1(x)} ${f1(y - r)} L${f1(x + r * 0.28)} ${f1(y - r * 0.28)} L${f1(x + r)} ${f1(y)} L${f1(x + r * 0.28)} ${f1(y + r * 0.28)} L${f1(x)} ${f1(y + r)} L${f1(x - r * 0.28)} ${f1(y + r * 0.28)} L${f1(x - r)} ${f1(y)} L${f1(x - r * 0.28)} ${f1(y - r * 0.28)}Z" fill="#fff6d8" opacity="${op.toFixed(2)}"/>`;
+const win = (x: number, y: number, w: number, h: number) => rect(x, y, w, h, '#0e0f18', '#46485c', 3, 4) + L(x + w / 2, y, x + w / 2, y + h, 3, '#46485c') + L(x, y + h / 2, x + w, y + h / 2, 3, '#46485c');
+const moon = (x: number, y: number, r = 16) => circ(x, y, r, '#e8ecff');
 const pine = (x: number, base: number, h: number, col: string) => `<polygon points="${x},${base - h} ${x - h * 0.28},${base} ${x + h * 0.28},${base}" fill="${col}"/>`;
 
 const SETS: Record<KitSet, SetDef> = {
@@ -628,7 +494,7 @@ const SETS: Record<KitSet, SetDef> = {
       return `<polygon points="740,200 850,200 640,420 420,420" fill="#9fb2ff" opacity=".05"/>` + win(740, 70, 110, 130) + moon(820, 105) + floor +
         rect(225, 290, 14, 140, '#23232c', '#4a4a5a') + rect(239, 348, 470, 26, '#1c1f33', '#4a4a5a', 2, 8) + L(250, 374, 250, 430, 8, '#23232c') + L(690, 374, 690, 430, 8, '#23232c') + rect(250, 332, 84, 22, '#2b2f47', 'none', 2, 11) +
         rect(110, 330, 95, 100, '#15151b', '#4a4a5a', 3, 6) +
-        `<g transform="translate(${f1(shake)} 0)">${rect(122, hit ? 316 : 296, 72, hit ? 14 : 34, '#101014', '#6a6a78', 3, 7)}<text x="158" y="${hit ? 327 : 320}" fill="${R}" font-family="monospace" font-size="22" text-anchor="middle" opacity="${blink ? 0.25 : 1}">4:30</text></g>`;
+        `<g transform="translate(${f1(shake)} 0)">${rect(122, hit ? 316 : 296, 72, hit ? 14 : 34, '#101014', '#6a6a78', 3, 7)}<text x="158" y="${hit ? 327 : 320}" fill="${R}" font-family="monospace" font-size="22" text-anchor="middle" opacity="${blink ? 0.25 : 1}">5:00</text></g>`;
     },
   },
   sofa: {
@@ -689,17 +555,9 @@ const SETS: Record<KitSet, SetDef> = {
     ground: flat, x0: 480, x1: 480, vx: 150, vy: 430, spread: false,
     bg: ({ t }) => {
       let s = `<rect width="960" height="430" fill="url(#kd)"/>`;
-      for (let i = 0; i < 38; i++) s += star(rnd(i) * 960, rnd(i, 2) * 230, 2.5 + rnd(i, 3) * 3.5, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      for (let i = 0; i < 60; i++) s += circ(rnd(i) * 960, rnd(i, 2) * 230, 1 + rnd(i, 3) * 1.4, '#fff', 0.3 + 0.5 * A(S(t * 2 + i)));
       s += moon(800, 90, 28);
-      for (let i = 0; i < 9; i++) { const h = 120 + rnd(i, 11) * 90, x = i * 118 - 30; s += rect(x, 420 - h, 100, h + 20, '#16264a'); }
-      for (let i = 0; i < 11; i++) {
-        const h = 50 + rnd(i, 5) * 120, x = i * 90 - 20, w = 74 + rnd(i, 6) * 20;
-        s += rect(x, 420 - h, w, h + 20, '#0a1620');
-        if (i % 3 === 0) s += rect(x + 6, 420 - h - 14, w - 12, 14, '#0a1620');
-        if (i % 4 === 1) s += L(x + w / 2, 420 - h, x + w / 2, 420 - h - 34, 3, '#0a1620') + circ(x + w / 2, 420 - h - 36, 3, R, A(S(t * 3 + i)));
-        if (i % 4 === 2) s += rect(x + 12, 420 - h - 26, 26, 22, '#0a1620') + poly([[x + 8, 420 - h - 26], [x + 25, 420 - h - 38], [x + 42, 420 - h - 26]], '#0a1620');
-        for (let w2 = 0; w2 < 8; w2++) if (rnd(i * 9 + w2, 7) > 0.5) s += rect(x + 8 + (w2 % 4) * 16, 430 - h + Math.floor(w2 / 4) * 24 - 12, 9, 12, rnd(i * 9 + w2, 8) > 0.6 ? '#8fe3d6' : '#ffc27a');
-      }
+      for (let i = 0; i < 14; i++) { const h = 40 + rnd(i, 5) * 110, x = i * 70 - 10; s += rect(x, 420 - h, 62, h + 20, '#0b0b14'); for (let w = 0; w < 6; w++) if (rnd(i * 9 + w, 7) > 0.55) s += rect(x + 8 + (w % 3) * 18, 430 - h + Math.floor(w / 3) * 22 - 12, 8, 10, '#ffd9a0', 'none', 0, 0); }
       s += rect(0, 430, 960, 110, '#16161d') + L(0, 430, 960, 430, 5, '#34343e') + rect(740, 300, 100, 130, '#101018', '#2a2a36', 2) + L(900, 430, 900, 290, 3, '#444') + circ(900, 288, 4, R, A(S(t * 3)));
       return s;
     },
@@ -707,10 +565,10 @@ const SETS: Record<KitSet, SetDef> = {
   forest: {
     ground: flat, x0: 120, x1: 800, vx: 840, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="#0a1a20"/>` + moon(800, 110, 30) + circ(800, 110, 100, 'url(#kb)', 0.25);
-      for (let i = 0; i < 12; i++) { const bx = i * 86 + 20, bh = 150 + rnd(i) * 70; s += L(bx, 410, bx, 410 - bh, 8, '#10272c') + circ(bx, 410 - bh, 44 + rnd(i, 3) * 20, '#12302f') + circ(bx + 24, 410 - bh + 26, 32, '#0f2a2a'); }
-      for (let i = 0; i < 6; i++) s += pine(i * 190 + 60, 440, 240 + rnd(i, 4) * 60, '#071418');
-      s += ell(480, 420, 520, 26, '#9fe0d0', 0.06) + rect(0, 430, 960, 110, '#08171a') + floor;
+      let s = `<rect width="960" height="540" fill="#070a0d"/>` + moon(180, 90, 30) + circ(180, 90, 100, 'url(#kb)', 0.25);
+      for (let i = 0; i < 14; i++) s += pine(i * 74, 410, 190 + rnd(i) * 60, '#0b1116');
+      for (let i = 0; i < 9; i++) s += pine(i * 120 + 30, 440, 250 + rnd(i, 4) * 70, '#05080b');
+      s += rect(0, 430, 960, 110, '#05090a') + floor;
       for (let i = 0; i < 16; i++) s += circ(rnd(i) * 960 + S(t + i) * 20, 250 + rnd(i, 2) * 180 + S(t * 1.3 + i) * 12, 2.4, '#d6ff7a', 0.4 + 0.5 * A(S(t * 2 + i)));
       return s;
     },
@@ -718,8 +576,8 @@ const SETS: Record<KitSet, SetDef> = {
   beach: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="300" fill="url(#kd)"/>` + circ(480, 300, 90, '#ffd9a0', 0.9) + rect(0, 300, 960, 130, '#123040');
-      for (let i = 0; i < 9; i++) { const y = 310 + i * 13; s += `<path d="M0 ${y} Q120 ${f1(y - 6 + S(t * 1.5 + i) * 4)} 240 ${y} T480 ${y} T720 ${y} T960 ${y}" stroke="#2f7a86" stroke-width="2" fill="none" opacity="${(0.8 - i * 0.07).toFixed(2)}"/>`; }
+      let s = `<rect width="960" height="300" fill="url(#kd)"/>` + circ(480, 300, 90, '#ffd9a0', 0.9) + rect(0, 300, 960, 130, '#16254a');
+      for (let i = 0; i < 9; i++) { const y = 310 + i * 13; s += `<path d="M0 ${y} Q120 ${f1(y - 6 + S(t * 1.5 + i) * 4)} 240 ${y} T480 ${y} T720 ${y} T960 ${y}" stroke="#2f4a86" stroke-width="2" fill="none" opacity="${(0.8 - i * 0.07).toFixed(2)}"/>`; }
       s += rect(0, 430, 960, 110, '#2e2820') + floor;
       return s;
     },
@@ -771,7 +629,7 @@ const SETS: Record<KitSet, SetDef> = {
   snow: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="#0d2530"/>` + moon(220, 100, 26);
+      let s = `<rect width="960" height="430" fill="#10162a"/>` + moon(780, 90, 26);
       s += `<path d="M0 400 Q200 340 400 390 T800 380 T960 400 L960 540 L0 540Z" fill="#1e2740"/>`;
       for (const tx of [120, 330, 640, 860]) { s += L(tx, 430, tx, 300, 6, '#0b0f1c'); s += L(tx, 340, tx - 40, 300, 4, '#0b0f1c') + L(tx, 330, tx + 36, 292, 4, '#0b0f1c') + L(tx, 370, tx + 30, 340, 4, '#0b0f1c'); }
       s += rect(0, 430, 960, 110, '#2a3550') + floor;
@@ -793,11 +651,11 @@ const SETS: Record<KitSet, SetDef> = {
   skyline: {
     ground: flat, x0: 120, x1: 800, vx: 820, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(820, 90, 24);
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(150, 90, 24);
       for (let ly = 0; ly < 2; ly++) for (let i = 0; i < 12; i++) {
         const h = (ly ? 90 : 150) + rnd(i, ly + 9) * (ly ? 60 : 130), x = i * 84 - 20 + ly * 40;
-        s += rect(x, 430 - h, 70, h, ly ? '#1d3040' : '#0a1822') + (i % 3 === 0 ? poly([[x, 430 - h], [x + 35, 430 - h - 22], [x + 70, 430 - h]], ly ? '#1d3040' : '#0a1822') : '');
-        for (let w = 0; w < 8; w++) if (rnd(i * 8 + w, ly + 3) > 0.45) s += ro(x + 8 + (w % 4) * 15, 430 - h + 10 + Math.floor(w / 4) * 18, 7, 9, (i + w) % 3 ? '#ffc27a' : '#8fe3d6', 0.4 + 0.5 * A(S(t * 1.5 + i + w)));
+        s += rect(x, 430 - h, 70, h, ly ? '#1a1630' : '#0c0b18');
+        for (let w = 0; w < 8; w++) if (rnd(i * 8 + w, ly + 3) > 0.45) s += ro(x + 8 + (w % 4) * 15, 430 - h + 10 + Math.floor(w / 4) * 18, 7, 9, '#ffd9a0', 0.4 + 0.5 * A(S(t * 1.5 + i + w)));
       }
       return s + rect(0, 430, 960, 110, '#0d0d14') + floor;
     },
@@ -843,7 +701,7 @@ const SETS: Record<KitSet, SetDef> = {
   classroom: {
     ground: flat, x0: 420, x1: 420, seat: { x: 420, y: 378 }, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#12201f') + rect(60, 60, 460, 170, '#0f2a22', '#6b5a3a', 6, 4) + L(70, 238, 510, 238, 6, '#6b5a3a');
+      let s = rect(0, 0, 960, 430, '#0d1015') + rect(60, 60, 460, 170, '#0f2a22', '#6b5a3a', 6, 4) + L(70, 238, 510, 238, 6, '#6b5a3a');
       s += arc('M100 130 q40 -30 80 0 t80 0 t80 0', '#cfe8dc', 3) + arc('M100 175 h200 M100 200 h140', '#cfe8dc', 3);
       s += win(700, 70, 170, 140) + moon(790, 110, 14) + circ(620, 50, 28, '#12182a') + `<circle cx="620" cy="50" r="28" fill="none" stroke="#6a7a9a" stroke-width="3"/>` + L(620, 50, 620 + S(t * 0.5) * 18, 50 - C(t * 0.5) * 18, 3, '#ccd') + L(620, 50, 632, 56, 3, '#ccd') + floor;
       for (let i = 0; i < 3; i++) s += rect(60 + i * 90, 370, 70, 8, '#241c16') + L(70 + i * 90, 378, 70 + i * 90, 430, 5, '#1c1612') + L(120 + i * 90, 378, 120 + i * 90, 430, 5, '#1c1612');
@@ -854,7 +712,7 @@ const SETS: Record<KitSet, SetDef> = {
   hospital: {
     ground: flat, x0: 300, x1: 300, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#101a1c') + rect(0, 300, 960, 130, '#142428') + win(90, 70, 150, 130) + moon(190, 105, 12) + floor;
+      let s = rect(0, 0, 960, 430, '#0c1416') + rect(0, 300, 960, 130, '#101c1f') + win(90, 70, 150, 130) + moon(190, 105, 12) + floor;
       s += rect(560, 330, 320, 30, '#c9d4d6', '#6a7a7e', 2, 8) + rect(560, 300, 24, 70, '#6a7a7e') + rect(860, 320, 14, 110, '#6a7a7e') + L(580, 360, 580, 430, 6, '#6a7a7e') + L(860, 360, 860, 430, 6, '#6a7a7e');
       s += L(520, 430, 520, 190, 4, '#9aa') + rect(500, 160, 40, 36, '#8fd0ff', '#6a7a7e', 2, 8) + L(520, 196, 540, 300, 2, '#9aa');
       s += rect(680, 110, 150, 100, '#050a0c', '#6a7a7e', 4, 4);
@@ -866,7 +724,7 @@ const SETS: Record<KitSet, SetDef> = {
   park: {
     ground: flat, x0: 120, x1: 800, seat: { x: 470, y: 372 }, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#10262e') + moon(180, 90, 24);
+      let s = rect(0, 0, 960, 430, '#12182e') + moon(800, 90, 24);
       for (let i = 0; i < 7; i++) { const x = i * 150 - 20; s += L(x, 430, x, 250, 12, '#0b0d12') + circ(x, 230, 64 + rnd(i) * 22, '#0e1a18') + circ(x + 30, 260, 44, '#0c1614'); }
       s += rect(0, 430, 960, 110, '#0c120f') + floor + L(850, 430, 850, 230, 6, '#2c2c36') + circ(850, 226, 9, '#ffd9a0') + circ(850, 230, 110, 'url(#kw)', 0.75 + 0.1 * S(t * 3));
       return s + rect(370, 352, 220, 12, '#3a2f26', '#6a5040', 2, 3) + rect(370, 316, 220, 10, '#3a2f26', '#6a5040', 2, 3) + L(386, 364, 386, 430, 8, '#2a1f18') + L(574, 364, 574, 430, 8, '#2a1f18');
@@ -875,8 +733,8 @@ const SETS: Record<KitSet, SetDef> = {
   bridge: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(170, 100, 26);
-      for (let i = 0; i < 26; i++) s += star(rnd(i) * 960, rnd(i, 2) * 200, 2.5 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(780, 90, 26);
+      for (let i = 0; i < 40; i++) s += circ(rnd(i) * 960, rnd(i, 2) * 200, 1.2, '#fff', 0.3 + 0.5 * A(S(t * 2 + i)));
       s += L(160, 430, 160, 80, 14, '#0b0b14') + L(800, 430, 800, 80, 14, '#0b0b14') + `<path d="M0 300 Q160 80 160 80 Q480 330 800 80 Q960 200 960 260" fill="none" stroke="#1a1a28" stroke-width="5"/>`;
       for (let i = 0; i < 12; i++) { const x = 200 + i * 50, y = 80 + 250 * (1 - Math.pow((x - 480) / 320, 2)) * 0.62 + 20; s += L(x, y, x, 430, 2, '#1a1a28'); }
       s += L(0, 380, 960, 380, 5, '#2a2a36');
@@ -899,7 +757,7 @@ const SETS: Record<KitSet, SetDef> = {
   mountain: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(140, 80, 22);
+      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(760, 80, 22);
       s += poly([[0, 430], [180, 170], [330, 430]], '#1a1c2e') + poly([[180, 170], [150, 215], [180, 205], [205, 222]], '#e6ecff', 0.9);
       s += poly([[220, 430], [480, 90], [740, 430]], '#10111e') + poly([[480, 90], [430, 160], [465, 148], [490, 170], [520, 150], [535, 160]], '#e6ecff', 0.92);
       s += poly([[600, 430], [800, 200], [960, 430]], '#1a1c2e') + poly([[800, 200], [770, 240], [800, 232], [830, 248]], '#e6ecff', 0.9);
@@ -944,7 +802,7 @@ const SETS: Record<KitSet, SetDef> = {
   temple: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0f1a22') + moon(150, 90, 24);
+      let s = rect(0, 0, 960, 430, '#120c0c') + moon(780, 90, 24);
       s += rect(200, 170, 22, 260, R) + rect(738, 170, 22, 260, R) + rect(170, 140, 620, 24, R) + rect(190, 190, 580, 14, '#a82020');
       for (let i = 0; i < 6; i++) { const lx = 130 + i * 140; s += L(lx, 0, lx, 60, 2, '#555') + circ(lx, 78, 20, '#ffb85c', 0.85 + 0.1 * S(t * 3 + i)) + circ(lx, 78, 80, 'url(#kw)', 0.35); }
       s += rect(0, 430, 960, 110, '#14100e') + floor;
@@ -1059,7 +917,7 @@ const SETS: Record<KitSet, SetDef> = {
   castle: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#12101c');
+      let s = rect(0, 0, 960, 430, '#0b0a10');
       for (let i = 0; i < 4; i++) { const x = 60 + i * 240; s += rect(x, 60, 80, 370, '#15141c', '#2a2934', 2) + `<path d="M${x + 80} 430 L${x + 80} 200 Q${x + 160} 120 ${x + 240} 200 L${x + 240} 430" fill="#0a090f" stroke="#2a2934" stroke-width="3"/>`; const fl = S(t * 12 + i) * 2; s += L(x + 40, 190, x + 40, 214, 4, '#555') + `<ellipse cx="${x + 40}" cy="${f1(182 + fl)}" rx="6" ry="13" fill="#ffb85c"/>` + circ(x + 40, 182, 80, 'url(#kw)', 0.5 + 0.1 * S(t * 11 + i)); }
       s += poly([[460, 0], [500, 0], [500, 120], [480, 100], [460, 120]], R, 0.8);
       s += poly([[300, 430], [660, 430], [740, 540], [220, 540]], '#5a0f1a', 0.9);
@@ -1096,7 +954,7 @@ const SETS: Record<KitSet, SetDef> = {
   graveyard: {
     ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
     bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0c1a1c') + moon(240, 110, 44) + circ(240, 110, 120, 'url(#kw)', 0.22);
+      let s = rect(0, 0, 960, 430, '#0a0c14') + moon(720, 100, 44) + circ(720, 100, 120, 'url(#kb)', 0.25);
       s += L(110, 430, 110, 250, 10, '#06070b') + L(110, 300, 60, 250, 6, '#06070b') + L(110, 280, 160, 220, 5, '#06070b') + L(110, 330, 160, 300, 5, '#06070b');
       for (let i = 0; i < 8; i++) { const x = 220 + i * 90, h = 50 + rnd(i) * 30; s += `<path d="M${x - 24} 430 L${x - 24} ${430 - h} Q${x} ${430 - h - 30} ${x + 24} ${430 - h} L${x + 24} 430Z" fill="#14161e" stroke="#262a36" stroke-width="2"/>` + L(x, 430 - h - 6, x, 430 - h + 18, 3, '#262a36') + L(x - 8, 430 - h + 4, x + 8, 430 - h + 4, 3, '#262a36'); }
       for (let i = 0; i < 3; i++) { const bx = mod(t * (70 + i * 20) + i * 300, 1100) - 70, by = 120 + i * 50 + S(t * 6 + i) * 10, wf = S(t * 14 + i) * 8; s += `<path d="M${f1(bx - 16)} ${f1(by - wf)} Q${f1(bx - 6)} ${f1(by + 4)} ${f1(bx)} ${f1(by)} Q${f1(bx + 6)} ${f1(by + 4)} ${f1(bx + 16)} ${f1(by - wf)} Q${f1(bx + 6)} ${f1(by - 4)} ${f1(bx)} ${f1(by + 6)} Q${f1(bx - 6)} ${f1(by - 4)} ${f1(bx - 16)} ${f1(by - wf)}Z" fill="#050508"/>`; }
@@ -1107,7 +965,7 @@ const SETS: Record<KitSet, SetDef> = {
     ground: flat, x0: 120, x1: 560, vx: 400, vy: 430, spread: false,
     bg: ({ t }) => {
       let s = `<rect width="960" height="430" fill="url(#kd)"/>`;
-      for (let i = 0; i < 30; i++) s += star(rnd(i) * 960, rnd(i, 2) * 220, 2.5 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
+      for (let i = 0; i < 50; i++) s += circ(rnd(i) * 960, rnd(i, 2) * 220, 1.2, '#fff', 0.3 + 0.5 * A(S(t * 2 + i)));
       const sw = S(t * 0.8);
       s += poly([[790, 100], [790 - 820, 100 - 90 * sw - 80], [790 - 820, 100 - 90 * sw + 120]], '#fff3c0', 0.12 * (0.4 + 0.6 * A(sw)));
       s += rect(0, 340, 960, 90, '#0a1226');
@@ -1300,372 +1158,6 @@ const SETS: Record<KitSet, SetDef> = {
       return s + rect(0, 430, 960, 110, '#10101c') + floor;
     },
   },
-  // ---- v5 sets (+18, original night/dusk palette)
-  harbor: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(780, 80, 22);
-      for (let i = 0; i < 22; i++) s += star(rnd(i) * 960, rnd(i, 2) * 170, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
-      s += rect(0, 300, 960, 130, '#0d2a36');
-      for (const cx of [120, 330]) s += L(cx, 300, cx, 140, 8, '#07141a') + L(cx - 60, 140, cx + 130, 140, 6, '#07141a') + L(cx + 110, 140, cx + 110, 210 + S(t * 1.5 + cx) * 6, 2, '#07141a') + circ(cx, 134, 4, R, A(S(t * 3 + cx)));
-      for (let i = 0; i < 3; i++) { const bx = 480 + i * 150, bob = S(t * 1.2 + i) * 3; s += `<g transform="translate(0 ${f1(bob)})">` + poly([[bx - 60, 296], [bx + 70, 296], [bx + 50, 322], [bx - 44, 322]], '#10222c') + L(bx, 296, bx, 236, 4, '#10222c') + poly([[bx, 240], [bx + 40, 292], [bx, 292]], '#1d3a48') + circ(bx - 30, 306, 3, '#ffc27a') + `</g>`; }
-      for (let i = 0; i < 8; i++) s += `<path d="M0 ${312 + i * 14} q60 ${f1(S(t * 1.5 + i) * 4 - 4)} 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#2f7a86" stroke-width="2" fill="none" opacity="${(0.6 - i * 0.05).toFixed(2)}"/>`;
-      s += rect(0, 430, 960, 110, '#1c2a2e') + floor;
-      for (let i = 0; i < 6; i++) s += rect(60 + i * 160, 412, 14, 18, '#0d1a1e') + circ(67 + i * 160, 410, 6, '#ffc27a', 0.8);
-      return s;
-    },
-  },
-  observatory: {
-    ground: flat, x0: 120, x1: 520, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#08121f');
-      s += `<ellipse cx="400" cy="140" rx="420" ry="40" fill="#8fb0ff" opacity=".08" transform="rotate(-24 400 140)"/>`;
-      for (let i = 0; i < 60; i++) s += star(rnd(i) * 960, rnd(i, 2) * 330, 1.5 + rnd(i, 3) * 3.5, 0.25 + 0.7 * A(S(t * 1.3 + i)));
-      s += `<path d="M560 430 L560 300 A140 140 0 0 1 840 300 L840 430Z" fill="#17283a" stroke="#2f4a62" stroke-width="3"/>` + poly([[680, 160], [720, 160], [730, 300], [670, 300]], '#08121f') + poly([[690, 160], [710, 160], [716, 300], [684, 300]], '#2a4a7a', 0.5);
-      const a = -0.6 + S(t * 0.4) * 0.12;
-      s += L(700, 330, 700 + S(a) * 150, 330 - C(a) * 150, 14, '#3a5a78') + L(700, 330, 700 + S(a) * 150, 330 - C(a) * 150, 5, '#8fb8d8');
-      s += rect(0, 430, 960, 110, '#101c28') + floor + rect(580, 360, 60, 70, '#0e1824', '#2f4a62', 2) + circ(610, 372, 5, '#ffc27a', 0.6 + 0.4 * A(S(t * 2)));
-      return s;
-    },
-  },
-  treehouse: {
-    ground: flat, x0: 120, x1: 800, seat: undefined, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="#0b2127"/>` + moon(130, 80, 24);
-      s += rect(560, 0, 120, 540, '#1b2a22') + L(580, 0, 580, 540, 3, '#2c4034') + L(640, 0, 640, 540, 3, '#2c4034');
-      for (let i = 0; i < 9; i++) s += circ(i * 120 + 20, 20 + rnd(i, 4) * 50, 70 + rnd(i) * 30, '#10372f', 0.95);
-      s += rect(420, 330, 420, 14, '#6a4a2a', '#3a2a16', 2) + rect(440, 190, 380, 140, '#241a14', '#6a4a2a', 3) + poly([[430, 190], [630, 130], [830, 190]], '#3a2a1c', 1, '#6a4a2a', 3);
-      s += rect(490, 230, 70, 60, '#ffc27a', 'none', 0, 4).replace('<rect', `<rect opacity="${(0.75 + 0.15 * S(t * 3)).toFixed(2)}"`) + circ(525, 260, 120, 'url(#kw)', 0.5);
-      for (let i = 0; i < 7; i++) s += L(430 + i * 62, 344, 430 + i * 62, 380, 4, '#6a4a2a');
-      for (let k = 0; k < 8; k++) s += L(420, 346 + k * 24, 460, 346 + k * 24, 4, '#a88a5a');
-      s += L(420, 346, 420, 540, 3, '#a88a5a') + L(460, 346, 460, 540, 3, '#a88a5a');
-      s += rect(0, 430, 960, 110, '#0a1c16') + floor;
-      for (let i = 0; i < 14; i++) s += circ(rnd(i) * 960 + S(t + i) * 20, 120 + rnd(i, 2) * 300, 2.2, '#d6ff7a', 0.35 + 0.5 * A(S(t * 2 + i)));
-      return s;
-    },
-  },
-  rainy_window: {
-    ground: flat, x0: 480, x1: 480, vx: 160, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#1b1620') + `<clipPath id="krw"><rect x="520" y="60" width="360" height="260" rx="10"/></clipPath>` + rect(520, 60, 360, 260, '#0a1a2a', '#7a5a3a', 6, 10);
-      s += `<g clip-path="url(#krw)">`;
-      for (let i = 0; i < 16; i++) s += circ(540 + rnd(i) * 320, 120 + rnd(i, 2) * 180, 14 + rnd(i, 3) * 20, ['#ff6fa5', '#ffc27a', '#6fe0ff', '#9f8bff'][i % 4], 0.35);
-      for (let i = 0; i < 22; i++) { const x = 530 + rnd(i, 5) * 340, y = mod(t * (160 + rnd(i, 6) * 120) + rnd(i, 7) * 300, 300) + 40; s += L(x, y, x - 2, y + 22, 2, '#cfe8ff').replace('stroke-linecap', 'opacity=".5" stroke-linecap'); }
-      s += `</g>` + L(700, 60, 700, 320, 4, '#7a5a3a') + rect(500, 320, 400, 14, '#4a3626') + circ(850, 300, 18, '#1a3a24') + L(850, 320, 850, 330, 6, '#4a3626');
-      s += rect(120, 120, 10, 310, '#2a2230') + circ(125, 110, 50, 'url(#kw)', 0.8 + 0.1 * S(t * 2)) + poly([[95, 120], [155, 120], [140, 90], [110, 90]], '#ffc27a', 0.9);
-      return s + rect(0, 430, 960, 110, '#120e16') + floor;
-    },
-  },
-  noodle_stall: {
-    ground: flat, x0: 120, x1: 460, vx: 880, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="#0d1a2a"/>`;
-      for (let i = 0; i < 6; i++) { const h = 120 + rnd(i, 8) * 140, x = i * 170 - 20; s += rect(x, 430 - h, 150, h, '#0a1420') + ro(x + 20, 430 - h + 20, 30, 18, '#ffc27a', 0.5); }
-      s += rect(520, 190, 400, 240, '#2a1a14', '#5a3a26', 3);
-      for (let i = 0; i < 8; i++) s += poly([[520 + i * 50, 190], [570 + i * 50, 190], [580 + i * 50, 230], [530 + i * 50, 230]], i % 2 ? '#e8e0cf' : '#c4372f');
-      s += rect(520, 330, 400, 18, '#6a4a2a') + rect(640, 290, 70, 40, '#9a9a9a', '#555', 2, 6);
-      for (let i = 0; i < 3; i++) s += arc(`M${665 + i * 14} 286 q-8 -14 0 -26 q8 -12 0 -24`, '#e8e8e8', 3).replace('<path', `<path opacity="${(0.7 - ((t * 24 + i * 9) % 36) / 55).toFixed(2)}"`);
-      for (let i = 0; i < 4; i++) { const lx = 560 + i * 110; s += L(lx, 190, lx, 236, 2, '#555') + `<ellipse cx="${lx}" cy="248" rx="14" ry="18" fill="#e63b3b" opacity="${(0.8 + 0.2 * S(t * 3 + i)).toFixed(2)}"/>` + circ(lx, 248, 46, 'url(#kw)', 0.5); }
-      for (let i = 0; i < 3; i++) s += rect(560 + i * 110, 380, 40, 10, '#3a2a1c') + L(580 + i * 110, 390, 580 + i * 110, 430, 6, '#3a2a1c');
-      return s + rect(0, 430, 960, 110, '#101420') + floor;
-    },
-  },
-  platform: {
-    ground: flat, x0: 120, x1: 800, vx: 880, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0c1420') + rect(0, 120, 960, 220, '#050a12');
-      for (let c = 0; c < 4; c++) { const x = mod(t * 220 + c * 330, 1500) - 340; s += rect(x, 150, 300, 150, '#26384a', '#4a6078', 2, 10); for (let w = 0; w < 5; w++) s += rect(x + 14 + w * 56, 176, 40, 44, '#ffe9b0', 'none', 0, 4).replace('<rect', '<rect opacity=".85"'); }
-      for (const px of [160, 560, 900]) s += rect(px - 14, 0, 28, 430, '#1a2430') + L(px, 40, px, 0, 2, '#555');
-      s += rect(300, 30, 140, 50, '#101820', '#4a6078', 3, 4) + txt(370, 63, 'PLATFORM 4', 18, '#ffe9b0', 'middle', 'monospace') + circ(700, 60, 28, '#e8e8e8') + L(700, 60, 700 + S(t * 0.5) * 16, 60 - C(t * 0.5) * 16, 3, K) + L(700, 60, 710, 66, 3, K);
-      s += rect(0, 430, 960, 110, '#1e2a34') + floor + rect(0, 486, 960, 8, '#d9b31a') + rect(0, 494, 960, 46, '#0a1016');
-      return s;
-    },
-  },
-  greenhouse: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#0c2420') + poly([[0, 430], [0, 100], [480, 20], [960, 100], [960, 430]], '#0f2e2a', 1, '#3a6a5a', 3);
-      for (let i = 1; i < 8; i++) s += L(i * 120, 430, 480 + (i * 120 - 480) * 0.25, 22 + Math.abs(i - 4) * 14, 2, '#3a6a5a');
-      for (let i = 0; i < 4; i++) s += poly([[300 + i * 90, 20], [330 + i * 90, 20], [160 + i * 130, 430], [90 + i * 130, 430]], '#cfffe8', 0.04 + 0.03 * S(t + i));
-      for (let i = 0; i < 6; i++) { const x = 70 + i * 150; s += poly([[x - 26, 400], [x + 26, 400], [x + 18, 430], [x - 18, 430]], '#7a4a2a') + `<path d="M${x} 400 Q${x - 30} 350 ${x - 46} ${f1(320 + S(t + i) * 3)} M${x} 400 Q${x + 4} 340 ${x + 6} ${f1(300 + S(t * 1.2 + i) * 3)} M${x} 400 Q${x + 30} 350 ${x + 48} ${f1(324 + S(t + i) * 3)}" stroke="#4fc98a" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
-      for (let i = 0; i < 12; i++) s += L(i * 84 + 20, 30, i * 84 + 20 + S(i) * 6, 90 + rnd(i) * 60, 3, '#2f8a5a');
-      return s + rect(0, 430, 960, 110, '#0a1a16') + floor;
-    },
-  },
-  canyon: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#ks)"/>` + circ(700, 220 - cl(t / 5, 0, 1) * 10, 54, '#ffd9a0', 0.9);
-      s += poly([[0, 430], [0, 150], [80, 160], [120, 100], [210, 110], [260, 190], [330, 430]], '#5a2a30') + poly([[960, 430], [960, 130], [880, 150], [830, 80], [740, 100], [700, 200], [640, 430]], '#5a2a30');
-      s += poly([[0, 430], [0, 260], [100, 250], [160, 300], [230, 430]], '#3a1c26') + poly([[960, 430], [960, 240], [860, 260], [800, 310], [730, 430]], '#3a1c26');
-      for (let i = 0; i < 5; i++) s += L(0, 190 + i * 40, 300 - i * 20, 200 + i * 40, 2, '#7a3a3a').replace('stroke-linecap', 'opacity=".4" stroke-linecap') + L(960, 170 + i * 40, 660 + i * 20, 180 + i * 40, 2, '#7a3a3a').replace('stroke-linecap', 'opacity=".4" stroke-linecap');
-      s += poly([[300, 430], [360, 330], [420, 430]], '#2a1420') + poly([[500, 430], [540, 360], [600, 430]], '#2a1420');
-      const bx = mod(t * 30, 1100) - 80; s += `<path d="M${f1(bx - 12)} 80 Q${f1(bx - 4)} 74 ${f1(bx)} 82 Q${f1(bx + 4)} 74 ${f1(bx + 12)} 80" stroke="#1a0f14" stroke-width="3" fill="none"/>`;
-      return s + rect(0, 430, 960, 110, '#2a1a1c') + floor;
-    },
-  },
-  bamboo: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="#0a1e1a"/>` + moon(780, 80, 26);
-      for (let i = 0; i < 3; i++) s += poly([[120 + i * 280, 0], [180 + i * 280, 0], [90 + i * 280, 430], [10 + i * 280, 430]], '#cfffe8', 0.05);
-      for (let i = 0; i < 22; i++) { const x = i * 46 + rnd(i) * 14, far = i % 2, w = far ? 8 : 14, col = far ? '#12362c' : '#0c2a22'; s += L(x, 0, x + S(t * 0.6 + i) * 2, 430, w, col); for (let k = 1; k < 8; k++) s += L(x - w / 2, k * 56, x + w / 2, k * 56, 2, '#071612'); }
-      for (let i = 0; i < 3; i++) s += ell(mod(i * 330 + t * 14, 1200) - 120, 340 + i * 30, 240, 30, '#cfffe8', 0.07);
-      return s + rect(0, 430, 960, 110, '#08160f') + floor;
-    },
-  },
-  rice_terrace: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#ks)"/>` + circ(200, 210, 50, '#ffd9a0', 0.9);
-      const cols = ['#123a36', '#0f322e', '#0c2a28', '#0a2222'];
-      for (let i = 0; i < 4; i++) { const y = 230 + i * 44; s += `<path d="M0 ${y} Q240 ${y - 40} 480 ${y - 10} T960 ${y - 20} L960 540 L0 540Z" fill="${cols[i]}" stroke="#2f7a76" stroke-width="2"/>` + `<path d="M0 ${y + 14} Q240 ${y - 20} 480 ${y + 4} T960 ${y - 4}" stroke="#ffc27a" stroke-width="2" fill="none" opacity="${(0.25 + 0.15 * S(t * 1.5 + i)).toFixed(2)}"/>`; }
-      s += poly([[0, 230], [140, 150], [320, 230]], '#1a2a3a') + poly([[620, 220], [800, 120], [960, 210]], '#1a2a3a');
-      return s + rect(0, 430, 960, 110, '#0a1c1c') + floor;
-    },
-  },
-  ruins: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(180, 90, 30);
-      for (let i = 0; i < 18; i++) s += star(rnd(i) * 960, rnd(i, 2) * 200, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
-      for (let i = 0; i < 5; i++) { const x = 90 + i * 190, h = 120 + rnd(i, 4) * 160, broken = i % 2; s += rect(x, 430 - h, 46, h, '#2a2f3a', '#4a5260', 2) + (broken ? poly([[x, 430 - h], [x + 14, 430 - h - 14], [x + 24, 430 - h + 6], [x + 46, 430 - h - 10], [x + 46, 430 - h]], '#2a2f3a') : rect(x - 8, 430 - h - 16, 62, 16, '#343a46')); for (let k = 1; k < 4; k++) s += L(x + 12 * k, 430 - h + 10, x + 12 * k, 430, 1.5, '#4a5260').replace('stroke-linecap', 'opacity=".5" stroke-linecap'); }
-      s += `<path d="M280 300 Q380 200 480 300" stroke="#343a46" stroke-width="16" fill="none"/>`;
-      s += rect(0, 430, 960, 110, '#14181e') + floor;
-      for (let i = 0; i < 8; i++) s += poly([[30 + i * 120, 430], [50 + i * 120, 410], [72 + i * 120, 430]], '#252a34');
-      return s;
-    },
-  },
-  pier: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="300" fill="url(#kd)"/>` + moon(640, 90, 34);
-      for (let i = 0; i < 24; i++) s += star(rnd(i) * 960, rnd(i, 2) * 160, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
-      s += rect(0, 300, 960, 130, '#0d2a36');
-      for (let i = 0; i < 9; i++) s += L(640 + S(t * 2 + i) * 14, 312 + i * 13, 640 + 20 + S(t * 2 + i) * 14 + (i % 2) * 14, 312 + i * 13, 4, '#fff1c9').replace('stroke-linecap', `opacity="${(0.5 - i * 0.04).toFixed(2)}" stroke-linecap`);
-      s += rect(0, 430, 960, 110, '#2a2018') + floor;
-      for (let i = 0; i < 14; i++) s += L(i * 70, 430, i * 70 - 30, 540, 2, '#14100c');
-      for (const lx of [150, 560]) s += L(lx, 430, lx, 280, 6, '#14100c') + circ(lx, 276, 9, '#ffc27a') + circ(lx, 280, 90, 'url(#kw)', 0.6 + 0.1 * S(t * 3 + lx));
-      return s;
-    },
-  },
-  snow_cabin: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(150, 80, 24);
-      for (let i = 0; i < 26; i++) s += star(rnd(i) * 960, rnd(i, 2) * 190, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
-      s += `<path d="M0 380 Q200 330 420 370 T960 360 L960 540 L0 540Z" fill="#26364a"/>`;
-      for (const px of [60, 220, 860]) s += pine(px, 400, 200, '#0a1a24') + poly([[px - 20, 340], [px, 290], [px + 20, 340]], '#e6ecff', 0.8);
-      s += rect(520, 270, 220, 150, '#3a2418', '#6a4428', 3) + poly([[500, 270], [630, 200], [760, 270]], '#e6ecff', 1, '#9fb0c8', 3) + rect(690, 200, 24, 50, '#4a3022');
-      for (let i = 0; i < 3; i++) s += circ(702 + S(t + i) * 8, mod(210 - t * 20 - i * 24, 72) + 130, 8 + i * 3, '#cfd6e6', 0.4 - i * 0.08);
-      s += rect(550, 310, 56, 50, '#ffc27a', 'none', 0, 4).replace('<rect', `<rect opacity="${(0.8 + 0.15 * S(t * 3)).toFixed(2)}"`) + circ(578, 336, 100, 'url(#kw)', 0.55) + rect(650, 330, 50, 90, '#2a1a10');
-      return s + rect(0, 430, 960, 110, '#2a3a52') + floor;
-    },
-  },
-  bookshop: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#1e1410') + floor;
-      const bc = ['#8a3a3a', '#3a6a7a', '#7a8a3a', '#8a6a3a', '#5a3a8a', '#3a7a5a'];
-      for (const bx of [30, 330, 650]) { s += rect(bx, 60, 280, 370, '#2a1c14', '#5a3a26', 3); for (let r = 0; r < 4; r++) { let x = bx + 8; for (let i = 0; i < 14; i++) { const w = 12 + rnd(i + r * 14 + bx) * 10, h = 50 + rnd(i * 5 + r + bx, 2) * 24; s += rect(x, 60 + r * 90 + 82 - h, w, h, bc[Math.floor(rnd(i + r * 9 + bx, 3) * 6)]); x += w + 2; if (x > bx + 266) break; } s += rect(bx, 60 + r * 90 + 82, 280, 6, '#5a3a26'); } }
-      s += L(300, 60, 300, 430, 5, '#a88a5a') + L(345, 60, 345, 430, 5, '#a88a5a'); for (let k = 0; k < 8; k++) s += L(300, 90 + k * 40, 345, 90 + k * 40, 3, '#a88a5a');
-      s += `<path d="M0 30 Q480 ${f1(80 + S(t) * 5)} 960 30" stroke="#555" stroke-width="2" fill="none"/>`;
-      for (let i = 0; i < 14; i++) { const px = 30 + i * 68, py = 32 + 40 * Math.sin((px / 960) * Math.PI); s += circ(px, py, 6, '#ffc27a', 0.5 + 0.45 * A(S(t * 2 + i))) + circ(px, py, 22, 'url(#kw)', 0.3); }
-      return s;
-    },
-  },
-  volcano: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#1a0f16') + circ(480, 130, 260, '#ff5a2a', 0.18 + 0.05 * S(t * 2));
-      s += poly([[120, 430], [400, 140], [560, 140], [860, 430]], '#120a10') + poly([[400, 140], [440, 120], [520, 120], [560, 140]], '#ff7a2a');
-      s += `<path d="M470 140 Q440 260 380 430 M500 140 Q510 280 520 430" stroke="#ff6a2a" stroke-width="5" fill="none" opacity="${(0.7 + 0.2 * S(t * 3)).toFixed(2)}"/>`;
-      for (let i = 0; i < 22; i++) { const k = mod(t * 0.4 + rnd(i) * 3, 2.4); s += circ(480 + (rnd(i, 2) - 0.5) * 240 * k + S(t + i) * 6, 130 - k * 110 + k * k * 40, 2.4 * (1 - k / 2.4) + 0.6, '#ffb85c', 0.9 * (1 - k / 2.4)); }
-      s += rect(0, 430, 960, 110, '#1a1214') + floor + ell(480, 470, 400, 12, '#ff6a2a', 0.5 + 0.2 * S(t * 3));
-      return s;
-    },
-  },
-  savanna: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#ks)"/>` + circ(480, 320 - cl(t / 5, 0, 1) * 30, 90, '#ffd9a0', 0.92);
-      s += `<path d="M0 400 Q240 370 480 392 T960 384 L960 540 L0 540Z" fill="#2a1a18"/>`;
-      for (const [tx, sc] of [[180, 1], [520, 0.7], [800, 1.1]] as Array<[number, number]>) s += L(tx, 420, tx - 4 * sc, 330 - 20 * sc, 8 * sc, '#120a0e') + `<path d="M${tx - 110 * sc} ${300 - 20 * sc} Q${tx} ${250 - 40 * sc} ${tx + 110 * sc} ${300 - 20 * sc} Q${tx} ${280 - 20 * sc} ${tx - 110 * sc} ${300 - 20 * sc}Z" fill="#120a0e"/>`;
-      for (let i = 0; i < 3; i++) { const bx = mod(t * 40 + i * 330, 1100) - 70, by = 90 + i * 40; s += `<path d="M${f1(bx - 12)} ${by} Q${f1(bx - 4)} ${f1(by - 8 + S(t * 8 + i) * 4)} ${f1(bx)} ${by} Q${f1(bx + 4)} ${f1(by - 8 + S(t * 8 + i) * 4)} ${f1(bx + 12)} ${by}" stroke="#120a0e" stroke-width="3" fill="none"/>`; }
-      s += rect(0, 430, 960, 110, '#1a120c') + floor;
-      for (let i = 0; i < 70; i++) s += L(i * 14 + rnd(i) * 6, 440, i * 14 + S(t * 2 + i * 0.5) * 5, 418 - rnd(i, 2) * 14, 2, '#6a4a22');
-      return s;
-    },
-  },
-  moon_surface: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 540, '#04060c');
-      for (let i = 0; i < 60; i++) s += star(rnd(i) * 960, rnd(i, 2) * 400, 1.5 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.3 + i)));
-      s += circ(700, 140, 70, '#2a6ab0') + circ(680, 130, 22, '#3a8a5a', 0.9) + circ(720, 170, 16, '#3a8a5a', 0.9) + circ(700, 140, 70, '#fff', 0.06) + circ(700, 140, 96, 'url(#kb)', 0.3);
-      s += `<path d="M0 400 Q300 370 560 396 T960 380 L960 540 L0 540Z" fill="#2b2c33"/>`;
-      for (const [cx, cy, rx] of [[200, 470, 120], [560, 500, 90], [860, 460, 100]] as Array<[number, number, number]>) s += ell(cx, cy, rx, rx * 0.16, '#1c1d24') + ell(cx, cy - 2, rx * 0.9, rx * 0.1, '#3a3b44', 0.6);
-      return s + floor;
-    },
-  },
-  rooftop_garden: {
-    ground: flat, x0: 120, x1: 800, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="430" fill="url(#kd)"/>` + moon(800, 80, 24);
-      for (let i = 0; i < 24; i++) s += star(rnd(i) * 960, rnd(i, 2) * 190, 2 + rnd(i, 3) * 3, 0.3 + 0.6 * A(S(t * 1.6 + i)));
-      for (let i = 0; i < 10; i++) { const h = 50 + rnd(i, 5) * 90, x = i * 100 - 10; s += rect(x, 420 - h, 84, h + 20, '#0a1620') + ro(x + 12, 430 - h, 8, 10, '#ffc27a', 0.7); }
-      s += rect(150, 190, 12, 240, '#2a2018') + rect(520, 190, 12, 240, '#2a2018') + rect(140, 180, 400, 12, '#3a2c20');
-      for (let i = 0; i < 16; i++) { const px = 150 + i * 25, py = 196 + 14 * Math.sin(i * 1.3); s += circ(px, py + 8, 5, ['#ffc27a', '#ff9fc0', '#8fe3d6'][i % 3], 0.6 + 0.4 * A(S(t * 2 + i))) + circ(px, py + 8, 20, 'url(#kw)', 0.25); }
-      for (const [px, w] of [[60, 80], [620, 110], [800, 90]] as Array<[number, number]>) { s += rect(px, 380, w, 50, '#3a2418', '#5a3a26', 2, 4); for (let k = 0; k < 5; k++) s += L(px + 10 + k * (w - 20) / 4, 380, px + 6 + k * (w - 10) / 4 + S(t + k) * 3, 330 - rnd(k + px) * 30, 5, '#3fa86a'); }
-      return s + rect(0, 430, 960, 110, '#16161d') + floor;
-    },
-  },
-  crowd_void: {
-    ground: flat, x0: 480, x1: 480, vx: 820, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="url(#kchar)"/>`;
-      [70, 130, 195, 255, 310, 650, 705, 765, 830, 890].forEach((cx, i) => {
-        const h = 105 + rnd(i, 4) * 32, bob = S(t * 1.4 + i) * 1.5;
-        s += circ(cx, 430 - h - 22 + bob, 19, '#060609') + rect(cx - 17, 430 - h + bob, 34, h, '#060609', 'none', 0, 10);
-        if (i % 4 === 1) s += circ(cx - 5, 430 - h - 24 + bob, 2, R, 0.7) + circ(cx + 5, 430 - h - 24 + bob, 2, R, 0.7);
-      });
-      return s + `<polygon points="430,0 530,0 640,430 320,430" fill="url(#ksp)"/>` + rect(0, 430, 960, 110, '#07080c') + floor;
-    },
-  },
-  abyss_edge: {
-    ground: (x) => (x <= 580 ? 430 : 520), x0: 140, x1: 520, vx: 800, vy: 430, spread: true,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="url(#kchar)"/>` + circ(780, 390, 260, 'url(#kw)', 0.25) + circ(780, 420, 180, 'url(#kr)', 0.28);
-      s += poly([[0, 430], [580, 430], [560, 470], [595, 540], [0, 540]], '#0c0d12') + L(0, 430, 580, 430, 3, '#343642');
-      for (let i = 0; i < 16; i++) s += circ(600 + rnd(i) * 340, 540 - mod(t * (26 + rnd(i, 2) * 30) + rnd(i, 3) * 300, 320), 1.8, i % 3 ? '#ffd9a0' : R, 0.45);
-      return s;
-    },
-  },
-  thought_spiral: {
-    ground: flat, x0: 480, x1: 480, vx: 820, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="url(#kchar)"/><g transform="rotate(${f1(t * 10)} 480 230)">`;
-      for (let i = 1; i <= 7; i++) s += `<circle cx="480" cy="230" r="${i * 42}" fill="none" stroke="${i % 2 ? '#262834' : R}" stroke-width="${i % 2 ? 2 : 1.5}" stroke-dasharray="${i * 18} ${i * 10}" opacity="${i % 2 ? 0.55 : 0.35}"/>`;
-      return s + `</g>` + rect(0, 430, 960, 110, '#06070a') + floor;
-    },
-  },
-  dopamine_glow: {
-    ground: flat, x0: 260, x1: 260, seat: { x: 280, y: 378 }, vx: 150, vy: 430, spread: false,
-    bg: ({ t }) => {
-      const p = 0.7 + 0.25 * S(t * 4);
-      let s = rect(0, 0, 960, 430, '#040509') + poly([[620, 90], [620, 380], [180, 430], [180, 260]], '#4f8cff', 0.08 * p);
-      s += rect(620, 80, 190, 310, '#0e1b33', '#6aa2ff', 4, 18) + ro(636, 108, 158, 250, '#6faeff', 0.25 * p, 8) + circ(715, 235, 220, 'url(#kb)', 0.6 * p);
-      for (let i = 0; i < 4; i++) s += ro(652, 130 + i * 54, 126, 36, '#bfe0ff', 0.28, 6);
-      return s + rect(0, 430, 960, 110, '#06080f') + floor;
-    },
-  },
-  comparison_stairs: {
-    ground: flat, x0: 140, x1: 820, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="url(#kchar)"/>`;
-      [[120, 180], [240, 250], [720, 220], [840, 290]].forEach(([px, h], i) => {
-        s += rect(px - 44, 430 - h, 88, h, '#14161e', '#2d303d', 2) + circ(px, 430 - h - 54, 14, '#ffd9a0', 0.85) + rect(px - 10, 430 - h - 40, 20, 40, '#ffd9a0', 'none', 0, 6) + circ(px, 430 - h - 30, 85, 'url(#kw)', 0.35 + 0.1 * S(t * 2 + i));
-      });
-      return s + rect(0, 430, 960, 110, '#06070a') + floor;
-    },
-  },
-  draft_floor: {
-    ground: flat, x0: 480, x1: 480, vx: 820, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = `<rect width="960" height="540" fill="url(#kchar)"/>` + circ(480, 240, 220, 'url(#kw)', 0.35 + 0.05 * S(t * 2)) + rect(0, 430, 960, 110, '#08090d') + floor;
-      for (let i = 0; i < 16; i++) {
-        const px = 90 + rnd(i, 2) * 780, py = 422 + rnd(i, 3) * 65;
-        s += `<rect x="${f1(px)}" y="${f1(py)}" width="28" height="20" rx="2" fill="#dcd8ca" opacity=".75" transform="rotate(${f1((rnd(i) - 0.5) * 45)} ${f1(px)} ${f1(py)})"/>`;
-        if (i % 3 === 0) s += L(px + 4, py + 4, px + 22, py + 16, 2, R);
-      }
-      return s;
-    },
-  },
-  roots_soil: {
-    ground: () => 310, x0: 280, x1: 280, vx: 780, vy: 310, spread: false,
-    bg: ({ t }) => {
-      const grow = cl(t / 4, 0, 1);
-      let s = `<rect width="960" height="310" fill="url(#kd)"/>` + moon(800, 75, 22);
-      for (let i = 0; i < 20; i++) s += star(rnd(i) * 960, rnd(i, 2) * 190, 2 + rnd(i, 3) * 2.5, 0.3 + 0.5 * A(S(t * 1.5 + i)));
-      const sx = 640, sh2 = 16 + 44 * grow;
-      s += L(sx, 310, sx, 310 - sh2, 4, '#6bff9c') + ell(sx - 9, 310 - sh2 + 4, 9, 4, '#6bff9c', 0.9) + ell(sx + 9, 310 - sh2 + 8, 9, 4, '#6bff9c', 0.9);
-      s += rect(0, 310, 960, 230, '#120d0a') + L(0, 310, 960, 310, 4, '#3a2b20');
-      for (let i = 0; i < 9; i++) {
-        const ang = (i - 4) * 22, len = (60 + rnd(i, 2) * 120) * (0.35 + 0.65 * grow);
-        const ex = sx + S(rad(ang)) * len, ey = 310 + C(rad(ang)) * len * 0.85;
-        s += arc(`M${sx} 310 Q${f1((sx + ex) / 2 + S(t + i) * 14)} ${f1((310 + ey) / 2)} ${f1(ex)} ${f1(ey)}`, i % 2 ? '#ffb347' : '#ff7a2a', 3.5);
-      }
-      return s;
-    },
-  },
-  gaming_room: {
-    ground: flat, x0: 440, x1: 440, seat: { x: 420, y: 378 }, vx: 160, vy: 430, spread: false,
-    bg: ({ t }) => {
-      const fl = 0.6 + 0.35 * S(t * 7);
-      let s = rect(0, 0, 960, 430, '#070810') + floor;
-      s += rect(120, 70, 90, 120, '#121320', '#2e3044', 3) + rect(134, 88, 62, 16, R, 'none', 0, 2);
-      s += rect(270, 56, 78, 32, '#0b0c14', '#44485c', 2, 4) + txt(309, 79, '3:42', 20, R, 'middle', 'monospace');
-      s += rect(520, 360, 350, 14, '#1e202c', '#3b3e52', 2, 4) + L(550, 374, 550, 430, 10, '#181a24') + L(840, 374, 840, 430, 10, '#181a24');
-      s += rect(580, 220, 180, 114, '#0c162c', '#5fe3ff', 4, 6) + ro(592, 232, 156, 90, '#5fe3ff', 0.25 * fl, 4) + circ(660, 275, 220, 'url(#kb)', 0.55 * fl);
-      s += L(670, 334, 670, 360, 10, '#2e3044') + rect(790, 270, 54, 90, '#12141e', '#2e3044', 2, 4) + circ(817, 300, 12, '#ff4aa5', 0.4 + 0.4 * A(S(t * 4)));
-      return s;
-    },
-  },
-  winter_track: {
-    ground: flat, x0: 100, x1: 820, vx: 860, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#091422') + poly([[0, 430], [180, 220], [380, 430]], '#102032') + poly([[300, 430], [560, 180], [820, 430]], '#0c1828') + poly([[680, 430], [880, 240], [960, 430]], '#102032');
-      s += circ(780, 400, 180, 'url(#kw)', 0.22) + rect(0, 430, 960, 110, '#1e2c40') + floor;
-      for (let i = 0; i < 8; i++) { const o = mod(i * 140 - t * 140, 1120) - 80; s += L(o, 476, o + 48, 476, 3, '#587494'); }
-      for (let i = 0; i < 75; i++) s += circ(mod(rnd(i) * 960 - t * (55 + rnd(i, 3) * 40), 960), mod(rnd(i, 2) * 540 + t * (45 + rnd(i, 4) * 50), 540), 1.4 + rnd(i, 5) * 1.8, '#e6f0ff', 0.72);
-      return s;
-    },
-  },
-  hallway_whisper: {
-    ground: flat, x0: 480, x1: 480, vx: 820, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 540, '#07080d') + poly([[0, 0], [340, 150], [340, 350], [0, 540]], '#0e1018') + poly([[960, 0], [620, 150], [620, 350], [960, 540]], '#0e1018');
-      s += rect(340, 150, 280, 200, '#05060a', '#1b1d28', 2) + rect(0, 430, 960, 110, '#090a10') + floor;
-      [95, 190, 275, 685, 770, 865].forEach((wx, i) => {
-        const h = 115 + (i % 2) * 18;
-        s += circ(wx, 430 - h - 20, 18, '#040407') + rect(wx - 15, 430 - h, 30, h, '#040407', 'none', 0, 8);
-        s += circ(wx - 4, 430 - h - 22, 2.2, R, 0.55 + 0.35 * A(S(t * 2 + i))) + circ(wx + 4, 430 - h - 22, 2.2, R, 0.55 + 0.35 * A(S(t * 2 + i)));
-      });
-      return s;
-    },
-  },
-  mirror_fight: {
-    ground: flat, x0: 340, x1: 360, vx: 650, vy: 430, spread: true,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 540, '#050508') + circ(480, 260, 240, 'url(#kr)', 0.25 + 0.1 * S(t * 4));
-      for (let i = 0; i < 8; i++) {
-        const mx = 100 + i * 110, my = 110 + (i % 3) * 55 + S(t * 1.5 + i) * 8;
-        s += poly([[mx - 14, my + 20], [mx - 4, my - 24], [mx + 18, my - 10], [mx + 6, my + 24]], '#9fc8ff', 0.22, R, 1.5);
-      }
-      return s + rect(0, 430, 960, 110, '#08080c') + floor;
-    },
-  },
-  self_worth_void: {
-    ground: flat, x0: 480, x1: 480, vx: 820, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 540, '#05060a');
-      for (let i = 0; i < 3; i++) { const gx = 320 + i * 160; s += poly([[gx - 28, 0], [gx + 28, 0], [gx + 64, 430], [gx - 64, 430]], '#ffd9a0', 0.05 + 0.03 * S(t + i)); }
-      s += rect(0, 430, 960, 110, '#08090e') + floor;
-      for (let i = 0; i < 6; i++) s += `<ellipse cx="${f1(290 + i * 16)}" cy="436" rx="6" ry="4" fill="none" stroke="#6c7280" stroke-width="2.5"/>` + `<ellipse cx="${f1(590 + i * 16)}" cy="436" rx="6" ry="4" fill="none" stroke="#6c7280" stroke-width="2.5"/>`;
-      return s;
-    },
-  },
-  hourglass_chamber: {
-    ground: flat, x0: 360, x1: 360, vx: 820, vy: 430, spread: false,
-    bg: ({ t }) => {
-      let s = rect(0, 0, 960, 430, '#07080e') + rect(0, 430, 960, 110, '#0b0c14') + floor;
-      const gx = 680; s += rect(gx - 85, 70, 170, 14, '#8a6b32') + rect(gx - 85, 416, 170, 14, '#8a6b32');
-      s += `<path d="M${gx - 70} 84 L${gx + 70} 84 L${gx + 10} 250 L${gx + 70} 416 L${gx - 70} 416 L${gx - 10} 250Z" fill="#0d1322" stroke="#9fc0e6" stroke-width="3"/>`;
-      s += poly([[gx - 50, 140], [gx + 50, 140], [gx, 242]], '#f2c36b', 0.75) + poly([[gx - 62, 416], [gx + 62, 416], [gx, 326]], '#f2c36b', 0.85);
-      for (let i = 0; i < 10; i++) s += circ(gx + S(i) * 2, 250 + mod(t * 140 + i * 16, 155), 2, '#f2c36b', 0.9);
-      return s;
-    },
-  },
 };
 
 // ---------------------------------------------------------------- villain
@@ -1678,7 +1170,7 @@ function vill(x: number, y: number, a: number, spread: boolean): string {
 }
 
 // ---------------------------------------------------------------- public API
-export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: KitAspect = '16:9'): string {
+export function renderKit(sc: KitSceneInput, t: number, dur: number): string {
   const set = SETS[sc.set] || SETS.bedroom;
   const fx = sc.fx || [];
   const has = (k: KitFx) => fx.includes(k);
@@ -1694,22 +1186,13 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (!moving && !set.seat && sc.pos) x = sc.pos === 'left' ? 260 : sc.pos === 'right' ? 700 : x;
   const gy = set.ground(x);
 
-  // Channel look: the character fills the frame. Walking / group scenes stay wide, everything else defaults to a medium shot.
-  const shotKind: KitShot = sc.shot ?? (moving || (sc.cast && sc.cast.length) || ['jump', 'levitate', 'fall', 'flip', 'swim', 'crawl', 'sleep', 'wake_slap', 'snooze_hit'].includes(pose) ? 'wide' : 'medium');
-  const isCloseShot = shotKind === 'closeup' || shotKind === 'medium';
-  const blurSet = sc.blurBg ?? isCloseShot;
-  const setBg = set.bg({ t, dur, pose });
-  let w = `<rect width="960" height="540" fill="#0a0a0d"/>` + (blurSet ? `<g filter="url(#kbgblur)">${setBg}</g>` : setBg);
-  if (has('stars') && sc.set !== 'rooftop') for (let i = 0; i < 32; i++) w += star(rnd(i) * 960, rnd(i, 2) * 260, 2.5 + rnd(i, 3) * 3.5, 0.25 + 0.6 * A(S(t * 1.6 + i)));
+  let w = `<rect width="960" height="540" fill="#0a0a0d"/>` + set.bg({ t, dur, pose });
+  if (has('stars') && sc.set !== 'rooftop') for (let i = 0; i < 50; i++) w += circ(rnd(i) * 960, rnd(i, 2) * 260, 1 + rnd(i, 3) * 1.3, '#fff', 0.25 + 0.5 * A(S(t * 2 + i)));
   if (has('villain')) w += vill(set.vx, set.vy, cl((t - dur * 0.15) / 0.8, 0, 1) * 0.95, set.spread);
   if (has('spotlight')) w += `<polygon points="${f1(x - 30)},0 ${f1(x + 30)},0 ${f1(x + 170)},${f1(gy)} ${f1(x - 170)},${f1(gy)}" fill="url(#ksp)"/>`;
   if (has('speed') && (moving || pose === 'punch')) for (let i = 0; i < 6; i++) w += L(x - 50 - i * 14, gy - 120 + i * 17, x - 120 - i * 30, gy - 120 + i * 17, 3, '#ffd23f');
   if (has('aura')) w += circ(x, gy - 100, 170 + 14 * S(t * 5), 'url(#kw)', 0.9);
   if (has('shadow')) w += ell(x, gy + 2, 80 * (sc.scale || 1) * ch.scale, 10, '#000', 0.45);
-  else if (!['jump', 'levitate', 'fall', 'flip', 'swim'].includes(pose)) w += ell(x, gy + 2, 42 * (sc.scale || 1) * ch.scale, 7, '#000', 0.35);
-  if (has('cracks')) w += L(x, gy, x - 90, gy + 48, 3, '#2a181c') + L(x, gy, x + 80, gy + 54, 3, '#2a181c') + L(x - 20, gy + 12, x - 55, gy + 64, 2, R) + L(x + 25, gy + 16, x + 70, gy + 40, 2, '#ffd9a0');
-  if (has('rim_glow')) w += circ(x, gy - 88, 125, 'url(#krim)', 0.85);
-  if (has('inner_shadow')) w += `<g transform="translate(${f1(x)} ${f1(gy)}) scale(1.22) translate(${f1(-x)} ${f1(-gy)})">${vill(x + (sc.flip ? -52 : 52), gy, 0.72, true)}</g>`;
   // extra characters (drawn behind the main figure); they stand on the ground even in seated sets
   const standSet: SetDef = { ...set, seat: undefined };
   (sc.cast || []).forEach((m) => {
@@ -1717,9 +1200,9 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
     const md = POSES[mp];
     const mx = typeof m.pos === 'number' ? m.pos : m.pos === 'left' ? 260 : m.pos === 'right' ? 700 : m.pos === 'center' ? 480 : x < 480 ? 700 : 260;
     const sub: KitSceneInput = { ...sc, pose: mp, prop: m.prop, flip: m.flip, scale: m.scale, band: m.band };
-    w += `<g filter="url(#kout)">${figure(sub, mp, t, mx, set.ground(mx), standSet, m.face || md.face || 'calm', m.band ?? false, CHARS[m.character] || CHARS.hero)}</g>`;
+    w += figure(sub, mp, t, mx, set.ground(mx), standSet, m.face || md.face || 'calm', m.band ?? false, CHARS[m.character] || CHARS.hero);
   });
-  if (!sc.noChar) w += pose === 'sleep' || pose === 'wake_slap' ? `<g filter="url(#kout)">${sleeper(t, dur, pose === 'wake_slap', face, band, ch)}</g>` : `<g filter="url(#kout)">${figure(sc, pose, t, x, gy, set, face, band, ch)}</g>`;
+  w += pose === 'sleep' || pose === 'wake_slap' ? sleeper(t, dur, pose === 'wake_slap', face, band, ch) : figure(sc, pose, t, x, gy, set, face, band, ch);
   if (has('fog')) for (let i = 0; i < 4; i++) w += `<ellipse cx="${f1(((rnd(i) * 1100 + t * (14 + i * 6)) % 1200) - 120)}" cy="${f1(330 + i * 46)}" rx="260" ry="44" fill="#fff" opacity=".07" filter="url(#kf)"/>`;
   if (has('rain')) for (let i = 0; i < 80; i++) { const rx = rnd(i) * 1000 - 20, ry = (rnd(i, 2) * 560 + t * 640) % 560; w += L(rx, ry, rx - 8, ry + 22, 1.5, '#9fb8ff').replace('stroke-linecap', 'opacity=".45" stroke-linecap'); }
   if (has('snow')) for (let i = 0; i < 60; i++) w += circ(((rnd(i) * 960 + S(t + i) * 24) % 960 + 960) % 960, (rnd(i, 2) * 540 + t * (30 + rnd(i, 3) * 40)) % 540, 1.5 + rnd(i, 4) * 1.8, '#fff', 0.8);
@@ -1727,8 +1210,6 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (has('red_tint')) w += `<rect width="960" height="540" fill="${R}" opacity="${(0.05 * cl(t / 0.8, 0, 1)).toFixed(3)}"/>`;
   if (has('blue_tint')) w += `<rect width="960" height="540" fill="#3b6cff" opacity=".07"/>`;
   if (has('warm_tint')) w += `<rect width="960" height="540" fill="#ff9a3b" opacity=".08"/>`;
-  if (has('crimson_dust')) for (let i = 0; i < 28; i++) w += circ(rnd(i, 4) * 960 + S(t * 1.2 + i) * 18, 550 - mod(t * (28 + rnd(i, 5) * 40) + rnd(i, 6) * 550, 550), 1.5 + rnd(i, 7) * 1.8, i % 3 ? R : '#e9e5d6', 0.45 + 0.35 * A(S(t * 3 + i)));
-  if (has('thought_web')) for (let i = 0; i < 12; i++) { const a = rad(i * 30 + t * 24), r1 = 38 + (i % 3) * 14, r2 = 72 + (i % 2) * 20; w += arc(`M${f1(x + S(a) * r1)} ${f1(gy - 120 - C(a) * r1)} Q${f1(x + S(a + 0.6) * r2)} ${f1(gy - 120 - C(a + 0.6) * r2)} ${f1(x + S(a + 1.2) * r1)} ${f1(gy - 120 - C(a + 1.2) * r1)}`, i % 3 === 0 ? R : '#cfcfdf', 1.8); }
   // ---- v3 fx (+35): world layer
   if (has('godrays')) for (let i = 0; i < 5; i++) { const a = 80 + i * 90; w += poly([[a, 0], [a + 40, 0], [a + 260 + i * 30, 540], [a + 110 + i * 30, 540]], '#fff', 0.04 + 0.03 * S(t * 1.1 + i)); }
   if (has('aurora')) for (let i = 0; i < 3; i++) { let d = `M0 ${90 + i * 36}`; for (let k = 1; k <= 8; k++) d += ` L${k * 120} ${f1(90 + i * 36 + S(t * 0.8 + k * 0.9 + i) * 34)}`; w += `<path d="${d} L960 0 L0 0Z" fill="url(#kau)" opacity="${(0.28 - i * 0.07).toFixed(2)}" filter="url(#kf)"/>`; }
@@ -1751,15 +1232,6 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (has('blur_in')) { const sd = 9 * cl(1 - t / 1.2, 0, 1); if (sd > 0.05) w = `<filter id="kbi" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${sd.toFixed(2)}"/></filter><g filter="url(#kbi)">${w}</g>`; }
 
   let cam = '';
-  let camX = x; // where the character ends up on screen after the shot zoom (used to centre the 9:16 window)
-  if (shotKind !== 'wide') {
-    const z = shotKind === 'closeup' ? 1.88 : shotKind === 'medium' ? 1.42 : 1.18; // locked: no zoom drift
-    const tx = shotKind === 'closeup' ? x : (x + 480) * 0.5;
-    camX = 480 + (x - tx) * z;
-    const ty = shotKind === 'closeup' ? gy - 114 : shotKind === 'medium' ? gy - 82 : gy - 90;
-    const dx = 0, dy = 0; // locked: no handheld wobble
-    cam += `translate(${f1(480 + dx)} ${f1(270 + dy)}) scale(${z.toFixed(4)}) translate(${f1(-tx)} ${f1(-ty)}) `;
-  }
   if (has('push_in')) { const z = 1 + 0.12 * u; cam += `translate(480 270) scale(${z.toFixed(4)}) translate(-480 -270) `; }
   if (has('shake')) cam += `translate(${f1(S(t * 60) * 4)} ${f1(C(t * 53) * 3)}) `;
   if (has('zoom_out')) { const z = 1.22 - 0.22 * u; cam += `translate(480 270) scale(${z.toFixed(4)}) translate(-480 -270) `; }
@@ -1768,11 +1240,6 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (has('dutch')) cam += `rotate(-5 480 270) translate(480 270) scale(1.12) translate(-480 -270) `;
   if (has('zoom_pulse')) { const z = 1 + 0.035 * Math.pow(A(S(t * 3.2)), 8); cam += `translate(480 270) scale(${z.toFixed(4)}) translate(-480 -270) `; }
   if (has('glitch') && (t * 3) % 1 < 0.12) cam += `translate(${f1((rnd(Math.floor(t * 30)) - 0.5) * 22)} 0) `;
-
-  const isVertical = aspect === '9:16';
-  const vw = isVertical ? KIT_VERTICAL_W : 960;
-  const vx = isVertical ? Math.round(cl(camX - vw / 2, 0, 960 - vw)) : 0;
-  const vc = vx + vw / 2;
 
   let top = '';
   if (has('vignette')) top += `<rect width="960" height="540" fill="url(#kv)"/>`;
@@ -1793,41 +1260,12 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (has('fade_out')) top += ro(0, 0, 960, 540, '#000', cl((t - (dur - 0.8)) / 0.8, 0, 1));
   if (has('iris')) { const ir = 720 * (1 - cl((t - (dur - 1.1)) / 1.0, 0, 1)); if (ir < 720) top += ir <= 1 ? ro(0, 0, 960, 540, '#000', 1) : `<path d="M0 0H960V540H0Z M${f1(x - ir)} ${f1(gy - 100)} a${f1(ir)} ${f1(ir)} 0 1 0 ${f1(2 * ir)} 0 a${f1(ir)} ${f1(ir)} 0 1 0 ${f1(-2 * ir)} 0Z" fill="#000" fill-rule="evenodd"/>`; }
   if (has('letterbox')) top += `<rect width="960" height="48" fill="#000"/><rect y="492" width="960" height="48" fill="#000"/>`;
-  if (has('red_pulse')) top += `<rect width="960" height="540" fill="url(#kr)" opacity="${(0.18 + 0.28 * Math.pow(A(S(t * 2.8)), 4)).toFixed(2)}"/>`;
-  if (sc.villain) {
-    const vtx = isVertical ? vc : sc.pos === 'left' ? 660 : sc.pos === 'right' ? 240 : 190;
-    const vY = isVertical ? (has('letterbox') ? 130 : 104) : (sc.day ? 150 : 122);
-    const vFs = isVertical ? 30 : 54, vHalf = Math.min(sc.villain.length * vFs * 0.27 + 16, (isVertical ? vw : 960) / 2 - 16), vcx = Math.min(Math.max(vtx, vx + vHalf + 12), vx + vw - vHalf - 12);
-    top += `<text x="${f1(vcx)}" y="${vY}" text-anchor="middle" fill="${R}" font-size="${isVertical ? 30 : 54}" font-weight="900" font-family="${CF2}" stroke="#000" stroke-width="${isVertical ? 6 : 10}" stroke-linejoin="round" paint-order="stroke" filter="url(#kredglow)" opacity="${cl((t - dur * 0.3) / 0.4, 0, 1).toFixed(2)}">${esc(sc.villain)}</text>`;
-  }
+  if (sc.villain) top += `<text x="150" y="110" fill="${R}" font-size="48" font-family="${CF}" opacity="${cl((t - dur * 0.35) / 0.5, 0, 1).toFixed(2)}">${esc(sc.villain)}</text>`;
   if (sc.caption) {
-    // Day One Films look: short punchy card, huge bold rounded letters, white + red punchline, black outline.
-    const [a0, b0] = sc.caption.split('|');
-    const a = a0.trim(), b = (b0 || '').trim();
-    const maxW = isVertical ? vw - 28 : 880;
-    const base = isVertical ? 34 : 58;
-    const fit = (txt: string) => Math.max(isVertical ? 18 : 28, Math.min(base, maxW / (Math.max(txt.length, 1) * 0.5)));
-    const pos = sc.captionPos || 'bottom'; // bottom keeps the big character's face clear
-    const fa = fit(a), fb = b ? fit(b) : 0;
-    const gap = Math.max(fa, fb) * 1.12;
-    const topY = isVertical && has('letterbox') ? 96 : sc.day ? 118 : 74;
-    const y1 = pos === 'top' ? topY + fa * 0.35 : (b ? 540 - 44 - gap : 540 - 40) - (has('letterbox') ? 48 : 0);
-    const capOp = cl(t / 0.3, 0, 1) * cl((dur - t) / 0.25, 0, 1);
-    const line = (txt: string, y: number, size: number, col: string) =>
-      `<text x="${vc}" y="${f1(y)}" text-anchor="middle" font-size="${f1(size)}" font-weight="900" font-family="${CF2}" fill="${col}" stroke="#000" stroke-width="${f1(size * 0.2)}" stroke-linejoin="round" paint-order="stroke" letter-spacing="0.5">${esc(txt)}</text>`;
-    top += `<g opacity="${capOp.toFixed(2)}" filter="url(#ktextshadow)">${line(a, y1, fa, '#ffffff')}${b ? line(b, y1 + gap, fb, R) : ''}</g>`;
+    const [a, b] = sc.caption.split('|');
+    const pos = sc.captionPos || (sc.villain ? 'bottom' : 'top');
+    top += `<text x="480" y="${pos === 'top' ? 66 : b ? 466 : 500}" text-anchor="middle" fill="#f1efe6" font-size="26" font-family="${SF}" opacity="${cl(t / 0.5, 0, 1).toFixed(2)}">${esc(a)}${b ? `<tspan font-weight="700" x="480" dy="34">${esc(b)}</tspan>` : ''}</text>`;
   }
-  if (sc.title) {
-    const tt = sc.title.toUpperCase(), ts = Math.min(isVertical ? 44 : 92, (isVertical ? vw - 40 : 860) / (tt.length * 0.62));
-    const tw = tt.length * ts * 0.6, ux = vc - tw / 2, ty = 270 - (sc.caption ? 40 : 0);
-    const tOp = cl(t / 0.5, 0, 1);
-    top += `<g opacity="${tOp.toFixed(2)}"><text x="${vc}" y="${f1(ty)}" text-anchor="middle" font-size="${f1(ts)}" font-weight="900" font-family="${CF2}" fill="#fff" stroke="#000" stroke-width="${f1(ts * 0.14)}" stroke-linejoin="round" paint-order="stroke">${esc(tt)}</text><rect x="${f1(ux)}" y="${f1(ty + ts * 0.18)}" width="${f1(tw)}" height="${f1(Math.max(5, ts * 0.07))}" rx="3" fill="${R}"/></g>`;
-  }
-  if (sc.day) top += `<text x="${vx + 26}" y="${has('letterbox') ? (isVertical ? 88 : 96) : (isVertical ? 56 : 66)}" fill="#fff" font-size="${isVertical ? 30 : 56}" font-weight="900" font-family="${CF2}" stroke="#000" stroke-width="${isVertical ? 6 : 11}" stroke-linejoin="round" paint-order="stroke" filter="url(#ktextshadow)">${esc(formatKitDay(sc.day, sc.dayUnit).toUpperCase())}.</text>`;
-  if (isVertical) {
-    // Full-frame overlays are authored for 960px; shrink them to the visible 9:16 window.
-    top = top.replace(/<rect\b([^>]*?)\bwidth="960"/g, (_m, a: string) =>
-      /(?<![a-z])x="/.test(a) ? `<rect${a.replace(/(?<![a-z])x="[^"]*"/, `x="${vx}"`)}width="${vw}"` : `<rect x="${vx}"${a}width="${vw}"`);
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} 0 ${vw} 540" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">${DEFS}<g transform="${cam}">${w}</g>${top}</svg>`;
+  if (sc.day) top += `<text x="26" y="${has('letterbox') ? 76 : 36}" fill="#bdbab0" font-size="14" letter-spacing="2" font-family="${SF}">${esc(sc.day)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">${DEFS}<g transform="${cam}">${w}</g>${top}</svg>`;
 }

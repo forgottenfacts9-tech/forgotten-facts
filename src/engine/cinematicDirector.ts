@@ -7,7 +7,7 @@ import type { FilmProject, FilmScene, MusicMood } from '../types/film';
  */
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-export function moodFor(scene: FilmScene, index: number, count: number): MusicMood {
+function moodFor(scene: FilmScene, index: number, count: number): MusicMood {
   const face = String(scene.kit?.face || '').toLowerCase();
   const pose = String(scene.kit?.pose || '').toLowerCase();
   const set = String(scene.kit?.set || '').toLowerCase();
@@ -27,8 +27,8 @@ function directionFor(scene: FilmScene, index: number, count: number) {
   const action = `${scene.action || ''} ${scene.storyBeat || ''} ${scene.visualDescription || ''}`.toLowerCase();
   const isAction = /run|jog|sprint|climb|lift|punch|fight|jump|walk/.test(`${pose} ${action}`);
   const isEmotional = /cry|sad|worried|sleepy|tired|regret|realiz|lonely/.test(`${face} ${action}`);
-  const isWide = ['hill', 'mountain', 'rooftop', 'skyline', 'beach', 'field', 'forest', 'canyon', 'savanna', 'rice_terrace', 'harbor', 'pier', 'moon_surface', 'volcano'].includes(set);
-  const isClose = ['mirror_room', 'bedroom', 'sofa', 'desk', 'clock_room', 'rainy_window', 'bookshop'].includes(set) && !isWide;
+  const isWide = ['hill', 'mountain', 'rooftop', 'skyline', 'beach', 'field', 'forest'].includes(set);
+  const isClose = ['mirror_room', 'bedroom', 'sofa', 'desk', 'clock_room'].includes(set) && !isWide;
   const late = index / Math.max(1, count - 1) > 0.78;
 
   const cameraMove = isAction
@@ -65,6 +65,7 @@ export function applyCinematicDirection(project: FilmProject): FilmProject {
     scene.focus ||= d.focus;
     scene.layout ||= d.layout as FilmScene['layout'];
     scene.musicMood ||= moodFor(scene, index, scenes.length);
+    // Keep the user's existing zoom choice; only provide a gentle default if absent.
     scene.cameraZoom = 'static';
     // Clip-level manual directions are preserved; missing directions inherit the scene.
     for (const clip of scene.clips || []) {

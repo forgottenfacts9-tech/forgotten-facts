@@ -171,17 +171,6 @@ export interface FilmProject {
   cinemaBars?: boolean;
   showProgressBar?: boolean;
   watermarkText?: string;
-  /** Upload text for scripts/ci-publish-pack.ts. Every field is optional; missing ones are built from the film. */
-  publish?: {
-    title?: string;
-    description?: string;
-    hashtags?: string[];
-    tags?: string[];
-    /** Up to 3 lines, split with \n. */
-    thumbnailText?: string;
-    /** Scene ids (or 1-based numbers) whose frames become thumbnail-1/2/3. */
-    thumbnailScenes?: (string | number)[];
-  };
   scenes: FilmScene[];
 }
 
@@ -205,10 +194,6 @@ export const MUSIC_MOOD_LABELS: Record<MusicMood, string> = {
   hopeful_c: 'Hopeful Warm C Major',
   tense_dm: 'Suspense D Minor Pulse',
   zen_pentatonic: 'Calm Zen Pentatonic',
-  motivational_pulse: 'Motivational Drive Pulse',
-  epic_orchestral: 'Epic Orchestral Swell',
-  emotional_build: 'Emotional Piano & Strings',
-  dark_ambient: 'Dark Psychological Void',
 };
 
 export const VISUAL_THEME_LABELS: Record<VisualTheme, string> = {

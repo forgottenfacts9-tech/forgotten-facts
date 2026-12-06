@@ -27,7 +27,14 @@
       "subtext": "",
       "durationSec": 6,
       "sfxCue": "tick",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "tense_dm"
     },
     {
       "id": "sf-2",
@@ -47,7 +54,14 @@
       "subtext": "",
       "durationSec": 6,
       "sfxCue": "none",
-      "cameraZoom": "in"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
     },
     {
       "id": "sf-3",
@@ -65,7 +79,14 @@
       "subtext": "",
       "durationSec": 6,
       "sfxCue": "none",
-      "cameraZoom": "in"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
     },
     {
       "id": "sf-4",
@@ -84,7 +105,14 @@
       "subtext": "",
       "durationSec": 6,
       "sfxCue": "boom",
-      "cameraZoom": "in"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
     },
     {
       "id": "sf-5",
@@ -104,7 +132,14 @@
       "subtext": "",
       "durationSec": 6,
       "sfxCue": "none",
-      "cameraZoom": "in"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_action",
+      "lighting": "high_contrast_warm_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible",
+      "musicMood": "hopeful_c"
     },
     {
       "id": "sf-6",
@@ -124,7 +159,14 @@
       "subtext": "",
       "durationSec": 5,
       "sfxCue": "boom",
-      "cameraZoom": "in"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_action",
+      "lighting": "high_contrast_warm_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible",
+      "musicMood": "melancholic_am"
     },
     {
       "id": "sf-7",
@@ -143,7 +185,14 @@
       "subtext": "",
       "durationSec": 7,
       "sfxCue": "none",
-      "cameraZoom": "in"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_action",
+      "lighting": "cinematic_side_light_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible",
+      "musicMood": "hopeful_c"
     },
     {
       "id": "sf-8",
@@ -165,7 +214,14 @@
       "subtext": "",
       "durationSec": 8,
       "sfxCue": "chime",
-      "cameraZoom": "out"
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "wide_establishing",
+      "lighting": "golden_hour_backlight_silhouette",
+      "composition": "wide_negative_space_subject_on_lower_third",
+      "focus": "subject_center_focus_environment_visible",
+      "musicMood": "hopeful_c"
     }
   ]
 }
