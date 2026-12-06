@@ -669,7 +669,7 @@ function buildShortFilmMix(project: FilmProject, starts: number[], totalSec: num
   for (let i = 0; i < n; i++) sum += mix[i] * mix[i];
   const rms = Math.sqrt(sum / Math.max(1, n));
   const gain = rms > 1e-6 ? Math.max(0.5, Math.min(4, 0.14 / rms)) : 1;
-  const fadeN = Math.min(n, Math.floor(SR * 2.5));
+  const fadeN = Math.min(n, Math.floor(SR * 1.5));
   for (let i = 0; i < n; i++) {
     let v = mix[i] * gain;
     if (i >= n - fadeN) v *= (n - 1 - i) / fadeN;
@@ -693,7 +693,9 @@ function renderArcLayer(totalSec: number, mood: MusicMood, seed: number): Float3
   const rnd = mulberry32(seed ^ 0x9e3779b9);
   const set = CHORDS[mood] ?? CHORDS.melancholic_am;
   const turn = totalSec * 0.52;
-  const endEase = totalSec * 0.92;
+  // Keep the drive going until ~5 s before the end, then ease into a warm, clearly audible outro
+  // (previously it stopped at 92% = ~12 s of thin, quiet sound on a 150 s film).
+  const endEase = Math.max(turn + 6, totalSec - Math.min(5, totalSec * 0.08));
 
   // soft piano: slow broken chords, every ~2.4 s, dies away after the turn
   const piano = (f: number, at: number, g: number) => {
@@ -765,6 +767,12 @@ function renderArcLayer(totalSec: number, mood: MusicMood, seed: number): Float3
     t += spb;
     beat++;
   }
+  // outro: resolved soft-piano arpeggio over the last seconds, so the ending never goes quiet
+  for (let ot = endEase - 0.5, oi = 0; ot < totalSec - 1.2; ot += 1.8, oi++) {
+    const chord = set.notes[0];
+    const note = chord[oi % chord.length] * (oi % 3 === 2 ? 1 : 0.5);
+    piano(note, ot, 0.2);
+  }
   // string pad: sawtooth-ish chord swell, one chord per 6 s
   for (let c = 0, ts = turn - 0.5; ts < totalSec; c++, ts += 6) {
     const chord = set.notes[(c + 1) % set.notes.length];
@@ -775,7 +783,7 @@ function renderArcLayer(totalSec: number, mood: MusicMood, seed: number): Float3
       const tt = i / SR;
       const env = Math.min(1, tt / 2.5) * Math.min(1, (len - tt) / 2.5);
       const p = Math.min(1, Math.max(0, (j / SR - turn) / (endEase - turn)));
-      const late = j / SR > endEase ? Math.max(0.35, 1 - (j / SR - endEase) / (totalSec - endEase)) : 1;
+      const late = j / SR > endEase ? Math.max(0.75, 1 - 0.25 * (j / SR - endEase) / Math.max(0.1, totalSec - endEase)) : 1;
       let v = 0;
       for (const f of chord) for (const d of [0.996, 1.004]) { const w = f * d; for (let h = 1; h <= 5; h++) v += Math.sin(2 * Math.PI * w * h * tt) / (h * h * 0.8); }
       out[j] += v * 0.028 * env * (0.5 + 0.9 * p) * late;

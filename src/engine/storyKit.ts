@@ -1170,6 +1170,26 @@ function vill(x: number, y: number, a: number, spread: boolean): string {
 }
 
 // ---------------------------------------------------------------- public API
+
+/**
+ * Where the camera should look in the 960x540 artwork (used for 9:16 framing).
+ * x = horizontal centre of the main figure (moving poses are followed over time);
+ * with extra cast members it is the middle of the group, and spread = how far apart they stand.
+ */
+export function kitFocus(sc: KitSceneInput, t: number, dur: number): { x: number; spread: number } {
+  const set = SETS[sc.set] || SETS.bedroom;
+  let pose: KitPose = POSES[sc.pose] ? sc.pose : 'stand';
+  if ((pose === 'sleep' || pose === 'wake_slap') && sc.set !== 'bedroom') pose = 'nod_off';
+  const u = cl(t / Math.max(dur, 0.1), 0, 1);
+  const moving = !!POSES[pose].move;
+  let x = moving ? set.x0 + (set.x1 - set.x0) * u : (set.x0 + set.x1) / 2;
+  if (!moving && !set.seat && sc.pos) x = sc.pos === 'left' ? 260 : sc.pos === 'right' ? 700 : x;
+  const xs = [x];
+  for (const m of sc.cast || []) xs.push(typeof m.pos === 'number' ? m.pos : m.pos === 'left' ? 260 : m.pos === 'right' ? 700 : m.pos === 'center' ? 480 : x < 480 ? 700 : 260);
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  return { x: (lo + hi) / 2, spread: hi - lo };
+}
+
 export function renderKit(sc: KitSceneInput, t: number, dur: number): string {
   const set = SETS[sc.set] || SETS.bedroom;
   const fx = sc.fx || [];

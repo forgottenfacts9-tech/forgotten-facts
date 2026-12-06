@@ -80,7 +80,7 @@ loadDMSans();
 loadPlayfair();
 loadJetBrainsMono();
 ${shortFilm ? 'loadComicNeue(); // handwritten look for kit text (day label, inner voice, captions)\n' : ''}` : ''}
-import { renderKit, type KitSceneInput } from './storyKit';
+import { renderKit, kitFocus, type KitSceneInput } from './storyKit';
 
 // Root-relative assets (/assets/...) live in Remotion's public/ folder.
 const asset = (u: string): string =>
@@ -228,11 +228,18 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
   const vertFilm = SHORT_FILM && isVert;
   const tSec = frame / fps;
   const durSec = scene.durationInFrames / fps;
-  // Portrait framing: scale the story stage to the full 9:16 height. This is a
-  // deliberate center crop of the 16:9 artwork so the character fills the phone screen.
-  const zoomX = isVert ? (height * 16) / 9 / width : 1;
-  const stageW = width * zoomX;
-  const stageShiftX = 0;
+  // Portrait framing: the camera follows the main character (centred), shows a little more of the
+  // set than a hard centre-crop, and widens automatically when extra cast stand far apart.
+  // Anything outside the sharp stage is filled by the blurred cover layer below.
+  const PORTRAIT_VIS = 340; // art units visible across the phone width (304 = old full-height crop)
+  const focus = isVert ? kitFocus(scene.kit, tSec, durSec) : { x: 480, spread: 0 };
+  const visUnits = isVert ? Math.min(960, Math.max(PORTRAIT_VIS, focus.spread + 280)) : 960;
+  const unitPx = isVert ? width / visUnits : 1;
+  const camX = Math.min(960 - visUnits / 2, Math.max(visUnits / 2, focus.x));
+  const stageW = isVert ? 960 * unitPx : width;
+  const stageH = isVert ? 540 * unitPx : height;
+  const stageShiftX = isVert ? (480 - camX) * unitPx : 0;
+  const stageMask = isVert && stageH < height ? 'linear-gradient(to bottom, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%)' : undefined;
   const kitScene = vertFilm ? { ...scene.kit, villain: undefined, caption: undefined, day: undefined } : scene.kit;
   const capParts = (scene.kit?.caption || '').split('|');
   const shakeX = SHORT_FILM ? 0 : Math.sin(frame * 0.088 + sceneIndex * 1.7) * 1.6 * resScale;
@@ -304,7 +311,7 @@ const SceneVisual: React.FC<{ scene: SceneData; sceneIndex: number }> = ({ scene
         }}
       >
         <div
-          style={{ aspectRatio: '16 / 9', flexShrink: 0, width: isVert ? stageW : undefined, height: isVert ? height : '100%', transform: stageShiftX ? 'translateX(' + stageShiftX + 'px)' : undefined }}
+          style={{ aspectRatio: '16 / 9', flexShrink: 0, width: isVert ? stageW : undefined, height: isVert ? stageH : '100%', transform: stageShiftX ? 'translateX(' + stageShiftX + 'px)' : undefined, WebkitMaskImage: stageMask, maskImage: stageMask }}
           dangerouslySetInnerHTML={{ __html: renderKit(kitScene, frame / fps, scene.durationInFrames / fps) }}
         />
       </div>

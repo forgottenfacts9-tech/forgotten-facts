@@ -1,0 +1,354 @@
+{
+  "id": "five-minutes-short",
+  "title": "5 MINUTES | Animated Short",
+  "aspectRatio": "9:16",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "night_loneliness_em",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoRhythm": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-snooze",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "sleep",
+        "face": "sleep",
+        "day": "6:00 AM",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "villain": "5 more minutes."
+      },
+      "musicMood": "night_loneliness_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s02-slap",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "wake_slap",
+        "face": "tired",
+        "day": "6:05 AM",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "villain": "tomorrow."
+      },
+      "musicMood": "tick_clock_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s03-scroll",
+      "kit": {
+        "character": "hero",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "tired",
+        "day": "DAY 30",
+        "fx": [
+          "villain",
+          "blue_tint",
+          "vignette"
+        ],
+        "villain": "just scroll."
+      },
+      "musicMood": "tick_clock_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3.5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s04-desk",
+      "kit": {
+        "character": "hero",
+        "set": "desk",
+        "pose": "slump",
+        "face": "sad",
+        "day": "DAY 90",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ],
+        "caption": "Dreams got quieter."
+      },
+      "musicMood": "sorrow_fsm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-mirror",
+      "kit": {
+        "character": "hero",
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "tired",
+        "day": "DAY 200",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Same face.|Same excuses."
+      },
+      "musicMood": "cold_dread_bm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s06-decide",
+      "kit": {
+        "character": "hero",
+        "set": "street",
+        "pose": "stand",
+        "face": "determined",
+        "day": "DAY 201",
+        "fx": [
+          "golden_hour",
+          "vignette"
+        ],
+        "caption": "One morning.|Just five minutes."
+      },
+      "musicMood": "quiet_resolve_a",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4.5,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s07-walk",
+      "kit": {
+        "character": "hero",
+        "set": "street",
+        "pose": "walk",
+        "face": "focused",
+        "day": "DAY 202",
+        "fx": [
+          "speedlines",
+          "vignette"
+        ]
+      },
+      "musicMood": "urgent_run_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "whoosh",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s08-jog",
+      "kit": {
+        "character": "hero",
+        "set": "park",
+        "pose": "jog",
+        "face": "focused",
+        "day": "DAY 220",
+        "fx": [
+          "speedlines",
+          "vignette"
+        ]
+      },
+      "musicMood": "urgent_run_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-lift",
+      "kit": {
+        "character": "hero",
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "band": true,
+        "day": "DAY 270",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "musicMood": "heroic_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s10-stairs",
+      "kit": {
+        "character": "hero",
+        "set": "stairs",
+        "pose": "climb",
+        "face": "tired",
+        "band": true,
+        "day": "DAY 330",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "quit."
+      },
+      "musicMood": "heroic_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3.5,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s11-top",
+      "kit": {
+        "character": "hero",
+        "set": "hill",
+        "pose": "victory",
+        "face": "smile",
+        "band": true,
+        "day": "DAY 365",
+        "fx": [
+          "golden_hour",
+          "godrays",
+          "vignette"
+        ],
+        "caption": "Not motivation.|Just five minutes."
+      },
+      "musicMood": "triumphant_bb",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s12-end",
+      "kit": {
+        "character": "hero",
+        "set": "void_spot",
+        "pose": "stand",
+        "face": "calm",
+        "day": "START TODAY",
+        "fx": [
+          "vignette",
+          "fade_out"
+        ],
+        "caption": "Start small.|Start now.",
+        "captionPos": "bottom"
+      },
+      "musicMood": "final_credits_f",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    }
+  ],
+  "publish": {
+    "title": "5 MINUTES | Animated Short #shorts",
+    "description": "He said '5 more minutes' for 200 days. Then he used five minutes differently. A one-minute animated short about starting small.\n\nWhat will you do with your next five minutes?",
+    "hashtags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "habits",
+      "animatedshort"
+    ],
+    "tags": [
+      "5 minutes",
+      "start small",
+      "habits",
+      "motivation",
+      "animated short"
+    ],
+    "thumbnailText": "5 MORE\nMINUTES?",
+    "thumbnailScenes": [
+      "s01-snooze",
+      "s10-stairs",
+      "s11-top"
+    ]
+  }
+}

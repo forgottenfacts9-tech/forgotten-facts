@@ -3,7 +3,7 @@ import {
   type FilmScene,
   type VisualTheme,
 } from '../types/film';
-import { renderKit, type KitSceneInput } from './storyKit';
+import { renderKit, kitFocus, type KitSceneInput } from './storyKit';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -477,20 +477,94 @@ function drawKitScene(
   sceneKey: string,
   localTime: number
 ) {
-  const img = getKitFrame(sceneKey, resolveSceneKit(scene, project), localTime, scene.durationSec, project.fps);
+  const portrait = h > w;
+  const fullKit = resolveSceneKit(scene, project);
+  // Portrait: the on-screen text is drawn below as large canvas text (the SVG's own text sits at the
+  // far left/right of the 16:9 art and would be cropped away).
+  const kit: KitSceneInput = portrait ? { ...fullKit, villain: undefined, caption: undefined, day: undefined } : fullKit;
+  const img = getKitFrame(sceneKey + (portrait ? ':p' : ''), kit, localTime, scene.durationSec, project.fps);
   if (!img) return;
-  // Use cover framing in portrait so the actual artwork fills the complete
-  // 9:16 frame (no empty top/bottom bands). Landscape remains contain/fit.
-  const fit = h > w ? Math.max(w / KIT_W, h / KIT_H) : Math.min(w / KIT_W, h / KIT_H);
-  const dw = KIT_W * fit;
-  const dh = KIT_H * fit;
-  const dx = (w - dw) / 2;
-  const dy = (h - dh) / 2;
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, w, h);
   ctx.clip();
+  if (!portrait) {
+    const fit = Math.min(w / KIT_W, h / KIT_H);
+    const dw = KIT_W * fit;
+    const dh = KIT_H * fit;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    ctx.restore();
+    return;
+  }
+  // 1) blurred, darkened cover layer so the whole phone screen is filled
+  const cover = h / KIT_H;
+  try { (ctx as any).filter = `blur(${Math.round(w * 0.028)}px) brightness(0.6) saturate(1.2)`; } catch { /* filter unsupported */ }
+  ctx.drawImage(img, (w - KIT_W * cover) / 2, 0, KIT_W * cover, h);
+  try { (ctx as any).filter = 'none'; } catch { /* ignore */ }
+  // 2) sharp stage: camera follows the main character (centred), widens when cast stand apart
+  const focus = kitFocus(fullKit, localTime, scene.durationSec);
+  const vis = Math.min(KIT_W, Math.max(340, focus.spread + 280));
+  const unit = w / vis;
+  const camX = Math.min(KIT_W - vis / 2, Math.max(vis / 2, focus.x));
+  const dw = KIT_W * unit;
+  const dh = KIT_H * unit;
+  const dx = w / 2 - camX * unit;
+  const dy = (h - dh) / 2;
+  ctx.beginPath();
+  ctx.rect(0, Math.max(0, dy), w, Math.min(h, dh));
+  ctx.clip();
   ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+  drawPortraitKitText(ctx, w, h, fullKit, localTime, scene.durationSec);
+}
+
+function drawPortraitKitText(ctx: CanvasRenderingContext2D, w: number, h: number, kit: KitSceneInput, t: number, dur: number) {
+  const k = w / 1080;
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+  const hand = "'Comic Sans MS','Chalkboard SE','Comic Neue',cursive";
+  const sans = "system-ui,-apple-system,'Segoe UI',sans-serif";
+  const fit = (text: string, size: number, font: string, weight = '400') => {
+    let px = size * k;
+    ctx.font = `${weight} ${px}px ${font}`;
+    const maxW = w - 144 * k;
+    const mw = ctx.measureText(text).width;
+    if (mw > maxW) { px *= maxW / mw; ctx.font = `${weight} ${px}px ${font}`; }
+    return px;
+  };
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  if (kit.day) {
+    ctx.textAlign = 'left';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#bdbab0';
+    ctx.font = `400 ${36 * k}px ${sans}`;
+    ctx.fillText(kit.day.split('').join('\u200A'), 64 * k, 150 * k);
+    ctx.textAlign = 'center';
+  }
+  if (kit.villain) {
+    ctx.globalAlpha = clamp01((t - dur * 0.35) / 0.5);
+    ctx.fillStyle = '#ff4d4d';
+    ctx.shadowColor = 'rgba(255,60,60,0.45)';
+    ctx.shadowBlur = 30 * k;
+    fit(kit.villain, 104, hand);
+    ctx.fillText(kit.villain, w / 2, 290 * k);
+    ctx.shadowBlur = 0;
+  }
+  if (kit.caption) {
+    const [a, b] = kit.caption.split('|');
+    ctx.globalAlpha = clamp01(t / 0.5);
+    ctx.fillStyle = '#f1efe6';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = 24 * k;
+    const pa = fit(a, 70, sans);
+    const pb = b ? fit(b, 78, sans, '800') : 0;
+    ctx.font = `400 ${pa}px ${sans}`;
+    const total = pa * 1.25 + (b ? pb * 1.25 : 0);
+    const top = kit.captionPos === 'bottom' ? h - 330 * k - total : (kit.villain ? 470 : 300) * k;
+    ctx.fillText(a, w / 2, top);
+    if (b) { ctx.font = `800 ${pb}px ${sans}`; ctx.fillText(b, w / 2, top + pa * 1.25); }
+  }
   ctx.restore();
 }
 

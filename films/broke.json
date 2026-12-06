@@ -11,6 +11,7 @@
   "cinemaBars": false,
   "showProgressBar": false,
   "autoClipDuration": false,
+  "autoRhythm": false,
   "character": "hero",
   "scenes": [
     {
@@ -35,11 +36,15 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 7,
+      "durationSec": 5,
       "sfxCue": "chime",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
       "id": "s02-cafe",
@@ -63,20 +68,53 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 4,
+      "durationSec": 3,
       "sfxCue": "tick",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s03-shop",
+      "id": "s03-party",
       "kit": {
         "character": "hero",
-        "set": "market",
+        "set": "festival",
         "pose": "stand",
-        "face": "smile",
-        "prop": "phone",
+        "face": "excited",
+        "day": "DAY 6",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "everyone's going."
+      },
+      "musicMood": "mystery_wt",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s04-arcade",
+      "kit": {
+        "character": "hero",
+        "set": "arcade",
+        "pose": "stand",
+        "face": "excited",
         "day": "DAY 9",
         "fx": [
           "villain",
@@ -90,14 +128,80 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 3.5,
+      "durationSec": 3,
       "sfxCue": "tick",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s04-sofa",
+      "id": "s05-sale",
+      "kit": {
+        "character": "hero",
+        "set": "street",
+        "pose": "walk",
+        "face": "smile",
+        "prop": "phone",
+        "day": "DAY 12",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "it's on sale."
+      },
+      "musicMood": "mystery_wt",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_action",
+      "lighting": "cinematic_side_light_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s06-order",
+      "kit": {
+        "character": "hero",
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "smile",
+        "day": "DAY 15",
+        "fx": [
+          "villain",
+          "warm_tint",
+          "vignette"
+        ],
+        "villain": "order in."
+      },
+      "musicMood": "lofi_chill_f",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s07-sofa",
       "kit": {
         "character": "hero",
         "set": "sofa",
@@ -111,20 +215,24 @@
         ],
         "villain": "it's small."
       },
-      "musicMood": "night_loneliness_em",
+      "musicMood": "tick_clock_gm",
       "layout": "center_stage",
       "transition": "hard_cut",
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 5,
+      "durationSec": 3,
       "sfxCue": "tick",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s05-empty",
+      "id": "s08-empty",
       "kit": {
         "character": "hero",
         "set": "bedroom",
@@ -143,14 +251,18 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 6,
+      "durationSec": 4.5,
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s06-m1",
+      "id": "s09-m2",
       "kit": {
         "character": "hero",
         "set": "market",
@@ -172,23 +284,27 @@
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s07-m2",
+      "id": "s10-m3",
       "kit": {
         "character": "hero",
         "set": "cafe",
         "pose": "stand",
         "face": "smile",
         "prop": "coffee",
-        "day": "MONTH 5",
+        "day": "MONTH 3",
         "fx": [
           "warm_tint",
           "vignette"
         ]
       },
-      "musicMood": "bittersweet_g",
+      "musicMood": "nostalgic_gm",
       "layout": "center_stage",
       "transition": "hard_cut",
       "headline": "",
@@ -198,14 +314,104 @@
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s08-m3",
+      "id": "s11-m4",
+      "kit": {
+        "character": "hero",
+        "set": "train",
+        "pose": "stand",
+        "face": "tired",
+        "day": "MONTH 5",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "nostalgic_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
+    },
+    {
+      "id": "s12-m5",
       "kit": {
         "character": "hero",
         "set": "sofa",
         "pose": "sit_phone",
+        "face": "tired",
+        "day": "MONTH 6",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "nostalgic_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
+    },
+    {
+      "id": "s13-m6",
+      "kit": {
+        "character": "hero",
+        "set": "kitchen",
+        "pose": "stand",
+        "face": "tired",
+        "day": "MONTH 7",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "musicMood": "tick_clock_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
+    },
+    {
+      "id": "s14-m7",
+      "kit": {
+        "character": "hero",
+        "set": "bus_stop",
+        "pose": "stand",
         "face": "tired",
         "day": "MONTH 8",
         "fx": [
@@ -219,20 +425,24 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 2.5,
+      "durationSec": 2,
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s09-m4",
+      "id": "s15-m8",
       "kit": {
         "character": "hero",
         "set": "bedroom",
         "pose": "cower",
         "face": "worried",
-        "day": "MONTH 11",
+        "day": "MONTH 9",
         "fx": [
           "night",
           "vignette"
@@ -248,18 +458,51 @@
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s10-m5",
+      "id": "s16-m9",
       "kit": {
         "character": "hero",
         "set": "sofa",
         "pose": "sit_phone",
         "face": "tired",
-        "day": "MONTH 12",
+        "day": "MONTH 11",
         "fx": [
           "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "cold_dread_bm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
+    },
+    {
+      "id": "s17-m10",
+      "kit": {
+        "character": "hero",
+        "set": "bedroom",
+        "pose": "hug_knees",
+        "face": "sad",
+        "day": "MONTH 12",
+        "fx": [
+          "night",
           "vignette"
         ]
       },
@@ -269,14 +512,18 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 4,
+      "durationSec": 3,
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s11-call",
+      "id": "s18-call",
       "kit": {
         "character": "hero",
         "set": "bedroom",
@@ -296,14 +543,74 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 7,
+      "durationSec": 5.5,
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s12-bill",
+      "id": "s19-run",
+      "kit": {
+        "character": "hero",
+        "set": "street",
+        "pose": "run",
+        "face": "scared",
+        "fx": [
+          "night",
+          "speed",
+          "vignette"
+        ]
+      },
+      "musicMood": "urgent_run_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "whoosh",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_action",
+      "lighting": "cinematic_side_light_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s20-corridor",
+      "kit": {
+        "character": "hero",
+        "set": "corridor",
+        "pose": "stand",
+        "face": "worried",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "musicMood": "hospital_hush_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
+    },
+    {
+      "id": "s21-bill",
       "kit": {
         "character": "hero",
         "set": "hospital",
@@ -326,10 +633,14 @@
       "sfxCue": "tick",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s13-balance",
+      "id": "s22-balance",
       "kit": {
         "character": "hero",
         "set": "hospital",
@@ -348,14 +659,47 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 6,
+      "durationSec": 4.5,
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s14-shame",
+      "id": "s23-ring",
+      "kit": {
+        "character": "hero",
+        "set": "corridor",
+        "pose": "phone_call",
+        "face": "worried",
+        "prop": "phone",
+        "fx": [
+          "vignette"
+        ],
+        "caption": "Everyone was asleep."
+      },
+      "musicMood": "tick_clock_gm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3.5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
+    },
+    {
+      "id": "s24-shame",
       "kit": {
         "character": "hero",
         "set": "void_spot",
@@ -373,14 +717,18 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 8,
+      "durationSec": 6,
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s15-truth",
+      "id": "s25-truth",
       "kit": {
         "character": "hero",
         "set": "void_spot",
@@ -398,14 +746,18 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 9,
+      "durationSec": 7,
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s16-rule",
+      "id": "s26-rule",
       "kit": {
         "character": "hero",
         "set": "desk",
@@ -429,10 +781,44 @@
       "sfxCue": "whoosh",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_close_up",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s17-temp1",
+      "id": "s27-setup",
+      "kit": {
+        "character": "hero",
+        "set": "office",
+        "pose": "typing",
+        "face": "focused",
+        "band": true,
+        "prop": "laptop",
+        "day": "MONTH 1",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "musicMood": "heroic_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s28-temp1",
       "kit": {
         "character": "hero",
         "set": "market",
@@ -456,10 +842,14 @@
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s18-temp2",
+      "id": "s29-temp2",
       "kit": {
         "character": "hero",
         "set": "cafe",
@@ -480,14 +870,49 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 3.5,
+      "durationSec": 3,
       "sfxCue": "tick",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s19-laugh",
+      "id": "s30-temp3",
+      "kit": {
+        "character": "hero",
+        "set": "festival",
+        "pose": "hands_on_hips",
+        "face": "determined",
+        "band": true,
+        "day": "MONTH 5",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "everyone's going."
+      },
+      "musicMood": "urgent_run_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s31-laugh",
       "kit": {
         "character": "hero",
         "set": "street",
@@ -516,14 +941,48 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 6,
+      "durationSec": 4.5,
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "cinematic_side_light_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s20-quit",
+      "id": "s32-read",
+      "kit": {
+        "character": "hero",
+        "set": "library",
+        "pose": "reading",
+        "face": "focused",
+        "band": true,
+        "prop": "book",
+        "day": "MONTH 7",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "musicMood": "piano_ambient_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s33-quit",
       "kit": {
         "character": "hero",
         "set": "desk",
@@ -544,14 +1003,77 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 3,
+      "durationSec": 3.5,
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_close_up",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s21-grow",
+      "id": "s34-lift",
+      "kit": {
+        "character": "hero",
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "band": true,
+        "day": "MONTH 9",
+        "fx": [
+          "vignette"
+        ]
+      },
+      "musicMood": "heroic_d",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_action",
+      "lighting": "high_contrast_warm_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s35-jog",
+      "kit": {
+        "character": "hero",
+        "set": "park",
+        "pose": "jog",
+        "face": "focused",
+        "band": true,
+        "day": "MONTH 10",
+        "fx": [
+          "speedlines",
+          "vignette"
+        ]
+      },
+      "musicMood": "urgent_run_em",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 2.5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_action",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s36-grow",
       "kit": {
         "character": "hero",
         "set": "desk",
@@ -572,14 +1094,18 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 6,
+      "durationSec": 4.5,
       "sfxCue": "chime",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_close_up",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s22-stairs",
+      "id": "s37-stairs",
       "kit": {
         "character": "hero",
         "set": "stairs",
@@ -600,14 +1126,18 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 9,
+      "durationSec": 5.5,
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_action",
+      "lighting": "cinematic_side_light_rim_light",
+      "composition": "layered_foreground_midground_background",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s23-call2",
+      "id": "s38-call2",
       "kit": {
         "character": "hero",
         "set": "bedroom",
@@ -632,10 +1162,14 @@
       "sfxCue": "boom",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "close_up",
+      "lighting": "soft_cold_key_low_fill_rim_light",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s24-pay",
+      "id": "s39-pay",
       "kit": {
         "character": "hero",
         "set": "hospital",
@@ -654,14 +1188,57 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 7,
+      "durationSec": 5,
       "sfxCue": "chime",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     },
     {
-      "id": "s25-end",
+      "id": "s40-home",
+      "kit": {
+        "character": "hero",
+        "set": "park",
+        "pose": "stand",
+        "face": "smile",
+        "band": true,
+        "pos": "left",
+        "fx": [
+          "golden_hour",
+          "vignette"
+        ],
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "caption": "Mom came home.|Safe."
+      },
+      "musicMood": "tender_eb",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s41-end",
       "kit": {
         "character": "hero",
         "set": "desk",
@@ -681,14 +1258,49 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 10,
+      "durationSec": 6,
       "sfxCue": "chime",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_close_up",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background"
     },
     {
-      "id": "s26-title",
+      "id": "s42-top",
+      "kit": {
+        "character": "hero",
+        "set": "hill",
+        "pose": "victory",
+        "face": "smile",
+        "band": true,
+        "day": "MONTH 24",
+        "fx": [
+          "golden_hour",
+          "godrays",
+          "vignette"
+        ]
+      },
+      "musicMood": "triumphant_bb",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3.5,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static",
+      "shotType": "wide_establishing",
+      "lighting": "golden_hour_backlight_silhouette",
+      "composition": "wide_negative_space_subject_on_lower_third",
+      "focus": "subject_center_focus_environment_visible"
+    },
+    {
+      "id": "s43-title",
       "kit": {
         "character": "hero",
         "set": "void_spot",
@@ -708,11 +1320,15 @@
       "headline": "",
       "highlightWord": "",
       "subtext": "",
-      "durationSec": 9,
+      "durationSec": 7,
       "sfxCue": "none",
       "cameraMove": "locked_off",
       "cameraAngle": "eye_level",
-      "cameraZoom": "static"
+      "cameraZoom": "static",
+      "shotType": "medium_shot",
+      "lighting": "warm_directional_key_light_soft_fill",
+      "composition": "layered_foreground_midground_background",
+      "focus": "subject_center_focus_environment_visible"
     }
   ],
   "publish": {
@@ -736,8 +1352,8 @@
     "thumbnailText": "EVERY MONTH:\n₹143.",
     "thumbnailScenes": [
       "s01-hook",
-      "s13-balance",
-      "s24-pay"
+      "s22-balance",
+      "s39-pay"
     ]
   }
 }
