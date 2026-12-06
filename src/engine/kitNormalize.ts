@@ -163,7 +163,7 @@ export function fitClipDurations(project: any, r: NormalizeResult): void {
  * The first clip keeps the scene's own transition (scene-to-scene).
  */
 export function smoothClipTransitions(project: any, r: NormalizeResult): void {
-  if (project?.smoothClipTransitions === false) return;
+  if (project?.smoothClipTransitions !== true) return; // channel style: hard cuts + dip to black by default
   project.scenes.forEach((s: any, i: number) => {
     const clips: any[] = (Array.isArray(s?.clips) ? s.clips : []).filter((c: any) => c && Number(c.durationSec) > 0);
     if (clips.length < 2) return;

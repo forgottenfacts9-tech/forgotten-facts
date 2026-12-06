@@ -1,0 +1,776 @@
+{
+  "id": "proof-an-animated-short-film",
+  "title": "PROOF | An Animated Short Film",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "melancholic_am",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "facepalm",
+        "face": "sad",
+        "shot": "medium",
+        "prop": "pencil",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Every exam went the same.",
+        "villain": "i'm just not smart."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s02-day1",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "cower",
+        "face": "worried",
+        "day": "DAY 1",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "told you.",
+        "caption": "A red F. Again."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s03-try",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "reading",
+        "face": "focused",
+        "prop": "book",
+        "day": "DAY 12",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "One night, he tried."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s04-whisper1",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "nod_off",
+        "face": "tired",
+        "day": "DAY 13",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "why even study?"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-phone",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "hollow",
+        "day": "DAY 20",
+        "fx": [
+          "villain",
+          "blue_tint",
+          "vignette"
+        ],
+        "villain": "tomorrow."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s06-m1",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "nod_off",
+        "face": "tired",
+        "day": "DAY 88",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s07-m2",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "hollow",
+        "day": "DAY 150",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s08-m3",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "facepalm",
+        "face": "sad",
+        "day": "DAY 203",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-m4",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "nod_off",
+        "face": "tired",
+        "day": "DAY 301",
+        "fx": [
+          "night",
+          "vignette"
+        ]
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s10-m5",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "sofa",
+        "pose": "sit_phone",
+        "face": "hollow",
+        "day": "DAY 365",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s11-mirror",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "mirror_room",
+        "pose": "mirror_stare",
+        "face": "sad",
+        "shot": "closeup",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "villain": "you'll never change.",
+        "caption": "He believed it."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s12-daily",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "void_spot",
+        "pose": "cower",
+        "face": "cry",
+        "shot": "medium",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "Day after day."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s13-truth",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "void_spot",
+        "pose": "stand_firm",
+        "face": "calm",
+        "shot": "closeup",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "But \"not smart\" isn't who you are.|It's what you never practiced."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s14-tear",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "tear_paper",
+        "face": "angry",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "rim_glow",
+          "vignette"
+        ],
+        "day": "DAY 1"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "whoosh",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s15-lib",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "library",
+        "pose": "reading",
+        "face": "determined",
+        "band": true,
+        "prop": "book",
+        "day": "DAY 3",
+        "fx": [
+          "villain",
+          "warm_tint",
+          "vignette"
+        ],
+        "villain": "told you."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s16-hours",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "writing",
+        "face": "focused",
+        "band": true,
+        "day": "DAY 12",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "1 hour.|Then 2."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s17-rain",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "street",
+        "pose": "burden_walk",
+        "face": "tired",
+        "band": true,
+        "day": "DAY 34",
+        "fx": [
+          "rain",
+          "night",
+          "vignette"
+        ],
+        "villain": "nobody cares."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s18-laugh",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "hands_up",
+        "face": "worried",
+        "band": true,
+        "pos": "left",
+        "day": "DAY 60",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "laugh",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette"
+        ],
+        "villain": "stupid question.",
+        "caption": "He asked anyway."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s19-quit",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "writing",
+        "face": "angry",
+        "band": true,
+        "day": "DAY 90",
+        "fx": [
+          "villain",
+          "shake",
+          "red_pulse"
+        ],
+        "villain": "quit."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s20-win1",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "smile",
+        "band": true,
+        "shot": "closeup",
+        "day": "DAY 150",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "The mirror looked different."
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s21-stairs",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "stairs",
+        "pose": "climb_exhausted",
+        "face": "tired",
+        "band": true,
+        "day": "DAY 270",
+        "fx": [
+          "villain",
+          "vignette"
+        ],
+        "villain": "you can't.",
+        "caption": "Talent gets you noticed.|Practice gets you through."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s22-exam",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "think",
+        "face": "determined",
+        "band": true,
+        "shot": "medium",
+        "prop": "pencil",
+        "day": "DAY 330",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "Exam day.|Same room. Same desk."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s23-write",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "writing",
+        "face": "focused",
+        "band": true,
+        "shot": "closeup",
+        "prop": "pencil",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ]
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "tick",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s24-grade",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "classroom",
+        "pose": "stand_firm",
+        "face": "smile",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "The paper came back.|A."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s25-end",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "stand_firm",
+        "face": "determined",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "golden_hour",
+          "vignette"
+        ],
+        "villain": "...fine.",
+        "caption": "No one can study for you.|So open the book."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s26-title",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "void_spot",
+        "pose": "stand",
+        "noChar": true,
+        "title": "PROOF",
+        "fx": [
+          "vignette",
+          "fade_out"
+        ],
+        "captionPos": "bottom",
+        "caption": "Proof isn't a feeling.|It's a page you finished."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "cameraZoom": "static"
+    }
+  ],
+  "publish": {
+    "title": "PROOF | An Animated Short Film",
+    "description": "\"I'm just not smart.\" He believed it for 365 days. An animated short film about the difference between talent and practice.\n\nWhat have you been telling yourself you can't do? Tell us in the comments.",
+    "hashtags": [
+      "study",
+      "discipline",
+      "mindset",
+      "animatedshortfilm",
+      "selfbelief",
+      "motivation"
+    ],
+    "tags": [
+      "study motivation",
+      "not smart",
+      "practice vs talent",
+      "discipline",
+      "animated short film"
+    ],
+    "thumbnailText": "I'M JUST\nNOT SMART.",
+    "thumbnailScenes": [
+      "s01-hook",
+      "s11-mirror",
+      "s24-grade"
+    ]
+  }
+}

@@ -49,7 +49,6 @@ export const KIT_FACES = [
 export const KIT_CHARACTERS = [
   'hero', // original chalk figure
   'girl', 'kid', 'elder', 'rival', 'robot', 'cat', 'coach',
-  'flat', // flat-vector hero (bean body, dot eyes), used by the Day One style
 ] as const;
 export const KIT_FX = [
   'villain', 'speed', 'red_tint', 'blue_tint', 'warm_tint', 'shake', 'flash', 'rain', 'snow', 'stars',
@@ -177,7 +176,9 @@ export interface KitSceneInput {
   character?: KitCharacter; // main figure, default 'hero'
   cast?: KitCastMember[]; // extra characters drawn in the same scene
   face?: KitFace;
-  band?: boolean; // (no-op) headband removed
+  band?: boolean; // red headband = committed look
+  noChar?: boolean; // title / outro card: no character on screen
+  title?: string; // big title with red underline (outro card); caption lines are shown beneath it
   fx?: KitFx[];
   prop?: KitProp; // omit = pose default, 'none' = no prop
   pos?: 'left' | 'center' | 'right';
@@ -194,6 +195,7 @@ type Pt = [number, number];
 const E = '#e9e5d6', FAR = '#bdb8a6', R = '#ff3b3b', K = '#17171b';
 const CF = "'Comic Sans MS','Chalkboard SE','Comic Neue',cursive";
 const SF = "system-ui,-apple-system,'Segoe UI',sans-serif";
+const CF2 = "'Fredoka','Baloo 2','Nunito','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif";
 const S = Math.sin, C = Math.cos, A = Math.abs;
 const cl = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const rnd = (i: number, k = 1) => { const x = S(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -239,6 +241,8 @@ const DEFS = `<defs>
 <filter id="kbw"><feColorMatrix type="saturate" values="0"/></filter>
 <filter id="ksep" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".393 .769 .189 0 0 .349 .686 .168 0 0 .272 .534 .131 0 0 0 0 0 1 0"/></filter>
 <filter id="kca" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-4" result="ro"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb"/><feOffset in="gb" dx="4" result="go"/><feBlend in="ro" in2="go" mode="screen"/></filter>
+<filter id="kout" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d"/><feFlood flood-color="#0a0a10"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="kheadshade" cx="32%" cy="28%" r="85%"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#8d8670" stop-opacity=".16"/></radialGradient>
 <filter id="kbgblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.8"/></filter>
 <radialGradient id="kheadlight" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="55%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity="0.38"/></radialGradient>
 </defs>`;
@@ -246,7 +250,6 @@ const DEFS = `<defs>
 // ---------------------------------------------------------------- faces
 // ---------------------------------------------------------------- characters (v4)
 interface CharDef {
-  flat?: boolean; // draw with the flat-vector rig instead of the chalk rig
   body: string; far: string; skin: string; // torso+near limbs, far limbs, head fill
   thick: number; // limb/torso width multiplier
   scale: number; // overall height multiplier
@@ -258,7 +261,7 @@ interface CharDef {
 }
 const HAIR = '#3a2a22';
 const CHARS: Record<KitCharacter, CharDef> = {
-  hero: { body: E, far: FAR, skin: E, thick: 1, scale: 1 },
+  hero: { body: E, far: FAR, skin: E, thick: 1.28, scale: 1 },
   girl: {
     body: '#f1d3dc', far: '#c9a9b4', skin: E, thick: 0.92, scale: 0.96,
     back: (x, y, t) => `<path d="M${x - 24} ${y - 14} Q${x - 52} ${y + 8 + S(t * 4) * 3} ${x - 40} ${y + 44 + S(t * 4) * 5} Q${x - 30} ${y + 20} ${x - 20} ${y + 6}Z" fill="${HAIR}"/><circle cx="${x - 30}" cy="${y - 4}" r="8" fill="#ff6fa5"/>`,
@@ -296,7 +299,6 @@ const CHARS: Record<KitCharacter, CharDef> = {
     front: (x, y) => L(x - 28, y + 6, x - 44, y + 2, 2, K) + L(x - 28, y + 12, x - 44, y + 14, 2, K) + L(x + 28, y + 6, x + 44, y + 2, 2, K) + L(x + 28, y + 12, x + 44, y + 14, 2, K) + `<path d="M${x - 4} ${y + 6} L${x + 4} ${y + 6} L${x} ${y + 11}Z" fill="#ff7b9c"/>` + L(x - 10, y - 24, x - 8, y - 14, 3, '#c68a44') + L(x + 10, y - 24, x + 8, y - 14, 3, '#c68a44'),
     torso: (hip, sh) => L(sh[0], (sh[1] + hip[1]) / 2 + 2, hip[0], hip[1] - 2, 8, '#fff3dc'),
   },
-  flat: { body: '#f5a623', far: '#c98a1c', skin: '#e9e5d6', thick: 1, scale: 1, flat: true },
   coach: {
     body: '#3b6cff', far: '#2a4cb8', skin: E, thick: 1.18, scale: 1.04,
     front: (x, y) => `<path d="M${x - 28} ${y - 8} Q${x - 28} ${y - 34} ${x} ${y - 34} Q${x + 28} ${y - 34} ${x + 28} ${y - 8}Z" fill="#e63b3b"/>` + rect(x + 2, y - 12, 36, 7, '#e63b3b', 'none', 0, 3) + circ(x, y - 34, 4, '#fff'),
@@ -330,8 +332,19 @@ function head(x: number, y: number, face: KitFace, rot: number, band: boolean, t
     case 'dizzy': f = L(x - 14, y - 6, x - 6, y + 2, 3, K) + L(x - 14, y + 2, x - 6, y - 6, 3, K) + L(x + 6, y - 6, x + 14, y + 2, 3, K) + L(x + 6, y + 2, x + 14, y - 6, 3, K) + arc(`M${x - 8} ${y + 14} Q${x - 3} ${y + 10} ${x} ${y + 14} Q${x + 3} ${y + 18} ${x + 8} ${y + 14}`); break;
     default: f = dot(x - 10, y) + dot(x + 10, y) + L(x - 7, y + 14, x + 7, y + 14, 3, K); // calm
   }
-  // red headband removed: the `band` option is now a no-op
-  const hb = '';
+  // Channel look: big white eyes, heavy dark eye-bags and a sweat drop on strained faces.
+  const SCLERA: KitFace[] = ['angry', 'determined', 'sad', 'cry', 'worried', 'calm', 'tired', 'smirk', 'focused', 'smile'] as KitFace[];
+  const BAGS: KitFace[] = ['angry', 'sad', 'cry', 'worried', 'tired', 'hollow', 'sleepy'] as KitFace[];
+  const SWEAT: KitFace[] = ['angry', 'worried', 'tired', 'determined'] as KitFace[];
+  if (!ch.box) {
+    if (SCLERA.includes(face)) f = `<ellipse cx="${f1(x - 10)}" cy="${f1(y - 0.5)}" rx="8.6" ry="9.6" fill="#fff" stroke="${K}" stroke-width="1.8"/><ellipse cx="${f1(x + 10)}" cy="${f1(y - 0.5)}" rx="8.6" ry="9.6" fill="#fff" stroke="${K}" stroke-width="1.8"/>` + f;
+    if (BAGS.includes(face)) f = `<path d="M${f1(x - 18)} ${f1(y + 8)} Q${f1(x - 10)} ${f1(y + 15)} ${f1(x - 2)} ${f1(y + 8)}" stroke="#6b4f7a" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".85"/><path d="M${f1(x + 2)} ${f1(y + 8)} Q${f1(x + 10)} ${f1(y + 15)} ${f1(x + 18)} ${f1(y + 8)}" stroke="#6b4f7a" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".85"/>` + f;
+    if (SWEAT.includes(face)) f += `<path d="M${f1(x + 22)} ${f1(y - 20 + (t * 6) % 4)} q-4 7 0 10 q4 -3 0 -10Z" fill="#9fd4ff" stroke="#5aa0d6" stroke-width="1"/>`;
+  }
+  // red headband = the "committed" look (Day One Films: appears in the second half of the story)
+  const hb = band
+    ? `<path d="M${x - 28} ${y - 12} Q${x} ${y - 24} ${x + 28} ${y - 12}" stroke="${R}" stroke-width="8" fill="none"/>` + L(x - 26, y - 14, x - 50, y - 6 + S(t * 14) * 7, 5, R)
+    : '';
   const shape = ch.box
     ? `<rect x="${f1(x - 28)}" y="${f1(y - 26)}" width="56" height="54" rx="10" fill="${ch.skin}" stroke="${K}" stroke-width="2"/>`
     : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="${ch.skin}" stroke="${K}" stroke-width="2"/>`;
@@ -340,14 +353,16 @@ function head(x: number, y: number, face: KitFace, rot: number, band: boolean, t
     ? `<rect x="${f1(x - 28)}" y="${f1(y - 26)}" width="56" height="54" rx="10" fill="url(#kheadlight)"/>`
     : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="url(#kheadlight)"/>`;
   const blinkPhase = mod(t + x * 0.013, 3.8);
-  const blinking = blinkPhase > 3.66 && !['sleep', 'sleepy', 'love', 'dizzy', 'cry'].includes(face);
+  const blinking = false; // character stays still like main2: no idle blink
   const blinkCol = ch.box ? '#0e1420' : ch.skin;
   const blinkLineCol = ch.box ? '#5fe3ff' : K;
   const blinkSvg = blinking
     ? rect(x - 17, y - 8, 14, 15, blinkCol) + rect(x + 3, y - 8, 14, 15, blinkCol) + L(x - 15, y, x - 5, y, 2.8, blinkLineCol) + L(x + 5, y, x + 15, y, 2.8, blinkLineCol)
     : '';
   const face2 = (ch.box ? f.split(K).join('#5fe3ff') : f) + blinkSvg;
-  return `<g transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})">${ch.back ? ch.back(x, y, t) : ''}${shape}${headShade}${ch.front ? ch.front(x, y, t) : ''}${face2}${hb}</g>`;
+  const bigHead = ch.box ? '' : `<circle cx="${f1(x)}" cy="${f1(y)}" r="28" fill="url(#kheadshade)"/>`;
+  const HS = ch.box ? 1 : 1.34; // big round cartoon head
+  return `<g transform="translate(${f1(x)} ${f1(y - (HS - 1) * 12)}) scale(${HS}) translate(${f1(-x)} ${f1(-y)}) rotate(${f1(rot)} ${f1(x)} ${f1(y)})">${ch.back ? ch.back(x, y, t) : ''}${shape}${headShade}${bigHead}${ch.front ? ch.front(x, y, t) : ''}${face2}${hb}</g>`;
 }
 
 // ---------------------------------------------------------------- skeleton + poses
@@ -373,7 +388,7 @@ const gait = (ph: number, amp: number, bend: number, arm: number, lean: number, 
   return { lean, legs: [leg(ph + Math.PI), leg(ph)], arms: [[a0, a0 + fore], [a1, a1 + fore]], head: hd, mode: 'stand' };
 };
 const relax = (t: number): [[number, number], [number, number]] => [[-8 + S(t * 1.6) * 2, -3], [8, 3]];
-const stand = (t: number, over: Partial<Rig> = {}): Rig => ({ lean: 0, legs: [[-4, -2], [4, 2]], arms: relax(t), head: 0, mode: 'stand', ...over });
+const stand = (t: number, over: Partial<Rig> = {}): Rig => ({ lean: S(t * 1.4) * 0.8, legs: [[-4, -2], [4, 2]], arms: relax(t), head: S(t * 1.4) * 0.6, mode: 'stand', ...over });
 
 const POSES: Record<KitPose, PoseDef> = {
   stand: { rig: (t) => stand(t) },
@@ -537,46 +552,7 @@ const LRim = (a: number, b: number, c: number, d: number, w: number, col: string
   `<line x1="${f1(a - 2.2)}" y1="${f1(b - 1.2)}" x2="${f1(c - 2.2)}" y2="${f1(d - 1.2)}" stroke="${rim}" stroke-width="${w}" stroke-linecap="round" opacity="${rimOp}"/>` +
   L(a, b, c, d, w, col);
 
-
-/* ---- Flat-vector hero (Day One style). Geometry matches scripts/flat-character/gen.py (viewBox 200x400, feet at y=350). ---- */
-const FLAT_INK = '#17171b';
-const FLAT_RIG: Record<'stand' | 'walk' | 'run' | 'sit' | 'punch' | 'climb', { arms: Pt[][]; legs: Pt[][] }> = {
-  stand: { arms: [[[72, 142], [60, 210]], [[128, 142], [140, 210]]], legs: [[[88, 252], [84, 350]], [[112, 252], [116, 350]]] },
-  walk: { arms: [[[72, 142], [52, 200]], [[128, 142], [150, 190]]], legs: [[[88, 252], [70, 346]], [[112, 252], [132, 350]]] },
-  run: { arms: [[[72, 142], [56, 168], [74, 128]], [[128, 142], [150, 120], [136, 96]]], legs: [[[88, 252], [64, 300], [56, 340]], [[112, 252], [140, 284], [158, 276]]] },
-  sit: { arms: [[[72, 142], [64, 210]], [[128, 142], [136, 210]]], legs: [[[88, 252], [150, 256], [150, 340]], [[112, 252], [160, 262], [160, 340]]] },
-  punch: { arms: [[[72, 142], [92, 150], [160, 146]], [[128, 142], [116, 166], [104, 140]]], legs: [[[88, 252], [78, 340]], [[112, 252], [124, 340]]] },
-  climb: { arms: [[[72, 142], [80, 96], [92, 60]], [[128, 142], [144, 104], [124, 70]]], legs: [[[88, 252], [72, 306], [60, 340]], [[112, 252], [140, 300], [150, 262]]] },
-};
-function flatPoseKey(pose: KitPose): keyof typeof FLAT_RIG {
-  if (['walk', 'burden_walk', 'trudge', 'heavy_bag_trudge', 'limp', 'sneak', 'tiptoe'].includes(pose)) return 'walk';
-  if (['run', 'jog', 'sprint', 'ready_run', 'skip', 'drag'].includes(pose)) return 'run';
-  if (['sit', 'sit_phone', 'hug_knees', 'drop_knees', 'reading', 'typing', 'kneel', 'crouch'].includes(pose)) return 'sit';
-  if (['punch', 'push', 'lunge'].includes(pose)) return 'punch';
-  if (['climb', 'climb_exhausted'].includes(pose)) return 'climb';
-  return 'stand';
-}
-function flatFigure(pose: KitPose, face: KitFace, x: number, gy: number): string {
-  const rig = FLAT_RIG[flatPoseKey(pose)];
-  const k = 0.78; // scene scale: figure ~ 270 px tall on a 960x540 canvas
-  const limb = (pts: Pt[], col: string, w: number) =>
-    `<path d="M${pts.map((p) => p.join(' ')).join(' L')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const limbs = [...rig.arms, ...rig.legs].map((pts) => limb(pts, FLAT_INK, 26) + limb(pts, '#e9e5d6', 16)).join('');
-  const torso = `<path d="M62 132 Q100 118 138 132 Q150 200 136 252 Q100 266 64 252 Q50 200 62 132Z" fill="#f5a623" stroke="${FLAT_INK}" stroke-width="6"/>`;
-  const head = `<circle cx="100" cy="80" r="40" fill="#e9e5d6" stroke="${FLAT_INK}" stroke-width="6"/>`;
-  const eyes = `<circle cx="88" cy="78" r="5" fill="${FLAT_INK}"/><circle cx="112" cy="78" r="5" fill="${FLAT_INK}"/>`;
-  const sad = face === 'sad' || face === 'cry' || face === 'worried';
-  const brows = face === 'determined' ? `<path d="M80 62 L96 68 M120 62 L104 68" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>` : '';
-  const mouth = sad
-    ? `<path d="M88 100 Q100 92 112 100" fill="none" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>`
-    : face === 'tired' || face === 'sleepy'
-      ? `<path d="M90 96 L110 96" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>`
-      : `<path d="M88 92 Q100 102 112 92" fill="none" stroke="${FLAT_INK}" stroke-width="4" stroke-linecap="round"/>`;
-  return `<g transform="translate(${(x - 100 * k).toFixed(1)} ${(gy - 350 * k).toFixed(1)}) scale(${k})">${limbs}${torso}${head}${eyes}${brows}${mouth}</g>`;
-}
-
 function figure(sc: KitSceneInput, pose: KitPose, t: number, x: number, gy: number, set: SetDef, face: KitFace, band: boolean, ch: CharDef = CHARS.hero): string {
-  if (ch.flat) return flatFigure(pose, face, x, gy);
   const def = POSES[pose];
   const rig = def.rig(t, !!set.seat);
   if (ch.lean) rig.lean += ch.lean;
@@ -1718,7 +1694,9 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (!moving && !set.seat && sc.pos) x = sc.pos === 'left' ? 260 : sc.pos === 'right' ? 700 : x;
   const gy = set.ground(x);
 
-  const isCloseShot = sc.shot === 'closeup' || sc.shot === 'medium';
+  // Channel look: the character fills the frame. Walking / group scenes stay wide, everything else defaults to a medium shot.
+  const shotKind: KitShot = sc.shot ?? (moving || (sc.cast && sc.cast.length) || ['jump', 'levitate', 'fall', 'flip', 'swim', 'crawl', 'sleep', 'wake_slap', 'snooze_hit'].includes(pose) ? 'wide' : 'medium');
+  const isCloseShot = shotKind === 'closeup' || shotKind === 'medium';
   const blurSet = sc.blurBg ?? isCloseShot;
   const setBg = set.bg({ t, dur, pose });
   let w = `<rect width="960" height="540" fill="#0a0a0d"/>` + (blurSet ? `<g filter="url(#kbgblur)">${setBg}</g>` : setBg);
@@ -1739,9 +1717,9 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
     const md = POSES[mp];
     const mx = typeof m.pos === 'number' ? m.pos : m.pos === 'left' ? 260 : m.pos === 'right' ? 700 : m.pos === 'center' ? 480 : x < 480 ? 700 : 260;
     const sub: KitSceneInput = { ...sc, pose: mp, prop: m.prop, flip: m.flip, scale: m.scale, band: m.band };
-    w += figure(sub, mp, t, mx, set.ground(mx), standSet, m.face || md.face || 'calm', m.band ?? false, CHARS[m.character] || CHARS.hero);
+    w += `<g filter="url(#kout)">${figure(sub, mp, t, mx, set.ground(mx), standSet, m.face || md.face || 'calm', m.band ?? false, CHARS[m.character] || CHARS.hero)}</g>`;
   });
-  w += pose === 'sleep' || pose === 'wake_slap' ? sleeper(t, dur, pose === 'wake_slap', face, band, ch) : figure(sc, pose, t, x, gy, set, face, band, ch);
+  if (!sc.noChar) w += pose === 'sleep' || pose === 'wake_slap' ? `<g filter="url(#kout)">${sleeper(t, dur, pose === 'wake_slap', face, band, ch)}</g>` : `<g filter="url(#kout)">${figure(sc, pose, t, x, gy, set, face, band, ch)}</g>`;
   if (has('fog')) for (let i = 0; i < 4; i++) w += `<ellipse cx="${f1(((rnd(i) * 1100 + t * (14 + i * 6)) % 1200) - 120)}" cy="${f1(330 + i * 46)}" rx="260" ry="44" fill="#fff" opacity=".07" filter="url(#kf)"/>`;
   if (has('rain')) for (let i = 0; i < 80; i++) { const rx = rnd(i) * 1000 - 20, ry = (rnd(i, 2) * 560 + t * 640) % 560; w += L(rx, ry, rx - 8, ry + 22, 1.5, '#9fb8ff').replace('stroke-linecap', 'opacity=".45" stroke-linecap'); }
   if (has('snow')) for (let i = 0; i < 60; i++) w += circ(((rnd(i) * 960 + S(t + i) * 24) % 960 + 960) % 960, (rnd(i, 2) * 540 + t * (30 + rnd(i, 3) * 40)) % 540, 1.5 + rnd(i, 4) * 1.8, '#fff', 0.8);
@@ -1774,12 +1752,12 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
 
   let cam = '';
   let camX = x; // where the character ends up on screen after the shot zoom (used to centre the 9:16 window)
-  if (sc.shot && sc.shot !== 'wide') {
-    const z = sc.shot === 'closeup' ? 1.88 + 0.08 * u : sc.shot === 'medium' ? 1.42 + 0.05 * u : 1.18 + 0.12 * u;
-    const tx = sc.shot === 'closeup' ? x : (x + 480) * 0.5;
+  if (shotKind !== 'wide') {
+    const z = shotKind === 'closeup' ? 1.88 : shotKind === 'medium' ? 1.42 : 1.18; // locked: no zoom drift
+    const tx = shotKind === 'closeup' ? x : (x + 480) * 0.5;
     camX = 480 + (x - tx) * z;
-    const ty = sc.shot === 'closeup' ? gy - 114 : sc.shot === 'medium' ? gy - 82 : gy - 90;
-    const dx = S(t * 0.9) * 2.2, dy = C(t * 1.1) * 1.6;
+    const ty = shotKind === 'closeup' ? gy - 114 : shotKind === 'medium' ? gy - 82 : gy - 90;
+    const dx = 0, dy = 0; // locked: no handheld wobble
     cam += `translate(${f1(480 + dx)} ${f1(270 + dy)}) scale(${z.toFixed(4)}) translate(${f1(-tx)} ${f1(-ty)}) `;
   }
   if (has('push_in')) { const z = 1 + 0.12 * u; cam += `translate(480 270) scale(${z.toFixed(4)}) translate(-480 -270) `; }
@@ -1818,17 +1796,34 @@ export function renderKit(sc: KitSceneInput, t: number, dur: number, aspect: Kit
   if (has('red_pulse')) top += `<rect width="960" height="540" fill="url(#kr)" opacity="${(0.18 + 0.28 * Math.pow(A(S(t * 2.8)), 4)).toFixed(2)}"/>`;
   if (sc.villain) {
     const vtx = isVertical ? vc : sc.pos === 'left' ? 660 : sc.pos === 'right' ? 240 : 190;
-    const vY = isVertical ? (has('letterbox') ? 112 : 84) : 122;
-    top += `<text x="${vtx}" y="${vY}"${isVertical ? ' text-anchor="middle"' : ''} fill="${R}" font-size="${isVertical ? 28 : 46}" font-family="${CF}" filter="url(#kredglow)" opacity="${cl((t - dur * 0.35) / 0.5, 0, 1).toFixed(2)}">${esc(sc.villain)}</text>`;
+    const vY = isVertical ? (has('letterbox') ? 130 : 104) : (sc.day ? 150 : 122);
+    const vFs = isVertical ? 30 : 54, vHalf = Math.min(sc.villain.length * vFs * 0.27 + 16, (isVertical ? vw : 960) / 2 - 16), vcx = Math.min(Math.max(vtx, vx + vHalf + 12), vx + vw - vHalf - 12);
+    top += `<text x="${f1(vcx)}" y="${vY}" text-anchor="middle" fill="${R}" font-size="${isVertical ? 30 : 54}" font-weight="900" font-family="${CF2}" stroke="#000" stroke-width="${isVertical ? 6 : 10}" stroke-linejoin="round" paint-order="stroke" filter="url(#kredglow)" opacity="${cl((t - dur * 0.3) / 0.4, 0, 1).toFixed(2)}">${esc(sc.villain)}</text>`;
   }
   if (sc.caption) {
-    const [a, b] = sc.caption.split('|');
-    const pos = sc.captionPos || (sc.villain ? 'bottom' : 'top');
-    const capOp = cl(t / 0.45, 0, 1) * cl((dur - t) / 0.35, 0, 1);
-    const capY = pos === 'top' ? (isVertical && has('letterbox') ? 82 : 66) : b ? 466 : 500;
-    top += `<text x="${vc}" y="${capY}" text-anchor="middle" fill="#f1efe6" font-size="${isVertical ? 17 : 26}" letter-spacing="0.4" font-family="${SF}" filter="url(#ktextshadow)" opacity="${capOp.toFixed(2)}">${esc(a)}${b ? `<tspan font-weight="700" x="${vc}" dy="${isVertical ? 24 : 34}">${esc(b)}</tspan>` : ''}</text>`;
+    // Day One Films look: short punchy card, huge bold rounded letters, white + red punchline, black outline.
+    const [a0, b0] = sc.caption.split('|');
+    const a = a0.trim(), b = (b0 || '').trim();
+    const maxW = isVertical ? vw - 28 : 880;
+    const base = isVertical ? 34 : 58;
+    const fit = (txt: string) => Math.max(isVertical ? 18 : 28, Math.min(base, maxW / (Math.max(txt.length, 1) * 0.5)));
+    const pos = sc.captionPos || 'bottom'; // bottom keeps the big character's face clear
+    const fa = fit(a), fb = b ? fit(b) : 0;
+    const gap = Math.max(fa, fb) * 1.12;
+    const topY = isVertical && has('letterbox') ? 96 : sc.day ? 118 : 74;
+    const y1 = pos === 'top' ? topY + fa * 0.35 : (b ? 540 - 44 - gap : 540 - 40) - (has('letterbox') ? 48 : 0);
+    const capOp = cl(t / 0.3, 0, 1) * cl((dur - t) / 0.25, 0, 1);
+    const line = (txt: string, y: number, size: number, col: string) =>
+      `<text x="${vc}" y="${f1(y)}" text-anchor="middle" font-size="${f1(size)}" font-weight="900" font-family="${CF2}" fill="${col}" stroke="#000" stroke-width="${f1(size * 0.2)}" stroke-linejoin="round" paint-order="stroke" letter-spacing="0.5">${esc(txt)}</text>`;
+    top += `<g opacity="${capOp.toFixed(2)}" filter="url(#ktextshadow)">${line(a, y1, fa, '#ffffff')}${b ? line(b, y1 + gap, fb, R) : ''}</g>`;
   }
-  if (sc.day) top += `<text x="${vx + 26}" y="${has('letterbox') ? (isVertical ? 70 : 76) : 36}" fill="#bdbab0" font-size="${isVertical ? 12 : 14}" letter-spacing="2.5" font-family="${SF}" filter="url(#ktextshadow)">${esc(formatKitDay(sc.day, sc.dayUnit))}</text>`;
+  if (sc.title) {
+    const tt = sc.title.toUpperCase(), ts = Math.min(isVertical ? 44 : 92, (isVertical ? vw - 40 : 860) / (tt.length * 0.62));
+    const tw = tt.length * ts * 0.6, ux = vc - tw / 2, ty = 270 - (sc.caption ? 40 : 0);
+    const tOp = cl(t / 0.5, 0, 1);
+    top += `<g opacity="${tOp.toFixed(2)}"><text x="${vc}" y="${f1(ty)}" text-anchor="middle" font-size="${f1(ts)}" font-weight="900" font-family="${CF2}" fill="#fff" stroke="#000" stroke-width="${f1(ts * 0.14)}" stroke-linejoin="round" paint-order="stroke">${esc(tt)}</text><rect x="${f1(ux)}" y="${f1(ty + ts * 0.18)}" width="${f1(tw)}" height="${f1(Math.max(5, ts * 0.07))}" rx="3" fill="${R}"/></g>`;
+  }
+  if (sc.day) top += `<text x="${vx + 26}" y="${has('letterbox') ? (isVertical ? 88 : 96) : (isVertical ? 56 : 66)}" fill="#fff" font-size="${isVertical ? 30 : 56}" font-weight="900" font-family="${CF2}" stroke="#000" stroke-width="${isVertical ? 6 : 11}" stroke-linejoin="round" paint-order="stroke" filter="url(#ktextshadow)">${esc(formatKitDay(sc.day, sc.dayUnit).toUpperCase())}.</text>`;
   if (isVertical) {
     // Full-frame overlays are authored for 960px; shrink them to the visible 9:16 window.
     top = top.replace(/<rect\b([^>]*?)\bwidth="960"/g, (_m, a: string) =>

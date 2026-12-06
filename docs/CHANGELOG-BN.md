@@ -104,3 +104,27 @@ This project contains the StoryKit silent-film workflow and automated pre-render
 - Crowd-talking/voice-containing sound assets are excluded to preserve the silent audio rule.
 - AI-generated factual sources are suggestions until a human opens and verifies them.
 - Camera, lighting and shot metadata are passed into the renderer, but new photorealistic backgrounds or completely new character animation cannot be created solely by text metadata; the current StoryKit asset library remains the source of visuals.
+
+## Day One Films style pass
+- Caption: huge bold rounded white card, punchline line in red, black outline, auto-fit width; day label big ("DAY 1.").
+- Villain text: bold red glow; sits below the day label.
+- Faces: big white eyes, dark eye-bags, sweat drop on strained faces. Red headband (`band: true`) restored.
+- Idle breathing restored; camera stays locked; default framing is a medium shot (walking/group scenes stay wide).
+- Clip transitions default to hard cuts / dip to black (`smoothClipTransitions: true` to re-enable cross-dissolve).
+- New film: films/fear-an-animated-short-film.json (28 scenes x ~5 s, cards of 1-8 words).
+
+## Storytelling pass (Day One Films structure)
+- Captions/whispers keep their written case: white narration in sentence case, red lowercase whispers (`villain` text). Day label stays uppercase.
+- New kit fields: `noChar: true` (card with no character) and `title: "PROOF"` (big title with red underline) for the outro card.
+- New film films/proof-an-animated-short-film.json (26 scenes, 132 s). Structure to follow for every new film:
+  1. Hook = status quo + the character's wound ("Every exam went the same." / "i'm just not smart.")
+  2. One antagonist voice (red lowercase whispers) that escalates: excuse -> insult -> blocks the stairs -> shrinks to "...fine."
+  3. Time shown by DAY counters + a silent montage (3 s scenes, no text).
+  4. Rock bottom at the mirror, then a theme line ("not smart isn't who you are. It's what you never practiced.").
+  5. Turn = an ACTION (tear the old paper, red headband on, "DAY 1"), not a feeling.
+  6. Plant -> pay off: classroom/desk/mirror/headband/stairs all return; exam day = same room, same desk.
+  7. Ending answers the hook, then a black title card with the moral.
+
+## Character art pass
+- Big round shaded head (x1.34, highlight + shadow), dark outline around every figure (`kout` filter), thicker body (hero thick 1.28).
+- Captions default to the bottom so the large face is never covered; villain whispers are clamped inside the frame.

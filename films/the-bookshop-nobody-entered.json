@@ -1,0 +1,560 @@
+{
+  "id": "the-bookshop-nobody-entered",
+  "title": "NOBODY ENTERED HIS SHOP FOR 400 DAYS... (What Happened Next)",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ffb347",
+  "musicMood": "zen_pentatonic",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "elder",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "center",
+        "day": "DAY 1000",
+        "fx": [
+          "golden_hour",
+          "dust"
+        ],
+        "caption": "For 400 days, not one person walked in.|He opened the shop anyway.",
+        "dayUnit": "day"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s02-inherit",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "look_up",
+        "face": "worried",
+        "day": "DAY 1",
+        "fx": [
+          "dust",
+          "vignette"
+        ],
+        "caption": "A dusty shop. Three thousand books.|Everyone said: sell it and leave.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s03-open",
+      "kit": {
+        "set": "street",
+        "character": "elder",
+        "pose": "walk",
+        "face": "determined",
+        "day": "DAY 2",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "He opened the shutter at 9:00.|Exactly like a shop that expects customers.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s04-empty",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "sigh",
+        "face": "tired",
+        "day": "DAY 30",
+        "fx": [
+          "dust",
+          "vignette"
+        ],
+        "caption": "Day 30. Nobody came.|He dusted the shelves anyway.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-mock",
+      "kit": {
+        "set": "street",
+        "character": "elder",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "left",
+        "day": "DAY 90",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "crossed_arms",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "rain",
+          "vignette"
+        ],
+        "caption": "\"Books are dead, old man.\"|He smiled and unlocked the door.",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s06-offer",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "stand",
+        "face": "sad",
+        "pos": "left",
+        "day": "DAY 150",
+        "cast": [
+          {
+            "character": "coach",
+            "pose": "point",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette"
+        ],
+        "caption": "A developer offered to buy the shop.|A very good price.",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s07-refuse",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "head_shake_no",
+        "face": "determined",
+        "day": "DAY 150",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "He said no.|\"Someone might need it tomorrow.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s08-crowd",
+      "kit": {
+        "set": "festival",
+        "character": "elder",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "left",
+        "day": "DAY 250",
+        "fx": [
+          "confetti",
+          "vignette"
+        ],
+        "caption": "A festival filled the street.|The crowd walked past his door.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-night",
+      "kit": {
+        "set": "rainy_window",
+        "character": "elder",
+        "pose": "reading",
+        "face": "tired",
+        "day": "DAY 300",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "He read every book himself.|Alone, in the rain.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s10-low",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "sigh",
+        "face": "sad",
+        "day": "DAY 400",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Day 400. He nearly turned the sign to CLOSED.|His hand stopped on the handle.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s11-peek",
+      "kit": {
+        "set": "bookshop",
+        "character": "kid",
+        "pose": "peek",
+        "face": "calm",
+        "pos": "right",
+        "day": "DAY 401",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "surprised",
+            "pos": "left"
+          }
+        ],
+        "fx": [
+          "godrays",
+          "warm_tint"
+        ],
+        "caption": "The next morning, the bell rang.|A child stood in the doorway.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s12-kidreads",
+      "kit": {
+        "set": "bookshop",
+        "character": "kid",
+        "pose": "reading",
+        "face": "smile",
+        "pos": "right",
+        "day": "DAY 402",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "smile",
+            "pos": "left"
+          }
+        ],
+        "fx": [
+          "warm_tint"
+        ],
+        "caption": "The child had no money.|He said: \"Read as long as you like.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s13-daily",
+      "kit": {
+        "set": "bookshop",
+        "character": "kid",
+        "pose": "reading",
+        "face": "smile",
+        "pos": "right",
+        "day": "DAY 500",
+        "cast": [
+          {
+            "character": "elder",
+            "pose": "stand",
+            "face": "smile",
+            "pos": "left"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "dust"
+        ],
+        "caption": "The child came back every day.|One reader. That was enough.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s14-friends",
+      "kit": {
+        "set": "bookshop",
+        "character": "girl",
+        "pose": "reading",
+        "face": "smile",
+        "pos": "left",
+        "day": "DAY 650",
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "wave",
+            "face": "smile",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "warm_tint",
+          "sparkles"
+        ],
+        "caption": "The child brought a friend.|Then three. Then a whole class.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s15-full",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "arms_wide",
+        "face": "smile",
+        "pos": "center",
+        "day": "DAY 800",
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "The shop that nobody entered|was now too small for everyone.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s16-rivalback",
+      "kit": {
+        "set": "street",
+        "character": "elder",
+        "pose": "stand",
+        "face": "calm",
+        "pos": "left",
+        "day": "DAY 900",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "Even the man who laughed|bought a book that day.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s17-truth",
+      "kit": {
+        "set": "bookshop",
+        "character": "elder",
+        "pose": "stand",
+        "face": "smile",
+        "pos": "center",
+        "day": "DAY 1000",
+        "fx": [
+          "godrays",
+          "golden_hour"
+        ],
+        "caption": "The first customer never bought a book.|He bought a reason to stay open.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s18-cta",
+      "kit": {
+        "set": "street",
+        "character": "elder",
+        "pose": "walk",
+        "face": "determined",
+        "day": "DAY 1",
+        "fx": [
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "Somewhere, your shutter is still closed.|Open it. Someone is coming.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "Nobody Entered His Shop for 400 Days... What Happened Next | Motivational Story",
+    "description": "A quiet old man inherited a dusty bookshop. For 400 days, not a single customer came in. Everyone told him to sell. He opened the shutter every morning anyway.\n\nA story about patience, showing up, and the one reader who changes everything.\n\nWhat is your shop that is still waiting for its first customer? Tell us in the comments.",
+    "hashtags": [
+      "motivationalstory",
+      "patience",
+      "neverquit",
+      "showup",
+      "consistency",
+      "mindset",
+      "inspiration",
+      "animatedstory"
+    ],
+    "tags": [
+      "motivational story",
+      "patience",
+      "never give up",
+      "consistency",
+      "bookshop story",
+      "animated story",
+      "inspirational video"
+    ],
+    "thumbnailText": "NOBODY CAME\nFOR 400 DAYS",
+    "thumbnailScenes": [
+      "s01-hook",
+      "s10-low",
+      "s11-peek"
+    ]
+  }
+}

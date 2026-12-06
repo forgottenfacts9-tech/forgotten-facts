@@ -1,0 +1,781 @@
+{
+  "id": "fear-an-animated-short-film",
+  "title": "FEAR | An Animated Short Film",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "dark_ambient",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "void_spot",
+        "pose": "cower",
+        "face": "scared",
+        "shot": "closeup",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "villain": "what if?",
+        "caption": "FEAR."
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s02-dream",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "bedroom",
+        "pose": "think",
+        "face": "sad",
+        "shot": "medium",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "You have a dream.|You told no one."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s03-page",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "facepalm",
+        "face": "worried",
+        "shot": "closeup",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "You open the page.|Your hands freeze."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s04-voice",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "hallway_whisper",
+        "pose": "stand",
+        "face": "worried",
+        "shot": "medium",
+        "fx": [
+          "red_tint",
+          "vignette"
+        ],
+        "villain": "what if you fail?",
+        "caption": "A voice. Always the same."
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-crowd",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "crowd_void",
+        "pose": "mask_hold",
+        "face": "sad",
+        "shot": "medium",
+        "fx": [
+          "rim_glow",
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "What will they think?"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s06-better",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "comparison_stairs",
+        "pose": "burden_walk",
+        "face": "tired",
+        "fx": [
+          "inner_shadow",
+          "vignette"
+        ],
+        "caption": "They're already better.|You're already late."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s07-wait",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "draft_floor",
+        "pose": "drop_knees",
+        "face": "worried",
+        "shot": "medium",
+        "fx": [
+          "cracks",
+          "rim_glow",
+          "vignette"
+        ],
+        "caption": "So you wait|for the perfect moment."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s08-time",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "hourglass_chamber",
+        "pose": "look_up",
+        "face": "worried",
+        "shot": "medium",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "Time keeps moving.|Fear doesn't."
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-scroll",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "dopamine_glow",
+        "pose": "scroll_hypnosis",
+        "face": "hollow",
+        "shot": "closeup",
+        "fx": [
+          "blue_tint",
+          "scanlines",
+          "vignette"
+        ],
+        "caption": "You scroll instead.|Safer than trying."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s10-years",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "clock_room",
+        "pose": "sit",
+        "face": "tired",
+        "day": "DAY 1000",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Same dream.|Same fear."
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s11-mirror",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "mirror_room",
+        "pose": "mirror_stare",
+        "face": "tired",
+        "shot": "closeup",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "villain": "coward.",
+        "caption": "You hate who you see."
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s12-regret",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "abyss_edge",
+        "pose": "drop_knees",
+        "face": "cry",
+        "shot": "medium",
+        "fx": [
+          "inner_shadow",
+          "vignette"
+        ],
+        "caption": "Regret weighs more|than failure ever will."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s13-truth",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "void_spot",
+        "pose": "stand_firm",
+        "face": "calm",
+        "shot": "closeup",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "Here's the truth.|Everyone is scared."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s14-brave",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "void_spot",
+        "pose": "head_shake_no",
+        "face": "determined",
+        "shot": "closeup",
+        "fx": [
+          "rim_glow",
+          "vignette"
+        ],
+        "caption": "The brave aren't fearless.|They move first."
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s15-tear",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "tear_paper",
+        "face": "angry",
+        "shot": "medium",
+        "fx": [
+          "rim_glow",
+          "vignette"
+        ],
+        "caption": "Tear up the plan.|Do it afraid."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s16-day1",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "corridor",
+        "pose": "step_into_light",
+        "face": "determined",
+        "band": true,
+        "fx": [
+          "godrays",
+          "vignette"
+        ],
+        "day": "DAY 1",
+        "caption": "Ten minutes.|Shaking hands."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s17-shake",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "desk",
+        "pose": "typing",
+        "face": "worried",
+        "band": true,
+        "shot": "closeup",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "day": "DAY 2",
+        "caption": "Terrible first draft.|Send it anyway."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s18-laugh",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "street",
+        "pose": "stand",
+        "face": "calm",
+        "band": true,
+        "pos": "left",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "laugh",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "rain",
+          "vignette"
+        ],
+        "day": "DAY 9",
+        "caption": "They laughed.|He kept walking."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s19-fight",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "mirror_fight",
+        "pose": "shadow_clash",
+        "face": "angry",
+        "band": true,
+        "fx": [
+          "villain",
+          "cracks",
+          "shake",
+          "red_pulse"
+        ],
+        "day": "DAY 21",
+        "caption": "The voice got louder.|So did he."
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s20-fall",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "winter_track",
+        "pose": "fall_and_rise",
+        "face": "determined",
+        "band": true,
+        "fx": [
+          "snow",
+          "wind_lines",
+          "vignette"
+        ],
+        "day": "DAY 30",
+        "caption": "He fell.|He got back up."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s21-stage",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "stage",
+        "pose": "stand",
+        "face": "scared",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "day": "DAY 60",
+        "caption": "The stage.|Heart pounding."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s22-speak",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "stage",
+        "pose": "point_up",
+        "face": "determined",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "day": "DAY 60",
+        "caption": "He spoke anyway."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "chime",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s23-roots",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "roots_soil",
+        "pose": "stand_firm",
+        "face": "determined",
+        "band": true,
+        "fx": [
+          "dust",
+          "vignette"
+        ],
+        "day": "DAY 120",
+        "caption": "Courage grows|like roots. In silence."
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s24-gym",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "band": true,
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "day": "DAY 200",
+        "caption": "Every small act of courage|built the next one."
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s25-mask",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "crowd_void",
+        "pose": "stand_firm",
+        "face": "determined",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "rim_glow",
+          "spotlight",
+          "vignette"
+        ],
+        "day": "DAY 300",
+        "caption": "Their opinions|got quieter."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s26-dream2",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "podium",
+        "pose": "victory",
+        "face": "smile",
+        "band": true,
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "day": "DAY 365",
+        "caption": "The dream he never told?|He lived it."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "chime",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s27-lesson",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "abyss_edge",
+        "pose": "stand_firm",
+        "face": "calm",
+        "band": true,
+        "shot": "closeup",
+        "fx": [
+          "rim_glow",
+          "vignette"
+        ],
+        "villain": "what if?",
+        "caption": "Fear never leaves.|You just stop obeying it."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s28-end",
+      "kit": {
+        "character": "hero",
+        "dayUnit": "day",
+        "set": "mountain",
+        "pose": "look_up",
+        "face": "determined",
+        "band": true,
+        "shot": "medium",
+        "fx": [
+          "godrays",
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "Do it afraid.|Start today."
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "chime",
+      "cameraZoom": "static"
+    }
+  ],
+  "publish": {
+    "title": "FEAR | An Animated Short Film",
+    "description": "Fear is the loudest voice in your head, and the quietest thief of your life. An animated short film about starting afraid.\n\nWhat would you do if you stopped obeying fear? Tell us in the comments.",
+    "hashtags": [
+      "fear",
+      "courage",
+      "discipline",
+      "mindset",
+      "animatedshortfilm",
+      "selfimprovement",
+      "motivation"
+    ],
+    "tags": [
+      "fear",
+      "courage",
+      "do it afraid",
+      "discipline",
+      "animated short film",
+      "mindset"
+    ],
+    "thumbnailText": "DO IT\nAFRAID.",
+    "thumbnailScenes": [
+      "s01-hook",
+      "s14-brave",
+      "s27-lesson"
+    ]
+  }
+}

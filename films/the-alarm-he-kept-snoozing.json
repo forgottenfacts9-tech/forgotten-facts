@@ -1,0 +1,602 @@
+{
+  "id": "the-alarm-he-kept-snoozing",
+  "title": "HE LOST TO AN ALARM CLOCK. 365 DAYS LATER... (The 5:00 AM Rule)",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "motivational_pulse",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "set": "skyline",
+        "pose": "victory",
+        "face": "smile",
+        "pos": "center",
+        "day": "DAY 365",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "One year ago, he lost to a sound.|A 5:00 AM alarm.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s02-snooze",
+      "kit": {
+        "set": "bedroom",
+        "pose": "snooze_hit",
+        "face": "sleepy",
+        "day": "DAY 1",
+        "villain": "five more minutes.",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Every morning, the same lie.|Five more minutes.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s03-late",
+      "kit": {
+        "set": "street",
+        "pose": "run",
+        "face": "worried",
+        "day": "DAY 3",
+        "fx": [
+          "rain",
+          "vignette"
+        ],
+        "caption": "Late again.|Always running behind his own life.",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s04-rival",
+      "kit": {
+        "set": "office",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "left",
+        "day": "DAY 6",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "smirk",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "vignette"
+        ],
+        "caption": "His rival got the promotion.|He got a warning.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-phone",
+      "kit": {
+        "set": "dopamine_glow",
+        "pose": "scroll_hypnosis",
+        "face": "hollow",
+        "day": "DAY 8",
+        "villain": "tomorrow.",
+        "fx": [
+          "blue_tint",
+          "scanlines",
+          "vignette"
+        ],
+        "caption": "Nights vanished into a screen.|Mornings vanished into sleep.",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s06-mirror",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "mirror_stare",
+        "face": "tired",
+        "day": "DAY 10",
+        "villain": "who is that?",
+        "fx": [
+          "vignette",
+          "spotlight"
+        ],
+        "caption": "One night, he stared at the mirror.|He didn't recognize the man.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s07-rule",
+      "kit": {
+        "set": "desk",
+        "pose": "writing",
+        "face": "determined",
+        "day": "DAY 10",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "He wrote one rule on paper.|Feet on the floor at 5:00. No negotiation.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s08-day1",
+      "kit": {
+        "set": "bedroom",
+        "pose": "wake_slap",
+        "face": "angry",
+        "day": "DAY 11",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Day 1 of the rule.|His body screamed no.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-cold",
+      "kit": {
+        "set": "winter_track",
+        "pose": "trudge",
+        "face": "tired",
+        "day": "DAY 14",
+        "fx": [
+          "snow",
+          "wind_lines",
+          "vignette"
+        ],
+        "caption": "Freezing dark. Empty streets.|Ten slow minutes of walking-running.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s10-fall",
+      "kit": {
+        "set": "winter_track",
+        "pose": "fall_and_rise",
+        "face": "determined",
+        "day": "DAY 21",
+        "fx": [
+          "snow",
+          "wind_lines",
+          "vignette"
+        ],
+        "caption": "He fell. Again.|Getting up was the whole training.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s11-burden",
+      "kit": {
+        "set": "street",
+        "pose": "heavy_bag_trudge",
+        "face": "tired",
+        "day": "DAY 30",
+        "fx": [
+          "night",
+          "rain",
+          "vignette"
+        ],
+        "caption": "Nobody clapped.|Nobody even noticed.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s12-doubt",
+      "kit": {
+        "set": "mirror_fight",
+        "pose": "shadow_clash",
+        "face": "angry",
+        "day": "DAY 45",
+        "fx": [
+          "villain",
+          "cracks",
+          "shake",
+          "red_pulse"
+        ],
+        "caption": "The voice inside got louder.|\"Quit. You were never built for this.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s13-miss",
+      "kit": {
+        "set": "bedroom",
+        "pose": "sleep",
+        "face": "sleep",
+        "day": "DAY 52",
+        "villain": "you failed.",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "On Day 52, he overslept.|The streak was gone.",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s14-low",
+      "kit": {
+        "set": "abyss_edge",
+        "pose": "drop_knees",
+        "face": "cry",
+        "day": "DAY 52",
+        "fx": [
+          "inner_shadow",
+          "vignette"
+        ],
+        "caption": "He sat in the dark and almost quit.|Almost.",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s15-reset",
+      "kit": {
+        "set": "desk",
+        "pose": "writing",
+        "face": "determined",
+        "day": "DAY 53",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "He crossed out one line.|\"Never miss.\" became \"Never miss twice.\"",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s16-back",
+      "kit": {
+        "set": "bedroom",
+        "pose": "wake_slap",
+        "face": "determined",
+        "day": "DAY 53",
+        "fx": [
+          "golden_hour"
+        ],
+        "caption": "Next morning: 5:00 sharp.|Feet on the floor.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "light_flash",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s17-roots",
+      "kit": {
+        "set": "roots_soil",
+        "pose": "stand_firm",
+        "face": "determined",
+        "day": "DAY 120",
+        "fx": [
+          "dust",
+          "vignette"
+        ],
+        "caption": "For months, nothing showed.|But roots grow before leaves do.",
+        "dayUnit": "day"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s18-gym",
+      "kit": {
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "day": "DAY 200",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "Day 200. Stronger body.|Calmer mind. Quieter phone.",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s19-light",
+      "kit": {
+        "set": "corridor",
+        "pose": "step_into_light",
+        "face": "determined",
+        "day": "DAY 300",
+        "fx": [
+          "godrays",
+          "golden_hour"
+        ],
+        "caption": "People started asking his secret.|He had none.",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s20-win",
+      "kit": {
+        "set": "office",
+        "pose": "thumbs_up",
+        "face": "smile",
+        "pos": "left",
+        "day": "DAY 340",
+        "cast": [
+          {
+            "character": "rival",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "fx": [
+          "golden_hour",
+          "sparkles"
+        ],
+        "caption": "The promotion came.|The same rival shook his hand.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s21-sunrise",
+      "kit": {
+        "set": "mountain",
+        "pose": "look_up",
+        "face": "smile",
+        "pos": "center",
+        "day": "DAY 365",
+        "fx": [
+          "golden_hour",
+          "godrays"
+        ],
+        "caption": "365 mornings. One rule.|He never became perfect. He became consistent.",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "out"
+    },
+    {
+      "id": "s22-cta",
+      "kit": {
+        "set": "bedroom",
+        "pose": "wake_slap",
+        "face": "determined",
+        "day": "DAY 1",
+        "fx": [
+          "night",
+          "fade_out"
+        ],
+        "caption": "Tomorrow, the alarm will ring.|Will you win the first minute?",
+        "dayUnit": "day"
+      },
+      "musicMood": "hopeful_c",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 7,
+      "sfxCue": "chime",
+      "cameraZoom": "in"
+    }
+  ],
+  "publish": {
+    "title": "He Lost to an Alarm Clock. 365 Days Later... (The 5:00 AM Rule) | Discipline Story",
+    "description": "He snoozed every morning, lost to his rival, and barely recognized himself in the mirror. One rule changed everything: feet on the floor at 5:00 AM. Never miss twice.\n\nThis is the story of 365 mornings, one missed day, and the moment he chose to start again.\n\nWhat is your first minute going to be tomorrow? Tell us in the comments.",
+    "hashtags": [
+      "discipline",
+      "motivationalstory",
+      "wakeupearly",
+      "5amclub",
+      "habits",
+      "mindset",
+      "selfimprovement",
+      "nevergiveup"
+    ],
+    "tags": [
+      "discipline story",
+      "5am rule",
+      "never miss twice",
+      "daily habits",
+      "self improvement",
+      "animated story",
+      "motivational video"
+    ],
+    "thumbnailText": "HE LOST TO\nAN ALARM\n365 DAYS LATER",
+    "thumbnailScenes": [
+      "s01-hook",
+      "s14-low",
+      "s21-sunrise"
+    ]
+  }
+}

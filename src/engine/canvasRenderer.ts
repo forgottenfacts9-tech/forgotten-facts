@@ -521,20 +521,10 @@ export function renderFilmFrame(
 
   let zoom = 1;
   // Locked-off camera: no zoom, pan, tracking, tilt or dutch rotation.
-  zoom = 1;
-
   const isVertical = h > w;
   let layoutShiftX = 0;
   let layoutShiftY = 0;
   let layoutZoom = 1;
-  const move = 'locked_off';
-  const panProgress = clamp(progress, 0, 1);
-  if (/pan[_ -]?left|track[_ -]?left|truck[_ -]?left/.test(move)) layoutShiftX += (0.5 - panProgress) * w * 0.055;
-  else if (/pan[_ -]?right|track[_ -]?right|truck[_ -]?right/.test(move)) layoutShiftX += (panProgress - 0.5) * w * 0.055;
-  if (/tilt[_ -]?up|crane[_ -]?up/.test(move)) layoutShiftY += (0.5 - panProgress) * h * 0.04;
-  else if (/tilt[_ -]?down|crane[_ -]?down/.test(move)) layoutShiftY += (panProgress - 0.5) * h * 0.04;
-  if (/push[_ -]?in|dolly[_ -]?in/.test(move)) zoom *= 1 + 0.08 * panProgress;
-  else if (/pull[_ -]?out|dolly[_ -]?out/.test(move)) zoom *= 1.08 - 0.08 * panProgress;
   const angle = 'eye_level';
   let angleRotation = 0;
   if (/low[_ -]?angle/.test(angle)) { zoom *= 1.025; layoutShiftY += h * 0.018; }

@@ -1,0 +1,566 @@
+{
+  "id": "later-an-animated-short-film",
+  "title": "LATER | An Animated Short Film",
+  "aspectRatio": "16:9",
+  "style": "short_film",
+  "accentColor": "#ff3b3b",
+  "musicMood": "dark_ambient",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "autoClipDuration": false,
+  "character": "hero",
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "kit": {
+        "set": "void_spot",
+        "pose": "stand",
+        "face": "tired",
+        "pos": "center",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "villain": "later.",
+        "caption": "You've been saying one word for years.|Later.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s02-snooze",
+      "kit": {
+        "set": "bedroom",
+        "pose": "snooze_hit",
+        "face": "sleepy",
+        "fx": [
+          "night",
+          "vignette"
+        ],
+        "caption": "Every morning, you hit snooze.|And call it rest.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s03-scroll",
+      "kit": {
+        "set": "dopamine_glow",
+        "pose": "scroll_hypnosis",
+        "face": "hollow",
+        "fx": [
+          "blue_tint",
+          "scanlines",
+          "vignette"
+        ],
+        "caption": "Every night, you scroll.|And call it relaxing.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s04-bag",
+      "kit": {
+        "set": "street",
+        "pose": "heavy_bag_trudge",
+        "face": "tired",
+        "fx": [
+          "night",
+          "rain",
+          "vignette"
+        ],
+        "villain": "later.",
+        "caption": "Later isn't a time.|It's a weight you carry everywhere.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s05-sand",
+      "kit": {
+        "set": "hourglass_chamber",
+        "pose": "look_up",
+        "face": "worried",
+        "pos": "left",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "The sand doesn't care.|It falls on your excuses too.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s06-stairs",
+      "kit": {
+        "set": "comparison_stairs",
+        "pose": "burden_walk",
+        "face": "tired",
+        "fx": [
+          "inner_shadow",
+          "vignette"
+        ],
+        "caption": "Others are climbing.|You're still planning to start.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s07-ready",
+      "kit": {
+        "set": "thought_spiral",
+        "pose": "hug_knees",
+        "face": "hollow",
+        "fx": [
+          "thought_web",
+          "red_pulse",
+          "vignette"
+        ],
+        "caption": "You wait to feel ready.|Ready never arrives.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s08-drafts",
+      "kit": {
+        "set": "draft_floor",
+        "pose": "drop_knees",
+        "face": "worried",
+        "fx": [
+          "cracks",
+          "rim_glow",
+          "vignette"
+        ],
+        "caption": "Perfect plans. Zero action.|Drafts everywhere. Nothing sent.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "melancholic_am",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s09-whisper",
+      "kit": {
+        "set": "hallway_whisper",
+        "pose": "stand",
+        "face": "worried",
+        "fx": [
+          "red_tint",
+          "vignette"
+        ],
+        "villain": "you have time.",
+        "caption": "A voice says: you have time.|It has said that for five years.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s10-mask",
+      "kit": {
+        "set": "crowd_void",
+        "pose": "mask_hold",
+        "face": "sad",
+        "fx": [
+          "rim_glow",
+          "spotlight",
+          "vignette"
+        ],
+        "caption": "You tell everyone you're fine.|Behind the mask, you know.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s11-worth",
+      "kit": {
+        "set": "self_worth_void",
+        "pose": "drop_knees",
+        "face": "sad",
+        "fx": [
+          "inner_shadow",
+          "vignette"
+        ],
+        "caption": "Every broken promise to yourself|costs a little self-respect.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "emotional_build",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s12-mirror",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "mirror_stare",
+        "face": "tired",
+        "fx": [
+          "spotlight",
+          "vignette"
+        ],
+        "villain": "who is that?",
+        "caption": "One day you look in the mirror.|And you don't trust him.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "dark_ambient",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s13-fight",
+      "kit": {
+        "set": "mirror_fight",
+        "pose": "shadow_clash",
+        "face": "angry",
+        "fx": [
+          "villain",
+          "cracks",
+          "shake",
+          "red_pulse"
+        ],
+        "caption": "The enemy was never the world.|It was the voice that says later.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "tense_dm",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "boom",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s14-tear",
+      "kit": {
+        "set": "desk",
+        "pose": "tear_paper",
+        "face": "angry",
+        "fx": [
+          "rim_glow",
+          "vignette"
+        ],
+        "caption": "So tear up the perfect plan.|Do the first ten minutes.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s15-free",
+      "kit": {
+        "set": "abyss_edge",
+        "pose": "break_free",
+        "face": "determined",
+        "fx": [
+          "inner_shadow",
+          "cracks",
+          "vignette"
+        ],
+        "caption": "Not tomorrow. Not Monday.|Now.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "boom",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s16-light",
+      "kit": {
+        "set": "corridor",
+        "pose": "step_into_light",
+        "face": "determined",
+        "fx": [
+          "godrays",
+          "vignette"
+        ],
+        "caption": "Small. Ugly. Imperfect.|Move anyway.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s17-roots",
+      "kit": {
+        "set": "roots_soil",
+        "pose": "stand_firm",
+        "face": "determined",
+        "fx": [
+          "dust",
+          "vignette"
+        ],
+        "caption": "Nobody sees the roots.|The roots decide the tree.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "zen_pentatonic",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "in"
+    },
+    {
+      "id": "s18-winter",
+      "kit": {
+        "set": "winter_track",
+        "pose": "fall_and_rise",
+        "face": "determined",
+        "fx": [
+          "snow",
+          "wind_lines",
+          "vignette"
+        ],
+        "caption": "You will fall.|Discipline is just getting up again.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s19-kept",
+      "kit": {
+        "set": "gym",
+        "pose": "lift",
+        "face": "determined",
+        "fx": [
+          "warm_tint",
+          "vignette"
+        ],
+        "caption": "Self-respect is rebuilt|one kept promise at a time.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "motivational_pulse",
+      "layout": "center_stage",
+      "transition": "cross_dissolve",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "tick",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s20-old",
+      "kit": {
+        "set": "abyss_edge",
+        "pose": "stand_firm",
+        "face": "calm",
+        "fx": [
+          "rim_glow",
+          "vignette"
+        ],
+        "villain": "later.",
+        "caption": "The old voice will still whisper.|Don't argue. Just act.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 8,
+      "sfxCue": "none",
+      "cameraZoom": "static"
+    },
+    {
+      "id": "s21-end",
+      "kit": {
+        "set": "mountain",
+        "pose": "stand_firm",
+        "face": "determined",
+        "pos": "center",
+        "fx": [
+          "godrays",
+          "golden_hour",
+          "fade_out"
+        ],
+        "caption": "Later is a lie.|Now is the only day you own.",
+        "character": "hero",
+        "dayUnit": "day"
+      },
+      "musicMood": "epic_orchestral",
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 9,
+      "sfxCue": "chime",
+      "cameraZoom": "out"
+    }
+  ],
+  "publish": {
+    "title": "LATER | An Animated Short Film",
+    "description": "Later is the most expensive word you say. An animated short film about procrastination, broken promises to yourself, and the first ten minutes that change everything.\n\nWhat will you stop saying later to today? Tell us in the comments.",
+    "hashtags": [
+      "discipline",
+      "procrastination",
+      "selfrespect",
+      "mindset",
+      "animatedshortfilm",
+      "stoplater",
+      "motivation"
+    ],
+    "tags": [
+      "procrastination",
+      "stop saying later",
+      "discipline",
+      "self respect",
+      "animated short film",
+      "mindset"
+    ],
+    "thumbnailText": "STOP\nSAYING\nLATER",
+    "thumbnailScenes": [
+      "s04-bag",
+      "s13-fight",
+      "s15-free"
+    ]
+  }
+}
