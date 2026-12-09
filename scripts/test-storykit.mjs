@@ -52,7 +52,7 @@ const guard = fs.readFileSync(path.join(root, 'src/engine/kitGuard.ts'), 'utf8')
 assert.ok(guard.includes("fx === 'rain' && !OUTDOOR_SETS.includes(set)"), 'indoor rain must be removed');
 assert.ok(guard.includes('SEATED_POSES.includes(pose) && !SEATED_SETS.includes(set)'), 'sitting poses must be location-appropriate');
 assert.ok(audioScript.includes('ambienceFallback'), 'missing recorded ambience must get a procedural fallback');
-assert.ok(audioScript.includes('renderSceneMusic') && audioScript.includes('scene.musicMood'), 'short-film audio must support per-scene music moods and crossfades');
+assert.ok(!audioScript.includes('renderSceneMusic') && !audioScript.includes('renderMusicV2'), 'background music must not be rendered');
 assert.ok(fs.readFileSync(path.join(root, 'src/engine/canvasRenderer.ts'), 'utf8').includes("const move = 'locked_off'"), 'canvas preview must enforce a locked-off camera');
 assert.ok(fs.existsSync(path.join(root, 'src/engine/cinematicDirector.ts')), 'cinematic director must be included in JSON-to-video');
 assert.ok(fs.readFileSync(path.join(root, 'src/engine/kitNormalize.ts'), 'utf8').includes('applyCinematicDirection'), 'JSON normalization must apply automatic cinematic direction');

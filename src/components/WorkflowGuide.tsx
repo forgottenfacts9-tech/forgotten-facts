@@ -31,7 +31,7 @@ export function WorkflowGuide() {
               সিনের ভিজ্যুয়াল, অ্যাকসেন্ট কালার, টাইমিং ও সাউন্ড ইফেক্ট কাস্টমাইজ করুন।
             </li>
             <li>
-              StoryKit সম্পূর্ণ silent থাকবে; শুধু background music, ambience ও scene অনুযায়ী SFX যোগ হবে।
+              StoryKit সম্পূর্ণ silent থাকবে; শুধু ambience ও scene অনুযায়ী SFX যোগ হবে।
             </li>
             <li>
               উপরে ডানদিকের <strong className="text-neutral-200">Export Video</strong> বাটনে ক্লিক
@@ -73,7 +73,7 @@ export function WorkflowGuide() {
           <li><strong className="text-neutral-200">স্থায়ী Channel Identity:</strong> একই মূল Character, Art Style, Animation Quality, Rendering ও Editing Identity রাখুন। শুধু ভিন্ন দেখানোর জন্য Character বা Art Style ঘোরাবেন না।</li>
           <li><strong className="text-neutral-200">প্রতিটি ভিডিওর নিজস্ব গল্প:</strong> আলাদা premise, central insight, conflict, character choice, consequence ও ending তৈরি করুন। একই template-এ শুধু topic বদলে ভিডিও প্রকাশ করবেন না।</li>
           <li><strong className="text-neutral-200">Creator Perspective ও Viewer Value:</strong> Gemini-র draft-এ নিজের বাস্তব পর্যবেক্ষণ/থিসিস যোগ করুন। নিজের অভিজ্ঞতা না থাকলে মিথ্যা anecdote নয়—নিজস্ব বিশ্লেষণ ও যাচাইযোগ্য তথ্য ব্যবহার করুন।</li>
-          <li><strong className="text-neutral-200">Silent Cinematic Audio:</strong> কোনো AI Voice, narration, dialogue বা TTS নয়। শুধু background music, ambience এবং scene/clip অনুযায়ী SFX থাকবে।</li>
+          <li><strong className="text-neutral-200">Silent Cinematic Audio:</strong> কোনো AI Voice, narration, dialogue বা TTS নয়। শুধু ambience এবং scene/clip অনুযায়ী SFX থাকবে।</li>
           <li><strong className="text-neutral-200">YouTube Kit Originality Audit:</strong> scene specificity, story arc, clip-action variety, editorial interpretation, viewer value, research notes, silent-audio fields, SFX mapping ও approved-film overlap পরীক্ষা করুন। এটি monetization guarantee নয়।</li>
           <li><strong className="text-neutral-200">Approved-film archive:</strong> শুধু নিজে review/approve করা বা প্রকাশিত JSON <span className="font-mono text-neutral-200">films/archive/</span>-এ রাখুন। Gemini draft নিজে archive করে না, যাতে অসম্পাদিত draft ভবিষ্যৎ similarity check নষ্ট না করে।</li>
           <li><strong className="text-neutral-200">Research & rights:</strong> factual claims-এর source খুলে যাচাই করুন এবং music/SFX/artwork-এর licence record রাখুন। AI disclosure ও advertiser-friendliness প্রকাশের আগে মানুষকে যাচাই করতে হবে।</li>
@@ -148,7 +148,7 @@ npx remotion render src/index.ts DayOneFilm out/final-film.mp4`}
           <span>৭. Silent Cinematic Sound Design</span>
         </div>
         <p className="text-sm text-neutral-400 leading-relaxed">
-          StoryKit-এ কোনো spoken dialogue, narration, voiceover বা TTS ব্যবহার হয় না। শুধু background music, non-verbal ambience এবং প্রতিটি Scene/Clip অনুযায়ী SFX ব্যবহার হবে। CI-তে speech-free Mixkit WAV fetch করার চেষ্টা হয়; local preview-তে recorded WAV রাখতে হলে <span className="font-mono text-neutral-200">public/audio/sfx/</span>-এ রাখুন এবং <span className="font-mono text-neutral-200">public/audio/sfx/library.json</span>-এ licence/source metadata-সহ sound ID যুক্ত করুন।
+          StoryKit-এ কোনো spoken dialogue, narration, voiceover বা TTS ব্যবহার হয় না। শুধু non-verbal ambience এবং প্রতিটি Scene/Clip অনুযায়ী SFX ব্যবহার হবে। CI-তে speech-free Mixkit WAV fetch করার চেষ্টা হয়; local preview-তে recorded WAV রাখতে হলে <span className="font-mono text-neutral-200">public/audio/sfx/</span>-এ রাখুন এবং <span className="font-mono text-neutral-200">public/audio/sfx/library.json</span>-এ licence/source metadata-সহ sound ID যুক্ত করুন।
         </p>
       </div>
 

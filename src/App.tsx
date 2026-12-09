@@ -87,7 +87,6 @@ export default function App() {
       if (nextTime >= total) {
         nextTime = 0;
         lastSceneIdxRef.current = -1;
-        audioRef.current?.startPlayback(project.droneEnabled, 0, project.musicMood);
       }
 
       const { index, clipIndex, scene } = getSceneAtTime(project, nextTime);
@@ -120,38 +119,22 @@ export default function App() {
     };
   }, [isPlaying, isExporting, project]);
 
-  // Cleanup background music and SFX engine on unmount
-  useEffect(() => {
-    return () => {
-      audioRef.current?.stopPlayback();
-    };
-  }, []);
-
   const handleTogglePlay = useCallback(() => {
     if (isExporting) return;
     if (isPlaying) {
       setIsPlaying(false);
-      audioRef.current?.stopPlayback();
     } else {
       lastSceneIdxRef.current = -1;
-      audioRef.current?.startPlayback(
-        project.droneEnabled,
-        currentTimeRef.current,
-        project.musicMood
-      );
       setIsPlaying(true);
     }
-  }, [isPlaying, isExporting, project.droneEnabled, project.musicMood]);
+  }, [isPlaying, isExporting]);
 
   const handleRestart = useCallback(() => {
     currentTimeRef.current = 0;
     lastSceneIdxRef.current = -1;
     setCurrentTime(0);
     setSelectedSceneIndex(0);
-    if (isPlaying) {
-      audioRef.current?.startPlayback(project.droneEnabled, 0, project.musicMood);
-    }
-  }, [isPlaying, project.droneEnabled, project.musicMood]);
+  }, []);
 
   const handleSeek = useCallback(
     (timeSec: number) => {
@@ -160,11 +143,8 @@ export default function App() {
       const { index, clipIndex } = getSceneAtTime(project, timeSec);
       lastSceneIdxRef.current = index * 10000 + clipIndex;
       setSelectedSceneIndex(index);
-      if (isPlaying) {
-        audioRef.current?.startPlayback(project.droneEnabled, timeSec, project.musicMood);
-      }
     },
-    [project, isPlaying]
+    [project]
   );
 
   const handleSelectScene = useCallback(
@@ -177,11 +157,8 @@ export default function App() {
       currentTimeRef.current = startSec + 0.05;
       lastSceneIdxRef.current = index * 10000;
       setCurrentTime(startSec + 0.05);
-      if (isPlaying) {
-        audioRef.current?.startPlayback(project.droneEnabled, startSec, project.musicMood);
-      }
     },
-    [project, isPlaying]
+    [project]
   );
 
   const handleToggleMute = useCallback(() => {
@@ -289,7 +266,6 @@ export default function App() {
     }
 
     setIsPlaying(false);
-    audio.stopPlayback();
     setIsExporting(true);
     setExportProgress(0);
 
@@ -322,7 +298,6 @@ export default function App() {
     const ctx = canvas.getContext('2d');
 
     recorder.onstop = () => {
-      audio.stopPlayback();
       const blob = new Blob(chunks, { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -340,7 +315,6 @@ export default function App() {
     };
 
     recorder.start(250);
-    audio.startPlayback(project.droneEnabled, 0, project.musicMood);
 
     const startWall = performance.now();
     let lastScene = -1;
@@ -467,7 +441,6 @@ export default function App() {
             activeProjectId={project.id}
             onSelectPreset={(preset) => {
               setIsPlaying(false);
-              audioRef.current?.stopPlayback();
               setProject(preset);
               setHumanEditCount(0);
               setCurrentTime(0);
@@ -487,7 +460,6 @@ export default function App() {
         onClose={() => setIsAiModalOpen(false)}
         onGenerated={(generated) => {
           setIsPlaying(false);
-          audioRef.current?.stopPlayback();
           setProject(generated);
           setHumanEditCount(generated.personalAngle?.trim() ? 1 : 0);
           setCurrentTime(0);

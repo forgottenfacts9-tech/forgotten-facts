@@ -17,14 +17,12 @@ import {
 import {
   ACCENT_PRESETS,
   LAYOUT_LABELS,
-  MUSIC_MOOD_LABELS,
   SFX_LABELS,
   TRANSITION_LABELS,
   VISUAL_THEME_LABELS,
   type CaptionFont,
   type FilmProject,
   type FilmScene,
-  type MusicMood,
   type SceneLayout,
   type SceneTransition,
   type SfxCue,
@@ -568,26 +566,6 @@ export function SceneInspector({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="film-music-mood" className="block text-xs font-medium text-neutral-400">
-            Music Progression &amp; Mood
-          </label>
-          <select
-            id="film-music-mood"
-            value={project.musicMood || 'melancholic_am'}
-            onChange={(e) => onUpdateProject({ musicMood: e.target.value as MusicMood })}
-            className="w-full px-3 py-2 text-xs bg-[#12151B] border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-[#F97316]"
-          >
-            {Object.entries(MUSIC_MOOD_LABELS).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-
-
-        <div className="space-y-1.5">
           <span className="block text-xs font-medium text-neutral-400">Caption Font</span>
           <div className="flex items-center p-0.5 bg-[#12151B] border border-neutral-800 rounded-lg">
             {(
@@ -667,17 +645,6 @@ export function SceneInspector({
           />
         </label>
 
-        <label className="flex items-center justify-between gap-3 cursor-pointer">
-          <span className="text-xs font-medium text-neutral-400">
-            Synthesized Sub-Bass Drone
-          </span>
-          <input
-            type="checkbox"
-            checked={project.droneEnabled}
-            onChange={(e) => onUpdateProject({ droneEnabled: e.target.checked })}
-            className="w-4 h-4 accent-[#F97316] rounded cursor-pointer"
-          />
-        </label>
       </div>
     </aside>
   );

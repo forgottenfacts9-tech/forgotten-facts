@@ -3,7 +3,7 @@ import type { ExportResolution, FilmProject } from '../types/film';
 export interface RemotionCodeOptions {
   /**
    * CI mode: loads Google Fonts through @remotion/google-fonts and plays the
-   * pre-mixed soundtrack (background music + ambience + SFX) found at public/<audioFile>.
+   * pre-mixed soundtrack (ambience + SFX) found at public/<audioFile>.
    */
   ci?: boolean;
   audioFile?: string;

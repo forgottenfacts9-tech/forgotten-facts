@@ -2,7 +2,8 @@ name: DayOne Studio - JSON to Video (Kit + Kit Sound)
 
 # Film JSON in -> every visual comes from storyKit.ts (set, character, pose, face, prop, fx)
 # -> every sound effect is chosen from the same kit data (src/engine/kitSfx.ts)
-# -> one finished MP4. No Gemini, no TTS, no Kaggle: only the JSON you give it.
+# -> background music: procedural (numpy + FFmpeg), new track every run unless a seed is given
+#    -> music + SFX are mixed into the same soundtrack -> one finished MP4. No TTS, no Kaggle.
 #
 # Two ways to give the JSON:
 #   1) film_file : path of a JSON already in the repo (default films/short-film-sample.json)
@@ -18,6 +19,19 @@ on:
         type: string
       film_json:
         description: 'OR paste the full film JSON here (overrides film_file)'
+        required: false
+        default: ''
+        type: string
+      music_engine:
+        description: 'Background music: procedural = brand-new music every run (numpy + FFmpeg), off = SFX only'
+        required: true
+        default: 'procedural'
+        type: choice
+        options:
+          - 'procedural'
+          - 'off'
+      music_seed:
+        description: 'Optional seed to repeat an earlier track. Leave empty (default) for brand-new music every run'
         required: false
         default: ''
         type: string
@@ -129,8 +143,7 @@ jobs:
             .remotion-ci/node_modules
             ~/.cache/remotion
             public/audio/sfx
-            .remotion-ci/public/audio/soundtrack.wav
-          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'src/engine/kitSfx.ts') }}
+          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'scripts/ci-procedural-music.py', 'src/engine/kitSfx.ts') }}
           restore-keys: |
             ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-
             ${{ runner.os }}-storykit-
@@ -152,8 +165,16 @@ jobs:
         continue-on-error: true
         run: python3 scripts/download-mixkit-sfx.py
 
-      - name: Build soundtrack from the kit (music + kit sound effects)
-        if: ${{ !hashFiles('.remotion-ci/public/audio/soundtrack.wav') }}
+      - name: "Compose background music from the JSON (procedural: numpy + FFmpeg)"
+        if: ${{ inputs.music_engine == 'procedural' }}
+        env:
+          FILM: ${{ steps.target.outputs.film }}
+          MUSIC_SEED: ${{ inputs.music_seed }}
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 scripts/ci-procedural-music.py --film "$FILM" --public-dir .remotion-ci/public --plan out/music-plan.json
+
+      - name: Build soundtrack from the kit (background music + kit sound effects)
         env:
           FILM: ${{ steps.target.outputs.film }}
           KIT_SFX: ${{ inputs.kit_sound == 'off' && 'off' || 'on' }}
@@ -190,8 +211,7 @@ jobs:
             .remotion-ci/node_modules
             ~/.cache/remotion
             public/audio/sfx
-            .remotion-ci/public/audio/soundtrack.wav
-          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'src/engine/kitSfx.ts') }}
+          key: ${{ runner.os }}-storykit-${{ hashFiles('package-lock.json') }}-${{ steps.target.outputs.film_hash }}-${{ inputs.kit_sound }}-${{ hashFiles('scripts/ci-audio.ts', 'scripts/ci-procedural-music.py', 'src/engine/kitSfx.ts') }}
 
       - name: Render MP4
         working-directory: .remotion-ci
@@ -209,6 +229,8 @@ jobs:
             out/sfx-plan.json
             out/sfx-plan.md
             out/kit-validation.json
+            out/music-plan.json
+            .remotion-ci/public/audio/music.mp3
             public/audio/sfx/download-manifest.json
           if-no-files-found: warn
           retention-days: 14
