@@ -1,0 +1,353 @@
+{
+  "id": "robot-100-days-human",
+  "title": "A ROBOT LEARNED TO BE HUMAN IN 100 DAYS",
+  "aspectRatio": "9:16",
+  "style": "short_film",
+  "accentColor": "#ffb347",
+  "musicMood": "melancholic_am",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "character": "robot",
+  "scenes": [
+    {
+      "id": "h100-1",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "calm",
+        "day": "DAY 1",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ],
+        "caption": "It has no feelings.|Only a list."
+      },
+      "layout": "center_stage",
+      "transition": "fade_in",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "wide_establishing",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "tense_dm"
+    },
+    {
+      "id": "h100-2",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "surprised",
+        "day": "DAY 3",
+        "villain": "blink. why do they blink?",
+        "fx": [
+          "blue_tint"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "tense_dm"
+    },
+    {
+      "id": "h100-3",
+      "kit": {
+        "set": "cafe",
+        "pose": "drink",
+        "face": "calm",
+        "prop": "coffee",
+        "day": "DAY 12",
+        "villain": "warm. what is warm?",
+        "fx": [
+          "warm_tint"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "chime",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "h100-4",
+      "kit": {
+        "set": "park",
+        "pose": "laugh",
+        "face": "smile",
+        "day": "DAY 27",
+        "villain": "laugh = error 404",
+        "fx": [
+          "glitch",
+          "golden_hour"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "boom",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
+    },
+    {
+      "id": "h100-5",
+      "kit": {
+        "set": "kitchen",
+        "pose": "shrug",
+        "face": "worried",
+        "day": "DAY 41",
+        "villain": "burned it. again.",
+        "fx": [
+          "smoke"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "tense_dm"
+    },
+    {
+      "id": "h100-6",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "wave",
+        "face": "smile",
+        "day": "DAY 55",
+        "villain": "said hi first.",
+        "fx": [
+          "warm_tint"
+        ],
+        "cast": [
+          {
+            "character": "kid",
+            "pose": "wave",
+            "face": "excited",
+            "pos": "right"
+          }
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "chime",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
+    },
+    {
+      "id": "h100-7",
+      "kit": {
+        "set": "bedroom",
+        "pose": "hug_knees",
+        "face": "sad",
+        "day": "DAY 68",
+        "villain": "the list has no row for this.",
+        "fx": [
+          "rain",
+          "blue_tint",
+          "night"
+        ]
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "h100-8",
+      "kit": {
+        "set": "hospital",
+        "pose": "cry",
+        "face": "cry",
+        "day": "DAY 79",
+        "caption": "A tear. Not a leak.|Real."
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "h100-9",
+      "kit": {
+        "set": "park",
+        "pose": "sit",
+        "face": "love",
+        "day": "DAY 90",
+        "fx": [
+          "fireflies",
+          "golden_hour"
+        ],
+        "cast": [
+          {
+            "character": "cat",
+            "pose": "sit",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "caption": "Someone stayed.|He didn't ask why."
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "chime",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
+    },
+    {
+      "id": "h100-10",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "stand",
+        "face": "smile",
+        "day": "DAY 100",
+        "fx": [
+          "godrays",
+          "golden_hour"
+        ],
+        "caption": "He deletes the list.|"
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 5,
+      "sfxCue": "boom",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
+    },
+    {
+      "id": "h100-11",
+      "kit": {
+        "set": "mirror_room",
+        "pose": "wave",
+        "face": "smile",
+        "day": "DAY 1",
+        "fx": [
+          "blue_tint",
+          "vignette"
+        ],
+        "cast": [
+          {
+            "character": "robot",
+            "pose": "stand",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "caption": "Now he teaches the next one.|"
+      },
+      "layout": "center_stage",
+      "transition": "fade_out",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 6,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "wide_establishing",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    }
+  ]
+}

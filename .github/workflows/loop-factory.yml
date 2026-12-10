@@ -1,0 +1,80 @@
+name: LoopFactory - Batch Loop Videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'কতগুলো ভিডিও বানাবে (প্রথমে 3-10 দিয়ে পরীক্ষা করুন)'
+        required: true
+        default: '10'
+        type: string
+      start_seed:
+        description: 'প্রথম seed নম্বর (আগের ব্যাচের পরের নম্বর দিন, নইলে একই ভিডিও আসবে)'
+        required: true
+        default: '1'
+        type: string
+      resolution:
+        description: 'ভিডিওর প্রস্থ (পিক্সেল), 9:16 অনুপাত'
+        required: true
+        default: '540'
+        type: choice
+        options:
+          - '540'
+          - '720'
+          - '1080'
+      quality:
+        description: 'দ্রুত (ss=1) নাকি সুন্দর (ss=2)'
+        required: true
+        default: 'fast'
+        type: choice
+        options:
+          - 'fast'
+          - 'smooth'
+      repeat:
+        description: 'একটা loop ফাইলে কতবার পুনরাবৃত্তি হবে (৪-৬ সেকেন্ড × এটা)'
+        required: true
+        default: '5'
+        type: string
+      watermark:
+        description: 'নিচে বসানোর লেখা (যেমন @mychannel), খালি রাখলে কিছু না'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Generate loop videos
+        env:
+          COUNT: ${{ inputs.count }}
+          START: ${{ inputs.start_seed }}
+          RES: ${{ inputs.resolution }}
+          QUALITY: ${{ inputs.quality }}
+          REPEAT: ${{ inputs.repeat }}
+          WM: ${{ inputs.watermark }}
+        run: |
+          SS=1; [ "$QUALITY" = "smooth" ] && SS=2
+          python tools/loopfactory/loopfactory.py \
+            --count "$COUNT" --start "$START" --res "$RES" --ss "$SS" \
+            --repeat "$REPEAT" --fps 30 --workers 4 \
+            --watermark "$WM" --out out
+
+      - name: Upload videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: loop-videos-${{ inputs.start_seed }}-${{ github.run_number }}
+          path: out/
+          retention-days: 7

@@ -105,3 +105,11 @@ See `docs/YPP-COMPLIANCE-MATRIX-BN.md` for which monetization rule is enforced b
 ## JSON to video (kit + kit sound)
 
 Run the **JSON to Video (Kit + Kit Sound)** workflow with a film JSON: visuals come from `storyKit.ts`, sound effects are picked from the same kit data (`src/engine/kitSfx.ts`). See `JSON-TO-VIDEO-KIT-WORKFLOW-BN.md`.
+
+---
+
+## 🌀 LoopFactory (batch loop videos)
+
+GitHub → **Actions → "LoopFactory - Batch Loop Videos" → Run workflow**।
+`count`, `start_seed`, `resolution` দিন; শেষ হলে run পেজের নিচে **Artifacts** থেকে zip নামান।
+বিস্তারিত: `tools/loopfactory/README-BN.md`

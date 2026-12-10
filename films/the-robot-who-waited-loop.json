@@ -1,0 +1,237 @@
+{
+  "id": "robot-who-waited-loop",
+  "title": "THE ROBOT WHO WAITED (loop)",
+  "aspectRatio": "9:16",
+  "style": "short_film",
+  "accentColor": "#4aa3ff",
+  "musicMood": "melancholic_am",
+  "fps": 24,
+  "grainIntensity": 0,
+  "droneEnabled": true,
+  "cinemaBars": false,
+  "showProgressBar": false,
+  "character": "robot",
+  "scenes": [
+    {
+      "id": "loop-1",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "sit",
+        "face": "calm",
+        "fx": [
+          "rain",
+          "blue_tint",
+          "night"
+        ],
+        "caption": "He is still waiting.|"
+      },
+      "layout": "center_stage",
+      "transition": "fade_in",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "wide_establishing",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "loop-2",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "look_up",
+        "face": "worried",
+        "fx": [
+          "rain",
+          "blue_tint",
+          "night"
+        ],
+        "villain": "is that her?"
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "loop-3",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "sit",
+        "face": "surprised",
+        "fx": [
+          "rain",
+          "night",
+          "spotlight"
+        ],
+        "prop": "umbrella",
+        "cast": [
+          {
+            "character": "cat",
+            "pose": "stand",
+            "face": "sad",
+            "pos": "right"
+          }
+        ],
+        "caption": "A visitor.|Not the one."
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "whoosh",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "loop-4",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "hands_together",
+        "face": "smile",
+        "fx": [
+          "rain",
+          "warm_tint",
+          "night"
+        ],
+        "prop": "umbrella",
+        "cast": [
+          {
+            "character": "cat",
+            "pose": "sit",
+            "face": "calm",
+            "pos": "right"
+          }
+        ],
+        "caption": "He shares the umbrella.|"
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "chime",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
+    },
+    {
+      "id": "loop-5",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "wave",
+        "face": "smile",
+        "fx": [
+          "fog",
+          "golden_hour"
+        ],
+        "caption": "Morning. The cat leaves.|"
+      },
+      "layout": "center_stage",
+      "transition": "hard_cut",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 4,
+      "sfxCue": "none",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "hopeful_c"
+    },
+    {
+      "id": "loop-6",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "sit",
+        "face": "sad",
+        "fx": [
+          "rain",
+          "blue_tint",
+          "night"
+        ],
+        "villain": "she never came.",
+        "caption": "Another night."
+      },
+      "layout": "center_stage",
+      "transition": "dip_black",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "medium_close_up",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    },
+    {
+      "id": "loop-7",
+      "kit": {
+        "set": "bus_stop",
+        "pose": "sit",
+        "face": "calm",
+        "fx": [
+          "rain",
+          "blue_tint",
+          "night"
+        ],
+        "caption": "He is still waiting.|"
+      },
+      "layout": "center_stage",
+      "transition": "fade_out",
+      "headline": "",
+      "highlightWord": "",
+      "subtext": "",
+      "durationSec": 3,
+      "sfxCue": "tick",
+      "cameraZoom": "static",
+      "cameraMove": "locked_off",
+      "cameraAngle": "eye_level",
+      "shotType": "wide_establishing",
+      "lighting": "moody_blue_practical_lighting",
+      "composition": "subject_rule_of_thirds_with_foreground_depth",
+      "focus": "shallow_subject_focus_soft_background",
+      "musicMood": "melancholic_am"
+    }
+  ]
+}
